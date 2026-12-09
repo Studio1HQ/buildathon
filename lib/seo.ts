@@ -1,0 +1,71 @@
+import { faq, site, sponsors } from "./content";
+
+/** Absolute URL on the live site. */
+export const abs = (path = "") => `${site.siteUrl}${path}`;
+
+/**
+ * Structured data (schema.org JSON-LD). Search engines use it for rich
+ * results, and AI answer engines use it to quote exact facts: dates, format,
+ * price, organiser, FAQ.
+ */
+export function jsonLd() {
+  const org = {
+    "@type": "Organization",
+    "@id": abs("#org"),
+    name: "Studio One",
+    alternateName: "Studio1",
+    url: site.studioUrl,
+    sameAs: [site.studioUrl, "https://github.com/Studio1HQ", site.discordUrl],
+    logo: abs("/studio1-logo.svg"),
+    email: site.contact,
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      org,
+      {
+        "@type": "WebSite",
+        "@id": abs("#website"),
+        name: `${site.name} ${site.edition} by Studio1`,
+        url: abs(),
+        publisher: { "@id": abs("#org") },
+        inLanguage: "en",
+      },
+      {
+        "@type": "Hackathon",
+        "@id": abs("#event"),
+        name: `${site.name} ${site.edition} by Studio1`,
+        description: site.description,
+        url: abs(),
+        image: [abs("/og.png")],
+        startDate: "2026-12-12",
+        endDate: "2026-12-26",
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
+        location: [
+          { "@type": "VirtualLocation", url: abs() },
+          { "@type": "Place", name: "Final day venue (to be revealed)", address: "To be announced" },
+        ],
+        organizer: { "@id": abs("#org") },
+        sponsor: sponsors.map((s) => ({ "@type": "Organization", name: s.name, url: s.href })),
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: site.registerUrl,
+          validFrom: "2026-12-10",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": abs("#faq"),
+        mainEntity: faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+}

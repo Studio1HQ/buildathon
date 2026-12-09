@@ -1,0 +1,165 @@
+// All page copy lives here. Edit this file to change the landing page.
+
+export const site = {
+  org: "Studio One",
+  name: "Buildathon",
+  edition: "2026",
+  intro: "One week of online hacking, then one day to build it live.",
+  dateLine: "12 – 26 December 2026",
+  // Short, formal date for the hero and banners.
+  dateDisplay: "December 12–26, 2026",
+  provisional: "All dates, venue and prizes are provisional and may change.",
+  // Shown in the top bar and llms.txt.
+  registrationDeadline: "19 Dec",
+  // Paste the real links here.
+  registerUrl: "https://forms.gle/your-registration-form", // Google Form
+  rulebookUrl: "https://notion.so/your-rulebook", // Notion rule book
+  studioUrl: "https://www.studio1hq.com/", // Studio1 main website
+  discordUrl: "https://discord.gg/cCbjnxVhzx", // Studio One Discord server
+  partnerFormUrl: "https://forms.gle/your-community-partner-form", // Google Form (community partners)
+  primaryCta: { label: "Register", href: "https://forms.gle/your-registration-form" },
+  url: "studioone.dev/buildathon",
+  // The live address of this site, used for search, social previews and llms.txt.
+  // Change it to the real deployed URL (no trailing slash).
+  siteUrl: "https://studioone.dev/buildathon",
+  description:
+    "Buildathon 2026 by Studio1 (Studio One): a free, hybrid hackathon in teams of two. Hack online from 12 to 19 December 2026, then shortlisted teams build and demo live on 26 December 2026.",
+  keywords: [
+    "Buildathon",
+    "Buildathon 2026",
+    "Studio1",
+    "Studio One",
+    "hackathon",
+    "hackathon 2026",
+    "hackathon India",
+    "online hackathon",
+    "hybrid hackathon",
+    "student hackathon",
+    "free hackathon",
+    "December 2026 hackathon",
+    "build event",
+    "AI hackathon",
+  ],
+  contact: "hello@studioone.dev",
+};
+
+export const nav = [
+  { label: "About", href: "/#about" },
+  { label: "Timeline", href: "/#timeline" },
+  { label: "Judges", href: "/#judges" },
+  { label: "Sponsors", href: "/#sponsors" },
+  { label: "Partners", href: "/community-partners" },
+];
+
+export const facts = [
+  { v: "Hybrid", k: "Online round + final day", icon: "laptop" },
+  { v: "2", k: "Members per team", icon: "team" },
+  { v: "To be revealed", k: "Offline venue · final day", icon: "pin", tba: true },
+  { v: "₹20K+", k: "Prizes, goodies & swag", icon: "trophy" },
+];
+
+// From "Build with Studio1.xlsx"
+// Prizes & perks (from the budget sheet). Amounts stay "to be revealed" until announced.
+export const prizes = {
+  total: "₹20,000+",
+  totalLabel: "In prizes, goodies, swag, mementos, meals and more",
+  note: "Full prize pool to be revealed soon",
+  items: [
+    { title: "Cash prizes", body: "Winner, 1st and 2nd runner-up", tag: "To be revealed", icon: "coins" },
+    { title: "Goodies & swag", body: "Free for every finalist", tag: "Free", icon: "shirt" },
+    { title: "Meals", body: "Food all through the final day", tag: "Final day", icon: "pizza" },
+    { title: "Sponsor gifts", body: "From Geniffy, Future AGI and Taku", tag: "To be revealed", icon: "gift" },
+    { title: "Mementos", body: "For the top three teams", tag: "Top 3", icon: "medal" },
+  ],
+};
+
+export const timeline = [
+  { date: "10 Dec", title: "Launch", icon: "rocket" },
+  { date: "12 – 19 Dec", title: "Online hack period", icon: "laptop" },
+  { date: "19 Dec", title: "Final hack submission", icon: "upload" },
+  { date: "20 – 22 Dec", title: "Project evaluation", icon: "star" },
+  { date: "23 Dec", title: "Team approvals", icon: "check" },
+  { date: "26 Dec", title: "Final build & demo", icon: "trophy" },
+];
+
+export const agenda = [
+  {
+    title: "Online round",
+    date: "12 – 19 December",
+    icon: "cursor",
+    items: [
+      ["Mode", "Online, from anywhere"],
+      ["Build", "Your project, open source"],
+      ["Due", "Submit by 19 Dec"],
+    ],
+  },
+  {
+    title: "Evaluation",
+    date: "20 – 23 December",
+    icon: "calendar",
+    items: [
+      ["20–22", "Project evaluation"],
+      ["23", "Team approvals"],
+      ["Next", "Shortlist announced"],
+    ],
+  },
+  {
+    title: "Final day",
+    date: "26 December",
+    icon: "trophy",
+    items: [
+      ["Time", "To be announced"],
+      ["Venue", "To be revealed"],
+      ["Then", "Demos & closing ceremony"],
+    ],
+  },
+];
+
+export type Person = { name: string; role: string };
+
+// Placeholder names: replace with your real judges and mentors.
+export const judges: Person[] = [
+  { name: "To be announced", role: "Judge" },
+  { name: "To be announced", role: "Judge" },
+  { name: "To be announced", role: "Judge" },
+];
+
+export const mentors: Person[] = [
+  { name: "To be announced", role: "Mentor" },
+  { name: "To be announced", role: "Mentor" },
+  { name: "To be announced", role: "Mentor" },
+];
+
+// Sponsor logos live in /public/sponsors. `logoText` sets a wordmark beside a
+// symbol-only logo.
+export const sponsors: { name: string; href: string; logo?: string; logoText?: string }[] = [
+  { name: "Geniffy", href: "https://geniffy.com/", logo: "/sponsors/geniffy.png" },
+  { name: "Future AGI", href: "https://futureagi.com/", logo: "/sponsors/futureagi.svg" },
+  { name: "Taku", href: "https://taku.ai/", logo: "/sponsors/taku.svg" },
+];
+
+export const partnerPerks = [
+  { title: "Reach", body: "Your community featured on the site and socials.", icon: "heart" },
+  { title: "Access", body: "Seats for your members at the final day.", icon: "star" },
+  { title: "Credit", body: "Logo and shout-outs at the closing ceremony.", icon: "trophy" },
+];
+
+export const sponsorCta = {
+  text: "Want to support open source builders? We'd love to have you on board.",
+  label: "Become a sponsor",
+  href: "mailto:hello@studioone.dev?subject=Buildathon%202026%20sponsorship",
+};
+
+export const faq = [
+  { q: "Who can take part?", a: "Students, professionals and hobbyists, in teams of two." },
+  { q: "Is it free?", a: "Yes. Registration is free." },
+  { q: "How does the hybrid format work?", a: "The first round is online from 12 to 19 December. Shortlisted teams build live on 26 December." },
+  { q: "Where is the final day?", a: "The venue and timings will be announced soon." },
+];
+
+// Brand kit: downloadable files in /public/brand-kit (shown in the footer).
+export const brandKit = [
+  { name: "Buildathon logo", meta: "PNG · transparent", file: "/brand-kit/buildathon-logo.png" },
+  { name: "Buildathon icon", meta: "PNG · transparent", file: "/brand-kit/buildathon-icon.png" },
+  { name: "Studio1 logo", meta: "SVG · vector", file: "/brand-kit/studio1-logo.svg" },
+];

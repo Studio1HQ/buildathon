@@ -1,0 +1,46 @@
+import { faq, facts, site, sponsors, timeline } from "@/lib/content";
+import { abs } from "@/lib/seo";
+
+// llms.txt: a plain summary for AI assistants and answer engines (llmstxt.org).
+// Built from lib/content.ts, so it always matches the site.
+export const dynamic = "force-static";
+
+export function GET() {
+  const fact = (k: string) => facts.find((f) => f.k.toLowerCase().includes(k))?.v ?? "To be announced";
+  const body = `# ${site.name} ${site.edition} by Studio1
+
+> ${site.description}
+
+## Key facts
+
+- Name: ${site.name} ${site.edition} by Studio1
+- Organiser: Studio One (also written Studio1)
+- Dates: ${site.dateLine}
+- Format: hybrid. Round one is online; the final build and demo day is in person.
+- Team size: 2 members per team
+- Cost: free to register
+- Who can join: students, professionals and hobbyists
+- Registration deadline: ${site.registrationDeadline} 2026
+- Offline final day venue: ${fact("venue")}
+- Note: ${site.provisional}
+- Prize pool: ${fact("prize")}
+- Sponsors: ${sponsors.map((s) => `${s.name}${s.href.startsWith("http") ? ` (${s.href})` : ""}`).join(", ")}
+- Contact: ${site.contact}
+
+## Dates (${site.edition})
+
+${timeline.map((t) => `- ${t.date}: ${t.title}`).join("\n")}
+
+## FAQ
+
+${faq.map((f) => `- ${f.q} ${f.a}`).join("\n")}
+
+## Links
+
+- [Home](${abs("/")}): about, format, key dates, judges and mentors, sponsors, FAQ
+- [Community partners](${abs("/community-partners")}): how communities can partner and apply
+- [Register](${site.registerUrl}): registration form (Google Form)
+- [Rule book](${site.rulebookUrl}): eligibility, judging and submission rules (Notion)
+`;
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
