@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SoundDock } from "./SoundDock";
 
 type Link = { label: string; href: string };
 
@@ -29,7 +28,6 @@ export function Nav({ links, cta }: { links: Link[]; cta: Link }) {
           {cta.label}
         </a>
       </div>
-      <SoundDock />
     </nav>
   );
 }

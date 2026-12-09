@@ -45,16 +45,18 @@ export function Wordmark({ size = "hero", date }: { size?: "hero" | "small" | "g
             <>
               <span className="wm-rule" aria-hidden />
               <span className="wm-date">
-                <svg className="wm-cal" viewBox="0 0 24 24" aria-hidden>
-                  <rect x="2.5" y="4" width="19" height="17.5" rx="4" fill="#fff" stroke="#0f0f0f" strokeOpacity=".18" strokeWidth="1.2" />
-                  <path d="M2.5 8a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v1.6h-19Z" fill="#f97316" />
-                  <rect x="6.6" y="2" width="2.3" height="4.6" rx="1.15" fill="#0f0f0f" />
-                  <rect x="15.1" y="2" width="2.3" height="4.6" rx="1.15" fill="#0f0f0f" />
-                  <rect x="6.5" y="12.4" width="3.4" height="3.4" rx=".9" fill="#f97316" />
-                  <rect x="10.8" y="12.4" width="3.4" height="3.4" rx=".9" fill="#0f0f0f" fillOpacity=".14" />
-                  <rect x="15.1" y="12.4" width="3.4" height="3.4" rx=".9" fill="#0f0f0f" fillOpacity=".14" />
-                  <rect x="6.5" y="16.6" width="3.4" height="3.4" rx=".9" fill="#0f0f0f" fillOpacity=".14" />
-                  <rect x="10.8" y="16.6" width="3.4" height="3.4" rx=".9" fill="#0f0f0f" fillOpacity=".14" />
+                {/* Lucide "calendar-days" (ISC licence), unmodified */}
+                <svg className="wm-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M8 2v3" />
+                  <path d="M16 2v3" />
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M8 13h.01" />
+                  <path d="M12 13h.01" />
+                  <path d="M16 13h.01" />
+                  <path d="M8 17h.01" />
+                  <path d="M12 17h.01" />
+                  <path d="M16 17h.01" />
                 </svg>
                 {date}
               </span>

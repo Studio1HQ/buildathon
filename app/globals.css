@@ -1070,58 +1070,8 @@ a.footer-made:hover { color: var(--fg); }
   .footer-bar { flex-direction: column; justify-content: center; }
   .footer-bar .footer-nav, .footer-bar .footer-legal { justify-content: center; }
 }
-.wm-cal { width: 1.2em; height: 1.2em; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12)); }
+.wm-cal { width: 1em; height: 1em; color: rgba(15, 15, 15, 0.62); filter: none; }
 /* Shuffle back in the top-right corner of the footer word */
 .pixel-word { position: relative; padding-top: 52px; }
 .pixel-shuffle { position: absolute; top: 0; right: max(0px, calc(50% - 565px)); margin-top: 0; }
 @media (max-width: 520px) { .pixel-shuffle { right: 0; } .pixel-word { padding-top: 48px; } }
-
-/* =========================================================
-   Sound dock (beside the nav)
-   ========================================================= */
-.nav { gap: 8px; align-items: flex-start; }
-.dock { position: relative; pointer-events: auto; flex: none; }
-.dock-btn {
-  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
-  background: rgba(245, 245, 246, 0.8); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%);
-  transition: box-shadow 0.3s ease, background 0.2s ease;
-}
-.nav.scrolled .dock-btn { box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.18); }
-.dock-btn:hover, .dock.open .dock-btn { background: #fff; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.22); }
-.dock-bars { display: flex; align-items: center; gap: 2.5px; height: 16px; }
-.dock-bars i { width: 2.5px; height: 6px; border-radius: 2px; background: var(--fg); transition: height 0.3s var(--ease); }
-.dock-bars i:nth-child(2) { height: 12px; }
-.dock-bars i:nth-child(3) { height: 9px; }
-.dock.playing .dock-bars i { animation: eq 0.9s ease-in-out infinite; }
-.dock.playing .dock-bars i:nth-child(2) { animation-delay: -0.3s; animation-duration: 0.75s; }
-.dock.playing .dock-bars i:nth-child(3) { animation-delay: -0.6s; animation-duration: 1.05s; }
-.dock.playing .dock-bars i:nth-child(4) { animation-delay: -0.15s; animation-duration: 0.85s; }
-@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 16px; } }
-/* the panel hangs below the button; padding keeps hover alive across the gap */
-.dock-panel {
-  position: absolute; top: 100%; left: 50%; translate: -50% 0; padding-top: 8px;
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.96); transform-origin: top center;
-  transition: opacity 0.25s ease, transform 0.35s var(--ease), visibility 0s linear 0.35s;
-}
-.dock-panel::before {
-  content: ""; position: absolute; inset: 8px 0 0; z-index: -1; border-radius: 999px; background: #fff;
-  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.3), inset 0 -3px 0 rgba(15, 15, 15, 0.05);
-}
-.dock.open .dock-panel { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.35s var(--ease); }
-.dock-panel > button:first-child { margin-top: 10px; }
-.dock-panel > button:last-child { margin-bottom: 10px; }
-.dock-play { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 8px; border-radius: 50%; background: var(--fg); color: #fff; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.5); transition: transform 0.2s var(--ease); }
-.dock-play:hover { transform: scale(1.06); }
-.dock-play svg { width: 18px; height: 18px; }
-.dock-dot { position: relative; width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18); transition: transform 0.2s var(--ease); }
-.dock-dot:hover { transform: scale(1.2); }
-.dock-dot.on::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--c); opacity: 0.45; }
-.dock-close { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--muted); transition: color 0.2s ease, background 0.2s ease; }
-.dock-close:hover { color: var(--fg); background: var(--soft); }
-.dock-close svg { width: 14px; height: 14px; }
-@media (max-width: 620px) {
-  .nav { gap: 6px; }
-  .dock-btn { width: 46px; height: 46px; }
-}
-@media (prefers-reduced-motion: reduce) { .dock.playing .dock-bars i { animation: none; } }
