@@ -276,36 +276,29 @@ const Accent = ({ sprite, className }: { sprite: string[]; className: string }) 
   </div>
 );
 
-/** Instagram call poster: wordmark, call tag, one line, a central pixel QR ringed by website icons. */
-function IgCall({ tag, line, tone }: { tag: string; line: string; tone: "blue" | "orange" }) {
-  const accent = tone === "blue" ? "#1f5fd6" : "#e0601a";
-  const light = tone === "blue" ? "#4f8fff" : "#ff9a55";
+/** A QR drawn as a soft pixel mosaic: each module a slightly different shade, frame and data in two colour families. */
+const MOSAIC = {
+  green: ["#3f9a2a", "#4caf2f", "#56a83a", "#5aa13c", "#6f8f34", "#44932c"],
+  pink: ["#c24f74", "#c95e80", "#cf6a8a", "#b9476b", "#c65a7e", "#d0708f"],
+  blue: ["#1f5fd6", "#2a6fe0", "#3478e6", "#1d56c2", "#2f68d8", "#4a62d0"],
+  orange: ["#d9581a", "#e0601a", "#e76d24", "#cf4f15", "#e2652a", "#d86a2e"],
+  light: ["#efece3", "#ece8de", "#f1eee6", "#e9e5da", "#eeebe2"],
+};
+function MosaicQr({ rows, frame, data }: { rows: string[]; frame: keyof typeof MOSAIC; data: keyof typeof MOSAIC }) {
+  const n = rows.length;
+  const finderZone = (x: number, y: number) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
+  const pick = (list: string[], x: number, y: number) => list[Math.floor(rnd(x * 41 + y * 23 + 7) * list.length)];
   return (
-    <div className={`so ig ig-${tone}`}>
-      <div className="so-grid" aria-hidden />
-      <PixelGlow corner="tl" colours={GLOW_BLUE} />
-      <PixelGlow corner="tr" colours={GLOW_WARM} />
-      <Wordmark />
-      <span className="ig-tag">{tag}</span>
-      <p className="ig-line">{line}</p>
-      <div className="ig-qr">
-        <BlockQr rows={LUMA_QR} accent={accent} light={light} />
-        <Voxel sprite={sprites.heart} className="iq iq-1" />
-        <Voxel sprite={sprites.gear} className="iq iq-2" />
-        <Voxel sprite={sprites.star} className="iq iq-3" />
-        <Voxel sprite={sprites.trophy} className="iq iq-4" />
-        <Voxel sprite={sprites.smiley} className="iq iq-5" />
-        <Voxel sprite={sprites.rocket} className="iq iq-6" />
-      </div>
-      <p className="ig-scan">Scan to apply · luma.com/qspcxw8k</p>
-      <div className="ig-foot">
-        <span>12 – 26 Dec 2026</span>
-        <i aria-hidden />
-        <span>Hybrid</span>
-        <i aria-hidden />
-        <span>buildathon.studio1hq.com</span>
-      </div>
-    </div>
+    <svg viewBox={`-1 -1 ${n + 2} ${n + 2}`} className="mq" shapeRendering="crispEdges" aria-label="QR code to apply">
+      {rows.flatMap((r, y) =>
+        [...r].map((c, x) => {
+          const dark = c === "1";
+          const zone = finderZone(x, y) || x === 0 || y === 0 || x === n - 1 || y === n - 1;
+          const fill = dark ? pick(MOSAIC[zone ? frame : data], x, y) : pick(MOSAIC.light, x, y);
+          return <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={fill} />;
+        }),
+      )}
+    </svg>
   );
 }
 
@@ -329,11 +322,88 @@ function PixelGlow({ corner, colours }: { corner: "tl" | "tr"; colours: string[]
   );
 }
 
+/** Instagram call poster in the "Call for volunteers" style: top bar, call block, copy, tilted tags, giant 3D word, QR card. */
+function IgCall({
+  word,
+  giant,
+  lines,
+  tags,
+  c1,
+  c2,
+  size,
+}: {
+  word: string;
+  giant: [string, string];
+  lines: ReactNode[];
+  tags: [string, string];
+  c1: string;
+  c2: string;
+  size: number;
+}) {
+  const letters = (text: string, offset: number) =>
+    [...text].map((ch, i) => (
+      <span key={i} style={{ color: (i + offset) % 2 === 0 ? c1 : c2 }}>
+        {ch}
+      </span>
+    ));
+  return (
+    <div className={`so ig3 ig3-${giant[0] === "Spon" ? "sponsors" : "partners"}`} style={{ ["--c1" as string]: c1, ["--c2" as string]: c2 }}>
+      <div className="ig3-bar">
+        <Wordmark size="small" />
+        <span className="ig3-link">luma.com/qspcxw8k</span>
+      </div>
+      <div className="ig3-head">
+        <p className="ig3-call">Call for</p>
+        <p className="ig3-word">{word}</p>
+        {lines.map((l, i) => (
+          <p key={i} className="ig3-copy">
+            {l}
+          </p>
+        ))}
+      </div>
+      <span className="ig3-tag ig3-tag-1">{tags[0]}</span>
+      <span className="ig3-tag ig3-tag-2">{tags[1]}</span>
+      <div className="ig3-giant" style={{ fontSize: size }} aria-hidden>
+        <div>{letters(giant[0], 0)}</div>
+        <div>{letters(giant[1], 1)}</div>
+      </div>
+    </div>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
-  if (asset === "ig-partners") return <IgCall tag="Call for community partners" line="Bring your community to the build." tone="blue" />;
-  if (asset === "ig-sponsors") return <IgCall tag="Call for sponsors" line="Back the people who build." tone="orange" />;
+  if (asset === "ig-partners")
+    return (
+      <IgCall
+        word="Community partners"
+        giant={["Comm", "unity"]}
+        lines={[
+          <>Do you run a <b>developer community</b>, campus club or meetup?</>,
+          <>Partner with Buildathon and bring your members to <strong>the build.</strong></>,
+        ]}
+        tags={["Reach", "Access"]}
+        c1="#1f6fe0"
+        c2="#f5b81c"
+        size={432}
+      />
+    );
+  if (asset === "ig-sponsors")
+    return (
+      <IgCall
+        word="Sponsors"
+        giant={["Spon", "sors"]}
+        lines={[
+          <>Want your tools in the hands of <b>developers shipping open source?</b></>,
+          <>Sponsor Buildathon and back <strong>the people who build.</strong></>,
+        ]}
+        tags={["Reach", "Talent"]}
+        c1="#f26a1b"
+        c2="#1f6fe0"
+        size={490}
+      />
+    );
   if (asset === "luma") return <LumaCover />;
   if (asset === "luma-people") return <LumaPeople />;
 
@@ -427,7 +497,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             Open to students, professionals and hobbyists. Everything you build is <b>released as open source</b>.
           </p>
         </div>
-        <Foot right={<Count n={2} />} />
+        <Foot />
       </Page>
     );
   }
@@ -461,7 +531,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             </li>
           </ul>
         </div>
-        <Foot right={<Count n={3} />} />
+        <Foot />
       </Page>
     );
   }
@@ -498,7 +568,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             </li>
           </ul>
         </div>
-        <Foot right={<Count n={4} />} />
+        <Foot />
       </Page>
     );
   }
@@ -520,7 +590,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
           </ol>
           <p className="so-note">{site.provisional}</p>
         </div>
-        <Foot right={<Count n={5} />} />
+        <Foot />
       </Page>
     );
   }
@@ -538,9 +608,9 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             <Voxel sprite={sprites.smiley} className="qa qa-4" />
           </div>
           <p className="so-qr-url">Scan or visit {site.url.replace(/^www\./, "")}</p>
-          <Tag>Register free · Deadline {site.registrationDeadline}</Tag>
+          <span className="so-reg-btn">Register free · Deadline {site.registrationDeadline}</span>
         </div>
-        <Foot right={<Count n={6} />} />
+        <Foot />
       </Page>
     );
   }
