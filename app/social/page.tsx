@@ -224,12 +224,16 @@ function LumaCover() {
 }
 
 /** Second Luma cover, 1080 x 1080: "Partner with Studio1", a Buildathon pill, the group illustration. */
-function LumaPeople() {
+function LumaPeople({ title }: { title?: ReactNode }) {
   return (
     <div className="so lp">
       <img src="/social/luma-people.png" alt="" className="lp-art" />
       <h1 className="lp-title">
-        Partner wit<span className="px-letter">h</span> Studio1
+        {title ?? (
+          <>
+            Partner wit<span className="px-letter">h</span> Studio1
+          </>
+        )}
       </h1>
       <span className="lp-pill">
         <Wordmark size="small" />
@@ -414,7 +418,7 @@ function IgCall({
         {[giant[0], giant[1]].map((line, li) => {
           const { size, y } = fit[li];
           const text = (fill: (i: number) => string, dx: number) => (
-            <text x={dx} y={y + dx} style={{ fontSize: size }} className="ig3-gtext">
+            <text x={20 + dx} y={y + dx} style={{ fontSize: size }} className="ig3-gtext">
               {[...line].map((ch, i) => (
                 <tspan key={i} fill={fill(i)}>
                   {ch}
@@ -436,6 +440,120 @@ function IgCall({
   );
 }
 
+/** A plain black-and-white QR code with a quiet zone. */
+function PlainQr({ rows, className }: { rows: string[]; className?: string }) {
+  const n = rows.length;
+  return (
+    <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} className={className} shapeRendering="crispEdges" aria-label="QR code to register">
+      <rect x={-2} y={-2} width={n + 4} height={n + 4} fill="#fff" />
+      {rows.flatMap((r, y) => [...r].map((c, x) => (c === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill="#000" /> : null)))}
+    </svg>
+  );
+}
+
+/** Kolkata announcement, black and white: glassy Buildathon pill, Bengali greeting, one line, register link, the memorial. */
+function IgKolkata() {
+  return (
+    <div className="so igbw">
+      <div className="so-grid" aria-hidden />
+      <img src="/social/kolkata-memorial-bw.png" alt="Victoria Memorial, Kolkata" className="igbw-photo" />
+      <span className="igbw-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="igbw-credit">
+        <b className="igbw-year">2026</b>
+        <em className="igbw-ed">EDITION</em>
+      </span>
+      <div className="igbw-head">
+        <p className="igbw-bn" lang="bn">
+          নমস্কার,
+          <br />
+          কলকাতা
+        </p>
+        <p className="igbw-line">Buildathon is coming home.</p>
+        <p className="igbw-link">
+          Register at <b>buildathon.studio1hq.com</b>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Call poster (grid design): logo, black call line, apply link, headline, body, three perk cards, Studio1 footer. */
+function SpCall({
+  call,
+  apply,
+  title,
+  body,
+  cards,
+  flip = false,
+}: {
+  call: string;
+  apply: string;
+  title: ReactNode;
+  body: string;
+  cards: { icon: S; title: string; text: string }[];
+  flip?: boolean;
+}) {
+  return (
+    <Page className="sp2">
+      <Bricks sprite={cluster(12, 9, flip ? 81 : 82, "tl")} className={`so-tl${flip ? " so-blur" : ""}`} />
+      <Bricks sprite={cluster(10, 8, flip ? 83 : 84, "tr")} className={`so-tr${flip ? "" : " so-blur"}`} />
+      <Bricks sprite={cluster(10, 7, 85, "br")} className="so-br-sm" />
+      <div className="sp2-top">
+        <Wordmark size="small" />
+      </div>
+      <p className="sp2-call">{call}</p>
+      <p className="sp2-apply">
+        Apply at <b>{apply}</b>
+      </p>
+      <h1 className="sp2-title">{title}</h1>
+      <p className="sp2-body">{body}</p>
+      <ul className="sp2-cards">
+        {cards.map((c) => (
+          <li key={c.title}>
+            <Voxel sprite={sprites[c.icon]} className="sp2-ico" />
+            <b>{c.title}</b>
+            <span>{c.text}</span>
+          </li>
+        ))}
+      </ul>
+      <Foot link="studio1hq.com" />
+    </Page>
+  );
+}
+
+/** Luma cover, 1080 x 1080: the hand illustration at the bottom, its grainy blue extended up for the title. */
+function LumaJudges() {
+  return (
+    <div className="so lh">
+      <img src="/social/judges-hand.png" alt="" className="lh-art" />
+      <div className="lh-grain" aria-hidden />
+      <h1 className="lh-title">
+        Call for Ju<span className="px-letter">d</span>ges
+      </h1>
+      <span className="lh-pill">
+        <Wordmark size="small" />
+      </span>
+    </div>
+  );
+}
+
+/** Google Form header, 1600 x 400: the judges cover laid out wide. */
+function FormJudges() {
+  return (
+    <div className="so lh lhf">
+      <img src="/social/judges-hand.png" alt="" className="lhf-art" />
+      <h1 className="lh-title lhf-title">
+        Call for Ju<span className="px-letter">d</span>ges
+      </h1>
+      <span className="lh-pill lhf-pill">
+        <Wordmark size="small" />
+      </span>
+    </div>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
@@ -451,7 +569,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         k1="B"
         k2="Y"
         apply="buildathon.studio1hq.com/community-partners"
-        fit={[{ size: 371, y: 285 }, { size: 492, y: 640 }]}
+        fit={[{ size: 352, y: 290 }, { size: 452, y: 625 }]}
       />
     );
   if (asset === "ig-sponsors")
@@ -466,9 +584,41 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         k1="o"
         k2="B"
         apply="buildathon.studio1hq.com/sponsors"
-        fit={[{ size: 495, y: 370 }, { size: 618, y: 711 }]}
+        fit={[{ size: 476, y: 420 }, { size: 595, y: 747 }]}
       />
     );
+  if (asset === "ig-kolkata") return <IgKolkata />;
+  if (asset === "sp-partners")
+    return (
+      <SpCall
+        call="Call for community partners"
+        apply="buildathon.studio1hq.com/community-partners"
+        title={<>Bring your community to the <span className="px-letter">b</span>uild.</>}
+        body="Run a tech club, a college chapter or a developer community? Partner with Buildathon 2026 by Studio1."
+        cards={[
+          { icon: "heart", title: "Reach", text: "Your community featured on the site and socials" },
+          { icon: "star", title: "Access", text: "Seats for your members at the final day" },
+          { icon: "trophy", title: "Credit", text: "Logo and shout-outs at the closing ceremony" },
+        ]}
+      />
+    );
+  if (asset === "sp-sponsors")
+    return (
+      <SpCall
+        flip
+        call="Call for sponsors"
+        apply="buildathon.studio1hq.com/sponsors"
+        title={<>Back the people who <span className="px-letter">b</span>uild.</>}
+        body="Buildathon 2026 by Studio1 brings developers, designers and students together to ship open-source projects. Put your brand in front of them."
+        cards={[
+          { icon: "heart", title: "Reach", text: "Logo on the site, socials and stage" },
+          { icon: "team", title: "Talent", text: "Meet builders who ship" },
+          { icon: "gift", title: "Product", text: "Get your tools into real projects" },
+        ]}
+      />
+    );
+  if (asset === "luma-judges") return <LumaJudges />;
+  if (asset === "form-judges") return <FormJudges />;
   if (asset === "luma") return <LumaCover />;
   if (asset === "luma-people") return <LumaPeople />;
 

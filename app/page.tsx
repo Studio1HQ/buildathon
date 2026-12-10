@@ -152,7 +152,7 @@ export default function Home() {
           <SideVox name="gear" side="right" top="130px" size={130} tilt={14} />
           <SectionHead tag="Sponsors" title="Bac[k]ed by" icon="heart" />
           <div className="tiers">
-            {(["main", "partner"] as const).map((tier) => {
+            {(["main", "partner", "community"] as const).map((tier) => {
               const list = sponsors.filter((s) => s.tier === tier);
               if (!list.length) return null;
               return (

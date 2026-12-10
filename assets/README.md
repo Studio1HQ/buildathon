@@ -21,12 +21,9 @@ Its source is in `deck-source/`: run `python build_deck.py out.pptx`
 (needs `python-pptx`), then open it in PowerPoint with Figtree and
 Geist Pixel Square installed and save with "Embed fonts" on, and export the PDF.
 
-## LinkedIn and Instagram carousel
+## Social media posts
 
-Six slides, 1080 x 1350 (4:5), exported at 2x in `social/carousel/`:
-01 cover, 02 what is Buildathon, 03 why take part, 04 perks, 05 timeline, 06 register.
-
-- **LinkedIn:** post `Buildathon-2026-Carousel-LinkedIn.pdf` as a document.
-- **Instagram:** upload the six PNGs in order.
-
-Source: `app/social/page.tsx` (`/social?asset=c1` … `c6`). Copy comes from `lib/content.ts`, so dates and the timeline stay in sync with the site.
+Posters, the LinkedIn carousel and the Luma covers are not kept in this repo.
+Render them locally from `app/social/page.tsx` (`/social?asset=...`) into
+`assets/social/`, which is git-ignored along with their source photos in
+`public/social/`.
