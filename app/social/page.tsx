@@ -1201,22 +1201,32 @@ function PrizeTickets() {
         <em>EDITION</em>
       </span>
       <h1 className="pt-title">
-        Prize pool <span className="px-letter">r</span>eveal
+        Goodies <span className="px-letter">r</span>eveal
       </h1>
+      <p className="pt-sub">for the winners</p>
       <img src="/social/ticket-1.png" alt="" className="tk-img tk-back" />
       <img src="/social/ticket-2.png" alt="Avengers: Doomsday movie ticket" className="tk-img tk-front" />
-      <svg className="pt-arrow" viewBox="0 0 120 150" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M30 140 C0 100 10 40 95 18" />
-        <path d="M76 8 L97 17 L86 37" />
+      <svg className="pt-arrow" viewBox="0 0 140 160" fill="none" aria-hidden>
+        <defs>
+          <marker id="pt-head" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M1 1 L11 6 L1 11" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+          </marker>
+        </defs>
+        <path d="M34 150 C 8 108, 14 52, 118 24" stroke="#fff" strokeWidth={3.4} strokeLinecap="round" markerEnd="url(#pt-head)" />
       </svg>
       <p className="pt-callout">
         free <b>Avengers: Doomsday</b> movie tickets
         <span>{"{for winners}"}</span>
       </p>
-      <div className="pt-gift">
-        <span>more gifts!!</span>
-        <Voxel sprite={sprites.gift} />
-      </div>
+      <img src="/social/doom-gift.png" alt="" className="pt-doom" />
+      <svg className="pt-more" viewBox="0 0 320 120" aria-hidden>
+        <path id="pt-arc" d="M20 105 Q160 10 300 95" fill="none" />
+        <text>
+          <textPath href="#pt-arc" startOffset="50%" textAnchor="middle">
+            more gifts!!
+          </textPath>
+        </text>
+      </svg>
       <p className="pt-date">
         <Icon name="calendar" size={40} strokeWidth={1.6} className="pt-cal" />
         12 – 26 Dec 2026
