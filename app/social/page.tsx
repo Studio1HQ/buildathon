@@ -457,7 +457,7 @@ function IgKolkata() {
         <Wordmark size="small" />
       </span>
       <span className="igbw-credit">
-        2026 Edition
+        <b className="igbw-edition">2026 Edition</b>
         <small>12 – 26 Dec 2026</small>
       </span>
       <div className="igbw-head">

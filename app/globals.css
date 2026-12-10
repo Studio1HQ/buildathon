@@ -1972,3 +1972,6 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .igbw-link b { border-bottom: 0; padding-bottom: 0; }
 .igbw-credit { top: 70px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
 .igbw-credit small { font-family: var(--sans); font-size: 19px; letter-spacing: 0; color: #5a5a5a; }
+.igbw-credit { top: 66px; gap: 10px; font-family: var(--sans); }
+.igbw-edition { font-size: 20px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: #111; padding: 10px 16px 11px; border-radius: 8px; }
+.igbw-credit small { font-size: 19px; font-weight: 500; color: #3a3a3a; }
