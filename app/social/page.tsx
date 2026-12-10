@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Wordmark } from "@/components/Logo";
 import { SITE_QR } from "@/lib/qr-site";
 import { LUMA_QR } from "@/lib/qr-luma";
+import { VICTORIA } from "@/lib/victoria";
 import { Voxel, sprites } from "@/components/Voxel";
 import { site, timeline } from "@/lib/content";
 
@@ -414,7 +415,7 @@ function IgCall({
         {[giant[0], giant[1]].map((line, li) => {
           const { size, y } = fit[li];
           const text = (fill: (i: number) => string, dx: number) => (
-            <text x={dx} y={y + dx} style={{ fontSize: size }} className="ig3-gtext">
+            <text x={20 + dx} y={y + dx} style={{ fontSize: size }} className="ig3-gtext">
               {[...line].map((ch, i) => (
                 <tspan key={i} fill={fill(i)}>
                   {ch}
@@ -436,6 +437,30 @@ function IgCall({
   );
 }
 
+/** Kolkata announcement: Namaskar, Kolkata, with the Victoria Memorial in voxel bricks. */
+function IgKolkata() {
+  return (
+    <div className="so ig3 igk" style={{ ["--c1" as string]: "#f26a1b", ["--c2" as string]: "#1f6fe0" }}>
+      <span className="lp-pill ig3-pill">
+        <Wordmark size="small" />
+      </span>
+      <div className="ig3-head igk-head">
+        <p className="ig3-call">Namaskar,</p>
+        <p className="ig3-word">Kolkata</p>
+        <p className="ig3-copy">
+          Buildathon is coming home. <b>Build live in Kolkata.</b>
+        </p>
+        <p className="ig3-apply-line">
+          Register at <b>buildathon.studio1hq.com</b>
+        </p>
+      </div>
+      <span className="igk-date">12 – 26 Dec 2026</span>
+      <div className="igk-sun" aria-hidden />
+      <Voxel sprite={VICTORIA} className="igk-vm" />
+    </div>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
@@ -451,7 +476,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         k1="B"
         k2="Y"
         apply="buildathon.studio1hq.com/community-partners"
-        fit={[{ size: 371, y: 285 }, { size: 492, y: 640 }]}
+        fit={[{ size: 352, y: 290 }, { size: 452, y: 625 }]}
       />
     );
   if (asset === "ig-sponsors")
@@ -466,9 +491,10 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         k1="o"
         k2="B"
         apply="buildathon.studio1hq.com/sponsors"
-        fit={[{ size: 495, y: 370 }, { size: 618, y: 711 }]}
+        fit={[{ size: 476, y: 420 }, { size: 595, y: 747 }]}
       />
     );
+  if (asset === "ig-kolkata") return <IgKolkata />;
   if (asset === "luma") return <LumaCover />;
   if (asset === "luma-people") return <LumaPeople />;
 

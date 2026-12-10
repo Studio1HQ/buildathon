@@ -1879,3 +1879,13 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .so.ig3 .ig3-giant { left: 0; right: auto; bottom: 0; width: 1080px; height: 710px; display: block; gap: 0; }
 .so.ig3 .ig3-giant { height: 780px; }
 
+
+/* Kolkata announcement */
+.igk-head { top: 210px; }
+.igk .ig3-call { font-size: 84px; }
+.igk .ig3-word { font-size: 96px; padding: 10px 26px 16px; }
+.igk-date { top: 74px; right: 70px; font-family: var(--pixel); font-size: 24px; letter-spacing: 0.04em; color: #1c1c1f; }
+.igk-sun { left: 50%; bottom: 330px; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(242, 106, 27, 0.22), rgba(255, 199, 44, 0.12) 55%, transparent 70%); z-index: 0 !important; }
+.so.igk .igk-vm { left: 50%; bottom: -30px; width: 960px; height: auto; transform: translateX(-50%); filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.18)); }
+.so.igk .igk-vm { width: 820px; bottom: 0; }
+.igk-sun { bottom: 240px; width: 640px; height: 640px; margin-left: -320px; background: radial-gradient(circle, rgba(121, 195, 255, 0.35), rgba(121, 195, 255, 0.12) 55%, transparent 70%); }
