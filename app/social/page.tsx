@@ -17,7 +17,10 @@ import { site, timeline } from "@/lib/content";
  *   /social?asset=partners   Call for community partners
  *   /social?asset=c1 … c6    Carousel: cover, about, why, perks, timeline, register
  */
-export const metadata: Metadata = { title: "Social posters", robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: "Social posters",
+  robots: { index: false, follow: false },
+};
 
 type S = keyof typeof sprites;
 const KEYS = "ROYGBPVbg";
@@ -28,7 +31,13 @@ function rnd(n: number) {
 }
 
 /** A cluster of toy bricks, densest in one corner. Fixed pattern per seed. */
-function cluster(cols: number, rows: number, seed: number, corner: "tl" | "tr" | "bl" | "br", keys = KEYS) {
+function cluster(
+  cols: number,
+  rows: number,
+  seed: number,
+  corner: "tl" | "tr" | "bl" | "br",
+  keys = KEYS,
+) {
   const out: string[] = [];
   for (let y = 0; y < rows; y++) {
     let row = "";
@@ -37,7 +46,10 @@ function cluster(cols: number, rows: number, seed: number, corner: "tl" | "tr" |
       const fy = corner === "tl" || corner === "tr" ? y / rows : 1 - y / rows;
       const near = 1 - Math.min(1, Math.hypot(fx, fy) / 1.05);
       const r = rnd(seed * 97 + y * 31 + x * 7 + 1);
-      row += r < near * 0.95 ? keys[Math.floor(rnd(seed + x * 13 + y * 5) * keys.length)] : ".";
+      row +=
+        r < near * 0.95
+          ? keys[Math.floor(rnd(seed + x * 13 + y * 5) * keys.length)]
+          : ".";
     }
     out.push(row);
   }
@@ -48,12 +60,19 @@ function cluster(cols: number, rows: number, seed: number, corner: "tl" | "tr" |
 function strip(cols: number, rows: number, seed: number, keys = KEYS) {
   const heights = Array.from({ length: cols }, (_, x) => {
     const wave = Math.sin((x / cols) * Math.PI * 3 + seed) * 0.5 + 0.5;
-    return Math.max(1, Math.round(1 + wave * (rows - 2) + rnd(seed * 7 + x) * 1.4));
+    return Math.max(
+      1,
+      Math.round(1 + wave * (rows - 2) + rnd(seed * 7 + x) * 1.4),
+    );
   });
   const out: string[] = [];
   for (let y = 0; y < rows; y++) {
     let row = "";
-    for (let x = 0; x < cols; x++) row += rows - y <= heights[x] ? keys[Math.floor(rnd(seed + x * 13 + y * 29) * keys.length)] : ".";
+    for (let x = 0; x < cols; x++)
+      row +=
+        rows - y <= heights[x]
+          ? keys[Math.floor(rnd(seed + x * 13 + y * 29) * keys.length)]
+          : ".";
     out.push(row);
   }
   return out;
@@ -69,21 +88,41 @@ function blockWord(text: string, seed: number, keys = KEYS) {
   const rows: string[] = Array(7).fill("");
   [...text].forEach((ch, i) => {
     DIGITS[ch].forEach((line, y) => {
-      rows[y] += [...line].map((c, x) => (c === "#" ? keys[Math.floor(rnd(seed + i * 53 + y * 11 + x * 3) * keys.length)] : ".")).join("");
+      rows[y] += [...line]
+        .map((c, x) =>
+          c === "#"
+            ? keys[
+                Math.floor(rnd(seed + i * 53 + y * 11 + x * 3) * keys.length)
+              ]
+            : ".",
+        )
+        .join("");
       if (i < text.length - 1) rows[y] += ".";
     });
   });
   return rows;
 }
 
-const Bricks = ({ sprite, className }: { sprite: string[]; className: string }) => (
+const Bricks = ({
+  sprite,
+  className,
+}: {
+  sprite: string[];
+  className: string;
+}) => (
   <div className={`so-bricks ${className}`} aria-hidden>
     <Voxel sprite={sprite} />
   </div>
 );
 
 /** Footer: Studio1 logo and a link chip. */
-const Foot = ({ link = site.url.replace(/^www\./, ""), right }: { link?: string; right?: ReactNode }) => (
+const Foot = ({
+  link = site.url.replace(/^www\./, ""),
+  right,
+}: {
+  link?: string;
+  right?: ReactNode;
+}) => (
   <div className="so-foot">
     <img src="/studio1-logo.svg" alt="Studio1" className="so-foot-logo" />
     <span className="so-chip">{link}</span>
@@ -91,9 +130,17 @@ const Foot = ({ link = site.url.replace(/^www\./, ""), right }: { link?: string;
   </div>
 );
 
-const Tag = ({ children }: { children: ReactNode }) => <span className="so-tag">{children}</span>;
+const Tag = ({ children }: { children: ReactNode }) => (
+  <span className="so-tag">{children}</span>
+);
 
-const Page = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+const Page = ({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) => (
   <div className={`so ${className}`}>
     <div className="so-grid" aria-hidden />
     {children}
@@ -101,8 +148,9 @@ const Page = ({ children, className = "" }: { children: ReactNode; className?: s
 );
 
 /** Carousel page number, top right. */
-const Count = ({ n }: { n: number }) => <span className="so-count">{String(n).padStart(2, "0")} / 06</span>;
-
+const Count = ({ n }: { n: number }) => (
+  <span className="so-count">{String(n).padStart(2, "0")} / 06</span>
+);
 
 /* ---------- Single posters: pixel people, stickers and a QR slot ---------- */
 
@@ -110,13 +158,14 @@ const Count = ({ n }: { n: number }) => <span className="so-count">{String(n).pa
 const QrSlot = ({ label }: { label: string }) => (
   <div className="sp-qr">
     <div className="sp-qr-box" aria-label="QR code goes here">
-      <i /><i /><i /><i />
+      <i />
+      <i />
+      <i />
+      <i />
     </div>
     <span>{label}</span>
   </div>
 );
-
-
 
 /* ---------- Call posters: black-and-white pixel portraits in a call grid ---------- */
 
@@ -124,32 +173,72 @@ type Hair = "short" | "long" | "bun" | "curly" | "bald" | "cap";
 /** A 16 x 16 line-art pixel portrait: K = ink, W = white. */
 function portrait(hair: Hair, darkShirt: boolean, shades = false) {
   const g: string[][] = Array.from({ length: 16 }, () => Array(16).fill("."));
-  const inHead = (x: number, y: number) => x >= 4 && x <= 11 && y >= 3 && y <= 11 && !((x === 4 || x === 11) && (y === 3 || y === 11));
+  const inHead = (x: number, y: number) =>
+    x >= 4 &&
+    x <= 11 &&
+    y >= 3 &&
+    y <= 11 &&
+    !((x === 4 || x === 11) && (y === 3 || y === 11));
   for (let y = 0; y < 16; y++)
     for (let x = 0; x < 16; x++) {
       if (!inHead(x, y)) continue;
-      const edge = !inHead(x - 1, y) || !inHead(x + 1, y) || !inHead(x, y - 1) || !inHead(x, y + 1);
+      const edge =
+        !inHead(x - 1, y) ||
+        !inHead(x + 1, y) ||
+        !inHead(x, y - 1) ||
+        !inHead(x, y + 1);
       g[y][x] = edge ? "K" : "W";
     }
   const set = (x: number, y: number, c = "K") => (g[y][x] = c);
   // face
   if (shades) for (let x = 5; x <= 10; x++) set(x, 7);
   else (set(6, 7), set(9, 7));
-  set(7, 9), set(8, 9), set(6, 8, g[8][6]), set(9, 8, g[8][9]);
+  (set(7, 9), set(8, 9), set(6, 8, g[8][6]), set(9, 8, g[8][9]));
   // hair
-  const fillRow = (y: number, a: number, b: number) => { for (let x = a; x <= b; x++) set(x, y); };
-  if (hair === "short") (fillRow(2, 5, 10), fillRow(3, 4, 11), fillRow(4, 4, 11), set(4, 5), set(11, 5));
-  if (hair === "long") { fillRow(2, 5, 10); fillRow(3, 4, 11); fillRow(4, 4, 11); for (let y = 4; y <= 12; y++) (set(3, y), set(12, y), set(4, y), set(11, y)); }
-  if (hair === "bun") (fillRow(0, 7, 8), fillRow(1, 6, 9), fillRow(2, 5, 10), fillRow(3, 4, 11), set(4, 4), set(11, 4));
-  if (hair === "curly") (fillRow(1, 4, 11), fillRow(2, 3, 12), fillRow(3, 3, 12), fillRow(4, 3, 12), set(3, 5), set(12, 5), set(3, 6), set(12, 6), set(5, 0), set(8, 0), set(10, 0));
+  const fillRow = (y: number, a: number, b: number) => {
+    for (let x = a; x <= b; x++) set(x, y);
+  };
+  if (hair === "short")
+    (fillRow(2, 5, 10),
+      fillRow(3, 4, 11),
+      fillRow(4, 4, 11),
+      set(4, 5),
+      set(11, 5));
+  if (hair === "long") {
+    fillRow(2, 5, 10);
+    fillRow(3, 4, 11);
+    fillRow(4, 4, 11);
+    for (let y = 4; y <= 12; y++)
+      (set(3, y), set(12, y), set(4, y), set(11, y));
+  }
+  if (hair === "bun")
+    (fillRow(0, 7, 8),
+      fillRow(1, 6, 9),
+      fillRow(2, 5, 10),
+      fillRow(3, 4, 11),
+      set(4, 4),
+      set(11, 4));
+  if (hair === "curly")
+    (fillRow(1, 4, 11),
+      fillRow(2, 3, 12),
+      fillRow(3, 3, 12),
+      fillRow(4, 3, 12),
+      set(3, 5),
+      set(12, 5),
+      set(3, 6),
+      set(12, 6),
+      set(5, 0),
+      set(8, 0),
+      set(10, 0));
   if (hair === "cap") (fillRow(2, 5, 10), fillRow(3, 4, 13), fillRow(4, 4, 13));
   // neck and shoulders
-  set(7, 12), set(8, 12);
+  (set(7, 12), set(8, 12));
   for (let y = 13; y < 16; y++)
     for (let x = 2; x <= 13; x++) {
       const w = y === 13 ? x >= 4 && x <= 11 : true;
       if (!w) continue;
-      const edge = y === 13 || x === 2 || x === 13 || (y === 14 && (x === 3 || x === 12));
+      const edge =
+        y === 13 || x === 2 || x === 13 || (y === 14 && (x === 3 || x === 12));
       g[y][x] = darkShirt || edge ? "K" : "W";
     }
   return g.map((r) => r.join(""));
@@ -157,23 +246,67 @@ function portrait(hair: Hair, darkShirt: boolean, shades = false) {
 
 /** Flat pixel art (no 3D), crisp edges. */
 const Pix = ({ rows }: { rows: string[] }) => (
-  <svg viewBox={`0 0 ${rows[0].length} ${rows.length}`} shapeRendering="crispEdges" aria-hidden>
+  <svg
+    viewBox={`0 0 ${rows[0].length} ${rows.length}`}
+    shapeRendering="crispEdges"
+    aria-hidden
+  >
     {rows.flatMap((r, y) =>
-      [...r].map((c, x) => (c === "." ? null : <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={c === "K" ? "#0f0f0f" : "#fff"} />)),
+      [...r].map((c, x) =>
+        c === "." ? null : (
+          <rect
+            key={`${x}-${y}`}
+            x={x}
+            y={y}
+            width={1.02}
+            height={1.02}
+            fill={c === "K" ? "#0f0f0f" : "#fff"}
+          />
+        ),
+      ),
     )}
   </svg>
 );
 
 const CROWD = [
-  portrait("short", false, true), portrait("bun", false), portrait("short", true), portrait("long", false),
-  portrait("curly", true), portrait("long", false), portrait("bald", false, true), portrait("cap", true),
-  portrait("long", true), portrait("short", false), portrait("bun", true), portrait("curly", false),
+  portrait("short", false, true),
+  portrait("bun", false),
+  portrait("short", true),
+  portrait("long", false),
+  portrait("curly", true),
+  portrait("long", false),
+  portrait("bald", false, true),
+  portrait("cap", true),
+  portrait("long", true),
+  portrait("short", false),
+  portrait("bun", true),
+  portrait("curly", false),
 ];
 
 const TILE = 190;
 
 /** The call-poster template: grid, big word with two stickers, then centred details and a QR slot. */
-function CallPoster({ tiles, word, tone, s1, s2, title, sub, meta, qr }: { tiles: ReactNode[]; word: string; tone: "blue" | "orange"; s1: string; s2: string; title: string; sub: string; meta: [string, string]; qr: string }) {
+function CallPoster({
+  tiles,
+  word,
+  tone,
+  s1,
+  s2,
+  title,
+  sub,
+  meta,
+  qr,
+}: {
+  tiles: ReactNode[];
+  word: string;
+  tone: "blue" | "orange";
+  s1: string;
+  s2: string;
+  title: string;
+  sub: string;
+  meta: [string, string];
+  qr: string;
+}) {
   // Size the word to fit the poster, and centre it on the line between the first two rows.
   const size = Math.min(176, Math.floor(900 / (word.length * 0.7)));
   const wordStyle = { fontSize: size, top: TILE + 3 - size * 0.52 } as const;
@@ -188,7 +321,10 @@ function CallPoster({ tiles, word, tone, s1, s2, title, sub, meta, qr }: { tiles
             </div>
           ))}
         </div>
-        <span className="cp-sticker cp-s1" style={{ top: TILE + 3 - size * 0.52 - 58 }}>
+        <span
+          className="cp-sticker cp-s1"
+          style={{ top: TILE + 3 - size * 0.52 - 58 }}
+        >
           {s1}
         </span>
         <span className="cp-word cp-word-back" style={wordStyle} aria-hidden>
@@ -197,7 +333,10 @@ function CallPoster({ tiles, word, tone, s1, s2, title, sub, meta, qr }: { tiles
         <span className="cp-word" style={wordStyle}>
           {word}
         </span>
-        <span className="cp-sticker cp-s2" style={{ top: TILE + 3 + size * 0.48 + 4 }}>
+        <span
+          className="cp-sticker cp-s2"
+          style={{ top: TILE + 3 + size * 0.48 + 4 }}
+        >
           {s2}
         </span>
       </div>
@@ -244,12 +383,30 @@ function LumaPeople({ title }: { title?: ReactNode }) {
 }
 
 /** The site QR code as pixel tiles: ink modules with a small bevel, blue finder corners, transparent background. */
-function BlockQr({ rows, accent = "#1f5fd6", light = "#4f8fff" }: { rows: string[]; accent?: string; light?: string }) {
+function BlockQr({
+  rows,
+  accent = "#1f5fd6",
+  light = "#4f8fff",
+}: {
+  rows: string[];
+  accent?: string;
+  light?: string;
+}) {
   const n = rows.length;
-  const finder = (x: number, y: number) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
-  const corners: [number, number][] = [[0, 0], [n - 7, 0], [0, n - 7]];
+  const finder = (x: number, y: number) =>
+    (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  const corners: [number, number][] = [
+    [0, 0],
+    [n - 7, 0],
+    [0, n - 7],
+  ];
   return (
-    <svg viewBox={`0 0 ${n} ${n}`} className="so-qr" shapeRendering="crispEdges" aria-label="QR code for the Buildathon website">
+    <svg
+      viewBox={`0 0 ${n} ${n}`}
+      className="so-qr"
+      shapeRendering="crispEdges"
+      aria-label="QR code for the Buildathon website"
+    >
       {rows.flatMap((r, y) =>
         [...r].map((c, x) =>
           c === "1" && !finder(x, y) ? (
@@ -275,7 +432,13 @@ function BlockQr({ rows, accent = "#1f5fd6", light = "#4f8fff" }: { rows: string
 }
 
 /** One website icon as a corner accent. */
-const Accent = ({ sprite, className }: { sprite: string[]; className: string }) => (
+const Accent = ({
+  sprite,
+  className,
+}: {
+  sprite: string[];
+  className: string;
+}) => (
   <div className={`so-accent ${className}`} aria-hidden>
     <Voxel sprite={sprite} />
   </div>
@@ -289,18 +452,49 @@ const MOSAIC = {
   orange: ["#d9581a", "#e0601a", "#e76d24", "#cf4f15", "#e2652a", "#d86a2e"],
   light: ["#efece3", "#ece8de", "#f1eee6", "#e9e5da", "#eeebe2"],
 };
-function MosaicQr({ rows, frame, data }: { rows: string[]; frame: keyof typeof MOSAIC; data: keyof typeof MOSAIC }) {
+function MosaicQr({
+  rows,
+  frame,
+  data,
+}: {
+  rows: string[];
+  frame: keyof typeof MOSAIC;
+  data: keyof typeof MOSAIC;
+}) {
   const n = rows.length;
-  const finderZone = (x: number, y: number) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
-  const pick = (list: string[], x: number, y: number) => list[Math.floor(rnd(x * 41 + y * 23 + 7) * list.length)];
+  const finderZone = (x: number, y: number) =>
+    (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
+  const pick = (list: string[], x: number, y: number) =>
+    list[Math.floor(rnd(x * 41 + y * 23 + 7) * list.length)];
   return (
-    <svg viewBox={`-1 -1 ${n + 2} ${n + 2}`} className="mq" shapeRendering="crispEdges" aria-label="QR code to apply">
+    <svg
+      viewBox={`-1 -1 ${n + 2} ${n + 2}`}
+      className="mq"
+      shapeRendering="crispEdges"
+      aria-label="QR code to apply"
+    >
       {rows.flatMap((r, y) =>
         [...r].map((c, x) => {
           const dark = c === "1";
-          const zone = finderZone(x, y) || x === 0 || y === 0 || x === n - 1 || y === n - 1;
-          const fill = dark ? pick(MOSAIC[zone ? frame : data], x, y) : pick(MOSAIC.light, x, y);
-          return <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={fill} />;
+          const zone =
+            finderZone(x, y) ||
+            x === 0 ||
+            y === 0 ||
+            x === n - 1 ||
+            y === n - 1;
+          const fill = dark
+            ? pick(MOSAIC[zone ? frame : data], x, y)
+            : pick(MOSAIC.light, x, y);
+          return (
+            <rect
+              key={`${x}-${y}`}
+              x={x}
+              y={y}
+              width={1.02}
+              height={1.02}
+              fill={fill}
+            />
+          );
         }),
       )}
     </svg>
@@ -310,14 +504,32 @@ function MosaicQr({ rows, frame, data }: { rows: string[]; frame: keyof typeof M
 /** Large blurred pixel blocks in a corner, like light through coloured glass. */
 const GLOW_BLUE = ["#1f5fd6", "#2f8cff", "#79c3ff", "#5b4bdb"];
 const GLOW_WARM = ["#f26a1b", "#ff8a1f", "#ffc72c", "#ff6fa8"];
-function PixelGlow({ corner, colours }: { corner: "tl" | "tr"; colours: string[] }) {
+function PixelGlow({
+  corner,
+  colours,
+}: {
+  corner: "tl" | "tr";
+  colours: string[];
+}) {
   const cells: ReactNode[] = [];
   for (let y = 0; y < 5; y++)
     for (let x = 0; x < 5; x++) {
       const fx = corner === "tl" ? x : 4 - x;
-      if (fx + y > 5 || rnd(x * 7 + y * 13 + (corner === "tl" ? 1 : 9)) < 0.18 + (fx + y) * 0.08) continue;
+      if (
+        fx + y > 5 ||
+        rnd(x * 7 + y * 13 + (corner === "tl" ? 1 : 9)) < 0.18 + (fx + y) * 0.08
+      )
+        continue;
       cells.push(
-        <i key={`${x}-${y}`} style={{ left: x * 96, top: y * 96, background: colours[Math.floor(rnd(x * 3 + y * 5 + 2) * colours.length)] }} />,
+        <i
+          key={`${x}-${y}`}
+          style={{
+            left: x * 96,
+            top: y * 96,
+            background:
+              colours[Math.floor(rnd(x * 3 + y * 5 + 2) * colours.length)],
+          }}
+        />,
       );
     }
   return (
@@ -348,7 +560,9 @@ function blockLine(text: string, k1: string, k2: string, offset: number) {
     const key = (i + offset) % 2 === 0 ? k1 : k2;
     // Thicken vertical strokes: a cell is filled if it or its left neighbour is.
     CAPS[ch].forEach((r, y) => {
-      const bold = [...(r + ".")].map((c, x) => (c === "#" || r[x - 1] === "#" ? key : ".")).join("");
+      const bold = [...(r + ".")]
+        .map((c, x) => (c === "#" || r[x - 1] === "#" ? key : "."))
+        .join("");
       rows[y] += bold + (i < text.length - 1 ? "." : "");
     });
   });
@@ -387,7 +601,10 @@ function IgCall({
       </span>
     ));
   return (
-    <div className={`so ig3 ig3-${giant[0] === "Spon" ? "sponsors" : "partners"}`} style={{ ["--c1" as string]: c1, ["--c2" as string]: c2 }}>
+    <div
+      className={`so ig3 ig3-${giant[0] === "Spon" ? "sponsors" : "partners"}`}
+      style={{ ["--c1" as string]: c1, ["--c2" as string]: c2 }}
+    >
       <span className="lp-pill ig3-pill">
         <Wordmark size="small" />
       </span>
@@ -408,18 +625,52 @@ function IgCall({
       <svg className="ig3-giant" viewBox="0 0 1080 780" aria-hidden>
         <defs>
           {[c1, c2].map((c, i) => (
-            <pattern key={c} id={`px-${i}-${word.length}`} width="26" height="26" patternUnits="userSpaceOnUse">
+            <pattern
+              key={c}
+              id={`px-${i}-${word.length}`}
+              width="26"
+              height="26"
+              patternUnits="userSpaceOnUse"
+            >
               <rect width="26" height="26" fill={c} />
-              <rect x="1.5" y="1.5" width="23" height="23" fill={c} stroke="#fff" strokeOpacity="0.28" strokeWidth="1.5" />
-              <rect x="1.5" y="18" width="23" height="6.5" fill="#000" opacity="0.14" />
-              <rect x="4" y="4" width="9" height="3" fill="#fff" opacity="0.32" />
+              <rect
+                x="1.5"
+                y="1.5"
+                width="23"
+                height="23"
+                fill={c}
+                stroke="#fff"
+                strokeOpacity="0.28"
+                strokeWidth="1.5"
+              />
+              <rect
+                x="1.5"
+                y="18"
+                width="23"
+                height="6.5"
+                fill="#000"
+                opacity="0.14"
+              />
+              <rect
+                x="4"
+                y="4"
+                width="9"
+                height="3"
+                fill="#fff"
+                opacity="0.32"
+              />
             </pattern>
           ))}
         </defs>
         {[giant[0], giant[1]].map((line, li) => {
           const { size, y } = fit[li];
           const text = (fill: (i: number) => string, dx: number) => (
-            <text x={20 + dx} y={y + dx} style={{ fontSize: size }} className="ig3-gtext">
+            <text
+              x={20 + dx}
+              y={y + dx}
+              style={{ fontSize: size }}
+              className="ig3-gtext"
+            >
               {[...line].map((ch, i) => (
                 <tspan key={i} fill={fill(i)}>
                   {ch}
@@ -442,12 +693,40 @@ function IgCall({
 }
 
 /** A plain black-and-white QR code with a quiet zone. */
-function PlainQr({ rows, className, light = false }: { rows: string[]; className?: string; light?: boolean }) {
+function PlainQr({
+  rows,
+  className,
+  light = false,
+}: {
+  rows: string[];
+  className?: string;
+  light?: boolean;
+}) {
   const n = rows.length;
   return (
-    <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} className={className} shapeRendering="crispEdges" aria-label="QR code to register">
-      {!light && <rect x={-2} y={-2} width={n + 4} height={n + 4} fill="#fff" />}
-      {rows.flatMap((r, y) => [...r].map((c, x) => (c === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={light ? "#fff" : "#000"} /> : null)))}
+    <svg
+      viewBox={`-2 -2 ${n + 4} ${n + 4}`}
+      className={className}
+      shapeRendering="crispEdges"
+      aria-label="QR code to register"
+    >
+      {!light && (
+        <rect x={-2} y={-2} width={n + 4} height={n + 4} fill="#fff" />
+      )}
+      {rows.flatMap((r, y) =>
+        [...r].map((c, x) =>
+          c === "1" ? (
+            <rect
+              key={`${x}-${y}`}
+              x={x}
+              y={y}
+              width={1.02}
+              height={1.02}
+              fill={light ? "#fff" : "#000"}
+            />
+          ) : null,
+        ),
+      )}
     </svg>
   );
 }
@@ -457,7 +736,11 @@ function IgKolkata({ blue = false }: { blue?: boolean }) {
   return (
     <div className={`so igbw${blue ? " igbw-blue" : ""}`}>
       <div className="so-grid" aria-hidden />
-      <img src="/social/kolkata-memorial-bw.png" alt="Victoria Memorial, Kolkata" className="igbw-photo" />
+      <img
+        src="/social/kolkata-memorial-bw.png"
+        alt="Victoria Memorial, Kolkata"
+        className="igbw-photo"
+      />
       <span className={blue ? "lh-pill igbw-bpill" : "igbw-pill"}>
         <Wordmark size="small" />
       </span>
@@ -498,8 +781,14 @@ function SpCall({
 }) {
   return (
     <Page className="sp2">
-      <Bricks sprite={cluster(12, 9, flip ? 81 : 82, "tl")} className={`so-tl${flip ? " so-blur" : ""}`} />
-      <Bricks sprite={cluster(10, 8, flip ? 83 : 84, "tr")} className={`so-tr${flip ? "" : " so-blur"}`} />
+      <Bricks
+        sprite={cluster(12, 9, flip ? 81 : 82, "tl")}
+        className={`so-tl${flip ? " so-blur" : ""}`}
+      />
+      <Bricks
+        sprite={cluster(10, 8, flip ? 83 : 84, "tr")}
+        className={`so-tr${flip ? "" : " so-blur"}`}
+      />
       <Bricks sprite={cluster(10, 7, 85, "br")} className="so-br-sm" />
       <div className="sp2-top">
         <Wordmark size="small" />
@@ -559,7 +848,11 @@ function FormJudges() {
 function WebCard() {
   return (
     <div className="so wc">
-      <img src="/social/kolkata-memorial-bw-center.png" alt="" className="wc-photo" />
+      <img
+        src="/social/kolkata-memorial-bw-center.png"
+        alt=""
+        className="wc-photo"
+      />
       <div className="wc-copy">
         <span className="wc-edition">
           <b>2026</b>
@@ -572,14 +865,159 @@ function WebCard() {
 }
 
 /** Sponsor announcements, 1080 x 1350, on the grainy blue: tier, logo card, welcome line. */
-const MEET: Record<string, { tier: string; name: string; logo: string; size: number; line: string }> = {
-  geniffy: { tier: "Elite Sponsor", name: "Geniffy", logo: "/sponsors/geniffy.png", size: 120, line: "our Elite Sponsor. Every Buildathon project runs on Geniffy memory." },
-  taku: { tier: "Partner", name: "Taku", logo: "/sponsors/taku.svg", size: 120, line: "as a partner of Buildathon 2026." },
-  "react-kolkata": { tier: "Community Partner", name: "React Kolkata", logo: "/sponsors/reactkolkata.webp", size: 170, line: "as our community partner." },
-  caltech: { tier: "Community Partner", name: "CalTech Circle", logo: "/sponsors/caltech-circle-logo.png", size: 250, line: "as our community partner." },
+const MEET: Record<
+  string,
+  { tier: string; name: string; logo: string; size: number; line: string }
+> = {
+  geniffy: {
+    tier: "Elite Sponsor",
+    name: "Geniffy",
+    logo: "/sponsors/geniffy.png",
+    size: 120,
+    line: "our Elite Sponsor. Every Buildathon project runs on Geniffy memory.",
+  },
+  taku: {
+    tier: "Partner",
+    name: "Taku",
+    logo: "/sponsors/taku.svg",
+    size: 120,
+    line: "as a partner of Buildathon 2026.",
+  },
+  "react-kolkata": {
+    tier: "Community Partner",
+    name: "React Kolkata",
+    logo: "/sponsors/reactkolkata.webp",
+    size: 170,
+    line: "as our community partner.",
+  },
+  caltech: {
+    tier: "Community Partner",
+    name: "CalTech Circle",
+    logo: "/sponsors/caltech-circle-logo.png",
+    size: 250,
+    line: "as our community partner.",
+  },
 };
 
-function MeetSponsor({ id, contour = false }: { id: string; contour?: boolean }) {
+/** Where each post's content sits (measured from the rendered post), so the texture stops just short of it. */
+const MEET_BOXES: Record<string, number[][]> = {
+  geniffy: [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 281, 717, 178],
+    [68, 857, 458, 70],
+    [502, 857, 151, 70],
+    [502, 857, 151, 70],
+    [629, 857, 33, 70],
+    [638, 857, 356, 70],
+    [68, 906, 844, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  taku: [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 281, 415, 178],
+    [68, 857, 458, 70],
+    [502, 857, 103, 70],
+    [502, 857, 103, 70],
+    [581, 857, 33, 70],
+    [590, 857, 259, 70],
+    [68, 906, 302, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  "react-kolkata": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 256, 70],
+    [502, 857, 256, 70],
+    [734, 857, 33, 70],
+    [742, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  caltech: [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 266, 70],
+    [502, 857, 266, 70],
+    [744, 857, 33, 70],
+    [752, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+};
+
+function MeetSponsor({
+  id,
+  contour = false,
+}: {
+  id: string;
+  contour?: boolean;
+}) {
   const m = MEET[id];
   return (
     <div className="so ms">
@@ -587,25 +1025,33 @@ function MeetSponsor({ id, contour = false }: { id: string; contour?: boolean })
         <svg className="ms-contour" viewBox="0 0 1080 1350" aria-hidden>
           <defs>
             <filter id="ms-soft">
-              <feGaussianBlur stdDeviation="14" />
+              <feGaussianBlur stdDeviation="5" />
             </filter>
             {/* Rings show only in the empty blue: every block of content is cut out of them. */}
-            <mask id="ms-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+            <mask
+              id="ms-gaps"
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width="1080"
+              height="1350"
+            >
               <rect width="1080" height="1350" fill="#fff" />
               <g fill="#000" filter="url(#ms-soft)">
-                <rect x="40" y="36" width="620" height="140" rx="40" />
-                <rect x="860" y="36" width="200" height="140" rx="30" />
-                <rect x="40" y="222" width="1000" height="190" rx="30" />
-                <rect x="40" y="476" width="1000" height="380" rx="40" />
-                <rect x="40" y="846" width="1000" height="140" rx="30" />
-                <rect x="40" y="986" width="600" height="90" rx="30" />
-                <rect x="40" y="1170" width="620" height="150" rx="30" />
-                <rect x="780" y="1050" width="280" height="290" rx="30" />
+                {(MEET_BOXES[id] ?? []).map(([x, y, w, h], i) => (
+                  <rect key={i} x={x} y={y} width={w} height={h} rx={14} />
+                ))}
               </g>
             </mask>
           </defs>
           <g mask="url(#ms-gaps)">
-            <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
+            <image
+              href="/social/topo.svg"
+              x="0"
+              y="0"
+              width="1080"
+              height="1350"
+            />
           </g>
         </svg>
       )}
@@ -619,23 +1065,41 @@ function MeetSponsor({ id, contour = false }: { id: string; contour?: boolean })
       <p className="ms-meet">
         Meet our <i aria-hidden />
       </p>
-      <h1 className="ms-tier" style={{ fontSize: m.tier.length > 13 ? 96 : 128 }}>
+      <h1
+        className="ms-tier"
+        style={{ fontSize: m.tier.length > 13 ? 96 : 128 }}
+      >
         {m.tier}
       </h1>
       <div className="ms-card">
         <img src={m.logo} alt={m.name} style={{ maxHeight: m.size }} />
       </div>
       <p className="ms-line">
-        We&apos;re excited to welcome <b>{m.name}</b> {m.line.startsWith("our") ? `as ${m.line}` : m.line}
+        We&apos;re excited to welcome <b>{m.name}</b>{" "}
+        {m.line.startsWith("our") ? `as ${m.line}` : m.line}
       </p>
       <div className="ms-when">
         <span>
-          <Icon name="calendar" size={30} strokeWidth={1.6} className="ms-ico" />
+          <Icon
+            name="calendar"
+            size={30}
+            strokeWidth={1.6}
+            className="ms-ico"
+          />
           12–26 Dec 2026
         </span>
         <i aria-hidden />
         <span>
-          <svg viewBox="0 0 24 24" className="ms-ico" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <svg
+            viewBox="0 0 24 24"
+            className="ms-ico"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.6}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
             <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
             <circle cx="12" cy="9.5" r="2.5" />
           </svg>
@@ -657,7 +1121,11 @@ function MeetSponsor({ id, contour = false }: { id: string; contour?: boolean })
   );
 }
 
-export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
+export default async function Social({
+  searchParams,
+}: {
+  searchParams: Promise<{ asset?: string }>;
+}) {
   const { asset = "register" } = await searchParams;
 
   if (asset === "ig-partners")
@@ -665,14 +1133,21 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
       <IgCall
         word="Community partners"
         giant={["Comm", "unity"]}
-        lines={[<>Bring your community to <b>the build.</b></>]}
+        lines={[
+          <>
+            Bring your community to <b>the build.</b>
+          </>,
+        ]}
         tags={["Reach", "Access"]}
         c1="#1f6fe0"
         c2="#f5b81c"
         k1="B"
         k2="Y"
         apply="buildathon.studio1hq.com/community-partners"
-        fit={[{ size: 352, y: 290 }, { size: 452, y: 625 }]}
+        fit={[
+          { size: 352, y: 290 },
+          { size: 452, y: 625 },
+        ]}
       />
     );
   if (asset === "ig-sponsors")
@@ -680,14 +1155,21 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
       <IgCall
         word="Sponsors"
         giant={["Spon", "sors"]}
-        lines={[<>Back the people <b>who build.</b></>]}
+        lines={[
+          <>
+            Back the people <b>who build.</b>
+          </>,
+        ]}
         tags={["Reach", "Talent"]}
         c1="#f26a1b"
         c2="#1f6fe0"
         k1="o"
         k2="B"
         apply="buildathon.studio1hq.com/sponsors"
-        fit={[{ size: 476, y: 420 }, { size: 595, y: 747 }]}
+        fit={[
+          { size: 476, y: 420 },
+          { size: 595, y: 747 },
+        ]}
       />
     );
   if (asset === "ig-kolkata") return <IgKolkata />;
@@ -703,12 +1185,29 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
       <SpCall
         call="Call for community partners"
         apply="buildathon.studio1hq.com/community-partners"
-        title={<>Bring your community to the <span className="px-letter">b</span>uild.</>}
+        title={
+          <>
+            Bring your community to the <span className="px-letter">b</span>
+            uild.
+          </>
+        }
         body="Run a tech club, a college chapter or a developer community? Partner with Buildathon 2026 by Studio1."
         cards={[
-          { icon: "heart", title: "Reach", text: "Your community featured on the site and socials" },
-          { icon: "star", title: "Access", text: "Seats for your members at the final day" },
-          { icon: "trophy", title: "Credit", text: "Logo and shout-outs at the closing ceremony" },
+          {
+            icon: "heart",
+            title: "Reach",
+            text: "Your community featured on the site and socials",
+          },
+          {
+            icon: "star",
+            title: "Access",
+            text: "Seats for your members at the final day",
+          },
+          {
+            icon: "trophy",
+            title: "Credit",
+            text: "Logo and shout-outs at the closing ceremony",
+          },
         ]}
       />
     );
@@ -718,12 +1217,24 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         flip
         call="Call for sponsors"
         apply="buildathon.studio1hq.com/sponsors"
-        title={<>Back the people who <span className="px-letter">b</span>uild.</>}
+        title={
+          <>
+            Back the people who <span className="px-letter">b</span>uild.
+          </>
+        }
         body="Buildathon 2026 by Studio1 brings developers, designers and students together to ship open-source projects. Put your brand in front of them."
         cards={[
-          { icon: "heart", title: "Reach", text: "Logo on the site, socials and stage" },
+          {
+            icon: "heart",
+            title: "Reach",
+            text: "Logo on the site, socials and stage",
+          },
           { icon: "team", title: "Talent", text: "Meet builders who ship" },
-          { icon: "gift", title: "Product", text: "Get your tools into real projects" },
+          {
+            icon: "gift",
+            title: "Product",
+            text: "Get your tools into real projects",
+          },
         ]}
       />
     );
@@ -735,7 +1246,9 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "partners") {
     return (
       <CallPoster
-        tiles={CROWD.map((rows, i) => <Pix key={i} rows={rows} />)}
+        tiles={CROWD.map((rows, i) => (
+          <Pix key={i} rows={rows} />
+        ))}
         word="COMMUNITY"
         tone="blue"
         s1="CALL FOR"
@@ -749,14 +1262,25 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   }
 
   if (asset === "sponsors") {
-    const logo = (src: string, alt: string) => <img src={src} alt={alt} className="cp-brand" />;
+    const logo = (src: string, alt: string) => (
+      <img src={src} alt={alt} className="cp-brand" />
+    );
     const empty = <span className="cp-empty">YOUR LOGO</span>;
     return (
       <CallPoster
         tiles={[
-          logo("/sponsors/geniffy.png", "Geniffy"), empty, logo("/sponsors/taku.svg", "Taku"), empty,
-          empty, empty, empty, empty,
-          empty, empty, empty, empty,
+          logo("/sponsors/geniffy.png", "Geniffy"),
+          empty,
+          logo("/sponsors/taku.svg", "Taku"),
+          empty,
+          empty,
+          empty,
+          empty,
+          empty,
+          empty,
+          empty,
+          empty,
+          empty,
         ]}
         word="SPONSORS"
         tone="orange"
@@ -778,12 +1302,14 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         <PixelGlow corner="tl" colours={GLOW_BLUE} />
         <PixelGlow corner="tr" colours={GLOW_WARM} />
         <div className="so-cover-head">
-          <p className="so-kicker">Hack online. Build live. Ship open source.</p>
+          <p className="so-kicker">
+            Hack online. Build live. Ship open source.
+          </p>
           <Wordmark />
           <Tag>{site.dateLine}</Tag>
           <p className="so-lede">
-            A free, hybrid hackathon for teams of two. Hack online, ship an open-source project, then build and demo
-            live on the final day.
+            A free, hybrid hackathon for teams of two. Hack online, ship an
+            open-source project, then build and demo live on the final day.
           </p>
         </div>
         <div className="so-art" aria-hidden>
@@ -807,8 +1333,8 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             So, what is <mark>Buildathon</mark>?
           </p>
           <p className="so-lead">
-            <b>Buildathon 2026</b> is a <em>free, hybrid hackathon</em> by Studio1 that runs from{" "}
-            <em>12 to 26 December 2026</em>.
+            <b>Buildathon 2026</b> is a <em>free, hybrid hackathon</em> by
+            Studio1 that runs from <em>12 to 26 December 2026</em>.
           </p>
           <div>
             <p className="so-lead">Teams of two</p>
@@ -819,7 +1345,8 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             </ul>
           </div>
           <p className="so-fine">
-            Open to students, professionals and hobbyists. Everything you build is <b>released as open source</b>.
+            Open to students, professionals and hobbyists. Everything you build
+            is <b>released as open source</b>.
           </p>
         </div>
         <Foot />
@@ -877,19 +1404,31 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
           <ul className="so-perks so-perks-row">
             <li>
               <Voxel sprite={sprites.team} className="so-ico" />
-              <div><b>Career opportunities</b><span>Studio1 is hiring</span></div>
+              <div>
+                <b>Career opportunities</b>
+                <span>Studio1 is hiring</span>
+              </div>
             </li>
             <li>
               <Voxel sprite={sprites.shirt} className="so-ico" />
-              <div><b>Goodies & swag</b><span>For every finalist</span></div>
+              <div>
+                <b>Goodies & swag</b>
+                <span>For every finalist</span>
+              </div>
             </li>
             <li>
               <Voxel sprite={sprites.medal} className="so-ico" />
-              <div><b>Certificates</b><span>For every participant</span></div>
+              <div>
+                <b>Certificates</b>
+                <span>For every participant</span>
+              </div>
             </li>
             <li>
               <Voxel sprite={sprites.pizza} className="so-ico" />
-              <div><b>Meals</b><span>All through the final day</span></div>
+              <div>
+                <b>Meals</b>
+                <span>All through the final day</span>
+              </div>
             </li>
           </ul>
         </div>
@@ -906,7 +1445,10 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
           <h2 className="so-h2">Timeline</h2>
           <ol className="so-rail">
             {timeline.map((t, i) => (
-              <li key={t.title} className={i === timeline.length - 1 ? "is-final" : undefined}>
+              <li
+                key={t.title}
+                className={i === timeline.length - 1 ? "is-final" : undefined}
+              >
                 <span className="so-rail-date">{t.date}</span>
                 <i aria-hidden />
                 <b>{t.title}</b>
@@ -932,8 +1474,12 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             <Voxel sprite={sprites.star} className="qa qa-3" />
             <Voxel sprite={sprites.smiley} className="qa qa-4" />
           </div>
-          <p className="so-qr-url">Scan or visit {site.url.replace(/^www\./, "")}</p>
-          <span className="so-reg-btn">Register free · Deadline {site.registrationDeadline}</span>
+          <p className="so-qr-url">
+            Scan or visit {site.url.replace(/^www\./, "")}
+          </p>
+          <span className="so-reg-btn">
+            Register free · Deadline {site.registrationDeadline}
+          </span>
         </div>
         <Foot />
       </Page>
@@ -943,7 +1489,9 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   // Main poster: registrations open.
   return (
     <CallPoster
-      tiles={[...CROWD.slice(4), ...CROWD.slice(0, 4)].map((rows, i) => <Pix key={i} rows={rows} />)}
+      tiles={[...CROWD.slice(4), ...CROWD.slice(0, 4)].map((rows, i) => (
+        <Pix key={i} rows={rows} />
+      ))}
       word="BUILDATHON"
       tone="blue"
       s1="REGISTRATIONS"
