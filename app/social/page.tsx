@@ -361,12 +361,15 @@ function IgCall({
             {l}
           </p>
         ))}
+        <p className="ig3-apply-line">
+          Apply at <b>buildathon.studio1hq.com</b>
+        </p>
       </div>
       <span className="ig3-tag ig3-tag-1">{tags[0]}</span>
       <span className="ig3-tag ig3-tag-2">{tags[1]}</span>
       <svg className="ig3-giant" viewBox="0 0 1080 710" aria-hidden>
         {[giant[0], giant[1]].map((line, li) => {
-          const y = li === 0 ? 318 : 612;
+          const y = li === 0 ? 310 : 588;
           const text = (fill: (i: number) => string, dx: number) => (
             <text x={-12 + dx} y={y + dx} textLength={1104} lengthAdjust="spacingAndGlyphs" className="ig3-gtext">
               {[...line].map((ch, i) => (
@@ -398,10 +401,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
       <IgCall
         word="Community partners"
         giant={["Comm", "unity"]}
-        lines={[
-          <>Do you run a <b>developer community</b>, campus club or meetup?</>,
-          <>Partner with Buildathon and bring your members to <strong>the build.</strong></>,
-        ]}
+        lines={[<>Bring your community to <b>the build.</b></>]}
         tags={["Reach", "Access"]}
         c1="#1f6fe0"
         c2="#f5b81c"
@@ -414,10 +414,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
       <IgCall
         word="Sponsors"
         giant={["Spon", "sors"]}
-        lines={[
-          <>Want your tools in the hands of <b>developers shipping open source?</b></>,
-          <>Sponsor Buildathon and back <strong>the people who build.</strong></>,
-        ]}
+        lines={[<>Back the people <b>who build.</b></>]}
         tags={["Reach", "Talent"]}
         c1="#f26a1b"
         c2="#1f6fe0"

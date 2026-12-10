@@ -1857,3 +1857,16 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 /* IG v6: giant word drawn as SVG, each line exactly the poster width */
 .so.ig3 .ig3-giant { left: 0; right: auto; bottom: 0; width: 1080px; height: 710px; transform: none; line-height: normal; }
 .ig3-gtext { font-family: var(--sans); font-size: 410px; font-weight: 800; letter-spacing: -0.06em; }
+
+/* IG v7: site link top right, nothing clipped at the edges */
+.ig3-site { top: 84px; right: 76px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; color: #1c1c1f; padding-bottom: 4px; border-bottom: 2px solid currentColor; }
+.ig3-tag-1 { top: 240px; right: 96px; }
+.ig3-tag-2 { top: 390px; right: 80px; }
+.ig3-head { width: 640px; }
+.ig3-copy { font-size: 36px; margin-top: 30px; }
+.ig3-word { white-space: nowrap; }
+.ig3-head { width: auto; }
+.ig3-partners .ig3-tag-1 { right: 52px; }
+.ig3-partners .ig3-tag-2 { right: 40px; }
+.ig3-apply-line { margin: 18px 0 0; font-size: 28px; color: #4a4740; }
+.ig3-apply-line b { color: #1c1c1f; font-weight: 700; border-bottom: 2.5px solid var(--c1); padding-bottom: 2px; }
