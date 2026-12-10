@@ -1424,3 +1424,7 @@ html, body { overflow-x: clip; }
 .badge-accent { background: var(--sw, var(--c)); }
 /* the badge is white: give it a clear outline on the white panel */
 .badge-canvas { border: 1px solid #dcdce1; box-shadow: 0 1px 0 rgba(15, 15, 15, 0.04), 0 24px 48px -30px rgba(15, 15, 15, 0.35); }
+
+/* hero date: calendar icon beside the date */
+.wm-icon { flex: none; color: rgba(15, 15, 15, 0.7); }
+@media (max-width: 520px) { .wm-icon { width: 20px; height: 20px; } }

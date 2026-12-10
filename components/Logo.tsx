@@ -3,6 +3,7 @@ import { site } from "@/lib/content";
 
 const studioUrl = site.studioUrl;
 import type { CSSProperties } from "react";
+import { Icon } from "@/components/ui/compose-icons";
 
 /** A letter in the pixel face, exactly as the "Weekly" wordmark on the Discord site. */
 export function Px({ children }: { children: string }) {
@@ -45,19 +46,7 @@ export function Wordmark({ size = "hero", date }: { size?: "hero" | "small" | "g
             <>
               <span className="wm-rule" aria-hidden />
               <span className="wm-date">
-                {/* Lucide "calendar-days" (ISC licence), unmodified */}
-                <svg className="wm-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M8 2v3" />
-                  <path d="M16 2v3" />
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M3 9h18" />
-                  <path d="M8 13h.01" />
-                  <path d="M12 13h.01" />
-                  <path d="M16 13h.01" />
-                  <path d="M8 17h.01" />
-                  <path d="M12 17h.01" />
-                  <path d="M16 17h.01" />
-                </svg>
+                <Icon name="calendar" size={24} strokeWidth={1.5} className="wm-icon" />
                 {date}
               </span>
             </>

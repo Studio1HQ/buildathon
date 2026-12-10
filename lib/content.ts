@@ -55,7 +55,7 @@ export const facts = [
   { v: "Hybrid", k: "Online round + final day", icon: "laptop" },
   { v: "2", k: "Members per team", icon: "team" },
   { v: "Offline", k: "Venue to be revealed", icon: "pin" },
-  { v: "₹20K+", k: "Prizes, swag & careers", icon: "trophy" },
+  { v: "₹20K+", k: "Prizes, swag & careers", icon: "coins" },
 ];
 
 // From "Build with Studio1.xlsx"

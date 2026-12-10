@@ -217,6 +217,20 @@ const trophy: Sprite = [
   "..KKKKKKK..",
 ];
 
+// Prize pool: a stack of gold coins beside one standing coin.
+const coins: Sprite = [
+  "yYYYYYy........",
+  "ooooooo........",
+  "yYYYYYy..yyyy..",
+  "ooooooo.yYYYYy.",
+  "yYYYYYyyYYooYYy",
+  "oooooooyYYooYYy",
+  "yYYYYYyyYYooYYy",
+  "oooooooyYYooYYy",
+  "yYYYYYy.yYYYYy.",
+  "ooooooo..yyyy..",
+];
+
 const picture: Sprite = [
   "bbbbbbbbbbbbb",
   "bwwwwwwwwwwwb",
@@ -281,11 +295,10 @@ const bricks = {
   gift: ["..R...R..", "...R.R...", "....R....", "PPPPRPPPP", "PPPPRPPPP", ".PPPRPPP.", ".PPPRPPP.", ".PPPRPPP.", ".PPPRPPP.", ".PPPRPPP."],
   shirt: ["BB.....BB", "BBB.b.BBB", "BBBBBBBBB", ".BBBBBBB.", "..BBWBB..", "..BWWWB..", "..BBWBB..", "..BBBBB..", "..BBBBB.."],
   medal: ["R.....B", ".R...B.", "..R.B..", "...R...", "..YYY..", ".YYyYY.", ".YyYYY.", ".YYYYY.", "..YYY.."],
-  coins: ["..YYYYY..", ".YYyyyYY.", "..YYYYY..", ".yyyyyyy.", "..YYYYY..", ".YYyyyYY.", "..YYYYY..", ".yyyyyyy.", "..YYYYY.."],
   pizza: ["yyyyyyyyy", "YYRYYYRYY", ".YYYYYYY.", ".YRYYGYY.", "..YYYYY..", "..YYRYY..", "...YYY...", "...YYY...", "....Y...."],
 };
 
-export const sprites = { rainbow, gear, smiley, cursor, tv, trophy, picture, heart, bolt, ...bricks };
+export const sprites = { rainbow, gear, smiley, cursor, tv, trophy, coins, picture, heart, bolt, ...bricks };
 
 /** The same voxel drawing as <Voxel>, as plain SVG markup (for CSS background patterns). */
 export function voxelMarkup(sprite: Sprite, unit = 12, depth = 0.5) {
