@@ -41,7 +41,7 @@ ${faq.map((f) => `- ${f.q} ${f.a}`).join("\n")}
 - [Community partners](${abs("/community-partners")}): how communities can partner and apply
 - [Sponsors](${abs("/sponsors")}): what sponsors get and how to apply
 - [Register](${site.registerUrl}): registration form (Google Form)
-- [Rule book](${abs("/rulebook")}): the one rule (build with and on Geniffy), quickstart, agent prompts, submission checklist and troubleshooting
+- [Rule book](${abs("/rulebook")}): the challenge and its two paths (Geniffy inside a product, or Geniffy across coding agents), quickstart, agent prompts, what to demonstrate and submit, judging and troubleshooting
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

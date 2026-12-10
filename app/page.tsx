@@ -131,7 +131,7 @@ export default function Home() {
               <h3>
                 The rule book
               </h3>
-              <p>The one rule, the Geniffy quickstart, agent prompts and the submission checklist.</p>
+              <p>The two paths, the Geniffy quickstart, agent prompts, what to submit and how projects are judged.</p>
             </div>
             <Link href={site.rulebookUrl} className="btn btn-blue btn-icon">
               <Icon name="book" size={18} strokeWidth={1.75} />
