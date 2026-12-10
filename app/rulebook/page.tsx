@@ -427,7 +427,7 @@ export default function Rulebook() {
           <h2>Resources</h2>
           <ul className="rb-res">
             {[
-              ["Website", "https://geniffy.com", "geniffy.com"],
+              ["Website", "https://dub.sh/geniffy", "geniffy.com"],
               ["Sign up", "https://geniffy.com/app?signup=1", "geniffy.com/app?signup=1"],
               ["API keys", "https://geniffy.com/app/keys", "geniffy.com/app/keys"],
               ["Docs", "https://docs.geniffy.com", "docs.geniffy.com"],
