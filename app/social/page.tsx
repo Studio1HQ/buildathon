@@ -602,21 +602,9 @@ function MeetSponsor({ id }: { id: string }) {
         We&apos;re excited to welcome <b>{m.name}</b> {m.line.startsWith("our") ? `as ${m.line}` : m.line}
       </p>
       <div className="ms-when">
-        <span>
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
-            <path d="M8 3v4M16 3v4M3.5 10h17" />
-          </svg>
-          12–26 Dec 2026
-        </span>
+        <span>12–26 Dec 2026</span>
         <i aria-hidden />
-        <span>
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
-            <circle cx="12" cy="9.5" r="2.5" />
-          </svg>
-          Online + Kolkata
-        </span>
+        <span>Kolkata</span>
       </div>
       <div className="ms-foot">
         <span>
@@ -624,7 +612,6 @@ function MeetSponsor({ id }: { id: string }) {
           <br />
           buildathon.studio1hq.com/sponsors
         </span>
-        <i aria-hidden>→</i>
       </div>
     </div>
   );

@@ -2121,3 +2121,15 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .ms-when span { display: inline-flex; align-items: center; gap: 12px; }
 .ms-when svg { width: 32px; height: 32px; fill: none; stroke: #ffc72c; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ms-when i { width: 2px; height: 34px; background: rgba(255, 255, 255, 0.45); }
+.so.wc { background: #3955e5 url("/social/blue-grain.png") top left / 512px 512px repeat; }
+
+/* Sponsor posts v2: crisp grain, bigger lockup with the colour Studio1 logo */
+.so.ms { background: #3955e5 url("/social/blue-grain.png") top left / 512px 512px repeat; }
+.so.ms .ms-pill { padding: 18px 34px 20px; }
+.ms-pill .wm-word { font-size: 54px !important; }
+.ms-pill .wm-meta { padding-left: 22px !important; }
+.ms-pill .wm-by { font-size: 22px !important; }
+.ms-pill .wm-by img { height: 30px !important; filter: none !important; }
+.ms-edition { top: 70px; }
+.ms-when { gap: 22px; }
+.ms-pill .wm-by img { content: url("/studio1-logo-on-dark.svg"); }
