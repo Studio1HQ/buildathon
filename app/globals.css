@@ -2006,3 +2006,12 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .lh-title { font-size: 104px; font-weight: 500; letter-spacing: -0.05em; }
 .tier-logo[data-name="react kolkata"] { max-height: 76px; }
 @media (max-width: 640px) { .tier-logo[data-name="react kolkata"] { max-height: 62px; } }
+
+/* Google Form header: call for judges, 1600 x 400 */
+.so.lh.lhf { width: 1600px; height: 400px; }
+.lhf-art { right: 40px; top: -36px; width: 760px; height: 760px; z-index: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 60px); mask-image: linear-gradient(90deg, transparent 0, #000 60px); }
+.so.lh .lhf-title { top: 96px; left: 110px; right: auto; text-align: left; font-size: 104px; }
+.so.lh .lhf-pill { top: 238px; left: 110px; transform: none; }
+.so.lh.lhf { background: #3955e5 url("/social/judges-sky.png") top left / 1080px auto repeat; }
+.lhf-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 40px, #000 220px); mask-image: linear-gradient(90deg, transparent 0, transparent 40px, #000 220px); }
+.lhf-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 30px, #000 115px); mask-image: linear-gradient(90deg, transparent 0, transparent 30px, #000 115px); }

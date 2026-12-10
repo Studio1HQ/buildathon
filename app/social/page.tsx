@@ -539,6 +539,21 @@ function LumaJudges() {
   );
 }
 
+/** Google Form header, 1600 x 400: the judges cover laid out wide. */
+function FormJudges() {
+  return (
+    <div className="so lh lhf">
+      <img src="/social/judges-hand.png" alt="" className="lhf-art" />
+      <h1 className="lh-title lhf-title">
+        Call for Ju<span className="px-letter">d</span>ges
+      </h1>
+      <span className="lh-pill lhf-pill">
+        <Wordmark size="small" />
+      </span>
+    </div>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
@@ -603,6 +618,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
       />
     );
   if (asset === "luma-judges") return <LumaJudges />;
+  if (asset === "form-judges") return <FormJudges />;
   if (asset === "luma") return <LumaCover />;
   if (asset === "luma-people") return <LumaPeople />;
 
