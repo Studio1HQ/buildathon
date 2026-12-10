@@ -1967,3 +1967,6 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .igbw-line { margin: 26px 0 0; font-size: 36px; font-weight: 500; letter-spacing: -0.02em; color: #111; }
 .igbw-link { margin: 14px 0 0; font-size: 23px; color: #5a5a5a; }
 .igbw-link b { color: #111; font-weight: 600; border-bottom: 2px solid #111; padding-bottom: 2px; }
+.igbw-pill { filter: none; }
+.igbw-credit { top: 82px; font-family: var(--pixel); font-size: 22px; letter-spacing: 0.04em; color: #111; }
+.igbw-link b { border-bottom: 0; padding-bottom: 0; }

@@ -452,11 +452,11 @@ function IgKolkata() {
   return (
     <div className="so igbw">
       <div className="so-grid" aria-hidden />
-      <img src="/social/kolkata-memorial-bw.webp" alt="Victoria Memorial, Kolkata" className="igbw-photo" />
+      <img src="/social/kolkata-memorial-bw.png" alt="Victoria Memorial, Kolkata" className="igbw-photo" />
       <span className="igbw-pill">
         <Wordmark size="small" />
       </span>
-      <span className="igbw-credit">Photo: RumAndCheese</span>
+      <span className="igbw-credit">12 – 26 Dec 2026</span>
       <div className="igbw-head">
         <p className="igbw-bn" lang="bn">
           নমস্কার,
