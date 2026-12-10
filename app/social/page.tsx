@@ -196,47 +196,12 @@ function CallPoster({ tiles, word, tone, s1, s2, title, sub, meta, qr }: { tiles
   );
 }
 
-/** Luma event cover, 1080 x 1080: the call grid, one word, two stickers, the dates. */
+/** Luma event cover, 1080 x 1080: the Buildathon wordmark on top, the illustration centred. */
 function LumaCover() {
-  const people = CROWD;
-  const size = 156;
-  const line = 168 + 3; // the rule between the first two rows of portraits
-  const wordStyle = { fontSize: size, top: line - size * 0.52 } as const;
   return (
-    <div className="so cp cp-blue lu">
-      <div className="cp-glow" aria-hidden />
-      <div className="cp-call lu-call">
-        <div className="cp-grid lu-grid">
-          {people.map((rows, i) => (
-            <div key={i} className="cp-tile lu-tile">
-              <Pix rows={rows} />
-            </div>
-          ))}
-        </div>
-        <span className="cp-sticker lu-s1" style={{ top: line - size * 0.52 - 52 }}>
-          2026
-        </span>
-        <span className="cp-word cp-word-back" style={wordStyle} aria-hidden>
-          BUILDATHON
-        </span>
-        <span className="cp-word" style={wordStyle}>
-          BUILDATHON
-        </span>
-        <span className="cp-sticker lu-s2" style={{ top: line + size * 0.48 + 2 }}>
-          BY STUDIO1
-        </span>
-      </div>
-      <div className="lu-body">
-        <p className="lu-title">Build in the open. Ship something real.</p>
-        <p className="cp-meta lu-meta">
-          <b>12 – 26 Dec 2026</b>
-          <i aria-hidden />
-          <b>Hybrid</b>
-          <i aria-hidden />
-          <b>Free</b>
-        </p>
-        <img src="/studio1-logo.svg" alt="Studio1" className="lu-logo" />
-      </div>
+    <div className="so lu">
+      <Wordmark size="hero" />
+      <img src="/social/luma-art.png" alt="" className="lu-art" />
     </div>
   );
 }
