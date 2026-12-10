@@ -570,6 +570,66 @@ function WebCard() {
   );
 }
 
+/** Sponsor announcements, 1080 x 1350, on the grainy blue: tier, logo card, welcome line. */
+const MEET: Record<string, { tier: string; name: string; logo: string; size: number; line: string }> = {
+  geniffy: { tier: "Elite Sponsor", name: "Geniffy", logo: "/sponsors/geniffy.png", size: 120, line: "our Elite Sponsor. Every Buildathon project runs on Geniffy memory." },
+  taku: { tier: "Partner", name: "Taku", logo: "/sponsors/taku.svg", size: 120, line: "as a partner of Buildathon 2026." },
+  "react-kolkata": { tier: "Community Partner", name: "React Kolkata", logo: "/sponsors/reactkolkata.webp", size: 170, line: "as our community partner." },
+  caltech: { tier: "Community Partner", name: "CalTech Circle", logo: "/sponsors/caltech-circle-logo.png", size: 250, line: "as our community partner." },
+};
+
+function MeetSponsor({ id }: { id: string }) {
+  const m = MEET[id];
+  return (
+    <div className="so ms">
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <p className="ms-meet">
+        Meet our <i aria-hidden />
+      </p>
+      <h1 className="ms-tier" style={{ fontSize: m.tier.length > 13 ? 96 : 128 }}>
+        {m.tier}
+      </h1>
+      <div className="ms-card">
+        <img src={m.logo} alt={m.name} style={{ maxHeight: m.size }} />
+      </div>
+      <p className="ms-line">
+        We&apos;re excited to welcome <b>{m.name}</b> {m.line.startsWith("our") ? `as ${m.line}` : m.line}
+      </p>
+      <div className="ms-when">
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+            <path d="M8 3v4M16 3v4M3.5 10h17" />
+          </svg>
+          12–26 Dec 2026
+        </span>
+        <i aria-hidden />
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          Online + Kolkata
+        </span>
+      </div>
+      <div className="ms-foot">
+        <span>
+          Want to <b>sponsor</b> or <b>partner</b> with us?
+          <br />
+          buildathon.studio1hq.com/sponsors
+        </span>
+        <i aria-hidden>→</i>
+      </div>
+    </div>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
@@ -606,6 +666,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "ig-kolkata") return <IgKolkata />;
   if (asset === "ig-kolkata-blue") return <IgKolkata blue />;
   if (asset === "web-card") return <WebCard />;
+  if (asset.startsWith("meet-") && MEET[asset.slice(5)]) return <MeetSponsor id={asset.slice(5)} />;
   if (asset === "sp-partners")
     return (
       <SpCall
