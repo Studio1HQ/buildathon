@@ -40,7 +40,7 @@ export const site = {
     "build event",
     "AI hackathon",
   ],
-  contact: "hello@studioone.dev",
+  contact: "contact@studio1hq.com",
 };
 
 export const nav = [
@@ -150,7 +150,7 @@ export const partnerPerks = [
 export const sponsorCta = {
   text: "Want to support open source builders? We'd love to have you on board.",
   label: "Become a sponsor",
-  href: "mailto:hello@studioone.dev?subject=Buildathon%202026%20sponsorship",
+  href: "mailto:contact@studio1hq.com?subject=Buildathon%202026%20sponsorship",
 };
 
 export const faq = [
