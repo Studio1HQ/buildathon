@@ -558,7 +558,7 @@ function FormJudges() {
 function WebCard() {
   return (
     <div className="so wc">
-      <img src="/social/kolkata-memorial-bw.png" alt="" className="wc-photo" />
+      <img src="/social/kolkata-memorial-bw-center.png" alt="" className="wc-photo" />
       <div className="wc-copy">
         <span className="wc-edition">
           <b>2026</b>
