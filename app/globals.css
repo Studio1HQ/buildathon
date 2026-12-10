@@ -2208,3 +2208,46 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .so.lk .lk-photo { bottom: -55px; }
 .lk-lockup .wordmark-hero .wm-word { font-size: 116px; }
 .so.lk .lk-photo { bottom: -150px; }
+
+/* Prize poster: winners' movie night, 1080 x 1350 */
+.so.pt { padding: 0; color: #fff; background:
+  linear-gradient(rgba(255,255,255,0.07) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+  linear-gradient(90deg, rgba(255,255,255,0.07) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+  url("/social/blue-grain-soft.png") top left / 512px 512px, #3955e5; }
+.so.pt > * { position: absolute !important; }
+.pt-title { top: 230px; left: 0; right: 0; margin: 0; text-align: center; font-size: 112px; font-weight: 500; letter-spacing: -0.05em; line-height: 1; text-shadow: 0 8px 30px rgba(5, 12, 70, 0.35); }
+.tk { width: 760px; height: 300px; display: flex; filter: drop-shadow(0 30px 40px rgba(5, 12, 70, 0.45)); }
+.tk-back { left: 210px; top: 440px; transform: rotate(-14deg); opacity: 0.92; }
+.tk-front { left: 130px; top: 560px; transform: rotate(-8deg); }
+.tk-main { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 56px; background: #121215; border-radius: 26px 0 0 26px;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 26px, #000 27px); mask: radial-gradient(circle at 0 50%, transparent 26px, #000 27px); }
+.tk-main::after { content: ""; position: absolute; inset: 16px; border: 1.5px solid rgba(255, 255, 255, 0.18); border-radius: 16px; }
+.tk-admit { font-family: var(--pixel); font-size: 20px; letter-spacing: 0.2em; text-transform: uppercase; color: #ffc72c; }
+.tk-title { font-size: 62px; font-weight: 600; letter-spacing: -0.04em; line-height: 0.98; }
+.tk-sub { font-size: 20px; color: rgba(255, 255, 255, 0.6); }
+.tk-stub { width: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #c6f36b; color: #111; border-radius: 0 26px 26px 0; border-left: 4px dashed rgba(0, 0, 0, 0.25);
+  -webkit-mask: radial-gradient(circle at 100% 50%, transparent 26px, #000 27px); mask: radial-gradient(circle at 100% 50%, transparent 26px, #000 27px); }
+.tk-bars { width: 150px; height: 120px; transform: rotate(90deg); }
+.tk-no { font-family: var(--pixel); font-size: 14px; letter-spacing: 0.08em; margin-top: 30px; }
+.pt-arrow { left: 70px; top: 920px; width: 120px; height: 150px; }
+.pt-callout { left: 90px; top: 1075px; margin: 0; font-size: 40px; font-style: italic; font-weight: 400; letter-spacing: -0.02em; text-shadow: 0 4px 20px rgba(5, 12, 70, 0.35); }
+.pt-callout b { font-weight: 700; }
+.pt-callout span { display: block; margin-top: 6px; text-align: right; font-size: 26px; color: rgba(255, 255, 255, 0.8); }
+.pt-gift { right: 90px; bottom: 120px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pt-gift span { font-size: 30px; font-style: italic; transform: rotate(-8deg); }
+.pt-gift svg { width: 190px; height: auto; filter: drop-shadow(0 20px 24px rgba(5, 12, 70, 0.4)); }
+.pt-date { left: 90px; bottom: 120px; margin: 0; display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 500; letter-spacing: -0.02em; }
+.pt-cal { color: #fff; }
+.so.pt .ms-pill { top: 64px; left: 80px; transform: none; padding: 18px 34px 20px; }
+.pt-title { top: 210px; }
+.tk-back { top: 420px; }
+.tk-front { top: 540px; }
+.pt-arrow { top: 900px; }
+.pt-callout { top: 1045px; font-size: 38px; }
+.pt-callout span { text-align: left; padding-left: 360px; }
+.pt-gift { right: 70px; bottom: 70px; }
+.pt-gift svg { width: 160px; }
+.pt-date { bottom: 80px; }
+.so.pt .tk-img { width: 780px; height: auto; filter: drop-shadow(0 30px 40px rgba(5, 12, 70, 0.5)); }
+.so.pt .tk-back { left: 210px; top: 400px; transform: rotate(-12deg); }
+.so.pt .tk-front { left: 120px; top: 560px; transform: rotate(-6deg); }

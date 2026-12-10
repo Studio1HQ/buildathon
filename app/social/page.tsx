@@ -1162,6 +1162,69 @@ function LumaKolkata({ blue = false }: { blue?: boolean }) {
   );
 }
 
+/** Original barcode bars for the ticket stub (x, width). */
+const BARS: number[][] = [[0,4],[8,3],[14,2],[18,2],[23,6],[32,6],[40,3],[47,6],[57,2],[63,4],[69,4],[77,4],[83,2],[87,2],[91,2],[97,6],[105,4],[113,2],[118,2],[124,2],[130,4],[136,3],[141,4],[148,3],[153,2],[159,2],[164,2],[169,4],[175,2],[179,4],[187,2],[193,2],[197,6]];
+
+function Ticket({ className }: { className: string }) {
+  return (
+    <div className={`tk ${className}`}>
+      <div className="tk-main">
+        <span className="tk-admit">Admit one</span>
+        <span className="tk-title">
+          Winners&apos;
+          <br />
+          movie night
+        </span>
+        <span className="tk-sub">Buildathon 2026 · by Studio1</span>
+      </div>
+      <div className="tk-stub">
+        <svg viewBox="0 0 200 60" className="tk-bars" preserveAspectRatio="none" aria-hidden>
+          {BARS.map(([x, w]) => (
+            <rect key={x} x={x} y={0} width={w} height={60} fill="#111" />
+          ))}
+        </svg>
+        <span className="tk-no">BLD 2026 1226 0001</span>
+      </div>
+    </div>
+  );
+}
+
+/** Prize poster, 1080 x 1350: free movie tickets for the winners. */
+function PrizeTickets() {
+  return (
+    <div className="so pt">
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <h1 className="pt-title">
+        Prize pool <span className="px-letter">r</span>eveal
+      </h1>
+      <img src="/social/ticket-1.png" alt="" className="tk-img tk-back" />
+      <img src="/social/ticket-2.png" alt="Avengers: Doomsday movie ticket" className="tk-img tk-front" />
+      <svg className="pt-arrow" viewBox="0 0 120 150" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M30 140 C0 100 10 40 95 18" />
+        <path d="M76 8 L97 17 L86 37" />
+      </svg>
+      <p className="pt-callout">
+        free <b>Avengers: Doomsday</b> movie tickets
+        <span>{"{for winners}"}</span>
+      </p>
+      <div className="pt-gift">
+        <span>more gifts!!</span>
+        <Voxel sprite={sprites.gift} />
+      </div>
+      <p className="pt-date">
+        <Icon name="calendar" size={40} strokeWidth={1.6} className="pt-cal" />
+        12 – 26 Dec 2026
+      </p>
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -1217,6 +1280,7 @@ export default async function Social({
   if (asset === "ig-kolkata-blue") return <IgKolkata blue />;
   if (asset === "web-card") return <WebCard />;
   if (asset === "story-cat") return <StoryCat />;
+  if (asset === "prize-tickets") return <PrizeTickets />;
   if (asset === "luma-kolkata-white") return <LumaKolkata />;
   if (asset === "luma-kolkata-blue") return <LumaKolkata blue />;
   if (asset.startsWith("meet-")) {
