@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Px } from "./Logo";
 import { Voxel, sprites } from "./Voxel";
 import { PixelWordmark } from "./PixelWordmark";
@@ -76,9 +77,15 @@ export function Footer() {
                 {l.label}
               </ExternalLink>
             ) : (
-              <a key={l.label} href={l.href}>
-                {l.label}
-              </a>
+              l.href.startsWith("/") ? (
+                <Link key={l.label} href={l.href}>
+                  {l.label}
+                </Link>
+              ) : (
+                <a key={l.label} href={l.href}>
+                  {l.label}
+                </a>
+              )
             ),
           )}
         </nav>

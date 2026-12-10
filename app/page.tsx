@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Icon } from "@/components/ui/compose-icons";
 import { Faq, Nav, Reveal } from "@/components/Interactive";
 import { Wordmark } from "@/components/Logo";
 import { ExternalLink, Footer, SectionHead, SideVox } from "@/components/Site";
@@ -57,9 +59,10 @@ export default function Home() {
               <ExternalLink href={site.registerUrl} className="btn btn-blue">
                 Register now
               </ExternalLink>
-              <a href={site.rulebookUrl} className="btn btn-soft">
+              <Link href={site.rulebookUrl} className="btn btn-soft btn-icon">
+                <Icon name="book" size={18} strokeWidth={1.75} />
                 Read the rule book
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -130,9 +133,10 @@ export default function Home() {
               </h3>
               <p>The one rule, the Geniffy quickstart, agent prompts and the submission checklist.</p>
             </div>
-            <a href={site.rulebookUrl} className="btn btn-blue">
+            <Link href={site.rulebookUrl} className="btn btn-blue btn-icon">
+              <Icon name="book" size={18} strokeWidth={1.75} />
               Open the rule book
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -167,22 +171,22 @@ export default function Home() {
             })}
           </div>
           <div className="cta-cards stagger">
-            <a href={sponsorCta.href} className="cta-card">
+            <Link href={sponsorCta.href} className="cta-card">
               <Voxel sprite={sprites.heart} className="cta-vox" />
               <span className="cta-text">
                 <strong>Become a sponsor</strong>
                 <span>Support open source builders</span>
               </span>
               <span className="cta-arrow" aria-hidden>→</span>
-            </a>
-            <a href="/community-partners" className="cta-card">
+            </Link>
+            <Link href="/community-partners" className="cta-card">
               <Voxel sprite={sprites.star} className="cta-vox" />
               <span className="cta-text">
                 <strong>Become a community partner</strong>
                 <span>Bring your community along</span>
               </span>
               <span className="cta-arrow" aria-hidden>→</span>
-            </a>
+            </Link>
           </div>
         </section>
 

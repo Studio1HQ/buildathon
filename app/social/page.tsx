@@ -1,9 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Wordmark, Px } from "@/components/Logo";
+import { Wordmark } from "@/components/Logo";
+import { SITE_QR } from "@/lib/qr-site";
+import { LUMA_QR } from "@/lib/qr-luma";
 import { Voxel, sprites } from "@/components/Voxel";
-import { site, timeline, partnerPerks } from "@/lib/content";
+import { site, timeline } from "@/lib/content";
 
 /**
  * Social posters, 1080 x 1350 (4:5, Instagram and LinkedIn feed size).
@@ -12,7 +14,7 @@ import { site, timeline, partnerPerks } from "@/lib/content";
  *   /social?asset=register   Main Buildathon poster: register now
  *   /social?asset=sponsors   Call for sponsors
  *   /social?asset=partners   Call for community partners
- *   /social?asset=c1 … c6    Carousel: cover, about, timeline, tracks, opportunities, links
+ *   /social?asset=c1 … c6    Carousel: cover, about, why, perks, timeline, register
  */
 export const metadata: Metadata = { title: "Social posters", robots: { index: false, follow: false } };
 
@@ -36,6 +38,21 @@ function cluster(cols: number, rows: number, seed: number, corner: "tl" | "tr" |
       const r = rnd(seed * 97 + y * 31 + x * 7 + 1);
       row += r < near * 0.95 ? keys[Math.floor(rnd(seed + x * 13 + y * 5) * keys.length)] : ".";
     }
+    out.push(row);
+  }
+  return out;
+}
+
+/** A full-width strip of toy bricks with a stepped skyline. Fixed pattern per seed. */
+function strip(cols: number, rows: number, seed: number, keys = KEYS) {
+  const heights = Array.from({ length: cols }, (_, x) => {
+    const wave = Math.sin((x / cols) * Math.PI * 3 + seed) * 0.5 + 0.5;
+    return Math.max(1, Math.round(1 + wave * (rows - 2) + rnd(seed * 7 + x) * 1.4));
+  });
+  const out: string[] = [];
+  for (let y = 0; y < rows; y++) {
+    let row = "";
+    for (let x = 0; x < cols; x++) row += rows - y <= heights[x] ? keys[Math.floor(rnd(seed + x * 13 + y * 29) * keys.length)] : ".";
     out.push(row);
   }
   return out;
@@ -65,7 +82,7 @@ const Bricks = ({ sprite, className }: { sprite: string[]; className: string }) 
 );
 
 /** Footer: Studio1 logo and a link chip. */
-const Foot = ({ link = "studio1hq.com", right }: { link?: string; right?: ReactNode }) => (
+const Foot = ({ link = site.url.replace(/^www\./, ""), right }: { link?: string; right?: ReactNode }) => (
   <div className="so-foot">
     <img src="/studio1-logo.svg" alt="Studio1" className="so-foot-logo" />
     <span className="so-chip">{link}</span>
@@ -86,72 +103,410 @@ const Page = ({ children, className = "" }: { children: ReactNode; className?: s
 const Count = ({ n }: { n: number }) => <span className="so-count">{String(n).padStart(2, "0")} / 06</span>;
 
 
+/* ---------- Single posters: pixel people, stickers and a QR slot ---------- */
+
+/** Empty slot for a QR code, with corner marks. Paste the QR over it. */
+const QrSlot = ({ label }: { label: string }) => (
+  <div className="sp-qr">
+    <div className="sp-qr-box" aria-label="QR code goes here">
+      <i /><i /><i /><i />
+    </div>
+    <span>{label}</span>
+  </div>
+);
+
+
+
+/* ---------- Call posters: black-and-white pixel portraits in a call grid ---------- */
+
+type Hair = "short" | "long" | "bun" | "curly" | "bald" | "cap";
+/** A 16 x 16 line-art pixel portrait: K = ink, W = white. */
+function portrait(hair: Hair, darkShirt: boolean, shades = false) {
+  const g: string[][] = Array.from({ length: 16 }, () => Array(16).fill("."));
+  const inHead = (x: number, y: number) => x >= 4 && x <= 11 && y >= 3 && y <= 11 && !((x === 4 || x === 11) && (y === 3 || y === 11));
+  for (let y = 0; y < 16; y++)
+    for (let x = 0; x < 16; x++) {
+      if (!inHead(x, y)) continue;
+      const edge = !inHead(x - 1, y) || !inHead(x + 1, y) || !inHead(x, y - 1) || !inHead(x, y + 1);
+      g[y][x] = edge ? "K" : "W";
+    }
+  const set = (x: number, y: number, c = "K") => (g[y][x] = c);
+  // face
+  if (shades) for (let x = 5; x <= 10; x++) set(x, 7);
+  else (set(6, 7), set(9, 7));
+  set(7, 9), set(8, 9), set(6, 8, g[8][6]), set(9, 8, g[8][9]);
+  // hair
+  const fillRow = (y: number, a: number, b: number) => { for (let x = a; x <= b; x++) set(x, y); };
+  if (hair === "short") (fillRow(2, 5, 10), fillRow(3, 4, 11), fillRow(4, 4, 11), set(4, 5), set(11, 5));
+  if (hair === "long") { fillRow(2, 5, 10); fillRow(3, 4, 11); fillRow(4, 4, 11); for (let y = 4; y <= 12; y++) (set(3, y), set(12, y), set(4, y), set(11, y)); }
+  if (hair === "bun") (fillRow(0, 7, 8), fillRow(1, 6, 9), fillRow(2, 5, 10), fillRow(3, 4, 11), set(4, 4), set(11, 4));
+  if (hair === "curly") (fillRow(1, 4, 11), fillRow(2, 3, 12), fillRow(3, 3, 12), fillRow(4, 3, 12), set(3, 5), set(12, 5), set(3, 6), set(12, 6), set(5, 0), set(8, 0), set(10, 0));
+  if (hair === "cap") (fillRow(2, 5, 10), fillRow(3, 4, 13), fillRow(4, 4, 13));
+  // neck and shoulders
+  set(7, 12), set(8, 12);
+  for (let y = 13; y < 16; y++)
+    for (let x = 2; x <= 13; x++) {
+      const w = y === 13 ? x >= 4 && x <= 11 : true;
+      if (!w) continue;
+      const edge = y === 13 || x === 2 || x === 13 || (y === 14 && (x === 3 || x === 12));
+      g[y][x] = darkShirt || edge ? "K" : "W";
+    }
+  return g.map((r) => r.join(""));
+}
+
+/** Flat pixel art (no 3D), crisp edges. */
+const Pix = ({ rows }: { rows: string[] }) => (
+  <svg viewBox={`0 0 ${rows[0].length} ${rows.length}`} shapeRendering="crispEdges" aria-hidden>
+    {rows.flatMap((r, y) =>
+      [...r].map((c, x) => (c === "." ? null : <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={c === "K" ? "#0f0f0f" : "#fff"} />)),
+    )}
+  </svg>
+);
+
+const CROWD = [
+  portrait("short", false, true), portrait("bun", false), portrait("short", true), portrait("long", false),
+  portrait("curly", true), portrait("long", false), portrait("bald", false, true), portrait("cap", true),
+  portrait("long", true), portrait("short", false), portrait("bun", true), portrait("curly", false),
+];
+
+const TILE = 190;
+
+/** The call-poster template: grid, big word with two stickers, then centred details and a QR slot. */
+function CallPoster({ tiles, word, tone, s1, s2, title, sub, meta, qr }: { tiles: ReactNode[]; word: string; tone: "blue" | "orange"; s1: string; s2: string; title: string; sub: string; meta: [string, string]; qr: string }) {
+  // Size the word to fit the poster, and centre it on the line between the first two rows.
+  const size = Math.min(176, Math.floor(900 / (word.length * 0.7)));
+  const wordStyle = { fontSize: size, top: TILE + 3 - size * 0.52 } as const;
+  return (
+    <div className={`so cp cp-${tone}`}>
+      <div className="cp-glow" aria-hidden />
+      <div className="cp-call">
+        <div className="cp-grid">
+          {tiles.map((t, i) => (
+            <div key={i} className="cp-tile">
+              {t}
+            </div>
+          ))}
+        </div>
+        <span className="cp-sticker cp-s1" style={{ top: TILE + 3 - size * 0.52 - 58 }}>
+          {s1}
+        </span>
+        <span className="cp-word cp-word-back" style={wordStyle} aria-hidden>
+          {word}
+        </span>
+        <span className="cp-word" style={wordStyle}>
+          {word}
+        </span>
+        <span className="cp-sticker cp-s2" style={{ top: TILE + 3 + size * 0.48 + 4 }}>
+          {s2}
+        </span>
+      </div>
+      <p className="cp-title">{title}</p>
+      <p className="cp-sub">- {sub} -</p>
+      <img src="/studio1-logo.svg" alt="Studio1" className="cp-logo" />
+      <p className="cp-meta">
+        <b>{meta[0]}</b>
+        <i aria-hidden />
+        <b>{meta[1]}</b>
+      </p>
+      <QrSlot label={qr} />
+    </div>
+  );
+}
+
+/** Luma event cover, 1080 x 1080: the Buildathon wordmark and the illustration, centred. */
+function LumaCover() {
+  return (
+    <div className="so lu">
+      <Wordmark size="hero" />
+      <img src="/social/luma-art.png" alt="" className="lu-art" />
+    </div>
+  );
+}
+
+/** Second Luma cover, 1080 x 1080: "Partner with Studio1", a Buildathon pill, the group illustration. */
+function LumaPeople() {
+  return (
+    <div className="so lp">
+      <img src="/social/luma-people.png" alt="" className="lp-art" />
+      <h1 className="lp-title">
+        Partner wit<span className="px-letter">h</span> Studio1
+      </h1>
+      <span className="lp-pill">
+        <Wordmark size="small" />
+      </span>
+    </div>
+  );
+}
+
+/** The site QR code as pixel tiles: ink modules with a small bevel, blue finder corners, transparent background. */
+function BlockQr({ rows, accent = "#1f5fd6", light = "#4f8fff" }: { rows: string[]; accent?: string; light?: string }) {
+  const n = rows.length;
+  const finder = (x: number, y: number) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  const corners: [number, number][] = [[0, 0], [n - 7, 0], [0, n - 7]];
+  return (
+    <svg viewBox={`0 0 ${n} ${n}`} className="so-qr" shapeRendering="crispEdges" aria-label="QR code for the Buildathon website">
+      {rows.flatMap((r, y) =>
+        [...r].map((c, x) =>
+          c === "1" && !finder(x, y) ? (
+            <g key={`${x}-${y}`}>
+              <rect x={x} y={y} width={1.02} height={1.02} fill="#18181c" />
+              <rect x={x} y={y} width={1.02} height={0.16} fill="#3d3d45" />
+              <rect x={x} y={y + 0.84} width={1.02} height={0.18} fill="#000" />
+            </g>
+          ) : null,
+        ),
+      )}
+      {corners.map(([cx, cy]) => (
+        <g key={`${cx}-${cy}`}>
+          <rect x={cx} y={cy} width={7} height={7} fill={accent} />
+          <rect x={cx} y={cy} width={7} height={0.3} fill={light} />
+          <rect x={cx + 1} y={cy + 1} width={5} height={5} fill="#fafafa" />
+          <rect x={cx + 2} y={cy + 2} width={3} height={3} fill="#18181c" />
+          <rect x={cx + 2} y={cy + 2} width={3} height={0.3} fill="#3d3d45" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** One website icon as a corner accent. */
+const Accent = ({ sprite, className }: { sprite: string[]; className: string }) => (
+  <div className={`so-accent ${className}`} aria-hidden>
+    <Voxel sprite={sprite} />
+  </div>
+);
+
+/** A QR drawn as a soft pixel mosaic: each module a slightly different shade, frame and data in two colour families. */
+const MOSAIC = {
+  green: ["#3f9a2a", "#4caf2f", "#56a83a", "#5aa13c", "#6f8f34", "#44932c"],
+  pink: ["#c24f74", "#c95e80", "#cf6a8a", "#b9476b", "#c65a7e", "#d0708f"],
+  blue: ["#1f5fd6", "#2a6fe0", "#3478e6", "#1d56c2", "#2f68d8", "#4a62d0"],
+  orange: ["#d9581a", "#e0601a", "#e76d24", "#cf4f15", "#e2652a", "#d86a2e"],
+  light: ["#efece3", "#ece8de", "#f1eee6", "#e9e5da", "#eeebe2"],
+};
+function MosaicQr({ rows, frame, data }: { rows: string[]; frame: keyof typeof MOSAIC; data: keyof typeof MOSAIC }) {
+  const n = rows.length;
+  const finderZone = (x: number, y: number) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
+  const pick = (list: string[], x: number, y: number) => list[Math.floor(rnd(x * 41 + y * 23 + 7) * list.length)];
+  return (
+    <svg viewBox={`-1 -1 ${n + 2} ${n + 2}`} className="mq" shapeRendering="crispEdges" aria-label="QR code to apply">
+      {rows.flatMap((r, y) =>
+        [...r].map((c, x) => {
+          const dark = c === "1";
+          const zone = finderZone(x, y) || x === 0 || y === 0 || x === n - 1 || y === n - 1;
+          const fill = dark ? pick(MOSAIC[zone ? frame : data], x, y) : pick(MOSAIC.light, x, y);
+          return <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={fill} />;
+        }),
+      )}
+    </svg>
+  );
+}
+
+/** Large blurred pixel blocks in a corner, like light through coloured glass. */
+const GLOW_BLUE = ["#1f5fd6", "#2f8cff", "#79c3ff", "#5b4bdb"];
+const GLOW_WARM = ["#f26a1b", "#ff8a1f", "#ffc72c", "#ff6fa8"];
+function PixelGlow({ corner, colours }: { corner: "tl" | "tr"; colours: string[] }) {
+  const cells: ReactNode[] = [];
+  for (let y = 0; y < 5; y++)
+    for (let x = 0; x < 5; x++) {
+      const fx = corner === "tl" ? x : 4 - x;
+      if (fx + y > 5 || rnd(x * 7 + y * 13 + (corner === "tl" ? 1 : 9)) < 0.18 + (fx + y) * 0.08) continue;
+      cells.push(
+        <i key={`${x}-${y}`} style={{ left: x * 96, top: y * 96, background: colours[Math.floor(rnd(x * 3 + y * 5 + 2) * colours.length)] }} />,
+      );
+    }
+  return (
+    <div className={`so-glow so-glow-${corner}`} aria-hidden>
+      {cells}
+    </div>
+  );
+}
+
+/** 5 x 7 block capitals for the giant poster words, built from 3D bricks. */
+const CAPS: Record<string, string[]> = {
+  C: [".####", "#....", "#....", "#....", "#....", "#....", ".####"],
+  O: [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+  M: ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"],
+  U: ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+  N: ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"],
+  I: ["###", ".#.", ".#.", ".#.", ".#.", ".#.", "###"],
+  T: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+  Y: ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."],
+  S: [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+  P: ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."],
+  R: ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
+};
+/** One line of block capitals as a voxel sprite; letters alternate between two palette keys. */
+function blockLine(text: string, k1: string, k2: string, offset: number) {
+  const rows = Array(7).fill("");
+  [...text].forEach((ch, i) => {
+    const key = (i + offset) % 2 === 0 ? k1 : k2;
+    // Thicken vertical strokes: a cell is filled if it or its left neighbour is.
+    CAPS[ch].forEach((r, y) => {
+      const bold = [...(r + ".")].map((c, x) => (c === "#" || r[x - 1] === "#" ? key : ".")).join("");
+      rows[y] += bold + (i < text.length - 1 ? "." : "");
+    });
+  });
+  return rows;
+}
+
+/** Instagram call poster in the "Call for volunteers" style: top bar, call block, copy, tilted tags, giant 3D word, QR card. */
+function IgCall({
+  word,
+  giant,
+  lines,
+  tags,
+  c1,
+  c2,
+  k1,
+  k2,
+  apply,
+  fit,
+}: {
+  word: string;
+  giant: [string, string];
+  lines: ReactNode[];
+  tags: [string, string];
+  c1: string;
+  c2: string;
+  k1: string;
+  k2: string;
+  apply: string;
+  /** Per-line font size and baseline, measured so each line spans the poster without stretching. */
+  fit: [{ size: number; y: number }, { size: number; y: number }];
+}) {
+  const letters = (text: string, offset: number) =>
+    [...text].map((ch, i) => (
+      <span key={i} style={{ color: (i + offset) % 2 === 0 ? c1 : c2 }}>
+        {ch}
+      </span>
+    ));
+  return (
+    <div className={`so ig3 ig3-${giant[0] === "Spon" ? "sponsors" : "partners"}`} style={{ ["--c1" as string]: c1, ["--c2" as string]: c2 }}>
+      <span className="lp-pill ig3-pill">
+        <Wordmark size="small" />
+      </span>
+      <div className="ig3-head">
+        <p className="ig3-call">Call for</p>
+        <p className="ig3-word">{word}</p>
+        {lines.map((l, i) => (
+          <p key={i} className="ig3-copy">
+            {l}
+          </p>
+        ))}
+        <p className="ig3-apply-line">
+          Apply at <b>{apply}</b>
+        </p>
+      </div>
+      <span className="ig3-tag ig3-tag-1">{tags[0]}</span>
+      <span className="ig3-tag ig3-tag-2">{tags[1]}</span>
+      <svg className="ig3-giant" viewBox="0 0 1080 780" aria-hidden>
+        <defs>
+          {[c1, c2].map((c, i) => (
+            <pattern key={c} id={`px-${i}-${word.length}`} width="26" height="26" patternUnits="userSpaceOnUse">
+              <rect width="26" height="26" fill={c} />
+              <rect x="1.5" y="1.5" width="23" height="23" fill={c} stroke="#fff" strokeOpacity="0.28" strokeWidth="1.5" />
+              <rect x="1.5" y="18" width="23" height="6.5" fill="#000" opacity="0.14" />
+              <rect x="4" y="4" width="9" height="3" fill="#fff" opacity="0.32" />
+            </pattern>
+          ))}
+        </defs>
+        {[giant[0], giant[1]].map((line, li) => {
+          const { size, y } = fit[li];
+          const text = (fill: (i: number) => string, dx: number) => (
+            <text x={dx} y={y + dx} style={{ fontSize: size }} className="ig3-gtext">
+              {[...line].map((ch, i) => (
+                <tspan key={i} fill={fill(i)}>
+                  {ch}
+                </tspan>
+              ))}
+            </text>
+          );
+          return (
+            <g key={li}>
+              {[30, 24, 18, 12, 6].map((d) => (
+                <g key={d}>{text(() => "#1c1c1f", d)}</g>
+              ))}
+              {text((i) => `url(#px-${(i + li) % 2}-${word.length})`, 0)}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
-  if (asset === "sponsors") {
+  if (asset === "ig-partners")
     return (
-      <Page className="so-call">
-        <Bricks sprite={cluster(12, 9, 3, "tl")} className="so-tl so-blur" />
-        <Bricks sprite={cluster(9, 7, 8, "tr")} className="so-tr" />
-        <div className="so-body">
-          <Tag>Call for sponsors</Tag>
-          <h1 className="so-title">
-            Back the people who <Px>b</Px>uild.
-          </h1>
-          <p className="so-lead">
-            Buildathon 2026 by Studio1 brings developers, designers and students together to ship open-source projects. Put your brand in front of them.
-          </p>
-          <ul className="so-cards">
-            <li>
-              <Voxel sprite={sprites.heart} className="so-ico" />
-              <b>Reach</b>
-              <span>Logo on the site, socials and stage</span>
-            </li>
-            <li>
-              <Voxel sprite={sprites.team} className="so-ico" />
-              <b>Talent</b>
-              <span>Meet builders who ship</span>
-            </li>
-            <li>
-              <Voxel sprite={sprites.gift} className="so-ico" />
-              <b>Product</b>
-              <span>Get your tools into real projects</span>
-            </li>
-          </ul>
-          <span className="so-btn">Become a sponsor</span>
-        </div>
-        <Bricks sprite={cluster(14, 7, 5, "br")} className="so-br" />
-        <Foot />
-      </Page>
+      <IgCall
+        word="Community partners"
+        giant={["Comm", "unity"]}
+        lines={[<>Bring your community to <b>the build.</b></>]}
+        tags={["Reach", "Access"]}
+        c1="#1f6fe0"
+        c2="#f5b81c"
+        k1="B"
+        k2="Y"
+        apply="buildathon.studio1hq.com/community-partners"
+        fit={[{ size: 371, y: 285 }, { size: 492, y: 640 }]}
+      />
     );
-  }
+  if (asset === "ig-sponsors")
+    return (
+      <IgCall
+        word="Sponsors"
+        giant={["Spon", "sors"]}
+        lines={[<>Back the people <b>who build.</b></>]}
+        tags={["Reach", "Talent"]}
+        c1="#f26a1b"
+        c2="#1f6fe0"
+        k1="o"
+        k2="B"
+        apply="buildathon.studio1hq.com/sponsors"
+        fit={[{ size: 495, y: 370 }, { size: 618, y: 711 }]}
+      />
+    );
+  if (asset === "luma") return <LumaCover />;
+  if (asset === "luma-people") return <LumaPeople />;
 
   if (asset === "partners") {
     return (
-      <Page className="so-call">
-        <Bricks sprite={cluster(10, 8, 12, "tr")} className="so-tr so-blur" />
-        <Bricks sprite={cluster(8, 6, 4, "tl")} className="so-tl" />
-        <div className="so-body">
-          <Tag>Call for community partners</Tag>
-          <h1 className="so-title">
-            Bring your community to the <Px>b</Px>uild.
-          </h1>
-          <p className="so-lead">Run a tech club, a college chapter or a developer community? Partner with Buildathon 2026 by Studio1.</p>
-          <ul className="so-cards">
-            {partnerPerks.map((p) => (
-              <li key={p.title}>
-                <Voxel sprite={sprites[p.icon as S]} className="so-ico" />
-                <b>{p.title}</b>
-                <span>{p.body.replace(/\.$/, "")}</span>
-              </li>
-            ))}
-          </ul>
-          <span className="so-btn">Become a partner</span>
-        </div>
-        <Bricks sprite={cluster(14, 7, 9, "br")} className="so-br" />
-        <Foot />
-      </Page>
+      <CallPoster
+        tiles={CROWD.map((rows, i) => <Pix key={i} rows={rows} />)}
+        word="COMMUNITY"
+        tone="blue"
+        s1="CALL FOR"
+        s2="PARTNERS"
+        title="Buildathon 2026"
+        sub="Bring your community to the build"
+        meta={["12 – 26 Dec 2026", "Hybrid"]}
+        qr="Scan to apply"
+      />
+    );
+  }
+
+  if (asset === "sponsors") {
+    const logo = (src: string, alt: string) => <img src={src} alt={alt} className="cp-brand" />;
+    const empty = <span className="cp-empty">YOUR LOGO</span>;
+    return (
+      <CallPoster
+        tiles={[
+          logo("/sponsors/geniffy.png", "Geniffy"), empty, logo("/sponsors/taku.svg", "Taku"), empty,
+          empty, empty, empty, empty,
+          empty, empty, empty, empty,
+        ]}
+        word="SPONSORS"
+        tone="orange"
+        s1="CALL FOR"
+        s2="2026"
+        title="Back the people who build"
+        sub="Reach developers shipping open source"
+        meta={["Buildathon 2026", "12 – 26 Dec"]}
+        qr="Scan to sponsor"
+      />
     );
   }
 
@@ -159,44 +514,55 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
 
   if (asset === "c1") {
     return (
-      <Page className="so-cover so-c">
-        <Bricks sprite={cluster(12, 10, 21, "tl")} className="so-tl so-blur" />
-        <Bricks sprite={cluster(10, 8, 22, "tr")} className="so-tr so-blur" />
-        <div className="so-head so-c-cover">
-          <p className="so-kicker">Everything you need to know about</p>
+      <Page className="so-cover2">
+        <PixelGlow corner="tl" colours={GLOW_BLUE} />
+        <PixelGlow corner="tr" colours={GLOW_WARM} />
+        <div className="so-cover-head">
+          <p className="so-kicker">Hack online. Build live. Ship open source.</p>
           <Wordmark />
           <Tag>{site.dateLine}</Tag>
+          <p className="so-lede">
+            A free, hybrid hackathon for teams of two. Hack online, ship an open-source project, then build and demo
+            live on the final day.
+          </p>
         </div>
-        <Bricks sprite={blockWord("2026", 7)} className="so-year" />
+        <div className="so-art" aria-hidden>
+          <Voxel sprite={sprites.gear} className="a-gear" />
+          <Voxel sprite={sprites.heart} className="a-heart" />
+          <Voxel sprite={sprites.smiley} className="a-smiley" />
+          <Voxel sprite={sprites.trophy} className="a-trophy" />
+          <Voxel sprite={sprites.rocket} className="a-rocket" />
+          <Voxel sprite={sprites.coins} className="a-coins" />
+        </div>
       </Page>
     );
   }
 
   if (asset === "c2") {
     return (
-      <Page className="so-c">
-        <Bricks sprite={cluster(9, 7, 31, "tr")} className="so-tr" />
-        <div className="so-stack">
+      <Page className="so-left">
+        <Accent sprite={sprites.rocket} className="ac-tr" />
+        <div className="so-prose">
           <p className="so-q">
             So, what is <mark>Buildathon</mark>?
           </p>
-          <p className="so-big">
-            A <em>free, hybrid hackathon</em> by <b>Studio1</b>, running <em>12 to 26 December 2026</em>.
+          <p className="so-lead">
+            <b>Buildathon 2026</b> is a <em>free, hybrid hackathon</em> by Studio1 that runs from{" "}
+            <em>12 to 26 December 2026</em>.
           </p>
-          <ol className="so-steps">
-            <li>
-              <span>01</span>Hack online for one week
-            </li>
-            <li>
-              <span>02</span>Submit an open-source project
-            </li>
-            <li>
-              <span>03</span>Shortlisted teams build and demo live
-            </li>
-          </ol>
-          <p className="so-small">Teams of two. Students, professionals and hobbyists welcome.</p>
+          <div>
+            <p className="so-lead">Teams of two</p>
+            <ul className="so-dash">
+              <li>hack online for one week,</li>
+              <li>ship an open-source project, and</li>
+              <li>build and demo live if shortlisted.</li>
+            </ul>
+          </div>
+          <p className="so-fine">
+            Open to students, professionals and hobbyists. Everything you build is <b>released as open source</b>.
+          </p>
         </div>
-        <Foot right={<Count n={2} />} />
+        <Foot />
       </Page>
     );
   }
@@ -204,10 +570,10 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c3") {
     return (
       <Page className="so-c">
-        <Bricks sprite={cluster(10, 8, 41, "tl")} className="so-tl so-blur" />
+        <Accent sprite={sprites.star} className="ac-tr" />
         <div className="so-stack">
-          <h2 className="so-h2">Why take part</h2>
-          <ul className="so-why">
+          <h2 className="so-h2">Why Buildathon</h2>
+          <ul className="so-why so-why-v2">
             <li>
               <Voxel sprite={sprites.rocket} className="so-ico" />
               <b>Ship something real</b>
@@ -230,7 +596,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             </li>
           </ul>
         </div>
-        <Foot right={<Count n={3} />} />
+        <Foot />
       </Page>
     );
   }
@@ -238,38 +604,36 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c4") {
     return (
       <Page className="so-c">
-        <Bricks sprite={cluster(12, 8, 51, "tr")} className="so-tr" />
+        <Accent sprite={sprites.trophy} className="ac-tr" />
         <div className="so-stack">
           <h2 className="so-h2">Perks</h2>
-          <div className="so-pool">
+          <div className="so-pool so-pool-row">
             <Voxel sprite={sprites.coins} className="so-ico-lg" />
-            <b>₹20,000+</b>
-            <span>Prize pool for the winner, 1st and 2nd runner-up</span>
+            <div>
+              <b>₹20,000+</b>
+              <span>Prize pool for the top three teams</span>
+            </div>
           </div>
-          <ul className="so-perks">
+          <ul className="so-perks so-perks-row">
             <li>
               <Voxel sprite={sprites.team} className="so-ico" />
-              <b>Career opportunities</b>
-              <span>Studio1 is hiring</span>
+              <div><b>Career opportunities</b><span>Studio1 is hiring</span></div>
             </li>
             <li>
               <Voxel sprite={sprites.shirt} className="so-ico" />
-              <b>Goodies & swag</b>
-              <span>For every finalist</span>
+              <div><b>Goodies & swag</b><span>For every finalist</span></div>
             </li>
             <li>
               <Voxel sprite={sprites.medal} className="so-ico" />
-              <b>Mementos</b>
-              <span>For the top three teams</span>
+              <div><b>Certificates</b><span>For every participant</span></div>
             </li>
             <li>
               <Voxel sprite={sprites.pizza} className="so-ico" />
-              <b>Meals</b>
-              <span>All through the final day</span>
+              <div><b>Meals</b><span>All through the final day</span></div>
             </li>
           </ul>
         </div>
-        <Foot right={<Count n={4} />} />
+        <Foot />
       </Page>
     );
   }
@@ -277,21 +641,21 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c5") {
     return (
       <Page className="so-c">
-        <Bricks sprite={cluster(10, 7, 61, "tl")} className="so-tl so-blur" />
+        <Accent sprite={sprites.calendar} className="ac-tr" />
         <div className="so-stack">
           <h2 className="so-h2">Timeline</h2>
-          <ol className="so-time">
-            {timeline.map((t) => (
-              <li key={t.title}>
-                <Voxel sprite={sprites[t.icon as S]} className="so-ico-sm" />
-                <span className="so-date">{t.date}</span>
+          <ol className="so-rail">
+            {timeline.map((t, i) => (
+              <li key={t.title} className={i === timeline.length - 1 ? "is-final" : undefined}>
+                <span className="so-rail-date">{t.date}</span>
+                <i aria-hidden />
                 <b>{t.title}</b>
               </li>
             ))}
           </ol>
           <p className="so-note">{site.provisional}</p>
         </div>
-        <Foot right={<Count n={5} />} />
+        <Foot />
       </Page>
     );
   }
@@ -299,45 +663,35 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c6") {
     return (
       <Page className="so-c">
-        <Bricks sprite={cluster(12, 9, 71, "tr")} className="so-tr" />
-        <div className="so-stack">
+        <div className="so-stack so-reg">
           <h2 className="so-h2">Register now</h2>
-          <ul className="so-links">
-            <li>
-              <span className="so-lk">Register</span>
-              <b>{site.registerUrl.replace("https://", "")}</b>
-            </li>
-            <li>
-              <span className="so-lk">Discord</span>
-              <b>{site.discordUrl.replace("https://", "")}</b>
-            </li>
-            <li>
-              <span className="so-lk">Studio1</span>
-              <b>{site.studioUrl.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</b>
-            </li>
-          </ul>
-          <span className="so-btn">Register free · Deadline {site.registrationDeadline}</span>
+          <div className="so-qr-wrap">
+            <BlockQr rows={SITE_QR} />
+            <Voxel sprite={sprites.heart} className="qa qa-1" />
+            <Voxel sprite={sprites.rocket} className="qa qa-2" />
+            <Voxel sprite={sprites.star} className="qa qa-3" />
+            <Voxel sprite={sprites.smiley} className="qa qa-4" />
+          </div>
+          <p className="so-qr-url">Scan or visit {site.url.replace(/^www\./, "")}</p>
+          <span className="so-reg-btn">Register free · Deadline {site.registrationDeadline}</span>
         </div>
-        <Foot right={<Count n={6} />} />
+        <Foot />
       </Page>
     );
   }
 
-  // Main poster: register now.
+  // Main poster: registrations open.
   return (
-    <Page className="so-cover">
-      <Bricks sprite={cluster(12, 10, 1, "tl")} className="so-tl so-blur" />
-      <Bricks sprite={cluster(10, 8, 2, "tr")} className="so-tr so-blur" />
-      <div className="so-head">
-        <p className="so-kicker">Studio1&apos;s hybrid hackathon is here</p>
-        <Wordmark />
-        <Tag>{site.dateLine}</Tag>
-        <p className="so-lead so-center">
-          One week of online hacking, then one day to build it live. Free to join, in teams of two, for students, professionals and hobbyists.
-        </p>
-        <span className="so-btn">Register free · by {site.registrationDeadline}</span>
-      </div>
-      <Bricks sprite={blockWord("2026", 3)} className="so-year" />
-    </Page>
+    <CallPoster
+      tiles={[...CROWD.slice(4), ...CROWD.slice(0, 4)].map((rows, i) => <Pix key={i} rows={rows} />)}
+      word="BUILDATHON"
+      tone="blue"
+      s1="REGISTRATIONS"
+      s2="OPEN"
+      title="Hack online. Build live."
+      sub="Teams of two · Free · ₹20K+ in prizes"
+      meta={["12 – 26 Dec 2026", `Register by ${site.registrationDeadline}`]}
+      qr="Scan to register"
+    />
   );
 }

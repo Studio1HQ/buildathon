@@ -39,6 +39,7 @@ ${faq.map((f) => `- ${f.q} ${f.a}`).join("\n")}
 
 - [Home](${abs("/")}): about, format, key dates, judges and mentors, sponsors, FAQ
 - [Community partners](${abs("/community-partners")}): how communities can partner and apply
+- [Sponsors](${abs("/sponsors")}): what sponsors get and how to apply
 - [Register](${site.registerUrl}): registration form (Google Form)
 - [Rule book](${abs("/rulebook")}): the one rule (build with and on Geniffy), quickstart, agent prompts, submission checklist and troubleshooting
 `;

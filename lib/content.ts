@@ -16,7 +16,9 @@ export const site = {
   rulebookUrl: "/rulebook", // Rule book page on this site
   studioUrl: "https://www.studio1hq.com/", // Studio1 main website
   discordUrl: "https://discord.gg/cCbjnxVhzx", // Studio One Discord server
-  partnerFormUrl: "https://forms.gle/your-community-partner-form", // Google Form (community partners)
+  // One Luma page takes both community partner and sponsor applications.
+  partnerFormUrl: "https://luma.com/qspcxw8k", // Luma (community partners)
+  sponsorFormUrl: "https://luma.com/qspcxw8k", // Luma (sponsors)
   primaryCta: { label: "Register", href: "https://forms.gle/XpffuAsXmFkRS7FW7" },
   url: "www.buildathon.studio1hq.com",
   // The live address of this site, used for search, social previews and llms.txt.
@@ -147,10 +149,16 @@ export const partnerPerks = [
   { title: "Credit", body: "Logo and shout-outs at the closing ceremony.", icon: "trophy" },
 ];
 
+export const sponsorPerks = [
+  { title: "Reach", body: "Your brand in front of developers shipping open source.", icon: "heart" },
+  { title: "Talent", body: "Meet the builders and see their work before you hire.", icon: "star" },
+  { title: "Adoption", body: "Teams build real products on your tools and APIs.", icon: "trophy" },
+];
+
 export const sponsorCta = {
   text: "Want to support open source builders? We'd love to have you on board.",
   label: "Become a sponsor",
-  href: "mailto:contact@studio1hq.com?subject=Buildathon%202026%20sponsorship",
+  href: "/sponsors",
 };
 
 export const faq = [

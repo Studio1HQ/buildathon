@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { IdCardMaker } from "@/components/IdCard";
 import { Nav } from "@/components/Interactive";
@@ -40,7 +41,7 @@ export default function BadgePage() {
             <a href={site.studioUrl} target="_blank" rel="noopener noreferrer">
               studio1hq.com
             </a>{" "}
-            · <a href="/brand-kit">Brand kit and slide template</a>
+            · <Link href="/brand-kit">Brand kit and slide template</Link>
           </p>
         </section>
       </main>

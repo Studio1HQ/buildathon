@@ -4,6 +4,7 @@ import "./rulebook.css";
 import { Nav, Reveal } from "@/components/Interactive";
 import { ExternalLink, Footer } from "@/components/Site";
 import { CodeBlock } from "@/components/CodeBlock";
+import { SetupPrompt } from "@/components/SetupPrompt";
 import { Voxel, sprites } from "@/components/Voxel";
 import { nav, site } from "@/lib/content";
 
@@ -35,7 +36,9 @@ const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
         {rows.map((r, i) => (
           <tr key={i}>
             {r.map((c, j) => (
-              <td key={j}>{c}</td>
+              <td key={j} data-label={head[j]}>
+                {c}
+              </td>
             ))}
           </tr>
         ))}
@@ -181,13 +184,14 @@ export default function Rulebook() {
 
       <main className="rb">
         <header className="rb-hero">
-          <Voxel sprite={sprites.book} className="rb-hero-vox" />
-          <p className="rb-eyebrow">Studio1 Buildathon · December 26, 2026</p>
+          <p className="rb-eyebrow">December 26, 2026</p>
           <h1 className="page-title">
             Rule <span className="px-letter">b</span>ook
           </h1>
           <p className="hero-intro">Everything you need to build with Geniffy, in one page.</p>
         </header>
+
+        <SetupPrompt />
 
         <div className="rb-rule">
           <span className="rb-rule-tag">The one rule</span>
@@ -198,11 +202,17 @@ export default function Rulebook() {
         </div>
 
         <nav className="rb-toc" aria-label="On this page">
-          {TOC.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
-              {label}
-            </a>
-          ))}
+          <span className="rb-toc-title">On this page</span>
+          <ol>
+            {TOC.map(([id, label], i) => (
+              <li key={id}>
+                <a href={`#${id}`}>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ol>
         </nav>
 
         <section id="what" className="rb-sec">
@@ -211,13 +221,18 @@ export default function Rulebook() {
             Geniffy is memory infrastructure for AI. It gives AI apps and AI coding agents long-term memory: facts, decisions, fixes and what worked, so the next session (or a different tool) picks up where the last one stopped.
           </p>
           <p>You will use it in two ways at the buildathon:</p>
-          <Table
-            head={["Use", "What it means", "How"]}
-            rows={[
-              [<b key="a">Build with it</b>, "Your coding agent (Claude Code, Cursor, Codex, VS Code, Windsurf, Gemini CLI, OpenCode) remembers your project across sessions and teammates", "Connect Geniffy over MCP"],
-              [<b key="b">Build on it</b>, "Your product gives each of its users a personal memory", "Python or TypeScript SDK, or the REST API"],
-            ]}
-          />
+          <div className="rb-ways">
+            <div>
+              <span className="rb-way-tag">Build with it</span>
+              <p>Your coding agent (Claude Code, Cursor, Codex, VS Code, Windsurf, Gemini CLI, OpenCode) remembers your project across sessions and teammates.</p>
+              <p className="rb-way-how">Connect Geniffy over MCP</p>
+            </div>
+            <div>
+              <span className="rb-way-tag">Build on it</span>
+              <p>Your product gives each of its users a personal memory.</p>
+              <p className="rb-way-how">Python or TypeScript SDK, or the REST API</p>
+            </div>
+          </div>
           <h3>Five terms to know</h3>
           <ul className="rb-list">
             <li>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Nav } from "@/components/Interactive";
 import { Footer } from "@/components/Site";
@@ -40,12 +41,12 @@ export default function NotFound() {
             </h1>
             <p className="hero-intro">This page doesn&apos;t exist, or it has moved.</p>
             <div className="ctas">
-              <a href="/" className="btn btn-dark">
+              <Link href="/" className="btn btn-dark">
                 Back to Buildathon
-              </a>
-              <a href="/community-partners" className="btn btn-soft">
+              </Link>
+              <Link href="/community-partners" className="btn btn-soft">
                 Community partners
-              </a>
+              </Link>
             </div>
           </div>
         </section>
