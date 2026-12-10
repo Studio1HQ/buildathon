@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { snap } from "@/lib/sound";
+import { snap, unlockAudio } from "@/lib/sound";
 
 /**
  * Site-wide interaction layer:
@@ -36,8 +36,15 @@ export function ClickSound() {
         timer = window.setTimeout(() => setNote(null), 3200);
       }
     };
+    // iOS only lets a page start audio inside a real gesture: unlock on the first one.
+    const unlock = () => {
+      unlockAudio();
+      ["touchend", "pointerup", "keydown"].forEach((t) => document.removeEventListener(t, unlock, true));
+    };
+    ["touchend", "pointerup", "keydown"].forEach((t) => document.addEventListener(t, unlock, true));
     document.addEventListener("click", onClick, true);
     return () => {
+      ["touchend", "pointerup", "keydown"].forEach((t) => document.removeEventListener(t, unlock, true));
       document.removeEventListener("click", onClick, true);
       clearTimeout(timer);
     };

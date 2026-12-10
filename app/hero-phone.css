@@ -1,0 +1,20 @@
+/* Hero art on phones: all eight objects, placed in the free space around the
+   wordmark and buttons (anchored to the hero's edges so text never moves under them). */
+@media (max-width: 560px) {
+  .hero .f-smiley { bottom: auto; }
+  .hero:not(.hero-sub) .f-gear { display: block; top: auto; bottom: 262px; left: 12px; width: 54px; }
+  .hero:not(.hero-sub) .f-cursor { display: block; top: auto; left: auto; bottom: 276px; right: 30px; width: 34px; }
+  .hero:not(.hero-sub) .f-heart { display: block; top: auto; bottom: 200px; right: 22px; width: 38px; }
+  .hero:not(.hero-sub) .f-trophy { display: block; top: auto; bottom: 46px; left: calc(50% - 28px); width: 56px; }
+}
+@media (max-width: 360px) {
+  .hero:not(.hero-sub) .f-heart { right: 6px; width: 30px; }
+  .hero:not(.hero-sub) .f-gear { left: 4px; width: 44px; }
+  .hero:not(.hero-sub) .f-cursor { right: 14px; width: 28px; }
+}
+/* Wider phones: the two buttons sit side by side, so the small objects move below them */
+@media (min-width: 400px) and (max-width: 560px) {
+  .hero:not(.hero-sub) .f-gear { bottom: 100px; left: 24%; width: 46px; }
+  .hero:not(.hero-sub) .f-heart { bottom: 110px; right: 24%; width: 36px; }
+  .hero:not(.hero-sub) .f-trophy { bottom: 40px; }
+}

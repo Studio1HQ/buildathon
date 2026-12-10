@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistPixelSquare } from "geist/font/pixel";
 import { Figtree } from "next/font/google";
 import "./globals.css";
+import "./hero-phone.css";
 import { site } from "@/lib/content";
 import { abs, jsonLd } from "@/lib/seo";
 import { TopBar } from "@/components/Site";

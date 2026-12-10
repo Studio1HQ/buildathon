@@ -4,16 +4,72 @@
  * clicked or tapped, so the first click creates it and later sounds reuse it.
  */
 let ctx: AudioContext | null = null;
+let unlocked = false;
+
+// A tiny silent MP3. Playing it (looped, inaudible) moves iOS from the "ambient"
+// audio session, which the silent switch mutes, to "playback", so Web Audio is heard.
+const SILENCE =
+  "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV";
+let keepAlive: HTMLAudioElement | null = null;
+
+/**
+ * Called on the visitor's first tap or click (a real user gesture), which is
+ * the only moment iOS Safari lets a page start audio.
+ */
+export function unlockAudio() {
+  if (unlocked) return;
+  unlocked = true;
+  try {
+    // Safari 17+: ask for the playback session directly.
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession) nav.audioSession.type = "playback";
+  } catch {
+    /* not supported */
+  }
+  try {
+    keepAlive = new Audio(SILENCE);
+    keepAlive.loop = true;
+    keepAlive.setAttribute("playsinline", "");
+    keepAlive.volume = 0.01;
+    keepAlive.play().catch(() => {});
+    document.addEventListener("visibilitychange", () => {
+      if (!keepAlive) return;
+      if (document.hidden) keepAlive.pause();
+      else keepAlive.play().catch(() => {});
+    });
+  } catch {
+    /* no HTML audio */
+  }
+  const c = audio();
+  if (!c) return;
+  // A one-sample silent buffer started inside the gesture finishes the unlock on older iOS.
+  const buf = c.createBuffer(1, 1, c.sampleRate);
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.connect(c.destination);
+  src.start(0);
+}
 
 /** The shared context. With create = false, returns it only if sound is already allowed. */
 export function audio(create = true): AudioContext | null {
   try {
-    if (!ctx && create) ctx = new AudioContext();
-    if (ctx && ctx.state === "suspended" && create) ctx.resume();
+    if (!ctx && create) {
+      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      ctx = new AC();
+    }
+    if (ctx && ctx.state !== "running" && create) ctx.resume().catch(() => {});
     return ctx;
   } catch {
     return null;
   }
+}
+
+/** Run a sound now if audio is running, or as soon as the browser starts it. */
+function whenRunning(play: (c: AudioContext) => void, create = true) {
+  const c = audio(create);
+  if (!c) return;
+  if (c.state === "running") play(c);
+  else if (create) c.resume().then(() => play(c)).catch(() => {});
 }
 
 function noiseBuffer(c: AudioContext, seconds: number, power: number) {
@@ -26,8 +82,10 @@ function noiseBuffer(c: AudioContext, seconds: number, power: number) {
 
 /** Short "brick snap" for clicks. */
 export function snap() {
-  const c = audio();
-  if (!c) return;
+  whenRunning(playSnap);
+}
+
+function playSnap(c: AudioContext) {
   const t = c.currentTime;
   const out = c.createGain();
   out.gain.value = 0.22;
@@ -64,11 +122,8 @@ export function snap() {
  * `land(i)` is when letter i settles, in seconds from now.
  */
 export function buildSound(count: number, land: (i: number) => number, create = true) {
-  const c = audio(create);
-  if (!c) return;
-  if (c.state === "running") playBuild(c, count, land);
   // Safari starts a fresh context paused: wait for it (only after a real tap).
-  else if (create) c.resume().then(() => playBuild(c, count, land)).catch(() => {});
+  whenRunning((c) => playBuild(c, count, land), create);
 }
 
 function playBuild(c: AudioContext, count: number, land: (i: number) => number) {
