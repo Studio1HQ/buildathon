@@ -18,10 +18,10 @@ export const site = {
   discordUrl: "https://discord.gg/cCbjnxVhzx", // Studio One Discord server
   partnerFormUrl: "https://forms.gle/your-community-partner-form", // Google Form (community partners)
   primaryCta: { label: "Register", href: "https://forms.gle/XpffuAsXmFkRS7FW7" },
-  url: "studioone.dev/buildathon",
+  url: "www.buildathon.studio1hq.com",
   // The live address of this site, used for search, social previews and llms.txt.
   // Change it to the real deployed URL (no trailing slash).
-  siteUrl: "https://studioone.dev/buildathon",
+  siteUrl: "https://www.buildathon.studio1hq.com",
   description:
     "Buildathon 2026 by Studio1 (Studio One): a free, hybrid hackathon in teams of two. Hack online from 12 to 19 December 2026, then shortlisted teams build and demo live on 26 December 2026.",
   keywords: [
