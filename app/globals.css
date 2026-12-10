@@ -1970,3 +1970,5 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .igbw-pill { filter: none; }
 .igbw-credit { top: 82px; font-family: var(--pixel); font-size: 22px; letter-spacing: 0.04em; color: #111; }
 .igbw-link b { border-bottom: 0; padding-bottom: 0; }
+.igbw-credit { top: 70px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
+.igbw-credit small { font-family: var(--sans); font-size: 19px; letter-spacing: 0; color: #5a5a5a; }
