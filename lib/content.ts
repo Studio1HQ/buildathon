@@ -68,7 +68,7 @@ export const prizes = {
     { title: "Cash prizes", body: "Winner, 1st and 2nd runner-up", tag: "To be revealed", icon: "coins" },
     { title: "Goodies & swag", body: "Free for every finalist", tag: "Free", icon: "shirt" },
     { title: "Meals", body: "Food all through the final day", tag: "Final day", icon: "pizza" },
-    { title: "Sponsor gifts", body: "From Geniffy, Future AGI and Taku", tag: "To be revealed", icon: "gift" },
+    { title: "Sponsor gifts", body: "From Geniffy, Taku and our partners", tag: "To be revealed", icon: "gift" },
     { title: "Mementos", body: "For the top three teams", tag: "Top 3", icon: "medal" },
   ],
 };

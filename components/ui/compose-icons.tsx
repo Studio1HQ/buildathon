@@ -7,11 +7,11 @@ import type { CSSProperties, ReactNode } from "react";
 const PATHS: Record<string, ReactNode> = {
   calendar: (
     <>
-      <rect x="3" y="4.5" width="18" height="16.5" rx="3" />
-      <path d="M3 9.5h18" />
-      <path d="M8 2.75v3.5" />
-      <path d="M16 2.75v3.5" />
-      <path d="M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17h.01M12 17h.01" />
+      <rect pathLength={1} x="3.5" y="5" width="17" height="15.5" rx="3" />
+      <path pathLength={1} d="M8 3v4" />
+      <path pathLength={1} d="M16 3v4" />
+      <path pathLength={1} d="M3.5 10h17" />
+      <rect pathLength={1} x="7" y="13" width="4" height="4" rx="1.4" />
     </>
   ),
 };
@@ -50,6 +50,8 @@ export function Icon({
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
+      data-icon={name}
+      data-variant="outline"
     >
       {PATHS[name]}
     </svg>
