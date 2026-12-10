@@ -83,6 +83,16 @@ const BRICK_COLS = W / BRICK; // 54
 const BRICK_ROWS = 30; // bottom 600px
 const SIDE = 8; // margin columns, clear of the card
 function brickField(keys: string) {
+  // Column heights: tall stacks at the outer edges stepping down toward the
+  // card, and a low, even course along the bottom. No floating bricks.
+  const heights: number[] = [];
+  for (let x = 0; x < BRICK_COLS; x++) {
+    const side = Math.min(x, BRICK_COLS - 1 - x); // 0 at the outer edge
+    const n = Math.sin((x + 1) * 12.9898) * 43758.5453;
+    const jitter = n - Math.floor(n) > 0.5 ? 1 : 0;
+    const h = side < SIDE ? 20 - side * 2 - jitter : side < SIDE + 4 ? 3 - jitter : 1 + jitter;
+    heights.push(Math.max(1, h));
+  }
   const rows: string[] = [];
   for (let y = 0; y < BRICK_ROWS; y++) {
     const hb = BRICK_ROWS - 1 - y; // 0 = bottom row
@@ -90,13 +100,7 @@ function brickField(keys: string) {
     for (let x = 0; x < BRICK_COLS; x++) {
       const n = Math.sin((x + 1) * 12.9898 + (y + 1) * 78.233) * 43758.5453;
       const r = n - Math.floor(n);
-      const edge = Math.abs(x + 0.5 - BRICK_COLS / 2) / (BRICK_COLS / 2); // 0 centre, 1 edge
-      const inSide = x < SIDE || x >= BRICK_COLS - SIDE;
-      const outer = inSide ? 1 - (Math.min(x, BRICK_COLS - 1 - x) / SIDE) * 0.55 : 0;
-      let p = 0;
-      if (hb < 3) p = (0.95 - hb * 0.28) * (0.3 + 0.7 * edge);
-      if (inSide) p = Math.max(p, (1 - hb / (BRICK_ROWS - 2)) * 0.9 * outer);
-      row += r < p ? keys[Math.floor(r * 997) % keys.length] : ".";
+      row += hb < heights[x] ? keys[Math.floor(r * 997) % keys.length] : ".";
     }
     rows.push(row);
   }
@@ -178,11 +182,15 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, maxW: number, weig
 
 // "Buildathon" with the l and h in the pixel face, as on the site.
 const WORD: [string, boolean][] = [..."Buildathon"].map((ch, i) => [ch, i === 3 || i === 7]);
+// Same tracking as the site: -0.05em for the sans letters, -0.02em for the pixel ones.
+// Pixel letters get a little extra room so the "t" crossbar never touches the "h".
+const track = (px: boolean, size: number) => (px ? 0.02 * size : -0.05 * size);
+const lead = (px: boolean, size: number) => (px ? 0.04 * size : 0);
 function wordmarkWidth(ctx: CanvasRenderingContext2D, a: Assets, size: number) {
   let w = 0;
   for (const [ch, px] of WORD) {
     ctx.font = px ? `500 ${size * 1.04}px ${a.pixel}` : `400 ${size}px ${a.sans}`;
-    w += ctx.measureText(ch).width - size * 0.05;
+    w += lead(px, size) + ctx.measureText(ch).width + track(px, size);
   }
   return w + size * 0.05;
 }
@@ -191,8 +199,9 @@ function wordmark(ctx: CanvasRenderingContext2D, a: Assets, x: number, y: number
   ctx.textAlign = "left";
   for (const [ch, px] of WORD) {
     ctx.font = px ? `500 ${size * 1.04}px ${a.pixel}` : `400 ${size}px ${a.sans}`;
+    cx += lead(px, size);
     ctx.fillText(ch, cx, y);
-    cx += ctx.measureText(ch).width - size * 0.05;
+    cx += ctx.measureText(ch).width + track(px, size);
   }
 }
 
