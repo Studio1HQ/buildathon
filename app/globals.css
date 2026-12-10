@@ -2159,3 +2159,4 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .so.ms .ms-qr { position: static !important; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .ms-qr span { font-size: 22px; font-weight: 600; color: #fff; }
 .ms-qr-code { width: 168px; height: 168px; border-radius: 0; }
+.so.ms .ms-contour { inset: 0; width: 1080px; height: 1350px; z-index: 1 !important; opacity: 0.09; pointer-events: none; }

@@ -579,10 +579,38 @@ const MEET: Record<string, { tier: string; name: string; logo: string; size: num
   caltech: { tier: "Community Partner", name: "CalTech Circle", logo: "/sponsors/caltech-circle-logo.png", size: 250, line: "as our community partner." },
 };
 
-function MeetSponsor({ id }: { id: string }) {
+function MeetSponsor({ id, contour = false }: { id: string; contour?: boolean }) {
   const m = MEET[id];
   return (
     <div className="so ms">
+      {contour && (
+        <svg className="ms-contour" viewBox="0 0 1080 1350" aria-hidden>
+          <defs>
+            <filter id="ms-soft">
+              <feGaussianBlur stdDeviation="14" />
+            </filter>
+            {/* Rings show only in the empty blue: every block of content is cut out of them. */}
+            <mask id="ms-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+              <rect width="1080" height="1350" fill="#fff" />
+              <g fill="#000" filter="url(#ms-soft)">
+                <rect x="40" y="36" width="620" height="140" rx="40" />
+                <rect x="860" y="36" width="200" height="140" rx="30" />
+                <rect x="40" y="222" width="1000" height="190" rx="30" />
+                <rect x="40" y="476" width="1000" height="380" rx="40" />
+                <rect x="40" y="846" width="1000" height="140" rx="30" />
+                <rect x="40" y="986" width="600" height="90" rx="30" />
+                <rect x="40" y="1170" width="620" height="150" rx="30" />
+                <rect x="780" y="1050" width="280" height="290" rx="30" />
+              </g>
+            </mask>
+          </defs>
+          <g mask="url(#ms-gaps)">
+            {Array.from({ length: 44 }, (_, i) => (
+              <circle key={i} cx={1000} cy={150} r={40 + i * 36} fill="none" stroke="#fff" strokeWidth={1.4} />
+            ))}
+          </g>
+        </svg>
+      )}
       <span className="lh-pill ms-pill">
         <Wordmark size="small" />
       </span>
@@ -667,7 +695,11 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "ig-kolkata") return <IgKolkata />;
   if (asset === "ig-kolkata-blue") return <IgKolkata blue />;
   if (asset === "web-card") return <WebCard />;
-  if (asset.startsWith("meet-") && MEET[asset.slice(5)]) return <MeetSponsor id={asset.slice(5)} />;
+  if (asset.startsWith("meet-")) {
+    const contour = asset.endsWith("-contour");
+    const id = asset.slice(5).replace(/-contour$/, "");
+    if (MEET[id]) return <MeetSponsor id={id} contour={contour} />;
+  }
   if (asset === "sp-partners")
     return (
       <SpCall
