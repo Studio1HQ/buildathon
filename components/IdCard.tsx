@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent, CSSProperties, DragEvent, PointerEvent as RPointerEvent } from "react";
 import { site } from "@/lib/content";
-import { sprites, voxelMarkup, type Sprite } from "./Voxel";
+import { PALETTE, sprites, voxelMarkup, type Sprite } from "./Voxel";
 
 /* The card is drawn on a canvas, so the preview is exactly the image people download.
    4:5 portrait suits Instagram, LinkedIn and X feeds. */
@@ -31,7 +31,6 @@ type Assets = {
   mark: HTMLImageElement;
   markLight: HTMLImageElement;
   smiley: HTMLImageElement;
-  bricks: Record<string, HTMLImageElement>;
 };
 
 type Card = {
@@ -75,36 +74,60 @@ function voxImg(sprite: Sprite, unit = 12) {
   return loadImg(URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })));
 }
 
-/* Toy-brick field behind the card: a low row along the bottom, denser at the
-   outer edges, with stacks climbing the side margins. Fixed pattern, so every
-   badge matches. */
-const BRICK = 20;
-const BRICK_COLS = W / BRICK; // 54
-const BRICK_ROWS = 30; // bottom 600px
-const SIDE = 8; // margin columns, clear of the card
-function brickField(keys: string) {
-  // Column heights: tall stacks at the outer edges stepping down toward the
-  // card, and a low, even course along the bottom. No floating bricks.
-  const heights: number[] = [];
-  for (let x = 0; x < BRICK_COLS; x++) {
-    const side = Math.min(x, BRICK_COLS - 1 - x); // 0 at the outer edge
-    const n = Math.sin((x + 1) * 12.9898) * 43758.5453;
-    const jitter = n - Math.floor(n) > 0.5 ? 1 : 0;
-    const h = side < SIDE ? 20 - side * 2 - jitter : side < SIDE + 4 ? 3 - jitter : 1 + jitter;
-    heights.push(Math.max(1, h));
-  }
-  const rows: string[] = [];
-  for (let y = 0; y < BRICK_ROWS; y++) {
-    const hb = BRICK_ROWS - 1 - y; // 0 = bottom row
-    let row = "";
-    for (let x = 0; x < BRICK_COLS; x++) {
-      const n = Math.sin((x + 1) * 12.9898 + (y + 1) * 78.233) * 43758.5453;
+/* Glass bricks across the whole background: a fixed grid of translucent
+   toy bricks (each with a stud), thickest at the outer edges and fading out
+   toward the card, kept clear of the logo, edition and footer. */
+const GRID = 44;
+const CARD = { x: 172, y: 192, w: W - 344, h: 1000 };
+const CLEAR = [
+  { x: 40, y: 36, w: 280, h: 84 }, // Studio1 logo
+  { x: W - 200, y: 40, w: 160, h: 100 }, // 2026 edition
+  { x: 300, y: 1200, w: W - 600, h: 64 }, // footer
+];
+function glassBricks(ctx: CanvasRenderingContext2D, keys: string) {
+  const hit = (r: { x: number; y: number; w: number; h: number }, x: number, y: number, pad: number) =>
+    x + GRID > r.x - pad && x < r.x + r.w + pad && y + GRID > r.y - pad && y < r.y + r.h + pad;
+  for (let gy = 0; gy * GRID < H; gy++) {
+    for (let gx = 0; gx * GRID < W; gx++) {
+      const x = gx * GRID;
+      const y = gy * GRID;
+      if (hit(CARD, x, y, 10) || CLEAR.some((r) => hit(r, x, y, 4))) continue;
+      // Distance from the card, 0 next to it, 1 at the canvas edge.
+      const dx = Math.max(CARD.x - (x + GRID), x - (CARD.x + CARD.w), 0) / CARD.x;
+      const dy = Math.max(CARD.y - (y + GRID), y - (CARD.y + CARD.h), 0) / CARD.y;
+      const d = Math.min(1, Math.max(dx, dy));
+      const n = Math.sin((gx + 1) * 12.9898 + (gy + 1) * 78.233) * 43758.5453;
       const r = n - Math.floor(n);
-      row += hb < heights[x] ? keys[Math.floor(r * 997) % keys.length] : ".";
+      if (r > 0.18 + d * 0.62) continue;
+      const [cr, cg, cb] = rgb(PALETTE[keys[Math.floor(r * 997) % keys.length]] ?? "#2f8cff");
+      const bx = x + 4;
+      const by = y + 4;
+      const s = GRID - 8;
+      const a = 0.16 + d * 0.22;
+      // glass body
+      const body = ctx.createLinearGradient(bx, by, bx + s, by + s);
+      body.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${a + 0.1})`);
+      body.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, ${a * 0.55})`);
+      rr(ctx, bx, by, s, s, 7);
+      ctx.fillStyle = body;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${a + 0.18})`;
+      ctx.stroke();
+      // highlight along the top edge
+      rr(ctx, bx + 4, by + 3, s - 8, 5, 2.5);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+      ctx.fill();
+      // stud
+      ctx.beginPath();
+      ctx.arc(bx + s / 2, by + s / 2 + 1, s * 0.2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, 0.4)`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${a + 0.12})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
     }
-    rows.push(row);
   }
-  return rows;
 }
 
 async function loadAssets(): Promise<Assets> {
@@ -122,9 +145,7 @@ async function loadAssets(): Promise<Assets> {
     loadMark("#f4f4f5"),
     voxImg(sprites.smiley),
   ]);
-  const brickImgs = await Promise.all(ACCENTS.map((x) => voxImg(brickField(x.keys), BRICK)));
-  const bricks = Object.fromEntries(ACCENTS.map((x, i) => [x.c, brickImgs[i]]));
-  return { sans, pixel, studio, mark, markLight, smiley, bricks };
+  return { sans, pixel, studio, mark, markLight, smiley };
 }
 
 /* ---------- drawing helpers ---------- */
@@ -240,11 +261,10 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   ctx.textBaseline = "alphabetic";
 
-  // All white, with toy bricks along the bottom and up the sides.
+  // All white, with glass bricks around the card.
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, W, H);
-  const field = a.bricks[c.accent] ?? a.bricks.multi;
-  ctx.drawImage(field, 0, H - field.naturalHeight + BRICK * 0.25);
+  glassBricks(ctx, (ACCENTS.find((x) => x.c === c.accent) ?? ACCENTS[0]).keys);
 
   // Top bar: Studio1 left, edition right.
   ctx.drawImage(a.studio, 56, 54, (669 / 160) * 46, 46);
@@ -331,7 +351,7 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
   ctx.fillStyle = "#47474c";
   spaced(ctx, tag, 540, 1150, 3, "center");
 
-  // Footer, centred under the card and clear of the bricks.
+  // Footer, centred under the card, in a space kept clear of bricks.
   ctx.font = `500 24px ${a.sans}`;
   const site1 = "studio1hq.com";
   const sw1 = ctx.measureText(site1).width;
@@ -347,6 +367,11 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
   ctx.fillStyle = muted;
   ctx.font = `500 18px ${a.pixel}`;
   spaced(ctx, tagT, fx + sw1 + gap, 1238, 3, "left");
+
+  // Hairline around the whole badge, so it keeps its edge on white feeds.
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#e4e4e8";
+  ctx.strokeRect(1, 1, W - 2, H - 2);
 
   ctx.restore();
 }
