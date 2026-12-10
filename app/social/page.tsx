@@ -206,16 +206,17 @@ function LumaCover() {
   );
 }
 
-/** Second Luma cover, 1080 x 1080: the group illustration full bleed, the logo and the call above it. */
+/** Second Luma cover, 1080 x 1080: "Partner with Studio1", a Buildathon pill, the group illustration. */
 function LumaPeople() {
   return (
     <div className="so lp">
       <img src="/social/luma-people.png" alt="" className="lp-art" />
-      <Wordmark size="hero" />
-      <div className="lp-copy">
-        <span className="lp-eyebrow">Call for</span>
-        <p className="lp-head">Community partners &amp; sponsors</p>
-      </div>
+      <h1 className="lp-title">
+        Partner wit<span className="px-letter">h</span> Studio1
+      </h1>
+      <span className="lp-pill">
+        <Wordmark size="small" />
+      </span>
     </div>
   );
 }
