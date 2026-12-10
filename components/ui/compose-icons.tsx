@@ -7,11 +7,17 @@ import type { CSSProperties, ReactNode } from "react";
 const PATHS: Record<string, ReactNode> = {
   calendar: (
     <>
-      <rect pathLength={1} x="3.5" y="5" width="17" height="15.5" rx="3" />
-      <path pathLength={1} d="M8 3v4" />
-      <path pathLength={1} d="M16 3v4" />
-      <path pathLength={1} d="M3.5 10h17" />
-      <rect pathLength={1} x="7" y="13" width="4" height="4" rx="1.4" />
+      <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+      <path d="M8 3v4" />
+      <path d="M16 3v4" />
+      <path d="M3.5 10h17" />
+      <g fill="currentColor" stroke="none">
+        <rect x="7" y="12.75" width="2.25" height="2.25" rx="0.6" />
+        <rect x="10.875" y="12.75" width="2.25" height="2.25" rx="0.6" />
+        <rect x="14.75" y="12.75" width="2.25" height="2.25" rx="0.6" />
+        <rect x="7" y="16.25" width="2.25" height="2.25" rx="0.6" />
+        <rect x="10.875" y="16.25" width="2.25" height="2.25" rx="0.6" />
+      </g>
     </>
   ),
 };

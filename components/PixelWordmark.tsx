@@ -5,6 +5,8 @@ import { buildSound } from "@/lib/sound";
 
 // When each letter settles: the brick-drop animation starts 70ms apart and lands about 330ms in.
 const land = (i: number) => i * 0.07 + 0.33;
+// Shuffle: colours change at once, then each letter hops 35ms apart and lands about 120ms in.
+const hop = (i: number) => i * 0.035 + 0.12;
 import { Voxel } from "./Voxel";
 
 /**
@@ -107,14 +109,14 @@ export function PixelWordmark() {
 
   return (
     <div className={`pixel-word${shown ? " in" : ""}`} ref={ref}>
-      <div className="pixel-letters" role="img" aria-label="Buildathon" key={seed}>
+      <div className="pixel-letters" role="img" aria-label="Buildathon">
         {WORD.map((ch, i) => {
           const g = GLYPHS[ch];
           return (
             <Voxel
-              key={i}
+              key={`${i}-${seed}`}
               sprite={letterSprite(g, i, seed)}
-              className="pixel-letter"
+              className={`pixel-letter${seed > 1 ? " pop" : ""}`}
               style={{ "--n": i, "--w": g[0].length } as React.CSSProperties}
             />
           );
@@ -126,7 +128,8 @@ export function PixelWordmark() {
         data-silent
         onClick={() => {
           setSeed((s) => s + 1);
-          buildSound(WORD.length, land);
+          // Start the clicks on the frame the new colours paint, so sound and bricks land together.
+          requestAnimationFrame(() => requestAnimationFrame(() => buildSound(WORD.length, hop)));
         }}
         aria-label="Shuffle colours"
       >
