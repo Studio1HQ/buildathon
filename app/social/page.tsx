@@ -1121,6 +1121,25 @@ function MeetSponsor({
   );
 }
 
+/** Instagram story, 1080 x 1920: the sign to register. The card in the middle is filled with the cat GIF by ffmpeg. */
+function StoryCat() {
+  return (
+    <div className="so st">
+      <span className="lp-pill st-pill">
+        <Wordmark size="small" />
+      </span>
+      <h1 className="st-title">
+        This is your <span className="px-letter">s</span>ign to register for Buildathon.
+      </h1>
+      <div className="st-card" aria-hidden />
+      <div className="st-cta">
+        <span className="st-btn">Register now</span>
+        <span className="st-url">buildathon.studio1hq.com</span>
+      </div>
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -1175,6 +1194,7 @@ export default async function Social({
   if (asset === "ig-kolkata") return <IgKolkata />;
   if (asset === "ig-kolkata-blue") return <IgKolkata blue />;
   if (asset === "web-card") return <WebCard />;
+  if (asset === "story-cat") return <StoryCat />;
   if (asset.startsWith("meet-")) {
     const contour = asset.endsWith("-contour");
     const id = asset.slice(5).replace(/-contour$/, "");

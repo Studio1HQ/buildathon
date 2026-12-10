@@ -11,3 +11,6 @@ next-env.d.ts
 # Social media posts and their source photos stay local; render them from /social.
 /assets/social/
 /public/social/
+/assets/video/
+/public/cat.gif
+/public/*.mp4
