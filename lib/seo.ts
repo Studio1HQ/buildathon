@@ -32,7 +32,9 @@ export function jsonLd() {
         inLanguage: "en",
       },
       {
-        "@type": "Hackathon",
+        "@type": "Event",
+        additionalType: "https://en.wikipedia.org/wiki/Hackathon",
+        keywords: site.keywords.join(", "),
         "@id": abs("#event"),
         name: `${site.name} ${site.edition} by Studio1`,
         description: site.description,
