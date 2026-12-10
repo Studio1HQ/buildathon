@@ -1037,9 +1037,9 @@ function MeetSponsor({
               height="1350"
             >
               <rect width="1080" height="1350" fill="#fff" />
-              <g fill="#000" filter="url(#ms-soft)">
+              <g fill="#000">
                 {(MEET_BOXES[id] ?? []).map(([x, y, w, h], i) => (
-                  <rect key={i} x={x} y={y} width={w} height={h} rx={14} />
+                  <rect key={i} x={x + 9} y={y + 9} width={w - 18} height={h - 18} rx={6} />
                 ))}
               </g>
             </mask>
