@@ -2015,3 +2015,4 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .so.lh.lhf { background: #3955e5 url("/social/judges-sky.png") top left / 1080px auto repeat; }
 .lhf-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 40px, #000 220px); mask-image: linear-gradient(90deg, transparent 0, transparent 40px, #000 220px); }
 .lhf-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 30px, #000 115px); mask-image: linear-gradient(90deg, transparent 0, transparent 30px, #000 115px); }
+.lhf-art { right: 0; transform: scaleX(-1); -webkit-mask-image: none; mask-image: none; }
