@@ -605,9 +605,7 @@ function MeetSponsor({ id, contour = false }: { id: string; contour?: boolean })
             </mask>
           </defs>
           <g mask="url(#ms-gaps)">
-            {Array.from({ length: 44 }, (_, i) => (
-              <circle key={i} cx={1000} cy={150} r={40 + i * 36} fill="none" stroke="#fff" strokeWidth={1.4} />
-            ))}
+            <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
           </g>
         </svg>
       )}
