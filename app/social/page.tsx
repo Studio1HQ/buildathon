@@ -697,10 +697,12 @@ function PlainQr({
   rows,
   className,
   light = false,
+  bare = false,
 }: {
   rows: string[];
   className?: string;
   light?: boolean;
+  bare?: boolean;
 }) {
   const n = rows.length;
   return (
@@ -710,7 +712,7 @@ function PlainQr({
       shapeRendering="crispEdges"
       aria-label="QR code to register"
     >
-      {!light && (
+      {!light && !bare && (
         <rect x={-2} y={-2} width={n + 4} height={n + 4} fill="#fff" />
       )}
       {rows.flatMap((r, y) =>
@@ -1131,10 +1133,13 @@ function StoryCat() {
       <h1 className="st-title">
         This is your <span className="px-letter">s</span>ign to register for Buildathon.
       </h1>
-      <div className="st-card" aria-hidden />
+      <div className="st-shadow" aria-hidden />
       <div className="st-cta">
-        <span className="st-btn">Register now</span>
-        <span className="st-url">buildathon.studio1hq.com</span>
+        <div className="st-cta-text">
+          <b>Register now</b>
+          <span>buildathon.studio1hq.com</span>
+        </div>
+        <PlainQr rows={SITE_QR} className="st-qr" bare />
       </div>
     </div>
   );
