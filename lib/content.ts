@@ -142,7 +142,7 @@ export const sponsors: { name: string; href?: string; logo?: string; logoText?: 
   { name: "Taku", href: "https://taku.ai/", logo: "/sponsors/taku.svg", tier: "partner" },
   { name: "React Kolkata", href: "https://reactkolkata.com/", logo: "/sponsors/reactkolkata.webp", tier: "community" },
   // Add CalTech Circle's site as href to make the tile a link.
-  { name: "CalTech Circle", logo: "/sponsors/caltech-circle.png", tier: "community" },
+  { name: "CalTech Circle", logo: "/sponsors/caltech-circle-logo.png", tier: "community" },
 ];
 export const tierLabel = { main: "Elite sponsor", partner: "Partner", community: "Community partner" } as const;
 
