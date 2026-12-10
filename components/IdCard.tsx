@@ -12,12 +12,13 @@ const W = 1080;
 const H = 1350;
 const SCALE = 2; // exported at 2160 x 2700
 
+// Background brick colours. "multi" matches the bricks in the site's top bar.
 const ACCENTS = [
-  { name: "Orange", c: "#f97316" },
-  { name: "Blue", c: "#2f8cff" },
-  { name: "Green", c: "#22a447" },
-  { name: "Pink", c: "#ff5c9a" },
-  { name: "Ink", c: "#0f0f0f" },
+  { name: "Colour", c: "multi", ring: "#2f8cff", sw: "conic-gradient(#e8322b, #ffc72c, #2fbf4a, #2f8cff, #5b4bdb, #ff6fa8, #e8322b)", keys: "ROYGBPVb" },
+  { name: "Orange", c: "#f97316", ring: "#f97316", sw: "#f97316", keys: "OoyY" },
+  { name: "Blue", c: "#2f8cff", ring: "#2f8cff", sw: "#2f8cff", keys: "BbDV" },
+  { name: "Green", c: "#22a447", ring: "#22a447", sw: "#22a447", keys: "Gg" },
+  { name: "Mono", c: "#0f0f0f", ring: "#0f0f0f", sw: "#0f0f0f", keys: "KL" },
 ];
 
 // The photo frame on the card, in card units.
@@ -30,6 +31,7 @@ type Assets = {
   mark: HTMLImageElement;
   markLight: HTMLImageElement;
   smiley: HTMLImageElement;
+  bricks: Record<string, HTMLImageElement>;
 };
 
 type Card = {
@@ -73,6 +75,34 @@ function voxImg(sprite: Sprite, unit = 12) {
   return loadImg(URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })));
 }
 
+/* Toy-brick field behind the card: a low row along the bottom, denser at the
+   outer edges, with stacks climbing the side margins. Fixed pattern, so every
+   badge matches. */
+const BRICK = 20;
+const BRICK_COLS = W / BRICK; // 54
+const BRICK_ROWS = 30; // bottom 600px
+const SIDE = 8; // margin columns, clear of the card
+function brickField(keys: string) {
+  const rows: string[] = [];
+  for (let y = 0; y < BRICK_ROWS; y++) {
+    const hb = BRICK_ROWS - 1 - y; // 0 = bottom row
+    let row = "";
+    for (let x = 0; x < BRICK_COLS; x++) {
+      const n = Math.sin((x + 1) * 12.9898 + (y + 1) * 78.233) * 43758.5453;
+      const r = n - Math.floor(n);
+      const edge = Math.abs(x + 0.5 - BRICK_COLS / 2) / (BRICK_COLS / 2); // 0 centre, 1 edge
+      const inSide = x < SIDE || x >= BRICK_COLS - SIDE;
+      const outer = inSide ? 1 - (Math.min(x, BRICK_COLS - 1 - x) / SIDE) * 0.55 : 0;
+      let p = 0;
+      if (hb < 3) p = (0.95 - hb * 0.28) * (0.3 + 0.7 * edge);
+      if (inSide) p = Math.max(p, (1 - hb / (BRICK_ROWS - 2)) * 0.9 * outer);
+      row += r < p ? keys[Math.floor(r * 997) % keys.length] : ".";
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
 async function loadAssets(): Promise<Assets> {
   const css = getComputedStyle(document.documentElement);
   const sans = css.getPropertyValue("--font-figtree").trim() || "system-ui, sans-serif";
@@ -88,7 +118,9 @@ async function loadAssets(): Promise<Assets> {
     loadMark("#f4f4f5"),
     voxImg(sprites.smiley),
   ]);
-  return { sans, pixel, studio, mark, markLight, smiley };
+  const brickImgs = await Promise.all(ACCENTS.map((x) => voxImg(brickField(x.keys), BRICK)));
+  const bricks = Object.fromEntries(ACCENTS.map((x, i) => [x.c, brickImgs[i]]));
+  return { sans, pixel, studio, mark, markLight, smiley, bricks };
 }
 
 /* ---------- drawing helpers ---------- */
@@ -195,35 +227,15 @@ function tint(hex: string, t: number) {
 function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
   const fg = "#0f0f0f";
   const muted = "#6f6f74";
-  const ink = c.accent === "#0f0f0f";
   ctx.save();
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   ctx.textBaseline = "alphabetic";
 
-  // Background: light at the top, full brand colour at the bottom.
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, tint(c.accent, ink ? 0.9 : 0.86));
-  bg.addColorStop(0.45, tint(c.accent, ink ? 0.55 : 0.45));
-  bg.addColorStop(1, tint(c.accent, ink ? 0 : -0.12));
-  ctx.fillStyle = bg;
+  // All white, with toy bricks along the bottom and up the sides.
+  ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, W, H);
-
-  // Pixel fade: small squares placed by an ordered (Bayer) dither, so the
-  // field builds up smoothly toward the bottom and clears behind the footer.
-  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  const CELL = 18;
-  for (let gy = 0; gy * CELL < H; gy++) {
-    const y = gy * CELL;
-    const rise = Math.min(1, Math.max(0, (y - H * 0.38) / (H * 0.5)));
-    const fall = Math.min(1, Math.max(0, (H - 104 - y) / 70));
-    const level = rise * fall * 0.62;
-    if (level <= 0) continue;
-    for (let gx = 0; gx * CELL < W; gx++) {
-      if (BAYER[(gy % 4) * 4 + (gx % 4)] / 16 >= level) continue;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
-      ctx.fillRect(gx * CELL + 2, y + 2, CELL - 4, CELL - 4);
-    }
-  }
+  const field = a.bricks[c.accent] ?? a.bricks.multi;
+  ctx.drawImage(field, 0, H - field.naturalHeight + BRICK * 0.25);
 
   // Top bar: Studio1 left, edition right.
   ctx.drawImage(a.studio, 56, 54, (669 / 160) * 46, 46);
@@ -240,13 +252,17 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
   const CW = W - CX * 2;
   const CH = 1000;
   ctx.save();
-  ctx.shadowColor = "rgba(15, 15, 15, 0.22)";
-  ctx.shadowBlur = 60;
-  ctx.shadowOffsetY = 24;
+  ctx.shadowColor = "rgba(15, 15, 15, 0.12)";
+  ctx.shadowBlur = 50;
+  ctx.shadowOffsetY = 18;
   rr(ctx, CX, CY, CW, CH, 6);
   ctx.fillStyle = "#fff";
   ctx.fill();
   ctx.restore();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "#e6e6ea";
+  rr(ctx, CX, CY, CW, CH, 6);
+  ctx.stroke();
 
   const L = PHOTO.x;
   const R = PHOTO.x + PHOTO.w;
@@ -306,13 +322,22 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
   ctx.fillStyle = "#47474c";
   spaced(ctx, tag, 540, 1150, 3, "center");
 
-  // Bottom of the poster.
-  ctx.fillStyle = "#fff";
+  // Footer, centred under the card and clear of the bricks.
+  ctx.font = `500 24px ${a.sans}`;
+  const site1 = "studio1hq.com";
+  const sw1 = ctx.measureText(site1).width;
+  ctx.font = `500 18px ${a.pixel}`;
+  const tagT = "#BUILDATHON2026";
+  const sw2 = [...tagT].reduce((t, ch) => t + ctx.measureText(ch).width, 0) + 3 * (tagT.length - 1);
+  const gap = 40;
+  const fx = (W - (sw1 + gap + sw2)) / 2;
+  ctx.fillStyle = fg;
   ctx.textAlign = "left";
-  ctx.font = `500 30px ${a.sans}`;
-  ctx.fillText("studio1hq.com", 56, H - 54);
-  ctx.font = `500 20px ${a.pixel}`;
-  spaced(ctx, "#BUILDATHON2026", W - 56, H - 58, 3, "right");
+  ctx.font = `500 24px ${a.sans}`;
+  ctx.fillText(site1, fx, 1240);
+  ctx.fillStyle = muted;
+  ctx.font = `500 18px ${a.pixel}`;
+  spaced(ctx, tagT, fx + sw1 + gap, 1238, 3, "left");
 
   ctx.restore();
 }
@@ -631,7 +656,7 @@ export function IdCardMaker() {
                 aria-label={a.name}
                 title={a.name}
                 className={`badge-accent${card.accent === a.c ? " on" : ""}`}
-                style={{ "--c": a.c } as CSSProperties}
+                style={{ "--c": a.ring, "--sw": a.sw } as CSSProperties}
                 onClick={() => set("accent", a.c)}
               />
             ))}

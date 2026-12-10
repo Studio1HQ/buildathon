@@ -1419,3 +1419,6 @@ html, body { overflow-x: clip; }
   .tier-logos { width: 100%; }
   .tier-tile, .tier-main .tier-tile { width: 100%; max-width: 360px; height: 140px; }
 }
+
+/* badge colour swatches: the first is the multicolour brick mix */
+.badge-accent { background: var(--sw, var(--c)); }
