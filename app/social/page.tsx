@@ -436,28 +436,37 @@ function IgCall({
   );
 }
 
-/** Kolkata announcement: Namaskar, Kolkata, with the Victoria Memorial in voxel bricks. */
+/** A plain black-and-white QR code with a quiet zone. */
+function PlainQr({ rows, className }: { rows: string[]; className?: string }) {
+  const n = rows.length;
+  return (
+    <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} className={className} shapeRendering="crispEdges" aria-label="QR code to register">
+      <rect x={-2} y={-2} width={n + 4} height={n + 4} fill="#fff" />
+      {rows.flatMap((r, y) => [...r].map((c, x) => (c === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill="#000" /> : null)))}
+    </svg>
+  );
+}
+
+/** Kolkata announcement, black and white: glassy Buildathon pill, Bengali greeting, one line, register link, the memorial. */
 function IgKolkata() {
   return (
-    <div className="so ig3 igk" style={{ ["--c1" as string]: "#f26a1b", ["--c2" as string]: "#1f6fe0" }}>
-      <span className="lp-pill ig3-pill">
+    <div className="so igbw">
+      <div className="so-grid" aria-hidden />
+      <img src="/social/kolkata-memorial-bw.webp" alt="Victoria Memorial, Kolkata" className="igbw-photo" />
+      <span className="igbw-pill">
         <Wordmark size="small" />
       </span>
-      <div className="ig3-head igk-head">
-        <p className="igk-line">
-          <span className="ig3-call">Namaskar,</span>
-          <span className="ig3-word">Kolkata</span>
+      <span className="igbw-credit">Photo: RumAndCheese</span>
+      <div className="igbw-head">
+        <p className="igbw-bn" lang="bn">
+          নমস্কার,
+          <br />
+          কলকাতা
         </p>
-        <p className="ig3-copy">
-          Buildathon is coming home. <b>Build live in Kolkata.</b>
-        </p>
-        <p className="ig3-apply-line">
+        <p className="igbw-line">Buildathon is coming home.</p>
+        <p className="igbw-link">
           Register at <b>buildathon.studio1hq.com</b>
         </p>
-      </div>
-      <span className="igk-date">12 – 26 Dec 2026</span>
-      <div className="igk-arch">
-        <img src="/social/kolkata-memorial.webp" alt="Victoria Memorial, Kolkata" className="igk-photo" />
       </div>
     </div>
   );

@@ -1926,3 +1926,44 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .so.igk .igk-arch .igk-photo { position: absolute; left: 0; bottom: 0; top: auto; width: 100%; height: auto; filter: none; }
 .so.sp2 { padding-top: 200px; }
 .sp2 .so-tl { width: 260px; }
+
+/* Kolkata postcard */
+.igk2-head { top: 150px; left: 70px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.igk2-hello { margin: 0; font-size: 84px; font-weight: 400; letter-spacing: -0.05em; line-height: 1; color: #1c1c1f; }
+.igk2-city { margin: 4px 0 0; font-size: 120px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; color: #f26a1b; }
+.igk2-bn { margin: 18px 0 0; font-family: "Nirmala UI", "Noto Sans Bengali", var(--sans); font-size: 30px; color: #6f6a5f; }
+.igk2-card { left: 140px; bottom: 60px; width: 800px; height: 560px; border-radius: 40px; background: linear-gradient(160deg, #ff8a1f 0%, #f26a1b 55%, #e2551a 100%); box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.12), 0 40px 60px -40px rgba(120, 50, 10, 0.6); }
+.so.igk2 .igk2-photo { left: 140px; bottom: 60px; width: 800px; height: auto; z-index: 2 !important; clip-path: inset(-800px 0 0 0 round 0 0 40px 40px); filter: drop-shadow(0 20px 26px rgba(60, 30, 10, 0.28)); }
+.igk2-qr { right: 70px; top: 170px; z-index: 3 !important; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 16px 14px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1.5px rgba(28, 28, 31, 0.08), 0 20px 36px -24px rgba(0, 0, 0, 0.45); }
+.igk2-qr-code { display: block; width: 190px; height: 190px; }
+.igk2-qr span { font-size: 20px; font-weight: 600; color: #1c1c1f; }
+
+/* Kolkata v4: black-and-white memorial, open-sky layout */
+.so.igk3 .igk3-photo { left: 0; bottom: 0; width: 1080px; height: auto; z-index: 0 !important; }
+.igk3-credit { top: 108px; right: 70px; font-size: 15px; color: #8a8476; }
+.igk3-head { top: 150px; left: 70px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; z-index: 2 !important; }
+.igk3-head .igk2-city { color: #1c1c1f; }
+.igk3-coming { margin: 22px 0 0; font-size: 34px; font-weight: 500; letter-spacing: -0.02em; color: #f26a1b; }
+.igk3-qr { left: 70px; top: 470px; z-index: 2 !important; display: flex; align-items: center; gap: 20px; }
+.igk3-qr-code { display: block; width: 168px; height: 168px; }
+.igk3-qr div { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.igk3-qr b { font-size: 24px; font-weight: 600; color: #1c1c1f; }
+.igk3-qr span { font-size: 18px; color: #6f6a5f; }
+
+/* Kolkata, black and white */
+.so.igbw { padding: 0; background: #efefef; color: #111; overflow: hidden; }
+.so.igbw > * { position: absolute !important; }
+.so.igbw .so-grid { inset: 0; }
+.so.igbw .igbw-photo { left: 0; bottom: 0; width: 1080px; height: auto; z-index: 1; }
+.igbw-pill { top: 64px; left: 70px; z-index: 3; display: inline-flex; align-items: center; padding: 14px 28px 16px; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.2)); backdrop-filter: blur(12px); box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.16), inset 0 1px 1px rgba(0, 0, 0, 0.2), inset 0 -2px 0 rgba(255, 255, 255, 0.9), 0 1px 0 rgba(255, 255, 255, 0.9); filter: grayscale(1); }
+.igbw-pill .wordmark { flex-direction: row; align-items: center; gap: 18px; }
+.igbw-pill .wm-word { font-size: 40px; color: #111; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8); }
+.igbw-pill .wm-meta { margin: 0; padding-left: 18px; border-left: 1.5px solid rgba(0, 0, 0, 0.16); }
+.igbw-pill .wm-by { margin: 0 !important; font-size: 17px; }
+.igbw-pill .wm-by img { height: 21px !important; }
+.igbw-credit { top: 84px; right: 70px; z-index: 3; font-size: 15px; color: #8a8a8a; }
+.igbw-head { top: 170px; left: 70px; z-index: 3; text-align: left; }
+.igbw-bn { margin: 0; font-family: "Nirmala UI", "Noto Sans Bengali", var(--sans); font-size: 104px; font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; color: #111; }
+.igbw-line { margin: 26px 0 0; font-size: 36px; font-weight: 500; letter-spacing: -0.02em; color: #111; }
+.igbw-link { margin: 14px 0 0; font-size: 23px; color: #5a5a5a; }
+.igbw-link b { color: #111; font-weight: 600; border-bottom: 2px solid #111; padding-bottom: 2px; }
