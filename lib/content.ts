@@ -137,11 +137,12 @@ export const mentors: Person[] = [
 // Confirmed only. Future AGI is not confirmed yet; its logo is kept in
 // /public/sponsors/futureagi.svg so it can be added back here in one line:
 //   { name: "Future AGI", href: "https://futureagi.com/", logo: "/sponsors/futureagi.svg", tier: "partner" },
-export const sponsors: { name: string; href: string; logo?: string; logoText?: string; tier: "main" | "partner" }[] = [
+export const sponsors: { name: string; href: string; logo?: string; logoText?: string; tier: "main" | "partner" | "community" }[] = [
   { name: "Geniffy", href: "https://geniffy.com/", logo: "/sponsors/geniffy.png", tier: "main" },
   { name: "Taku", href: "https://taku.ai/", logo: "/sponsors/taku.svg", tier: "partner" },
+  { name: "React Kolkata", href: "https://reactkolkata.com/", logo: "/sponsors/reactkolkata.webp", tier: "community" },
 ];
-export const tierLabel = { main: "Elite sponsor", partner: "Partner" } as const;
+export const tierLabel = { main: "Elite sponsor", partner: "Partner", community: "Community partner" } as const;
 
 export const partnerPerks = [
   { title: "Reach", body: "Your community featured on the site and socials.", icon: "heart" },
