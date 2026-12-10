@@ -2004,3 +2004,5 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .lh-grain { display: none; }
 .lh-art { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40px); mask-image: linear-gradient(180deg, transparent 0, #000 40px); }
 .lh-title { font-size: 104px; font-weight: 500; letter-spacing: -0.05em; }
+.tier-logo[data-name="react kolkata"] { max-height: 76px; }
+@media (max-width: 640px) { .tier-logo[data-name="react kolkata"] { max-height: 62px; } }
