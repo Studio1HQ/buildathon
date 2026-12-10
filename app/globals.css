@@ -2263,3 +2263,14 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .pt-more { right: 345px; bottom: 360px; width: 300px; height: 112px; overflow: visible; }
 .pt-more text { fill: #fff; font-family: var(--sans); font-size: 38px; font-style: italic; letter-spacing: -0.01em; }
 .pt-date { bottom: 72px; }
+/* Goodies reveal v3: more breathing room at the bottom */
+.so.pt .tk-back { top: 390px; }
+.so.pt .tk-front { top: 505px; }
+.pt-arrow { top: 805px; }
+.pt-callout { top: 975px; max-width: 420px; font-size: 34px; line-height: 1.25; }
+.pt-callout span { font-size: 24px; margin-top: 14px; }
+.so.pt .pt-doom { width: 500px; }
+.pt-more { right: 270px; bottom: 318px; width: 250px; height: 94px; }
+.pt-more text { font-size: 32px; }
+.pt-date { bottom: 84px; font-size: 36px; }
+.pt-more { bottom: 262px; right: 285px; }
