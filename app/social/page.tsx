@@ -196,11 +196,28 @@ function CallPoster({ tiles, word, tone, s1, s2, title, sub, meta, qr }: { tiles
   );
 }
 
-/** Luma event cover, 1080 x 1080: the Buildathon wordmark on top, the illustration centred. */
+/** Stepped pixel blocks for the Luma corners, in the illustration's colours. */
+const LU_COL: Record<string, string> = { R: "#e94335", Y: "#f9ab01", B: "#4385f5", K: "#1f1e1c" };
+const LuPixels = ({ rows, className }: { rows: string[]; className: string }) => (
+  <div className={`lu-px ${className}`} aria-hidden>
+    {rows.map((r, y) =>
+      [...r].map((c, x) =>
+        c === "." ? null : <i key={`${x}-${y}`} style={{ left: x * 30, top: y * 30, background: LU_COL[c] }} />,
+      ),
+    )}
+  </div>
+);
+
+/** Luma event cover, 1080 x 1080: the Buildathon wordmark, the call, the illustration. */
 function LumaCover() {
   return (
     <div className="so lu">
+      <LuPixels className="lu-tl" rows={["RYB.", "Y...", "B...", "...."]} />
+      <LuPixels className="lu-br" rows={["....", "...R", "...Y", ".BYR"]} />
+      <LuPixels className="lu-tr" rows={["..Y", "...", "..."]} />
+      <LuPixels className="lu-bl" rows={["...", "...", "B.."]} />
       <Wordmark size="hero" />
+      <span className="lu-call">Call for community partners &amp; sponsors</span>
       <img src="/social/luma-art.png" alt="" className="lu-art" />
     </div>
   );
