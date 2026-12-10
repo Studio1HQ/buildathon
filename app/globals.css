@@ -1694,3 +1694,61 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .so-perks-row b { white-space: nowrap; font-size: 26px; }
 .so-perks-row li { gap: 18px; padding: 26px 22px !important; }
 .so-strip svg { width: 1180px; }
+
+/* Carousel v4 */
+.so-cover2 { justify-content: flex-start; align-items: center; text-align: center; padding: 170px 90px 0; }
+.so-cover-head { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.so-cover2 .so-kicker { font-size: 38px; font-weight: 600; letter-spacing: -0.02em; }
+.so-cover2 .wordmark-hero .wm-word { font-size: 236px; }
+.so-cover2 .wordmark-hero .wm-by { font-size: 26px; margin-top: 16px; }
+.so-cover2 .wordmark-hero .wm-by img { height: 32px; }
+.so-cover2 .so-tag { font-size: 34px; padding: 12px 34px; }
+.so-cover2 .so-lede { max-width: 820px; font-size: 32px; line-height: 1.45; }
+.so-art { position: absolute !important; left: 0; right: 0; bottom: 0; height: 430px; z-index: 1; pointer-events: none; }
+.so-art > * { position: absolute; filter: drop-shadow(0 24px 22px rgba(15, 15, 15, 0.16)); }
+.so-art svg { height: auto; display: block; }
+.so-art .a-gear { width: 230px; left: -40px; bottom: 60px; transform: rotate(-12deg); }
+.so-art .a-heart { width: 150px; left: 220px; bottom: 210px; transform: rotate(10deg); }
+.so-art .a-smiley { width: 330px; left: 375px; bottom: -70px; transform: rotate(-6deg); }
+.so-art .a-trophy { width: 190px; right: 230px; bottom: 170px; transform: rotate(8deg); }
+.so-art .a-rocket { width: 150px; left: 175px; bottom: -20px; transform: rotate(-18deg); }
+.so-art .a-coins { width: 250px; right: -36px; bottom: -10px; transform: rotate(-8deg); }
+
+.so-prose { gap: 54px; max-width: 900px; }
+.so-prose .so-q { font-size: 58px; }
+.so-lead { font-size: 46px; }
+.so-dash li { font-size: 44px; }
+.so-fine { font-size: 31px; }
+
+.so-why-v2 li { align-items: flex-start !important; text-align: left; padding: 38px 34px !important; gap: 12px !important; }
+.so-why-v2 .so-ico { height: 70px; align-self: flex-start; margin-bottom: 10px; }
+.so-why-v2 b { font-size: 34px; }
+.so-why-v2 span { font-size: 25px; }
+
+.so-rail { margin-top: 6px; }
+.so-rail::before { content: ""; position: absolute; left: 267px; top: 40px; bottom: 40px; width: 3px; background: linear-gradient(#cfe3ff, #ffd9c2); }
+.so-rail li { grid-template-columns: 250px 38px 1fr; padding: 26px 0; }
+.so-rail li + li { border-top: 0; }
+.so-rail i { position: relative; z-index: 1; width: 20px; height: 20px; justify-self: center; outline: 6px solid #fafafa; }
+.so-rail-date { font-size: 30px; }
+.so-rail b { font-size: 36px; padding-left: 26px; }
+.so-rail .is-final b { background: #fff3e8; padding: 14px 26px; border-radius: 14px; box-shadow: inset 0 -4px 0 rgba(242, 106, 27, 0.12); justify-self: start; }
+
+.so-chip { background: #ededf0 !important; color: #2a2a2e; box-shadow: inset 0 2px 4px rgba(15, 15, 15, 0.14), inset 0 1px 1px rgba(15, 15, 15, 0.18), inset 0 -1.5px 0 rgba(255, 255, 255, 0.9), 0 1px 0 rgba(255, 255, 255, 0.95) !important; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8); }
+.so-qr-card { padding: 50px; }
+.so-cover2 .wordmark-hero .wm-word { font-size: 206px; }
+
+/* Carousel v5: sentence-case headings, corner accents, transparent pixel QR */
+.so-h2 { text-transform: none !important; font-family: var(--sans) !important; font-size: 72px !important; font-weight: 500 !important; letter-spacing: -0.04em !important; }
+.so-accent { position: absolute !important; z-index: 0 !important; filter: drop-shadow(0 18px 16px rgba(15, 15, 15, 0.14)); }
+.so-accent svg { width: 100%; height: auto; display: block; }
+.ac-tr { top: 70px; right: 70px; width: 150px; transform: rotate(10deg); }
+.so-qr-card { display: none; }
+.so-qr-wrap { position: relative; width: 600px; height: 600px; margin: 10px 0; }
+.so-qr-wrap .so-qr { width: 600px !important; height: 600px !important; }
+.qa { position: absolute; filter: drop-shadow(0 14px 12px rgba(15, 15, 15, 0.16)); }
+.qa svg, svg.qa { height: auto; }
+.so-qr-wrap .qa-1 { width: 120px; left: -150px; top: 40px; transform: rotate(-12deg); }
+.so-qr-wrap .qa-2 { width: 110px; right: -140px; top: 150px; transform: rotate(16deg); }
+.so-qr-wrap .qa-3 { width: 100px; left: -130px; bottom: 90px; transform: rotate(10deg); }
+.so-qr-wrap .qa-4 { width: 130px; right: -160px; bottom: 10px; transform: rotate(-8deg); }

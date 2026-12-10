@@ -237,28 +237,43 @@ function LumaPeople() {
   );
 }
 
-/** A QR code drawn as colourful toy bricks. Finder corners stay ink so phones lock on fast. */
-const QR_COLOURS = ["#1f5fd6", "#e8322b", "#1f9d48", "#5b4bdb", "#e0601a", "#0f0f0f"];
+/** The site QR code as pixel tiles: ink modules with a small bevel, blue finder corners, transparent background. */
 function BlockQr({ rows }: { rows: string[] }) {
   const n = rows.length;
   const finder = (x: number, y: number) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  const corners: [number, number][] = [[0, 0], [n - 7, 0], [0, n - 7]];
   return (
-    <svg viewBox={`0 0 ${n} ${n}`} className="so-qr" aria-label="QR code for the Buildathon website">
+    <svg viewBox={`0 0 ${n} ${n}`} className="so-qr" shapeRendering="crispEdges" aria-label="QR code for the Buildathon website">
       {rows.flatMap((r, y) =>
-        [...r].map((c, x) => {
-          if (c !== "1") return null;
-          const fill = finder(x, y) ? "#0f0f0f" : QR_COLOURS[Math.floor(rnd(x * 31 + y * 17 + 3) * QR_COLOURS.length)];
-          return (
+        [...r].map((c, x) =>
+          c === "1" && !finder(x, y) ? (
             <g key={`${x}-${y}`}>
-              <rect x={x} y={y} width={1.01} height={1.01} fill={fill} />
-              <rect x={x} y={y + 0.78} width={1.01} height={0.23} fill="#000" opacity={0.16} />
+              <rect x={x} y={y} width={1.02} height={1.02} fill="#18181c" />
+              <rect x={x} y={y} width={1.02} height={0.16} fill="#3d3d45" />
+              <rect x={x} y={y + 0.84} width={1.02} height={0.18} fill="#000" />
             </g>
-          );
-        }),
+          ) : null,
+        ),
       )}
+      {corners.map(([cx, cy]) => (
+        <g key={`${cx}-${cy}`}>
+          <rect x={cx} y={cy} width={7} height={7} fill="#1f5fd6" />
+          <rect x={cx} y={cy} width={7} height={0.3} fill="#4f8fff" />
+          <rect x={cx + 1} y={cy + 1} width={5} height={5} fill="#fafafa" />
+          <rect x={cx + 2} y={cy + 2} width={3} height={3} fill="#18181c" />
+          <rect x={cx + 2} y={cy + 2} width={3} height={0.3} fill="#3d3d45" />
+        </g>
+      ))}
     </svg>
   );
 }
+
+/** One website icon as a corner accent. */
+const Accent = ({ sprite, className }: { sprite: string[]; className: string }) => (
+  <div className={`so-accent ${className}`} aria-hidden>
+    <Voxel sprite={sprite} />
+  </div>
+);
 
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
@@ -308,19 +323,24 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
 
   if (asset === "c1") {
     return (
-      <Page className="so-cover so-c">
-        <Bricks sprite={cluster(12, 10, 21, "tl")} className="so-tl so-blur" />
-        <Bricks sprite={cluster(10, 8, 22, "tr")} className="so-tr so-blur" />
-        <div className="so-head so-c-cover">
-          <p className="so-kicker">Studio1 presents</p>
+      <Page className="so-cover2">
+        <div className="so-cover-head">
+          <p className="so-kicker">Hack online. Build live. Ship open source.</p>
           <Wordmark />
           <Tag>{site.dateLine}</Tag>
           <p className="so-lede">
-            A free, hybrid hackathon for teams of two. Hack online, ship an open-source project, then build and demo live
-            on the final day.
+            A free, hybrid hackathon for teams of two. Hack online, ship an open-source project, then build and demo
+            live on the final day.
           </p>
         </div>
-        <Bricks sprite={strip(34, 5, 4)} className="so-strip" />
+        <div className="so-art" aria-hidden>
+          <Voxel sprite={sprites.gear} className="a-gear" />
+          <Voxel sprite={sprites.heart} className="a-heart" />
+          <Voxel sprite={sprites.smiley} className="a-smiley" />
+          <Voxel sprite={sprites.trophy} className="a-trophy" />
+          <Voxel sprite={sprites.rocket} className="a-rocket" />
+          <Voxel sprite={sprites.coins} className="a-coins" />
+        </div>
       </Page>
     );
   }
@@ -328,7 +348,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c2") {
     return (
       <Page className="so-left">
-        <Bricks sprite={cluster(9, 7, 31, "tr")} className="so-tr" />
+        <Accent sprite={sprites.rocket} className="ac-tr" />
         <div className="so-prose">
           <p className="so-q">
             So, what is <mark>Buildathon</mark>?
@@ -357,10 +377,10 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c3") {
     return (
       <Page className="so-c">
-        <Bricks sprite={cluster(10, 8, 41, "tl")} className="so-tl so-blur" />
+        <Accent sprite={sprites.star} className="ac-tr" />
         <div className="so-stack">
           <h2 className="so-h2">Why Buildathon</h2>
-          <ul className="so-why">
+          <ul className="so-why so-why-v2">
             <li>
               <Voxel sprite={sprites.rocket} className="so-ico" />
               <b>Ship something real</b>
@@ -391,14 +411,14 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c4") {
     return (
       <Page className="so-c">
-        <Bricks sprite={cluster(12, 8, 51, "tr")} className="so-tr" />
+        <Accent sprite={sprites.trophy} className="ac-tr" />
         <div className="so-stack">
           <h2 className="so-h2">Perks</h2>
           <div className="so-pool so-pool-row">
             <Voxel sprite={sprites.coins} className="so-ico-lg" />
             <div>
               <b>₹20,000+</b>
-              <span>Prize pool for the winner, 1st and 2nd runner-up</span>
+              <span>Prize pool for the top three teams</span>
             </div>
           </div>
           <ul className="so-perks so-perks-row">
@@ -412,7 +432,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             </li>
             <li>
               <Voxel sprite={sprites.medal} className="so-ico" />
-              <div><b>Mementos</b><span>For the top three teams</span></div>
+              <div><b>Certificates</b><span>For every participant</span></div>
             </li>
             <li>
               <Voxel sprite={sprites.pizza} className="so-ico" />
@@ -428,7 +448,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c5") {
     return (
       <Page className="so-c">
-        <Bricks sprite={cluster(10, 7, 61, "tl")} className="so-tl so-blur" />
+        <Accent sprite={sprites.calendar} className="ac-tr" />
         <div className="so-stack">
           <h2 className="so-h2">Timeline</h2>
           <ol className="so-rail">
@@ -450,11 +470,14 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c6") {
     return (
       <Page className="so-c">
-        <Bricks sprite={cluster(12, 9, 71, "tr")} className="so-tr" />
         <div className="so-stack so-reg">
           <h2 className="so-h2">Register now</h2>
-          <div className="so-qr-card">
+          <div className="so-qr-wrap">
             <BlockQr rows={SITE_QR} />
+            <Voxel sprite={sprites.heart} className="qa qa-1" />
+            <Voxel sprite={sprites.rocket} className="qa qa-2" />
+            <Voxel sprite={sprites.star} className="qa qa-3" />
+            <Voxel sprite={sprites.smiley} className="qa qa-4" />
           </div>
           <p className="so-qr-url">Scan or visit {site.url.replace(/^www\./, "")}</p>
           <Tag>Register free · Deadline {site.registrationDeadline}</Tag>
