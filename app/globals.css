@@ -2058,3 +2058,9 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .igbw-blue .igbw-ed { font-size: 22px; }
 .igbw-blue .igbw-bpill { background: rgba(10, 18, 90, 0.35) !important; }
 .so.igbw.igbw-blue::before { z-index: 0; }
+/* Kolkata blue: more air around the text */
+.igbw-blue .igbw-head { top: 205px; }
+.igbw-blue .igbw-bn { font-size: 100px; line-height: 1.2; }
+.igbw-blue .igbw-line { margin-top: 42px; font-size: 40px; }
+.igbw-blue .igbw-link { margin-top: 18px; font-size: 26px; }
+.so.igbw.igbw-blue .igbw-photo { bottom: -90px; }
