@@ -1752,3 +1752,31 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .so-qr-wrap .qa-2 { width: 110px; right: -140px; top: 150px; transform: rotate(16deg); }
 .so-qr-wrap .qa-3 { width: 100px; left: -130px; bottom: 90px; transform: rotate(10deg); }
 .so-qr-wrap .qa-4 { width: 130px; right: -160px; bottom: 10px; transform: rotate(-8deg); }
+
+/* Instagram call posters, 1080 x 1350 */
+.so.ig { align-items: center; text-align: center; padding: 96px 80px 70px; }
+.ig .wordmark-hero .wm-word { font-size: 150px; }
+.ig .wordmark-hero .wm-by { font-size: 22px; margin-top: 10px; }
+.ig .wordmark-hero .wm-by img { height: 28px; }
+.ig-tag { margin-top: 34px; font-size: 54px; font-weight: 600; letter-spacing: -0.03em; padding: 10px 30px 14px; color: #fff; background: #1f7af0; transform: skewX(-8deg); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.16); }
+.ig-orange .ig-tag { background: #f26a1b; }
+.ig-line { margin: 26px 0 0; font-size: 32px; color: #3a3a3e; }
+.ig-qr { position: relative; width: 470px; height: 470px; margin-top: 46px; }
+.ig-qr .so-qr { width: 470px !important; height: 470px !important; }
+.iq { position: absolute; height: auto; filter: drop-shadow(0 14px 12px rgba(15, 15, 15, 0.16)); }
+.ig-qr .iq-1 { width: 110px; left: -190px; top: -10px; transform: rotate(-12deg); }
+.ig-qr .iq-2 { width: 150px; left: -230px; top: 170px; transform: rotate(14deg); }
+.ig-qr .iq-3 { width: 100px; left: -170px; bottom: -10px; transform: rotate(-8deg); }
+.ig-qr .iq-4 { width: 120px; right: -190px; top: -20px; transform: rotate(10deg); }
+.ig-qr .iq-5 { width: 140px; right: -225px; top: 165px; transform: rotate(-10deg); }
+.ig-qr .iq-6 { width: 100px; right: -165px; bottom: -10px; transform: rotate(18deg); }
+.ig-scan { margin: 34px 0 0; font-family: var(--pixel); font-size: 24px; letter-spacing: 0.03em; color: #55555a; }
+.ig-foot { margin-top: auto; display: flex; align-items: center; gap: 18px; font-size: 24px; font-weight: 500; color: #2a2a2e; }
+.ig-foot i { width: 6px; height: 6px; background: #c4c4ca; }
+
+/* Coloured glow: blurred pixel blocks and a soft wash */
+.so-glow { position: absolute !important; z-index: 0 !important; top: -40px; width: 480px; height: 480px; filter: blur(22px); opacity: 0.9; pointer-events: none; }
+.so-glow i { position: absolute; width: 96px; height: 96px; }
+.so-glow-tl { left: -60px; }
+.so-glow-tr { right: -60px; }
+.so-cover2, .so.ig { background: radial-gradient(ellipse 70% 45% at 50% 100%, rgba(121, 195, 255, 0.22), transparent 70%), radial-gradient(ellipse 60% 40% at 15% 0%, rgba(47, 140, 255, 0.10), transparent 70%), radial-gradient(ellipse 60% 40% at 85% 0%, rgba(255, 138, 31, 0.10), transparent 70%), #fafafa; }

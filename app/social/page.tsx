@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/Logo";
 import { SITE_QR } from "@/lib/qr-site";
+import { LUMA_QR } from "@/lib/qr-luma";
 import { Voxel, sprites } from "@/components/Voxel";
 import { site, timeline } from "@/lib/content";
 
@@ -238,7 +239,7 @@ function LumaPeople() {
 }
 
 /** The site QR code as pixel tiles: ink modules with a small bevel, blue finder corners, transparent background. */
-function BlockQr({ rows }: { rows: string[] }) {
+function BlockQr({ rows, accent = "#1f5fd6", light = "#4f8fff" }: { rows: string[]; accent?: string; light?: string }) {
   const n = rows.length;
   const finder = (x: number, y: number) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
   const corners: [number, number][] = [[0, 0], [n - 7, 0], [0, n - 7]];
@@ -257,8 +258,8 @@ function BlockQr({ rows }: { rows: string[] }) {
       )}
       {corners.map(([cx, cy]) => (
         <g key={`${cx}-${cy}`}>
-          <rect x={cx} y={cy} width={7} height={7} fill="#1f5fd6" />
-          <rect x={cx} y={cy} width={7} height={0.3} fill="#4f8fff" />
+          <rect x={cx} y={cy} width={7} height={7} fill={accent} />
+          <rect x={cx} y={cy} width={7} height={0.3} fill={light} />
           <rect x={cx + 1} y={cy + 1} width={5} height={5} fill="#fafafa" />
           <rect x={cx + 2} y={cy + 2} width={3} height={3} fill="#18181c" />
           <rect x={cx + 2} y={cy + 2} width={3} height={0.3} fill="#3d3d45" />
@@ -275,9 +276,64 @@ const Accent = ({ sprite, className }: { sprite: string[]; className: string }) 
   </div>
 );
 
+/** Instagram call poster: wordmark, call tag, one line, a central pixel QR ringed by website icons. */
+function IgCall({ tag, line, tone }: { tag: string; line: string; tone: "blue" | "orange" }) {
+  const accent = tone === "blue" ? "#1f5fd6" : "#e0601a";
+  const light = tone === "blue" ? "#4f8fff" : "#ff9a55";
+  return (
+    <div className={`so ig ig-${tone}`}>
+      <div className="so-grid" aria-hidden />
+      <PixelGlow corner="tl" colours={GLOW_BLUE} />
+      <PixelGlow corner="tr" colours={GLOW_WARM} />
+      <Wordmark />
+      <span className="ig-tag">{tag}</span>
+      <p className="ig-line">{line}</p>
+      <div className="ig-qr">
+        <BlockQr rows={LUMA_QR} accent={accent} light={light} />
+        <Voxel sprite={sprites.heart} className="iq iq-1" />
+        <Voxel sprite={sprites.gear} className="iq iq-2" />
+        <Voxel sprite={sprites.star} className="iq iq-3" />
+        <Voxel sprite={sprites.trophy} className="iq iq-4" />
+        <Voxel sprite={sprites.smiley} className="iq iq-5" />
+        <Voxel sprite={sprites.rocket} className="iq iq-6" />
+      </div>
+      <p className="ig-scan">Scan to apply · luma.com/qspcxw8k</p>
+      <div className="ig-foot">
+        <span>12 – 26 Dec 2026</span>
+        <i aria-hidden />
+        <span>Hybrid</span>
+        <i aria-hidden />
+        <span>buildathon.studio1hq.com</span>
+      </div>
+    </div>
+  );
+}
+
+/** Large blurred pixel blocks in a corner, like light through coloured glass. */
+const GLOW_BLUE = ["#1f5fd6", "#2f8cff", "#79c3ff", "#5b4bdb"];
+const GLOW_WARM = ["#f26a1b", "#ff8a1f", "#ffc72c", "#ff6fa8"];
+function PixelGlow({ corner, colours }: { corner: "tl" | "tr"; colours: string[] }) {
+  const cells: ReactNode[] = [];
+  for (let y = 0; y < 5; y++)
+    for (let x = 0; x < 5; x++) {
+      const fx = corner === "tl" ? x : 4 - x;
+      if (fx + y > 5 || rnd(x * 7 + y * 13 + (corner === "tl" ? 1 : 9)) < 0.18 + (fx + y) * 0.08) continue;
+      cells.push(
+        <i key={`${x}-${y}`} style={{ left: x * 96, top: y * 96, background: colours[Math.floor(rnd(x * 3 + y * 5 + 2) * colours.length)] }} />,
+      );
+    }
+  return (
+    <div className={`so-glow so-glow-${corner}`} aria-hidden>
+      {cells}
+    </div>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
+  if (asset === "ig-partners") return <IgCall tag="Call for community partners" line="Bring your community to the build." tone="blue" />;
+  if (asset === "ig-sponsors") return <IgCall tag="Call for sponsors" line="Back the people who build." tone="orange" />;
   if (asset === "luma") return <LumaCover />;
   if (asset === "luma-people") return <LumaPeople />;
 
@@ -324,6 +380,8 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   if (asset === "c1") {
     return (
       <Page className="so-cover2">
+        <PixelGlow corner="tl" colours={GLOW_BLUE} />
+        <PixelGlow corner="tr" colours={GLOW_WARM} />
         <div className="so-cover-head">
           <p className="so-kicker">Hack online. Build live. Ship open source.</p>
           <Wordmark />
