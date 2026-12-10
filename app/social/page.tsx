@@ -361,6 +361,7 @@ function IgCall({
   k1,
   k2,
   apply,
+  fit,
 }: {
   word: string;
   giant: [string, string];
@@ -371,6 +372,8 @@ function IgCall({
   k1: string;
   k2: string;
   apply: string;
+  /** Per-line font size and baseline, measured so each line spans the poster without stretching. */
+  fit: [{ size: number; y: number }, { size: number; y: number }];
 }) {
   const letters = (text: string, offset: number) =>
     [...text].map((ch, i) => (
@@ -397,7 +400,7 @@ function IgCall({
       </div>
       <span className="ig3-tag ig3-tag-1">{tags[0]}</span>
       <span className="ig3-tag ig3-tag-2">{tags[1]}</span>
-      <svg className="ig3-giant" viewBox="0 0 1080 710" aria-hidden>
+      <svg className="ig3-giant" viewBox="0 0 1080 780" aria-hidden>
         <defs>
           {[c1, c2].map((c, i) => (
             <pattern key={c} id={`px-${i}-${word.length}`} width="26" height="26" patternUnits="userSpaceOnUse">
@@ -409,9 +412,9 @@ function IgCall({
           ))}
         </defs>
         {[giant[0], giant[1]].map((line, li) => {
-          const y = li === 0 ? 310 : 588;
+          const { size, y } = fit[li];
           const text = (fill: (i: number) => string, dx: number) => (
-            <text x={-12 + dx} y={y + dx} textLength={1110} lengthAdjust="spacingAndGlyphs" className="ig3-gtext">
+            <text x={dx} y={y + dx} style={{ fontSize: size }} className="ig3-gtext">
               {[...line].map((ch, i) => (
                 <tspan key={i} fill={fill(i)}>
                   {ch}
@@ -448,6 +451,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         k1="B"
         k2="Y"
         apply="buildathon.studio1hq.com/community-partners"
+        fit={[{ size: 371, y: 285 }, { size: 492, y: 640 }]}
       />
     );
   if (asset === "ig-sponsors")
@@ -462,6 +466,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         k1="o"
         k2="B"
         apply="buildathon.studio1hq.com/sponsors"
+        fit={[{ size: 495, y: 370 }, { size: 618, y: 711 }]}
       />
     );
   if (asset === "luma") return <LumaCover />;

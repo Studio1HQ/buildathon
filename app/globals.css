@@ -1877,3 +1877,5 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 
 /* IG v9: back to the bold word, filled with pixel tiles */
 .so.ig3 .ig3-giant { left: 0; right: auto; bottom: 0; width: 1080px; height: 710px; display: block; gap: 0; }
+.so.ig3 .ig3-giant { height: 780px; }
+
