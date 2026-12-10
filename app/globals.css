@@ -1640,3 +1640,15 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .lp-pill .wm-meta { margin: 0; padding-left: 24px; border-left: 1.5px solid rgba(70, 58, 30, 0.18); box-shadow: -1.5px 0 0 rgba(255, 255, 255, 0.7); }
 .lp-pill .wm-by { margin: 0 !important; font-size: 25px; }
 .lp-pill .wm-by img { height: 32px !important; }
+
+/* Carousel v2: cover icon row, block QR on the register slide */
+.so-icons { position: absolute !important; left: 0; right: 0; bottom: 120px; display: flex; justify-content: center; align-items: flex-end; gap: 46px; z-index: 1; }
+.so-icons svg { height: 104px; width: auto; filter: drop-shadow(0 16px 14px rgba(15, 15, 15, 0.14)); }
+.so-reg { gap: 34px !important; }
+.so-qr-card { padding: 36px; border-radius: 36px; background: #fff; box-shadow: 0 0 0 1.5px #e6e6ea, inset 0 -6px 0 rgba(15, 15, 15, 0.04), 0 30px 50px -34px rgba(15, 15, 15, 0.45); }
+.so-qr { display: block; width: 500px; height: 500px; }
+.so-qr-url { margin: 0; font-family: var(--pixel); font-size: 24px; letter-spacing: 0.04em; color: #55555a; }
+.so-lede { margin: 8px 0 0; max-width: 760px; font-size: 32px; line-height: 1.45; color: #3a3a3e; }
+.so-c-cover { margin-top: -80px; }
+.so-qr-card { padding: 56px; }
+.so-qr { width: 460px; height: 460px; shape-rendering: crispEdges; }

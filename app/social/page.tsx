@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/Logo";
+import { SITE_QR } from "@/lib/qr-site";
 import { Voxel, sprites } from "@/components/Voxel";
 import { site, timeline } from "@/lib/content";
 
@@ -221,6 +222,29 @@ function LumaPeople() {
   );
 }
 
+/** A QR code drawn as colourful toy bricks. Finder corners stay ink so phones lock on fast. */
+const QR_COLOURS = ["#1f5fd6", "#e8322b", "#1f9d48", "#5b4bdb", "#e0601a", "#0f0f0f"];
+function BlockQr({ rows }: { rows: string[] }) {
+  const n = rows.length;
+  const finder = (x: number, y: number) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  return (
+    <svg viewBox={`0 0 ${n} ${n}`} className="so-qr" aria-label="QR code for the Buildathon website">
+      {rows.flatMap((r, y) =>
+        [...r].map((c, x) => {
+          if (c !== "1") return null;
+          const fill = finder(x, y) ? "#0f0f0f" : QR_COLOURS[Math.floor(rnd(x * 31 + y * 17 + 3) * QR_COLOURS.length)];
+          return (
+            <g key={`${x}-${y}`}>
+              <rect x={x} y={y} width={1.01} height={1.01} fill={fill} />
+              <rect x={x} y={y + 0.78} width={1.01} height={0.23} fill="#000" opacity={0.16} />
+            </g>
+          );
+        }),
+      )}
+    </svg>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
@@ -273,11 +297,16 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         <Bricks sprite={cluster(12, 10, 21, "tl")} className="so-tl so-blur" />
         <Bricks sprite={cluster(10, 8, 22, "tr")} className="so-tr so-blur" />
         <div className="so-head so-c-cover">
-          <p className="so-kicker">Everything you need to know about</p>
+          <p className="so-kicker">Studio1 presents</p>
           <Wordmark />
           <Tag>{site.dateLine}</Tag>
+          <p className="so-lede">
+            A free, hybrid hackathon for teams of two. Hack online, ship an open-source project, then build and demo live
+            on the final day.
+          </p>
         </div>
-        <Bricks sprite={blockWord("2026", 7)} className="so-year" />
+        <Bricks sprite={cluster(12, 6, 23, "bl")} className="so-bl-sm" />
+        <Bricks sprite={cluster(10, 6, 24, "br")} className="so-br-sm" />
       </Page>
     );
   }
@@ -316,7 +345,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
       <Page className="so-c">
         <Bricks sprite={cluster(10, 8, 41, "tl")} className="so-tl so-blur" />
         <div className="so-stack">
-          <h2 className="so-h2">Why take part</h2>
+          <h2 className="so-h2">Why Buildathon</h2>
           <ul className="so-why">
             <li>
               <Voxel sprite={sprites.rocket} className="so-ico" />
@@ -410,23 +439,13 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
     return (
       <Page className="so-c">
         <Bricks sprite={cluster(12, 9, 71, "tr")} className="so-tr" />
-        <div className="so-stack">
+        <div className="so-stack so-reg">
           <h2 className="so-h2">Register now</h2>
-          <ul className="so-links">
-            <li>
-              <span className="so-lk">Register</span>
-              <b>{site.registerUrl.replace("https://", "")}</b>
-            </li>
-            <li>
-              <span className="so-lk">Discord</span>
-              <b>{site.discordUrl.replace("https://", "")}</b>
-            </li>
-            <li>
-              <span className="so-lk">Studio1</span>
-              <b>{site.studioUrl.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</b>
-            </li>
-          </ul>
-          <span className="so-btn">Register free · Deadline {site.registrationDeadline}</span>
+          <div className="so-qr-card">
+            <BlockQr rows={SITE_QR} />
+          </div>
+          <p className="so-qr-url">Scan or visit {site.url.replace(/^www\./, "")}</p>
+          <Tag>Register free · Deadline {site.registrationDeadline}</Tag>
         </div>
         <Foot right={<Count n={6} />} />
       </Page>
