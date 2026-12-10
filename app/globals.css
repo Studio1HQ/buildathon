@@ -2133,3 +2133,29 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .ms-edition { top: 70px; }
 .ms-when { gap: 22px; }
 .ms-pill .wm-by img { content: url("/studio1-logo-on-dark.svg"); }
+
+/* Sponsor posts v3: subtle grain, icons in the date row, footer on the right */
+.so.ms { background: #3955e5 url("/social/blue-grain-soft.png") top left / 512px 512px repeat; }
+.ms-when span { gap: 14px; }
+.ms-ico { width: 32px; height: 32px; color: #ffc72c; flex: none; }
+.ms-foot { justify-content: flex-end; text-align: right; }
+
+/* Sponsor posts v4: scan-to-register QR at the bottom left */
+.ms-card { height: 340px; }
+.ms-line { top: 900px; }
+.ms-when { top: 1000px; }
+.ms-qr { left: 80px; bottom: 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.ms-qr-code { display: block; width: 168px; height: 168px; border-radius: 14px; }
+.ms-qr span { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.ms-card { height: 320px; }
+.ms-line { top: 868px; }
+.ms-when { top: 1004px; }
+
+/* Sponsor posts v5: sponsor line left, white QR right with its label on top */
+.ms-card { height: 320px; }
+.ms-line { top: 868px; }
+.ms-when { top: 1004px; }
+.ms-foot { left: 80px; right: 80px; bottom: 64px; justify-content: space-between; align-items: flex-end; text-align: left; }
+.so.ms .ms-qr { position: static !important; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ms-qr span { font-size: 22px; font-weight: 600; color: #fff; }
+.ms-qr-code { width: 168px; height: 168px; border-radius: 0; }

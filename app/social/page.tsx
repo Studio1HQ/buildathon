@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/Logo";
+import { Icon } from "@/components/ui/compose-icons";
 import { SITE_QR } from "@/lib/qr-site";
 import { LUMA_QR } from "@/lib/qr-luma";
 import { Voxel, sprites } from "@/components/Voxel";
@@ -441,12 +442,12 @@ function IgCall({
 }
 
 /** A plain black-and-white QR code with a quiet zone. */
-function PlainQr({ rows, className }: { rows: string[]; className?: string }) {
+function PlainQr({ rows, className, light = false }: { rows: string[]; className?: string; light?: boolean }) {
   const n = rows.length;
   return (
     <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} className={className} shapeRendering="crispEdges" aria-label="QR code to register">
-      <rect x={-2} y={-2} width={n + 4} height={n + 4} fill="#fff" />
-      {rows.flatMap((r, y) => [...r].map((c, x) => (c === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill="#000" /> : null)))}
+      {!light && <rect x={-2} y={-2} width={n + 4} height={n + 4} fill="#fff" />}
+      {rows.flatMap((r, y) => [...r].map((c, x) => (c === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={light ? "#fff" : "#000"} /> : null)))}
     </svg>
   );
 }
@@ -602,9 +603,18 @@ function MeetSponsor({ id }: { id: string }) {
         We&apos;re excited to welcome <b>{m.name}</b> {m.line.startsWith("our") ? `as ${m.line}` : m.line}
       </p>
       <div className="ms-when">
-        <span>12–26 Dec 2026</span>
+        <span>
+          <Icon name="calendar" size={30} strokeWidth={1.6} className="ms-ico" />
+          12–26 Dec 2026
+        </span>
         <i aria-hidden />
-        <span>Kolkata</span>
+        <span>
+          <svg viewBox="0 0 24 24" className="ms-ico" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          Kolkata
+        </span>
       </div>
       <div className="ms-foot">
         <span>
@@ -612,6 +622,10 @@ function MeetSponsor({ id }: { id: string }) {
           <br />
           buildathon.studio1hq.com/sponsors
         </span>
+        <div className="ms-qr">
+          <span>Scan to register</span>
+          <PlainQr rows={SITE_QR} className="ms-qr-code" light />
+        </div>
       </div>
     </div>
   );
