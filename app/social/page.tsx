@@ -224,12 +224,16 @@ function LumaCover() {
 }
 
 /** Second Luma cover, 1080 x 1080: "Partner with Studio1", a Buildathon pill, the group illustration. */
-function LumaPeople() {
+function LumaPeople({ title }: { title?: ReactNode }) {
   return (
     <div className="so lp">
       <img src="/social/luma-people.png" alt="" className="lp-art" />
       <h1 className="lp-title">
-        Partner wit<span className="px-letter">h</span> Studio1
+        {title ?? (
+          <>
+            Partner wit<span className="px-letter">h</span> Studio1
+          </>
+        )}
       </h1>
       <span className="lp-pill">
         <Wordmark size="small" />
@@ -457,8 +461,8 @@ function IgKolkata() {
         <Wordmark size="small" />
       </span>
       <span className="igbw-credit">
-        <b className="igbw-edition">2026 Edition</b>
-        <small>12 – 26 Dec 2026</small>
+        <b className="igbw-year">2026</b>
+        <em className="igbw-ed">EDITION</em>
       </span>
       <div className="igbw-head">
         <p className="igbw-bn" lang="bn">
@@ -516,6 +520,22 @@ function SpCall({
       </ul>
       <Foot link="studio1hq.com" />
     </Page>
+  );
+}
+
+/** Luma cover, 1080 x 1080: the hand illustration at the bottom, its grainy blue extended up for the title. */
+function LumaJudges() {
+  return (
+    <div className="so lh">
+      <img src="/social/judges-hand.png" alt="" className="lh-art" />
+      <div className="lh-grain" aria-hidden />
+      <h1 className="lh-title">
+        Call for Ju<span className="px-letter">d</span>ges
+      </h1>
+      <span className="lh-pill">
+        <Wordmark size="small" />
+      </span>
+    </div>
   );
 }
 
@@ -582,6 +602,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         ]}
       />
     );
+  if (asset === "luma-judges") return <LumaJudges />;
   if (asset === "luma") return <LumaCover />;
   if (asset === "luma-people") return <LumaPeople />;
 

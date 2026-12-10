@@ -1975,3 +1975,32 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .igbw-credit { top: 66px; gap: 10px; font-family: var(--sans); }
 .igbw-edition { font-size: 20px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: #111; padding: 10px 16px 11px; border-radius: 8px; }
 .igbw-credit small { font-size: 19px; font-weight: 500; color: #3a3a3a; }
+
+/* Luma cover: call for judges */
+.so.lj { height: 1080px; padding: 0; background: #f6f1e5; align-items: center; }
+.so.lj > * { position: absolute !important; }
+.lj-art { inset: 0; width: 1080px; height: 1080px; z-index: 0; }
+.lj-title { top: 190px; left: 0; right: 0; z-index: 2; margin: 0 auto; width: max-content; padding: 6px 26px 14px; background: #f6f1e5; text-align: center; font-size: 112px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #111; }
+.so.lj .lj-pill { top: 340px; left: 50%; transform: translateX(-50%); z-index: 2; margin: 0 !important; background: #ebe4d3 !important; }
+.igbw-credit { top: 56px; gap: 6px; }
+.igbw-year { font-size: 46px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: #111; }
+.igbw-ed { font-style: normal; font-family: var(--pixel); font-size: 20px; letter-spacing: 0.16em; color: #111; margin-right: -0.16em; }
+.igbw-credit small { margin-top: 6px; }
+
+/* Luma cover: call for judges, hand illustration */
+.so.lh { height: 1080px; padding: 0; background: #3955e5; overflow: hidden; }
+.so.lh > * { position: absolute !important; }
+.lh-art { left: 0; top: 330px; width: 1080px; height: 1080px; z-index: 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px); mask-image: linear-gradient(180deg, transparent 0, #000 70px); }
+.lh-grain { inset: 0; z-index: 1; pointer-events: none; opacity: 0.55; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 380px, transparent 470px); mask-image: linear-gradient(180deg, #000 0, #000 380px, transparent 470px); }
+.lh-title { top: 120px; left: 0; right: 0; z-index: 2; margin: 0; text-align: center; font-size: 116px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #fff; }
+.lh-pill { top: 278px; left: 50%; transform: translateX(-50%); z-index: 2; display: inline-flex; align-items: center; padding: 18px 34px 20px; border-radius: 999px; background: rgba(20, 30, 120, 0.28); box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(0, 0, 0, 0.3), inset 0 -2px 0 rgba(255, 255, 255, 0.28), 0 1.5px 0 rgba(255, 255, 255, 0.3); }
+.lh-pill .wordmark { flex-direction: row; align-items: center; gap: 20px; }
+.lh-pill .wm-word { font-size: 52px; color: #fff; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); }
+.lh-pill .wm-meta { margin: 0; padding-left: 20px; border-left: 1.5px solid rgba(255, 255, 255, 0.35); }
+.lh-pill .wm-by { margin: 0 !important; font-size: 21px; color: rgba(255, 255, 255, 0.85); }
+.lh-pill .wm-by-label { color: rgba(255, 255, 255, 0.85); }
+.lh-pill .wm-by img { height: 27px !important; filter: brightness(0) invert(1); }
+.so.lh { background: #3955e5 url("/social/judges-sky.png") top left / 1080px auto repeat-y; }
+.lh-grain { display: none; }
+.lh-art { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40px); mask-image: linear-gradient(180deg, transparent 0, #000 40px); }
+.lh-title { font-size: 104px; font-weight: 500; letter-spacing: -0.05em; }
