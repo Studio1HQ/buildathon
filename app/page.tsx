@@ -161,7 +161,7 @@ export default function Home() {
                   <div className="tier-logos">
                     {list.map((s) => {
                       // eslint-disable-next-line @next/next/no-img-element
-                      const mark = s.logo ? <img src={s.logo} alt={s.name} className="tier-logo" data-name={s.name.toLowerCase()} /> : <span className="sponsor-name">{s.name}</span>;
+                      const mark = s.logo ? <img src={s.logo} alt={s.name} className="tier-logo" data-name={s.name.toLowerCase()} draggable={false} /> : <span className="sponsor-name">{s.name}</span>;
                       return s.href ? (
                         <ExternalLink key={s.name} href={s.href} className="tier-tile" aria-label={s.name}>
                           {mark}

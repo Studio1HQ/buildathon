@@ -2086,3 +2086,8 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .tier-tile:has(.tier-logo[data-name="caltech circle"]) { padding: 6px; }
 .tier-logo[data-name="caltech circle"] { max-height: 128px; max-width: 90%; }
 @media (max-width: 640px) { .tier-logo[data-name="caltech circle"] { max-height: 120px; } }
+
+/* Images can't be dragged out of the page or selected; logos also ignore the
+   right-click menu (the tile around them stays clickable). */
+img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-select: none; }
+.tier-logo { pointer-events: none; -webkit-touch-callout: none; }
