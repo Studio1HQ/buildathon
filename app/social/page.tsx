@@ -1145,6 +1145,23 @@ function StoryCat() {
   );
 }
 
+/** Luma cover, 1080 x 1080: big Buildathon lockup, 2026 edition, the memorial, a soft contour texture. White or blue. */
+function LumaKolkata({ blue = false }: { blue?: boolean }) {
+  return (
+    <div className={`so lk${blue ? " lk-blue" : ""}`}>
+      <img src="/social/topo-large.svg" alt="" className="lk-topo" />
+      <img src="/social/kolkata-memorial-bw.png" alt="Victoria Memorial, Kolkata" className="lk-photo" />
+      <div className="lk-lockup">
+        <Wordmark size="hero" />
+      </div>
+      <span className="lk-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -1200,6 +1217,8 @@ export default async function Social({
   if (asset === "ig-kolkata-blue") return <IgKolkata blue />;
   if (asset === "web-card") return <WebCard />;
   if (asset === "story-cat") return <StoryCat />;
+  if (asset === "luma-kolkata-white") return <LumaKolkata />;
+  if (asset === "luma-kolkata-blue") return <LumaKolkata blue />;
   if (asset.startsWith("meet-")) {
     const contour = asset.endsWith("-contour");
     const id = asset.slice(5).replace(/-contour$/, "");

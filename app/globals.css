@@ -2185,3 +2185,26 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .st-cta-text b { font-size: 64px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
 .st-cta-text span { font-size: 28px; color: #5a554b; }
 .st-qr { display: block; width: 210px; height: 210px; }
+
+/* Luma Kolkata covers, 1080 x 1080 */
+.so.lk { width: 1080px; height: 1080px; padding: 0; background: #f7f6f2; color: #111; overflow: hidden; }
+.so.lk > * { position: absolute !important; }
+.lk-topo { inset: 0; width: 1080px; height: 1080px; z-index: 0; opacity: 0.09; filter: invert(1); }
+.lk-photo { left: 0; top: 300px; width: 1080px; height: auto; z-index: 1; }
+.lk-lockup { top: 84px; left: 84px; z-index: 2; }
+.lk-lockup .wordmark { align-items: flex-start; }
+.lk-lockup .wordmark-hero .wm-word { font-size: 128px; color: inherit; }
+.lk-lockup .wordmark-hero .wm-meta { margin-top: 14px; }
+.lk-lockup .wordmark-hero .wm-by { font-size: 26px; }
+.lk-lockup .wordmark-hero .wm-by img { height: 34px; }
+.lk-edition { top: 92px; right: 84px; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.lk-edition b { font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.lk-edition em { font-style: normal; font-family: var(--pixel); font-size: 22px; letter-spacing: 0.16em; margin-right: -0.16em; }
+.so.lk.lk-blue { background: #3955e5 url("/social/blue-grain-soft.png") top left / 512px 512px repeat; color: #fff; }
+.lk-blue .lk-topo { filter: none; opacity: 0.14; }
+.lk-blue .wordmark-hero .wm-by, .lk-blue .wm-by-label { color: rgba(255, 255, 255, 0.85) !important; }
+.lk-blue .wordmark-hero .wm-by img { content: url("/studio1-logo-on-dark.svg"); }
+.so.lk .lk-photo { top: auto; bottom: -95px; }
+.so.lk .lk-photo { bottom: -55px; }
+.lk-lockup .wordmark-hero .wm-word { font-size: 116px; }
+.so.lk .lk-photo { bottom: -150px; }
