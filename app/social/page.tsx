@@ -1025,7 +1025,7 @@ function MeetSponsor({
         <svg className="ms-contour" viewBox="0 0 1080 1350" aria-hidden>
           <defs>
             <filter id="ms-soft">
-              <feGaussianBlur stdDeviation="5" />
+              <feGaussianBlur stdDeviation="16" />
             </filter>
             {/* Rings show only in the empty blue: every block of content is cut out of them. */}
             <mask
@@ -1037,9 +1037,9 @@ function MeetSponsor({
               height="1350"
             >
               <rect width="1080" height="1350" fill="#fff" />
-              <g fill="#000">
+              <g fill="#4a4a4a" filter="url(#ms-soft)">
                 {(MEET_BOXES[id] ?? []).map(([x, y, w, h], i) => (
-                  <rect key={i} x={x + 9} y={y + 9} width={w - 18} height={h - 18} rx={6} />
+                  <rect key={i} x={x} y={y} width={w} height={h} rx={18} />
                 ))}
               </g>
             </mask>
