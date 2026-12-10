@@ -19,21 +19,21 @@ const ACCENTS = [
   { name: "Pink", c: "#ff5c9a" },
   { name: "Ink", c: "#0f0f0f" },
 ];
-const ROLES = ["Builder", "Developer", "Designer", "Product builder", "Student", "Mentor"];
 
 // The photo frame on the card, in card units.
-const PHOTO = { x: 204, y: 446, w: 672, h: 594, r: 6 };
+const PHOTO = { x: 116, y: 212, w: 848, h: 720, r: 14 };
 
 type Assets = {
   sans: string;
   pixel: string;
   studio: HTMLImageElement;
+  mark: HTMLImageElement;
+  markLight: HTMLImageElement;
   smiley: HTMLImageElement;
 };
 
 type Card = {
   name: string;
-  role: string;
   handle: string;
   accent: string;
   photo: HTMLImageElement | null;
@@ -59,6 +59,14 @@ async function loadSvg(url: string, w: number, h: number) {
   return loadImg(URL.createObjectURL(new Blob([sized], { type: "image/svg+xml" })));
 }
 
+// Just the Studio1 symbol from the logo file, in one flat colour.
+async function loadMark(fill: string) {
+  const text = await (await fetch("/studio1-logo.svg")).text();
+  const path = text.match(/<path[^>]*fill="url\(#studio1-gradient\)"[^>]*\/>/)?.[0] ?? "";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">${path.replace(/fill="url\(#studio1-gradient\)"/, `fill="${fill}"`)}</svg>`;
+  return loadImg(URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })));
+}
+
 function voxImg(sprite: Sprite, unit = 12) {
   const v = voxelMarkup(sprite, unit);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${v.width}" height="${v.height}" viewBox="0 0 ${v.width} ${v.height}">${v.body}</svg>`;
@@ -74,8 +82,13 @@ async function loadAssets(): Promise<Assets> {
       document.fonts.load(f).catch(() => null),
     ),
   );
-  const [studio, smiley] = await Promise.all([loadSvg("/studio1-logo.svg", 669, 160), voxImg(sprites.smiley)]);
-  return { sans, pixel, studio, smiley };
+  const [studio, mark, markLight, smiley] = await Promise.all([
+    loadSvg("/studio1-logo.svg", 669, 160),
+    loadMark("#0b0b0c"),
+    loadMark("#f4f4f5"),
+    voxImg(sprites.smiley),
+  ]);
+  return { sans, pixel, studio, mark, markLight, smiley };
 }
 
 /* ---------- drawing helpers ---------- */
@@ -180,104 +193,117 @@ function tint(hex: string, t: number) {
 }
 
 function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
-  const fg = "#0f0f0f";
-  const muted = "#6f6f74";
   const ink = c.accent === "#0f0f0f";
+  const face = ink ? "#17171a" : c.accent; // card colour
+  const fg = ink ? "#f4f4f5" : "#0b0b0c"; // text on the card
+  const glow = ink ? "#9aa3b2" : c.accent; // neon edge
   ctx.save();
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   ctx.textBaseline = "alphabetic";
 
-  // Background: light at the top, full brand colour at the bottom.
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, tint(c.accent, ink ? 0.9 : 0.86));
-  bg.addColorStop(0.45, tint(c.accent, ink ? 0.55 : 0.45));
-  bg.addColorStop(1, tint(c.accent, ink ? 0 : -0.12));
-  ctx.fillStyle = bg;
+  // Dark stage with a soft neon bloom behind the card.
+  ctx.fillStyle = "#08080a";
+  ctx.fillRect(0, 0, W, H);
+  const bloom = ctx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, 820);
+  const [gr, gg, gb] = rgb(glow);
+  bloom.addColorStop(0, `rgba(${gr}, ${gg}, ${gb}, 0.32)`);
+  bloom.addColorStop(1, `rgba(${gr}, ${gg}, ${gb}, 0)`);
+  ctx.fillStyle = bloom;
   ctx.fillRect(0, 0, W, H);
 
-  // Fine contour lines, fixed so every badge matches.
-  ctx.lineWidth = 2;
-  const waves = [
-    [120, 60, 0.0042, 0.3, 26, 0.011, 1.2],
-    [300, 80, 0.0036, 2.1, 30, 0.009, 0.4],
-    [520, 70, 0.0047, 4.0, 22, 0.012, 2.6],
-    [760, 90, 0.0039, 1.4, 34, 0.008, 3.3],
-    [980, 75, 0.0044, 5.2, 28, 0.010, 0.9],
-    [1210, 85, 0.0035, 3.1, 24, 0.013, 4.4],
-  ];
-  waves.forEach(([y0, a1, f1, p1, a2, f2, p2], i) => {
-    ctx.strokeStyle = i < 3 ? "rgba(255, 255, 255, 0.55)" : "rgba(255, 255, 255, 0.32)";
-    ctx.beginPath();
-    for (let x = -10; x <= W + 10; x += 8) {
-      const y = y0 + a1 * Math.sin(x * f1 + p1) + a2 * Math.sin(x * f2 + p2);
-      if (x === -10) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  });
-
-  // A few pixel "sparkles" in the margins, in the site's brick style.
-  const sparks: [number, number, number][] = [
-    [64, 520, 10], [112, 760, 7], [60, 980, 12], [128, 1120, 8], [980, 470, 9], [1030, 690, 12], [962, 900, 7], [1012, 1060, 10],
-  ];
-  sparks.forEach(([x, y, s]) => {
-    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
-    rr(ctx, x, y, s, s, 2);
-    ctx.fill();
-  });
-
-  // Top bar: Studio1 left, edition right.
-  ctx.drawImage(a.studio, 56, 54, (669 / 160) * 46, 46);
-  ctx.fillStyle = fg;
-  ctx.textAlign = "right";
-  ctx.font = `500 40px ${a.sans}`;
-  ctx.fillText("2026", W - 56, 92);
-  ctx.font = `500 20px ${a.pixel}`;
-  spaced(ctx, "EDITION", W - 56, 124, 3, "right");
-
-  // The white card.
-  const CX = 172;
-  const CY = 192;
+  // The card, with a neon glow around its edge.
+  const CX = 56;
+  const CY = 56;
   const CW = W - CX * 2;
-  const CH = 1000;
+  const CH = H - CY * 2;
   ctx.save();
-  ctx.shadowColor = "rgba(15, 15, 15, 0.22)";
-  ctx.shadowBlur = 60;
-  ctx.shadowOffsetY = 24;
-  rr(ctx, CX, CY, CW, CH, 6);
-  ctx.fillStyle = "#fff";
+  ctx.shadowColor = `rgba(${gr}, ${gg}, ${gb}, 0.85)`;
+  ctx.shadowBlur = 70;
+  rr(ctx, CX, CY, CW, CH, 24);
+  ctx.fillStyle = face;
   ctx.fill();
+  ctx.restore();
+
+  // Card texture: light from the top, a fine pixel grid and faint scanlines.
+  ctx.save();
+  rr(ctx, CX, CY, CW, CH, 24);
+  ctx.clip();
+  const shade = ctx.createLinearGradient(0, CY, 0, CY + CH);
+  shade.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+  shade.addColorStop(0.55, "rgba(255, 255, 255, 0)");
+  shade.addColorStop(1, "rgba(0, 0, 0, 0.16)");
+  ctx.fillStyle = shade;
+  ctx.fillRect(CX, CY, CW, CH);
+  ctx.fillStyle = ink ? "rgba(255, 255, 255, 0.035)" : "rgba(0, 0, 0, 0.045)";
+  for (let x = CX; x < CX + CW; x += 12) ctx.fillRect(x, CY, 1, CH);
+  for (let y = CY; y < CY + CH; y += 12) ctx.fillRect(CX, y, CW, 1);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+  for (let y = CY; y < CY + CH; y += 4) ctx.fillRect(CX, y, CW, 1.5);
+  ctx.restore();
+
+  // Bright neon rim.
+  ctx.save();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = `rgba(255, 255, 255, ${ink ? 0.22 : 0.45})`;
+  rr(ctx, CX + 1.5, CY + 1.5, CW - 3, CH - 3, 23);
+  ctx.stroke();
   ctx.restore();
 
   const L = PHOTO.x;
   const R = PHOTO.x + PHOTO.w;
 
-  // "I'M APPROVED for"
+  // Top-left tab: segmented bar, then the status.
+  const TX = CX;
+  const TY = CY;
+  const TW = 440;
+  const TH = 128;
+  const cut = 34;
+  ctx.beginPath();
+  ctx.moveTo(TX + 24, TY);
+  ctx.lineTo(TX + TW, TY);
+  ctx.lineTo(TX + TW, TY + TH - cut);
+  ctx.lineTo(TX + TW - cut, TY + TH);
+  ctx.lineTo(TX, TY + TH);
+  ctx.lineTo(TX, TY + 24);
+  ctx.arcTo(TX, TY, TX + 24, TY, 24);
+  ctx.closePath();
+  ctx.fillStyle = ink ? "rgba(255, 255, 255, 0.07)" : "rgba(255, 255, 255, 0.2)";
+  ctx.fill();
+
+  const segs = 12;
+  const segW = 22;
+  const segH = 22;
+  const skew = 8;
+  for (let i = 0; i < segs; i++) {
+    const x = L + i * (segW + 5);
+    const y = TY + 34;
+    ctx.beginPath();
+    ctx.moveTo(x + skew, y);
+    ctx.lineTo(x + segW + skew, y);
+    ctx.lineTo(x + segW, y + segH);
+    ctx.lineTo(x, y + segH);
+    ctx.closePath();
+    ctx.fillStyle = i < 9 ? fg : ink ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.18)";
+    ctx.fill();
+  }
+  ctx.fillStyle = fg;
+  ctx.globalAlpha = 0.7;
+  ctx.font = `500 22px ${a.pixel}`;
+  const sw = spaced(ctx, "STATUS", L, TY + 96, 3, "left");
+  ctx.globalAlpha = 1;
+  ctx.font = `700 26px ${a.sans}`;
   ctx.textAlign = "left";
-  ctx.fillStyle = fg;
-  ctx.font = `700 24px ${a.sans}`;
-  const lead = "I'M APPROVED";
-  ctx.fillText(lead, L, 252);
-  const lw = ctx.measureText(lead).width;
-  ctx.fillStyle = muted;
-  ctx.font = `400 24px ${a.sans}`;
-  ctx.fillText(" for", L + lw, 252);
+  ctx.fillText("APPROVED", L + sw + 16, TY + 97);
 
-  // Wordmark, fitted to the photo width.
-  const size = Math.min(124, (PHOTO.w / wordmarkWidth(ctx, a, 100)) * 100);
-  const ww = wordmarkWidth(ctx, a, size);
+  // Top right: Studio1 symbol and the edition.
+  ctx.drawImage(ink ? a.markLight : a.mark, R - 52, TY + 30, 52, 52);
   ctx.fillStyle = fg;
-  wordmark(ctx, a, L + (PHOTO.w - ww) / 2, 374, size);
+  ctx.globalAlpha = 0.7;
+  ctx.font = `500 20px ${a.pixel}`;
+  spaced(ctx, "2026 EDITION", R, TY + 110, 3, "right");
+  ctx.globalAlpha = 1;
 
-  // Dates left, format right.
-  ctx.font = `500 22px ${a.sans}`;
-  ctx.fillStyle = fg;
-  ctx.textAlign = "left";
-  ctx.fillText("12.12.2026 – 26.12.2026", L, 420);
-  ctx.textAlign = "right";
-  ctx.fillText("Online + Live", R, 420);
-
-  // Photo.
+  // Photo, outlined like pixel art.
   ctx.save();
   rr(ctx, PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h, PHOTO.r);
   ctx.clip();
@@ -285,72 +311,92 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
     const p = photoRect(c.photo, c.zoom, c.pos);
     ctx.drawImage(c.photo, p.dx, p.dy, p.dw, p.dh);
   } else {
-    ctx.fillStyle = "#ecebe8";
+    ctx.fillStyle = ink ? "#232327" : tint(c.accent, 0.3);
     ctx.fillRect(PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h);
-    drawFit(ctx, a.smiley, 470, 650, 140);
-    ctx.fillStyle = "#a1a1a6";
+    drawFit(ctx, a.smiley, 470, 470, 140);
+    ctx.fillStyle = fg;
+    ctx.globalAlpha = 0.6;
     ctx.font = `500 24px ${a.sans}`;
     ctx.textAlign = "center";
-    ctx.fillText("Your photo", 540, 850);
+    ctx.fillText("Your photo", 540, 680);
+    ctx.globalAlpha = 1;
   }
+  ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+  for (let y = PHOTO.y; y < PHOTO.y + PHOTO.h; y += 4) ctx.fillRect(PHOTO.x, y, PHOTO.w, 1.5);
   ctx.restore();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#0b0b0c";
+  rr(ctx, PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h, PHOTO.r);
+  ctx.stroke();
 
-  // Name in spaced capitals, then role.
+  // Series line.
+  const num = (hash(c.name.trim().toLowerCase() || "guest") % 9000) + 1000;
   ctx.fillStyle = fg;
-  let ns = 34;
-  const nameText = (c.name.trim() || "Your Name").toUpperCase();
-  const gapFor = (s: number) => s * 0.32;
-  const widthAt = (s: number) => {
-    ctx.font = `500 ${s}px ${a.sans}`;
-    return [...nameText].reduce((t, ch) => t + ctx.measureText(ch).width, 0) + gapFor(s) * (nameText.length - 1);
-  };
-  while (widthAt(ns) > PHOTO.w && ns > 18) ns -= 1;
-  ctx.font = `500 ${ns}px ${a.sans}`;
-  spaced(ctx, nameText, 540, 1104, gapFor(ns), "center");
+  ctx.font = `500 28px ${a.pixel}`;
+  spaced(ctx, `BUILDATHON 2026 · #${num}`, L, 1000, 2, "left");
+  const right = c.handle.trim() ? c.handle.trim().toUpperCase() : "HACKER";
+  ctx.font = `500 26px ${a.pixel}`;
+  let rs = 26;
+  while (ctx.measureText(right).width + right.length * 2 > 300 && rs > 14) {
+    rs -= 1;
+    ctx.font = `500 ${rs}px ${a.pixel}`;
+  }
+  spaced(ctx, right, R, 1000, 2, "right");
 
-  const roleLine = [c.role.trim() || "Builder", c.handle.trim()].filter(Boolean).join("  ·  ");
-  ctx.fillStyle = muted;
-  ctx.textAlign = "center";
-  ctx.fillText(fitText(ctx, roleLine, PHOTO.w, 500, 21, 16, a.sans), 540, 1146);
-
-  // Bottom of the poster.
-  ctx.fillStyle = "#fff";
+  // Name, big and bold.
   ctx.textAlign = "left";
-  ctx.font = `500 30px ${a.sans}`;
-  ctx.fillText("studio1hq.com", 56, H - 54);
-  ctx.font = `500 20px ${a.pixel}`;
-  spaced(ctx, "#BUILDATHON2026", W - 56, H - 58, 3, "right");
+  ctx.fillText(fitText(ctx, c.name.trim() || "Your Name", PHOTO.w, 800, 112, 48, a.sans), L, 1112);
+
+  // Bottom row: Buildathon wordmark and "HACKER", Studio1 box at the right.
+  wordmark(ctx, a, L, 1222, 64);
+  const ww = wordmarkWidth(ctx, a, 64);
+  if (c.handle.trim()) {
+    ctx.globalAlpha = 0.7;
+    ctx.font = `500 22px ${a.pixel}`;
+    spaced(ctx, "HACKER", L + ww + 26, 1216, 3, "left");
+    ctx.globalAlpha = 1;
+  }
+  const BS = 92;
+  const BX = R - BS;
+  const BY = 1146;
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = fg;
+  rr(ctx, BX, BY, BS, BS, 10);
+  ctx.stroke();
+  ctx.drawImage(ink ? a.markLight : a.mark, BX + 22, BY + 22, BS - 44, BS - 44);
 
   ctx.restore();
 }
 
 /* ---------- component ---------- */
 
+const TAGS = "#Buildathon2026 #Studio1 #Hackathon #BuildInPublic #OpenSource #Developers";
+
 const CAPTIONS = [
   {
     id: "approved",
     label: "Approved",
-    text: `Approved for Buildathon 2026 by Studio1! One week of online hacking, then one day to build it live, ${site.dateDisplay}. #Buildathon2026 #Studio1`,
+    text: `I'm approved for Buildathon 2026 by @Studio1HQ.\n\nOne week of building online, followed by one day to ship it live, ${site.dateDisplay}.\n\n${TAGS}`,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    text: `I'm officially in! Approved for Buildathon 2026 by Studio1.\n\nOne week of online hacking, then one day to build it live, ${site.dateDisplay}. Can't wait to ship something real with my teammate.\n\n#Buildathon2026 #Studio1 #Hackathon #BuildInPublic`,
+    text: `I'm pleased to share that I've been approved for Buildathon 2026, hosted by @Studio1HQ.\n\nThe format: one week of building an open-source project online, followed by one day to demo it live, ${site.dateDisplay}.\n\nLooking forward to learning from the community and shipping something real.\n\n${TAGS} #TechCommunity`,
   },
   {
     id: "x",
     label: "Short (X)",
-    text: `Approved for #Buildathon2026 by Studio1 🧱 One week online, one day live. Let's build.`,
+    text: `Approved for Buildathon 2026 by @Studio1HQ. One week online, one day live. Time to build.\n\n#Buildathon2026 #BuildInPublic`,
   },
   {
     id: "team",
     label: "Team",
-    text: `My teammate and I are in! Approved for Buildathon 2026 by Studio1: seven days to build, one day to ship it live. Wish us luck 🧱 #Buildathon2026 #Studio1`,
+    text: `My teammate and I have been approved for Buildathon 2026 by @Studio1HQ.\n\nSeven days to build, one day to ship it live, ${site.dateDisplay}.\n\n${TAGS} #TeamWork`,
   },
   {
     id: "instagram",
     label: "Instagram",
-    text: `Badge unlocked 🧱 Approved for Buildathon 2026 by Studio1, ${site.dateDisplay}. See you at the build!\n\n#Buildathon2026 #Studio1 #Hackathon #BuildInPublic`,
+    text: `Approved for Buildathon 2026 by @Studio1HQ.\n\nOne week online. One day live. ${site.dateDisplay}.\n\n${TAGS} #CodingLife #TechEvents`,
   },
 ];
 
@@ -364,7 +410,6 @@ export function IdCardMaker() {
   const [step, setStep] = useState<Step>("upload");
   const [card, setCard] = useState<Card>({
     name: "",
-    role: "Builder",
     handle: "",
     accent: ACCENTS[0].c,
     photo: null,
@@ -568,24 +613,15 @@ export function IdCardMaker() {
         {fileInput}
 
         <div className="badge-fields">
-          <label className="badge-field">
+          <label className="badge-field badge-field-wide">
             <span>Full name</span>
             <input value={card.name} maxLength={40} placeholder="Your name" autoComplete="name" onChange={(e) => set("name", e.target.value)} />
-          </label>
-          <label className="badge-field">
-            <span>Role</span>
-            <input value={card.role} maxLength={32} list="badge-roles" placeholder="Builder" onChange={(e) => set("role", e.target.value)} />
-            <datalist id="badge-roles">
-              {ROLES.map((r) => (
-                <option key={r} value={r} />
-              ))}
-            </datalist>
           </label>
           <label className="badge-field badge-field-wide">
             <span>
               Handle or college <em>optional</em>
             </span>
-            <input value={card.handle} maxLength={32} placeholder="@yourhandle" onChange={(e) => set("handle", e.target.value)} />
+            <input value={card.handle} maxLength={32} placeholder="@yourhandle or your college" onChange={(e) => set("handle", e.target.value)} />
           </label>
         </div>
 

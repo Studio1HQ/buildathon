@@ -1,4 +1,4 @@
-import { faq, facts, site, sponsors, timeline } from "@/lib/content";
+import { faq, facts, site, sponsors, tierLabel, timeline } from "@/lib/content";
 import { abs } from "@/lib/seo";
 
 // llms.txt: a plain summary for AI assistants and answer engines (llmstxt.org).
@@ -21,10 +21,10 @@ export function GET() {
 - Cost: free to register
 - Who can join: students, professionals and hobbyists
 - Registration deadline: ${site.registrationDeadline} 2026
-- Offline final day venue: ${fact("venue")}
+- Offline final day venue: to be revealed
 - Note: ${site.provisional}
-- Prize pool: ${fact("prize")}
-- Sponsors: ${sponsors.map((s) => `${s.name}${s.href.startsWith("http") ? ` (${s.href})` : ""}`).join(", ")}
+- Prize pool: ${fact("prize")} in prizes and swag, plus career opportunities (Studio1 is hiring)
+${sponsors.map((s) => `- ${tierLabel[s.tier]}: ${s.name} (${s.href})`).join("\n")}
 - Contact: ${site.contact}
 
 ## Dates (${site.edition})

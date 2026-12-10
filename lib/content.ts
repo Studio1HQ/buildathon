@@ -54,8 +54,8 @@ export const nav = [
 export const facts = [
   { v: "Hybrid", k: "Online round + final day", icon: "laptop" },
   { v: "2", k: "Members per team", icon: "team" },
-  { v: "To be revealed", k: "Offline venue · final day", icon: "pin", tba: true },
-  { v: "₹20K+", k: "Prizes, swag & career opportunities", icon: "trophy" },
+  { v: "Offline", k: "Venue to be revealed", icon: "pin" },
+  { v: "₹20K+", k: "Prizes, swag & careers", icon: "trophy" },
 ];
 
 // From "Build with Studio1.xlsx"
@@ -132,11 +132,14 @@ export const mentors: Person[] = [
 
 // Sponsor logos live in /public/sponsors. `logoText` sets a wordmark beside a
 // symbol-only logo.
-export const sponsors: { name: string; href: string; logo?: string; logoText?: string }[] = [
-  { name: "Geniffy", href: "https://geniffy.com/", logo: "/sponsors/geniffy.png" },
-  { name: "Future AGI", href: "https://futureagi.com/", logo: "/sponsors/futureagi.svg" },
-  { name: "Taku", href: "https://taku.ai/", logo: "/sponsors/taku.svg" },
+// Confirmed only. Future AGI is not confirmed yet; its logo is kept in
+// /public/sponsors/futureagi.svg so it can be added back here in one line:
+//   { name: "Future AGI", href: "https://futureagi.com/", logo: "/sponsors/futureagi.svg", tier: "partner" },
+export const sponsors: { name: string; href: string; logo?: string; logoText?: string; tier: "main" | "partner" }[] = [
+  { name: "Geniffy", href: "https://geniffy.com/", logo: "/sponsors/geniffy.png", tier: "main" },
+  { name: "Taku", href: "https://taku.ai/", logo: "/sponsors/taku.svg", tier: "partner" },
 ];
+export const tierLabel = { main: "Elite sponsor", partner: "Partner" } as const;
 
 export const partnerPerks = [
   { title: "Reach", body: "Your community featured on the site and socials.", icon: "heart" },

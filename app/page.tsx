@@ -4,7 +4,7 @@ import { ExternalLink, Footer, SectionHead, SideVox } from "@/components/Site";
 import { NotionLogo } from "@/components/NotionLogo";
 import { DiscordLogo } from "@/components/DiscordLogo";
 import { Voxel, sprites } from "@/components/Voxel";
-import { agenda, facts, faq, judges, mentors, nav, site, sponsorCta, sponsors, timeline, type Person } from "@/lib/content";
+import { agenda, facts, faq, judges, mentors, nav, site, sponsorCta, sponsors, tierLabel, timeline, type Person } from "@/lib/content";
 
 type SpriteName = keyof typeof sprites;
 
@@ -74,7 +74,7 @@ export default function Home() {
             {facts.map((f) => (
               <div key={f.k} className="fact">
                 <Voxel sprite={sprites[f.icon as SpriteName]} className="fact-vox" />
-                <span className={`fact-v${f.tba ? " accent" : ""}`}>{f.v}</span>
+                <span className="fact-v">{f.v}</span>
                 <span className="fact-k">{f.k}</span>
               </div>
             ))}
@@ -150,32 +150,21 @@ export default function Home() {
         <section id="sponsors" className="section reveal">
           <SideVox name="gear" side="right" top="130px" size={130} tilt={14} />
           <SectionHead tag="Sponsors" title="Bac[k]ed by" icon="heart" />
-          <div className="sponsors stagger">
-            {sponsors.map((s) => {
-              const body = (
-                <>
-                  {s.logo && s.logoText ? (
-                    <span className="sponsor-lockup">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.logo} alt="" className="sponsor-mark" />
-                      <span>{s.logoText}</span>
-                    </span>
-                  ) : s.logo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.logo} alt={s.name} className="sponsor-logo" />
-                  ) : (
-                    <span className="sponsor-name">{s.name}</span>
-                  )}
-                </>
-              );
-              // No website yet: a plain card, not a link that opens a blank tab.
-              return s.href && s.href !== "#" ? (
-                <ExternalLink key={s.name} href={s.href} className="sponsor">
-                  {body}
-                </ExternalLink>
-              ) : (
-                <div key={s.name} className="sponsor">
-                  {body}
+          <div className="tiers">
+            {(["main", "partner"] as const).map((tier) => {
+              const list = sponsors.filter((s) => s.tier === tier);
+              if (!list.length) return null;
+              return (
+                <div key={tier} className={`tier tier-${tier}`}>
+                  <p className="tier-name">{tierLabel[tier]}</p>
+                  <div className="tier-logos">
+                    {list.map((s) => (
+                      <ExternalLink key={s.name} href={s.href} className="tier-tile" aria-label={s.name}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        {s.logo ? <img src={s.logo} alt={s.name} className="tier-logo" data-name={s.name.toLowerCase()} /> : <span className="sponsor-name">{s.name}</span>}
+                      </ExternalLink>
+                    ))}
+                  </div>
                 </div>
               );
             })}

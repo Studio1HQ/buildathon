@@ -22,6 +22,7 @@ export const PALETTE: Record<string, string> = {
   k: "#5a3b22", // brown
   W: "#ffffff", // white
   w: "#e9edf2", // cloud
+  L: "#d3d8df", // light grey (calendar date tiles)
   P: "#ff6fa8", // pink
 };
 
@@ -256,7 +257,19 @@ const bricks = {
   chip: [".G.G.G.G.", "GGGGGGGGG", ".GKKKKKG.", "GGKgggKGG", ".GKgggKG.", "GGKgggKGG", ".GKKKKKG.", "GGGGGGGGG", ".G.G.G.G."],
   book: [".BBBB.BBBB.", "BwwwwBwwwwB", "BwKKwBwKKwB", "BwwwwBwwwwB", "BwKKwBwKKwB", "BwwwwBwwwwB", "BBBBBBBBBBB"],
   bulb: ["..YYY..", ".YYYYY.", "YYYWYYY", "YYYWYYY", "YYYYYYY", ".YYYYY.", "..YYY..", "..www..", "..KKK..", "...K..."],
-  calendar: [".K...K.", "RRRRRRR", "RRRRRRR", "WWWWWWW", "WKWKWKW", "WWWWWWW", "WKWKWoW", "WWWWWWW"],
+  calendar: [
+    "...K.....K...",
+    "...K.....K...",
+    "RRRKRRRRRKRRR",
+    "RRRRRRRRRRRRR",
+    "WWWWWWWWWWWWW",
+    "WLLWLLWLLWLLW",
+    "WLLWLLWLLWLLW",
+    "WWWWWWWWWWWWW",
+    "WLLWLLWOOWLLW",
+    "WLLWLLWOOWLLW",
+    "WWWWWWWWWWWWW",
+  ],
   rocket: ["...w...", "..www..", "..wBw..", "..www..", ".wwwww.", "RwwwwwR", "R.OYO.R", "...O..."],
   question: [".DDDD.", "DD..DD", "....DD", "...DD.", "..DD..", "..DD..", "......", "..DD.."],
   pin: [".RRRR.", "RRRRRR", "RRWWRR", "RRWWRR", "RRRRRR", ".RRRR.", "..RR..", "..RR.."],

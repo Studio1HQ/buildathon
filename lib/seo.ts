@@ -47,7 +47,7 @@ export function jsonLd() {
           { "@type": "Place", name: "Final day venue (to be revealed)", address: "To be announced" },
         ],
         organizer: { "@id": abs("#org") },
-        sponsor: sponsors.map((s) => ({ "@type": "Organization", name: s.name, url: s.href })),
+        sponsor: sponsors.filter((s) => s.tier === "main").map((s) => ({ "@type": "Organization", name: s.name, url: s.href })),
         offers: {
           "@type": "Offer",
           price: "0",

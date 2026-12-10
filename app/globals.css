@@ -8,8 +8,8 @@
   --soft: #f5f5f6;
   --soft-2: #eeeef0;
   --fg: #0f0f0f;
-  --muted: #0f0f0f8c;
-  --faint: #0f0f0f59;
+  --muted: #0f0f0fb3;
+  --faint: #0f0f0f94;
   --accent: #f97316;
   --sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --pixel: var(--font-geist-pixel-square), var(--font-figtree), monospace;
@@ -1323,3 +1323,99 @@ html, body { overflow-x: clip; }
 /* Format cards: one label column, same width in every row of every card */
 .day li { gap: 14px; }
 .day li .px-text { flex: 0 0 64px; min-width: 64px; text-align: left; }
+
+/* Key facts: same icon height, same value style, one-line captions */
+.fact-vox { height: 48px; width: auto; }
+.fact-k { white-space: nowrap; }
+@media (max-width: 420px) { .fact-k { white-space: normal; font-size: 13px; } }
+
+/* Sponsors: main sponsor first and larger, partner beside it */
+.sponsors { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); max-width: 880px; margin-left: auto; margin-right: auto; }
+.sponsor { position: relative; gap: 18px; min-height: 200px; padding: 28px 24px; }
+.sponsor-tier {
+  position: absolute; top: 18px; left: 22px; z-index: 1;
+  font-family: var(--pixel); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint);
+}
+.sponsor-main .sponsor-tier { color: var(--accent); }
+.sponsor-main .sponsor-logo { height: 54px; max-width: 78%; }
+.sponsor-main .sponsor-logo[src*="geniffy"] { height: 52px; }
+.sponsor-partner .sponsor-logo[src*="taku"] { height: 34px; }
+@media (max-width: 640px) {
+  .sponsors { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  .sponsor { min-height: 150px; }
+  .sponsor-main .sponsor-logo, .sponsor-main .sponsor-logo[src*="geniffy"] { height: 42px; }
+  .sponsor-partner .sponsor-logo[src*="taku"] { height: 30px; }
+}
+
+/* Readable secondary text: provisional note in the muted tone, a touch larger */
+.provisional { font-size: 14px; color: var(--muted); }
+
+/* Footer Shuffle: stays put. No spinning icon, no nudge on press */
+.pixel-shuffle, .pixel-shuffle:hover, .pixel-shuffle:active { transform: none; translate: none; }
+.pixel-shuffle svg, .pixel-shuffle:hover svg { transform: none; transition: none; }
+@media (max-width: 760px) { .pixel-shuffle { left: auto; } }
+
+/* =========================================================
+   Sponsors by tier: framed group, tier name on the top border,
+   logos in tiles. Scales to any number of logos per tier.
+   ========================================================= */
+.tiers { display: flex; flex-direction: column; gap: 48px; width: 100%; max-width: 920px; margin: 10px auto 0; }
+.tier { position: relative; padding: 56px 28px 32px; border: 1px solid #e4e4e7; border-radius: 24px; }
+.tier-tab {
+  position: absolute; top: 0; left: 50%; translate: -50% -50%; margin: 0;
+  display: flex; align-items: center; padding: 0 12px; background: #fff; white-space: nowrap;
+}
+.tier-name {
+  padding: 10px 22px; border-radius: 8px; background: var(--fg); color: #fff;
+  font-family: var(--pixel); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.tier-main .tier-name { background: var(--accent); }
+.tier-bars { display: flex; align-items: center; gap: 3px; margin: 0 6px; }
+.tier-bars-r { flex-direction: row-reverse; }
+.tier-bars i { display: block; width: 4px; border-radius: 1px; background: var(--fg); }
+.tier-bars i:nth-child(1) { height: 10px; opacity: 0.25; }
+.tier-bars i:nth-child(2) { height: 16px; opacity: 0.5; }
+.tier-bars i:nth-child(3) { height: 22px; opacity: 0.85; }
+.tier-main .tier-bars i { background: var(--accent); }
+.tier-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.tier-tile {
+  display: grid; place-items: center; width: 280px; height: 140px; padding: 20px;
+  border-radius: 18px; background: var(--soft); transition: background 0.25s ease, transform 0.35s var(--ease);
+}
+.tier-tile:hover { background: var(--soft-2); transform: translateY(-2px); }
+.tier-main .tier-tile { width: 360px; height: 176px; }
+.tier-logo { display: block; width: auto; height: auto; max-width: 78%; max-height: 52px; object-fit: contain; filter: none; opacity: 1; }
+.tier-main .tier-logo { max-height: 60px; }
+.tier-logo[data-name="taku"] { max-height: 40px; }
+@media (max-width: 640px) {
+  .tiers { gap: 40px; }
+  .tier { padding: 48px 16px 20px; border-radius: 20px; }
+  .tier-tile, .tier-main .tier-tile { width: 100%; max-width: 340px; height: 132px; }
+  .tier-main .tier-logo { max-height: 48px; }
+  .tier-logo[data-name="taku"] { max-height: 34px; }
+  .tier-name { padding: 9px 16px; font-size: 12px; }
+}
+
+/* breathing room between the sponsor tiers and the CTA cards */
+.tiers + .cta-cards { margin-top: 44px; }
+
+/* Sponsors v2: no frames or rules. Tier label is a 3D button, logos sit in raised 3D tiles */
+.tiers { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 36px 24px; }
+.tier { border: 0; border-radius: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.tier-name {
+  margin: 0; padding: 9px 20px; border-radius: 999px; background: var(--fg); color: #fff;
+  font-family: var(--pixel); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.tier-main .tier-name { background: var(--accent); box-shadow: inset 0 -3px 0 rgba(120, 40, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.tier-tile, .tier-main .tier-tile {
+  width: 340px; height: 168px; border-radius: 26px; background: var(--soft);
+  box-shadow: inset 0 -4px 0 rgba(15, 15, 15, 0.07), inset 0 2px 0 #fff;
+}
+.tier-tile:hover { background: var(--soft-2); transform: translateY(-3px); }
+@media (max-width: 760px) {
+  .tiers { flex-direction: column; align-items: center; gap: 32px; }
+  .tier { width: 100%; }
+  .tier-logos { width: 100%; }
+  .tier-tile, .tier-main .tier-tile { width: 100%; max-width: 360px; height: 140px; }
+}

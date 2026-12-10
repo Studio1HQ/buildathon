@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { buildSound } from "@/lib/sound";
+
+// When each letter settles: the brick-drop animation starts 70ms apart and lands about 330ms in.
+const land = (i: number) => i * 0.07 + 0.33;
 import { Voxel } from "./Voxel";
 
 /**
@@ -91,6 +95,8 @@ export function PixelWordmark() {
         if (e.isIntersecting) {
           setShown(true);
           io.disconnect();
+          // Only if the visitor has already allowed sound by clicking somewhere.
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) buildSound(WORD.length, land, false);
         }
       },
       { threshold: 0.2 },
@@ -114,7 +120,16 @@ export function PixelWordmark() {
           );
         })}
       </div>
-      <button type="button" className="pixel-shuffle" onClick={() => setSeed((s) => s + 1)} aria-label="Shuffle colours">
+      <button
+        type="button"
+        className="pixel-shuffle"
+        data-silent
+        onClick={() => {
+          setSeed((s) => s + 1);
+          buildSound(WORD.length, land);
+        }}
+        aria-label="Shuffle colours"
+      >
         <ShuffleIcon />
         <span>Shuffle</span>
       </button>
