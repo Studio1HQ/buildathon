@@ -42,6 +42,21 @@ function cluster(cols: number, rows: number, seed: number, corner: "tl" | "tr" |
   return out;
 }
 
+/** A full-width strip of toy bricks with a stepped skyline. Fixed pattern per seed. */
+function strip(cols: number, rows: number, seed: number, keys = KEYS) {
+  const heights = Array.from({ length: cols }, (_, x) => {
+    const wave = Math.sin((x / cols) * Math.PI * 3 + seed) * 0.5 + 0.5;
+    return Math.max(1, Math.round(1 + wave * (rows - 2) + rnd(seed * 7 + x) * 1.4));
+  });
+  const out: string[] = [];
+  for (let y = 0; y < rows; y++) {
+    let row = "";
+    for (let x = 0; x < cols; x++) row += rows - y <= heights[x] ? keys[Math.floor(rnd(seed + x * 13 + y * 29) * keys.length)] : ".";
+    out.push(row);
+  }
+  return out;
+}
+
 /** Block digits for the giant "2026". */
 const DIGITS: Record<string, string[]> = {
   "2": [".###.", "#...#", "....#", "...#.", "..#..", ".#...", "#####"],
@@ -66,7 +81,7 @@ const Bricks = ({ sprite, className }: { sprite: string[]; className: string }) 
 );
 
 /** Footer: Studio1 logo and a link chip. */
-const Foot = ({ link = "studio1hq.com", right }: { link?: string; right?: ReactNode }) => (
+const Foot = ({ link = site.url.replace(/^www\./, ""), right }: { link?: string; right?: ReactNode }) => (
   <div className="so-foot">
     <img src="/studio1-logo.svg" alt="Studio1" className="so-foot-logo" />
     <span className="so-chip">{link}</span>
@@ -305,35 +320,34 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
             on the final day.
           </p>
         </div>
-        <Bricks sprite={cluster(12, 6, 23, "bl")} className="so-bl-sm" />
-        <Bricks sprite={cluster(10, 6, 24, "br")} className="so-br-sm" />
+        <Bricks sprite={strip(34, 5, 4)} className="so-strip" />
       </Page>
     );
   }
 
   if (asset === "c2") {
     return (
-      <Page className="so-c">
+      <Page className="so-left">
         <Bricks sprite={cluster(9, 7, 31, "tr")} className="so-tr" />
-        <div className="so-stack">
+        <div className="so-prose">
           <p className="so-q">
             So, what is <mark>Buildathon</mark>?
           </p>
-          <p className="so-big">
-            A <em>free, hybrid hackathon</em> by <b>Studio1</b>, running <em>12 to 26 December 2026</em>.
+          <p className="so-lead">
+            <b>Buildathon 2026</b> is a <em>free, hybrid hackathon</em> by Studio1 that runs from{" "}
+            <em>12 to 26 December 2026</em>.
           </p>
-          <ol className="so-steps">
-            <li>
-              <span>01</span>Hack online for one week
-            </li>
-            <li>
-              <span>02</span>Submit an open-source project
-            </li>
-            <li>
-              <span>03</span>Shortlisted teams build and demo live
-            </li>
-          </ol>
-          <p className="so-small">Teams of two. Students, professionals and hobbyists welcome.</p>
+          <div>
+            <p className="so-lead">Teams of two</p>
+            <ul className="so-dash">
+              <li>hack online for one week,</li>
+              <li>ship an open-source project, and</li>
+              <li>build and demo live if shortlisted.</li>
+            </ul>
+          </div>
+          <p className="so-fine">
+            Open to students, professionals and hobbyists. Everything you build is <b>released as open source</b>.
+          </p>
         </div>
         <Foot right={<Count n={2} />} />
       </Page>
@@ -380,31 +394,29 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         <Bricks sprite={cluster(12, 8, 51, "tr")} className="so-tr" />
         <div className="so-stack">
           <h2 className="so-h2">Perks</h2>
-          <div className="so-pool">
+          <div className="so-pool so-pool-row">
             <Voxel sprite={sprites.coins} className="so-ico-lg" />
-            <b>₹20,000+</b>
-            <span>Prize pool for the winner, 1st and 2nd runner-up</span>
+            <div>
+              <b>₹20,000+</b>
+              <span>Prize pool for the winner, 1st and 2nd runner-up</span>
+            </div>
           </div>
-          <ul className="so-perks">
+          <ul className="so-perks so-perks-row">
             <li>
               <Voxel sprite={sprites.team} className="so-ico" />
-              <b>Career opportunities</b>
-              <span>Studio1 is hiring</span>
+              <div><b>Career opportunities</b><span>Studio1 is hiring</span></div>
             </li>
             <li>
               <Voxel sprite={sprites.shirt} className="so-ico" />
-              <b>Goodies & swag</b>
-              <span>For every finalist</span>
+              <div><b>Goodies & swag</b><span>For every finalist</span></div>
             </li>
             <li>
               <Voxel sprite={sprites.medal} className="so-ico" />
-              <b>Mementos</b>
-              <span>For the top three teams</span>
+              <div><b>Mementos</b><span>For the top three teams</span></div>
             </li>
             <li>
               <Voxel sprite={sprites.pizza} className="so-ico" />
-              <b>Meals</b>
-              <span>All through the final day</span>
+              <div><b>Meals</b><span>All through the final day</span></div>
             </li>
           </ul>
         </div>
@@ -419,11 +431,11 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         <Bricks sprite={cluster(10, 7, 61, "tl")} className="so-tl so-blur" />
         <div className="so-stack">
           <h2 className="so-h2">Timeline</h2>
-          <ol className="so-time">
-            {timeline.map((t) => (
-              <li key={t.title}>
-                <Voxel sprite={sprites[t.icon as S]} className="so-ico-sm" />
-                <span className="so-date">{t.date}</span>
+          <ol className="so-rail">
+            {timeline.map((t, i) => (
+              <li key={t.title} className={i === timeline.length - 1 ? "is-final" : undefined}>
+                <span className="so-rail-date">{t.date}</span>
+                <i aria-hidden />
                 <b>{t.title}</b>
               </li>
             ))}
