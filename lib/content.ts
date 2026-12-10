@@ -12,12 +12,12 @@ export const site = {
   // Shown in the top bar and llms.txt.
   registrationDeadline: "19 Dec",
   // Paste the real links here.
-  registerUrl: "https://forms.gle/your-registration-form", // Google Form
+  registerUrl: "https://forms.gle/XpffuAsXmFkRS7FW7", // Google Form
   rulebookUrl: "https://notion.so/your-rulebook", // Notion rule book
   studioUrl: "https://www.studio1hq.com/", // Studio1 main website
   discordUrl: "https://discord.gg/cCbjnxVhzx", // Studio One Discord server
   partnerFormUrl: "https://forms.gle/your-community-partner-form", // Google Form (community partners)
-  primaryCta: { label: "Register", href: "https://forms.gle/your-registration-form" },
+  primaryCta: { label: "Register", href: "https://forms.gle/XpffuAsXmFkRS7FW7" },
   url: "studioone.dev/buildathon",
   // The live address of this site, used for search, social previews and llms.txt.
   // Change it to the real deployed URL (no trailing slash).
@@ -163,3 +163,19 @@ export const brandKit = [
   { name: "Buildathon icon", meta: "PNG · transparent", file: "/brand-kit/buildathon-icon.png" },
   { name: "Studio1 logo", meta: "SVG · vector", file: "/brand-kit/studio1-logo.svg" },
 ];
+
+// Project presentation template, offered on /brand-kit.
+export const deck = {
+  name: "Presentation template",
+  meta: "7 slides · PPTX and PDF",
+  preview: "/brand-kit/presentation-template-preview.jpg",
+  pptx: "/brand-kit/Buildathon-2026-Presentation-Template.pptx",
+  pdf: "/brand-kit/Buildathon-2026-Presentation-Template.pdf",
+  guidelines: [
+    "Seven slides at most: cover, problem, solution, how it works, demo, impact, team. Present in five minutes.",
+    "Keep the Buildathon and Studio1 logos on every slide, unchanged.",
+    "Opens in PowerPoint, Keynote and Google Slides. In Canva, choose Import file and upload the PPTX.",
+    "Set in Figtree and Geist Pixel Square, both free. Install them to edit on any computer.",
+    "Each slide's speaker notes say what goes there. Submit your final deck as a PDF.",
+  ],
+};

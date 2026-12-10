@@ -28,6 +28,16 @@ export function Nav({ links, cta }: { links: Link[]; cta: Link }) {
           {cta.label}
         </a>
       </div>
+      <a href="/badge" className="nav-id" aria-label="Get your Buildathon badge" data-tip="Get your badge">
+        {/* Lucide "id-card" (ISC licence) */}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M13 19a4 4 0 0 0-8 0" />
+          <path d="M16 10h2" />
+          <path d="M16 14h2" />
+          <circle cx="9" cy="12" r="3" />
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+        </svg>
+      </a>
     </nav>
   );
 }
