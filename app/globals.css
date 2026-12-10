@@ -2064,3 +2064,12 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .igbw-blue .igbw-line { margin-top: 42px; font-size: 40px; }
 .igbw-blue .igbw-link { margin-top: 18px; font-size: 26px; }
 .so.igbw.igbw-blue .igbw-photo { bottom: -90px; }
+/* Card banner v2: memorial full width, lockup centred at the top, no fade */
+.so.wc .wc-photo { left: 0; right: auto; top: 330px; bottom: auto; width: 1280px; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 -16px 40px rgba(10, 20, 90, 0.3)); }
+.so.wc .wc-copy { left: 0; right: 0; top: 58px; bottom: auto; justify-content: flex-start; align-items: center; gap: 22px; text-align: center; }
+.wc-copy .wordmark { align-items: center; }
+.wc-copy .wordmark-hero .wm-word { font-size: 140px; }
+.wc-edition { align-items: center; flex-direction: row; gap: 12px; }
+.wc-edition b { font-size: 30px; }
+.wc-edition em { font-size: 16px; }
+.so.wc .wc-photo { top: 250px; left: 140px; width: 1000px; }

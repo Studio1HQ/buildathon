@@ -565,11 +565,6 @@ function WebCard() {
           <em>EDITION</em>
         </span>
         <Wordmark size="hero" />
-        <p className="wc-meta">
-          <span>12 – 26 Dec 2026</span>
-          <i aria-hidden />
-          <span>Online + Kolkata</span>
-        </p>
       </div>
     </div>
   );
