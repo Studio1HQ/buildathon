@@ -40,7 +40,7 @@ ${faq.map((f) => `- ${f.q} ${f.a}`).join("\n")}
 - [Home](${abs("/")}): about, format, key dates, judges and mentors, sponsors, FAQ
 - [Community partners](${abs("/community-partners")}): how communities can partner and apply
 - [Register](${site.registerUrl}): registration form (Google Form)
-- [Rule book](${site.rulebookUrl}): eligibility, judging and submission rules (Notion)
+- [Rule book](${abs("/rulebook")}): the one rule (build with and on Geniffy), quickstart, agent prompts, submission checklist and troubleshooting
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

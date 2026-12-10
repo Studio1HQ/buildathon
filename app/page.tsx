@@ -1,7 +1,6 @@
 import { Faq, Nav, Reveal } from "@/components/Interactive";
 import { Wordmark } from "@/components/Logo";
 import { ExternalLink, Footer, SectionHead, SideVox } from "@/components/Site";
-import { NotionLogo } from "@/components/NotionLogo";
 import { DiscordLogo } from "@/components/DiscordLogo";
 import { Voxel, sprites } from "@/components/Voxel";
 import { agenda, facts, faq, judges, mentors, nav, site, sponsorCta, sponsors, tierLabel, timeline, type Person } from "@/lib/content";
@@ -58,10 +57,9 @@ export default function Home() {
               <ExternalLink href={site.registerUrl} className="btn btn-blue">
                 Register now
               </ExternalLink>
-              <ExternalLink href={site.rulebookUrl} className="btn btn-soft btn-icon">
-                <NotionLogo className="notion-btn" />
+              <a href={site.rulebookUrl} className="btn btn-soft">
                 Read the rule book
-              </ExternalLink>
+              </a>
             </div>
           </div>
         </section>
@@ -130,12 +128,11 @@ export default function Home() {
               <h3>
                 The rule book
               </h3>
-              <p>Eligibility, judging and submission rules, all in one place.</p>
+              <p>The one rule, the Geniffy quickstart, agent prompts and the submission checklist.</p>
             </div>
-            <ExternalLink href={site.rulebookUrl} className="btn btn-blue btn-icon">
-              <NotionLogo className="notion-btn" />
-              Open in Notion
-            </ExternalLink>
+            <a href={site.rulebookUrl} className="btn btn-blue">
+              Open the rule book
+            </a>
           </div>
         </section>
 

@@ -13,7 +13,7 @@ export const site = {
   registrationDeadline: "19 Dec",
   // Paste the real links here.
   registerUrl: "https://forms.gle/XpffuAsXmFkRS7FW7", // Google Form
-  rulebookUrl: "https://notion.so/your-rulebook", // Notion rule book
+  rulebookUrl: "/rulebook", // Rule book page on this site
   studioUrl: "https://www.studio1hq.com/", // Studio1 main website
   discordUrl: "https://discord.gg/cCbjnxVhzx", // Studio One Discord server
   partnerFormUrl: "https://forms.gle/your-community-partner-form", // Google Form (community partners)

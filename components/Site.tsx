@@ -56,7 +56,7 @@ export function ExternalLink({ href, className, children }: { href: string; clas
 
 export function Footer() {
   const links = [
-    { label: "Rule book", href: site.rulebookUrl, ext: true },
+    { label: "Rule book", href: site.rulebookUrl },
     { label: "Partners", href: "/community-partners" },
     { label: "Sponsor", href: sponsorCta.href },
     { label: "Discord", href: site.discordUrl, ext: true },
