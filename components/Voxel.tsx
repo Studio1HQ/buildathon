@@ -24,6 +24,10 @@ export const PALETTE: Record<string, string> = {
   w: "#e9edf2", // cloud
   L: "#d3d8df", // light grey (calendar date tiles)
   P: "#ff6fa8", // pink
+  s: "#f7cfa6", // skin, light (pixel people)
+  t: "#e0a872", // skin, tan
+  u: "#b07443", // skin, brown
+  e: "#7a4a2a", // skin, deep
 };
 
 export function shade(hex: string, amt: number) {
@@ -269,7 +273,21 @@ const bolt: Sprite = [
 // Small icons, same 3D style
 const bricks = {
   chip: [".G.G.G.G.", "GGGGGGGGG", ".GKKKKKG.", "GGKgggKGG", ".GKgggKG.", "GGKgggKGG", ".GKKKKKG.", "GGGGGGGGG", ".G.G.G.G."],
-  book: [".BBBB.BBBB.", "BwwwwBwwwwB", "BwKKwBwKKwB", "BwwwwBwwwwB", "BwKKwBwKKwB", "BwwwwBwwwwB", "BBBBBBBBBBB"],
+  book: [
+    "DBBBBBBBBB.",
+    "DBBBBBBBBBw",
+    "DBWWWWWWBBw",
+    "DBWKKKKWBBw",
+    "DBWWWWWWBBw",
+    "DBWLLLWWBBw",
+    "DBWWWWWWBBw",
+    "DBBBBBBBBBw",
+    "DBBBBBBBBBw",
+    "DBBBBBBBBBw",
+    ".wwwwwRRwww",
+    "......RR...",
+    "......RR...",
+  ],
   bulb: ["..YYY..", ".YYYYY.", "YYYWYYY", "YYYWYYY", "YYYYYYY", ".YYYYY.", "..YYY..", "..www..", "..KKK..", "...K..."],
   calendar: [
     "...K.....K...",

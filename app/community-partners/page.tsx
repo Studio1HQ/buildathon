@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Nav, Reveal } from "@/components/Interactive";
 import { ExternalLink, Footer, SectionHead, SideVox } from "@/components/Site";
@@ -47,9 +48,9 @@ export default function CommunityPartners() {
               <ExternalLink href={site.partnerFormUrl} className="btn btn-blue">
                 Apply now
               </ExternalLink>
-              <a href="/" className="btn btn-soft">
+              <Link href="/" className="btn btn-soft">
                 Back to Buildathon
-              </a>
+              </Link>
             </div>
           </div>
         </section>

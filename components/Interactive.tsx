@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type Link = { label: string; href: string };
@@ -16,9 +17,9 @@ export function Nav({ links, cta }: { links: Link[]; cta: Link }) {
     <nav className={`nav${scrolled ? " scrolled" : ""}`} aria-label="Sections">
       <div className="nav-pill">
         {links.map((l) => (
-          <a key={l.label} href={l.href}>
+          <Link key={l.label} href={l.href}>
             {l.label}
-          </a>
+          </Link>
         ))}
         <a
           href={cta.href}
@@ -28,7 +29,7 @@ export function Nav({ links, cta }: { links: Link[]; cta: Link }) {
           {cta.label}
         </a>
       </div>
-      <a href="/badge" className="nav-id" aria-label="Get your Buildathon badge" data-tip="Get your badge">
+      <Link href="/badge" className="nav-id" aria-label="Get your Buildathon badge" data-tip="Get your badge">
         {/* Lucide "id-card" (ISC licence) */}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M13 19a4 4 0 0 0-8 0" />
@@ -37,7 +38,7 @@ export function Nav({ links, cta }: { links: Link[]; cta: Link }) {
           <circle cx="9" cy="12" r="3" />
           <rect x="2" y="5" width="20" height="14" rx="2" />
         </svg>
-      </a>
+      </Link>
     </nav>
   );
 }
