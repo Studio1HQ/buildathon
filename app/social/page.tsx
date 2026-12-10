@@ -322,6 +322,34 @@ function PixelGlow({ corner, colours }: { corner: "tl" | "tr"; colours: string[]
   );
 }
 
+/** 5 x 7 block capitals for the giant poster words, built from 3D bricks. */
+const CAPS: Record<string, string[]> = {
+  C: [".####", "#....", "#....", "#....", "#....", "#....", ".####"],
+  O: [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+  M: ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"],
+  U: ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+  N: ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"],
+  I: ["###", ".#.", ".#.", ".#.", ".#.", ".#.", "###"],
+  T: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+  Y: ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."],
+  S: [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+  P: ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."],
+  R: ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
+};
+/** One line of block capitals as a voxel sprite; letters alternate between two palette keys. */
+function blockLine(text: string, k1: string, k2: string, offset: number) {
+  const rows = Array(7).fill("");
+  [...text].forEach((ch, i) => {
+    const key = (i + offset) % 2 === 0 ? k1 : k2;
+    // Thicken vertical strokes: a cell is filled if it or its left neighbour is.
+    CAPS[ch].forEach((r, y) => {
+      const bold = [...(r + ".")].map((c, x) => (c === "#" || r[x - 1] === "#" ? key : ".")).join("");
+      rows[y] += bold + (i < text.length - 1 ? "." : "");
+    });
+  });
+  return rows;
+}
+
 /** Instagram call poster in the "Call for volunteers" style: top bar, call block, copy, tilted tags, giant 3D word, QR card. */
 function IgCall({
   word,
@@ -330,8 +358,9 @@ function IgCall({
   tags,
   c1,
   c2,
-  size,
-  stretch = 1,
+  k1,
+  k2,
+  apply,
 }: {
   word: string;
   giant: [string, string];
@@ -339,8 +368,9 @@ function IgCall({
   tags: [string, string];
   c1: string;
   c2: string;
-  size: number;
-  stretch?: number;
+  k1: string;
+  k2: string;
+  apply: string;
 }) {
   const letters = (text: string, offset: number) =>
     [...text].map((ch, i) => (
@@ -362,16 +392,26 @@ function IgCall({
           </p>
         ))}
         <p className="ig3-apply-line">
-          Apply at <b>buildathon.studio1hq.com</b>
+          Apply at <b>{apply}</b>
         </p>
       </div>
       <span className="ig3-tag ig3-tag-1">{tags[0]}</span>
       <span className="ig3-tag ig3-tag-2">{tags[1]}</span>
       <svg className="ig3-giant" viewBox="0 0 1080 710" aria-hidden>
+        <defs>
+          {[c1, c2].map((c, i) => (
+            <pattern key={c} id={`px-${i}-${word.length}`} width="26" height="26" patternUnits="userSpaceOnUse">
+              <rect width="26" height="26" fill={c} />
+              <rect x="1.5" y="1.5" width="23" height="23" fill={c} stroke="#fff" strokeOpacity="0.28" strokeWidth="1.5" />
+              <rect x="1.5" y="18" width="23" height="6.5" fill="#000" opacity="0.14" />
+              <rect x="4" y="4" width="9" height="3" fill="#fff" opacity="0.32" />
+            </pattern>
+          ))}
+        </defs>
         {[giant[0], giant[1]].map((line, li) => {
           const y = li === 0 ? 310 : 588;
           const text = (fill: (i: number) => string, dx: number) => (
-            <text x={-12 + dx} y={y + dx} textLength={1104} lengthAdjust="spacingAndGlyphs" className="ig3-gtext">
+            <text x={-12 + dx} y={y + dx} textLength={1110} lengthAdjust="spacingAndGlyphs" className="ig3-gtext">
               {[...line].map((ch, i) => (
                 <tspan key={i} fill={fill(i)}>
                   {ch}
@@ -384,7 +424,7 @@ function IgCall({
               {[30, 24, 18, 12, 6].map((d) => (
                 <g key={d}>{text(() => "#1c1c1f", d)}</g>
               ))}
-              {text((i) => ((i + li) % 2 === 0 ? c1 : c2), 0)}
+              {text((i) => `url(#px-${(i + li) % 2}-${word.length})`, 0)}
             </g>
           );
         })}
@@ -405,8 +445,9 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         tags={["Reach", "Access"]}
         c1="#1f6fe0"
         c2="#f5b81c"
-        size={420}
-        stretch={1.02}
+        k1="B"
+        k2="Y"
+        apply="buildathon.studio1hq.com/community-partners"
       />
     );
   if (asset === "ig-sponsors")
@@ -418,8 +459,9 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         tags={["Reach", "Talent"]}
         c1="#f26a1b"
         c2="#1f6fe0"
-        size={430}
-        stretch={1.22}
+        k1="o"
+        k2="B"
+        apply="buildathon.studio1hq.com/sponsors"
       />
     );
   if (asset === "luma") return <LumaCover />;

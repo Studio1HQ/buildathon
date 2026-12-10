@@ -1870,3 +1870,10 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .ig3-partners .ig3-tag-2 { right: 40px; }
 .ig3-apply-line { margin: 18px 0 0; font-size: 28px; color: #4a4740; }
 .ig3-apply-line b { color: #1c1c1f; font-weight: 700; border-bottom: 2.5px solid var(--c1); padding-bottom: 2px; }
+
+/* IG v8: giant word as 3D pixel bricks, each line full width */
+.so.ig3 .ig3-giant { left: -14px; right: -14px; bottom: 22px; width: auto; height: auto; display: flex; flex-direction: column; gap: 18px; transform: none; }
+.ig3-line { display: block; width: 1108px; height: auto; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.18)); }
+
+/* IG v9: back to the bold word, filled with pixel tiles */
+.so.ig3 .ig3-giant { left: 0; right: auto; bottom: 0; width: 1080px; height: 710px; display: block; gap: 0; }
