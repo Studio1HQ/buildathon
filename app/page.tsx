@@ -159,12 +159,19 @@ export default function Home() {
                 <div key={tier} className={`tier tier-${tier}`}>
                   <p className="tier-name">{tierLabel[tier]}</p>
                   <div className="tier-logos">
-                    {list.map((s) => (
-                      <ExternalLink key={s.name} href={s.href} className="tier-tile" aria-label={s.name}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {s.logo ? <img src={s.logo} alt={s.name} className="tier-logo" data-name={s.name.toLowerCase()} /> : <span className="sponsor-name">{s.name}</span>}
-                      </ExternalLink>
-                    ))}
+                    {list.map((s) => {
+                      // eslint-disable-next-line @next/next/no-img-element
+                      const mark = s.logo ? <img src={s.logo} alt={s.name} className="tier-logo" data-name={s.name.toLowerCase()} /> : <span className="sponsor-name">{s.name}</span>;
+                      return s.href ? (
+                        <ExternalLink key={s.name} href={s.href} className="tier-tile" aria-label={s.name}>
+                          {mark}
+                        </ExternalLink>
+                      ) : (
+                        <div key={s.name} className="tier-tile">
+                          {mark}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               );
