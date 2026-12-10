@@ -1572,3 +1572,65 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .so-c .so-note { margin: 0; }
 .so-c .so-links { width: 100%; }
 .so-c .so-links li { align-items: center; }
+
+/* =========================================================
+   Call posters (/social): register, sponsors, partners
+   A thin black call grid, one huge word with two stickers,
+   then centred details and a QR slot. Kept deliberately quiet.
+   ========================================================= */
+.cp { align-items: center; text-align: center; padding: 120px 80px 70px; background: #fafafa; }
+.cp-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(121, 195, 255, 0.28), transparent 70%); }
+.cp-orange .cp-glow { background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 170, 90, 0.22), transparent 70%); }
+.cp > * { position: relative; }
+
+.cp-call { position: relative; width: 800px; }
+.cp-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 3px solid #0f0f0f; background: #0f0f0f; gap: 3px; mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0.1) 100%); }
+.cp-tile { height: 168px; background: #fff; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.cp-tile svg { width: 136px; height: 136px; display: block; }
+.cp-brand { max-width: 150px; max-height: 46px; width: auto; height: auto; margin: auto; }
+.cp-empty { margin: auto; font-family: var(--pixel); font-size: 15px; letter-spacing: 0.08em; color: #b4b4ba; }
+
+.cp-word { position: absolute; left: 50%; top: 178px; translate: -50% 0; z-index: 2; white-space: nowrap; font-size: 176px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; background: linear-gradient(180deg, #4aa8ff 0%, #1f7af0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cp-orange .cp-word { background-image: linear-gradient(180deg, #ffa24a 0%, #f26a1b 100%); }
+/* white keyline behind the word so it reads over the grid */
+.cp-word-back { background: none; color: #fff; -webkit-text-stroke: 18px #fff; z-index: 1; }
+.cp-sticker { position: absolute; z-index: 3; background: #0f0f0f; color: #fff; font-size: 56px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; padding: 12px 22px 14px; }
+.cp-s1 { top: 104px; left: -52px; transform: rotate(-2deg); }
+.cp-s2 { top: 352px; right: -52px; transform: rotate(-2deg); }
+
+.cp-title { margin: 34px 0 0; font-size: 72px; font-weight: 800; font-style: italic; letter-spacing: -0.035em; line-height: 1.05; }
+.cp-sub { margin: 14px 0 0; font-size: 30px; color: #3a3a3e; }
+.cp-logo { height: 46px; width: auto; margin-top: 34px; }
+.cp-meta { display: flex; align-items: center; gap: 22px; margin: 24px 0 0; font-size: 32px; }
+.cp-meta b { font-weight: 700; }
+.cp-meta i { width: 3px; height: 34px; background: #0f0f0f; }
+
+.cp .sp-qr { position: absolute; right: 80px; bottom: 70px; }
+.sp-qr { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sp-qr-box { position: relative; width: 150px; height: 150px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e2e2e7; }
+.sp-qr-box i { position: absolute; width: 24px; height: 24px; border: 4px solid #0f0f0f; }
+.sp-qr-box i:nth-child(1) { top: 9px; left: 9px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+.sp-qr-box i:nth-child(2) { top: 9px; right: 9px; border-left: 0; border-bottom: 0; border-top-right-radius: 6px; }
+.sp-qr-box i:nth-child(3) { bottom: 9px; left: 9px; border-right: 0; border-top: 0; border-bottom-left-radius: 6px; }
+.sp-qr-box i:nth-child(4) { bottom: 9px; right: 9px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+.sp-qr span { font-family: var(--pixel); font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: #6f6f74; }
+.cp-tile { height: 190px; }
+.cp-tile svg { width: 150px; height: 150px; }
+.cp-word-back { background: none !important; }
+.cp .sp-qr { position: absolute !important; right: 80px; bottom: 70px; }
+.cp-title { margin-top: 40px; }
+.cp-logo { margin-top: 40px; }
+
+/* Luma cover, 1080 x 1080 */
+.so.lu { height: 1080px; padding: 80px 80px 64px; }
+.lu-call { width: 840px; }
+.lu-grid { mask-image: linear-gradient(180deg, #000 55%, rgba(0, 0, 0, 0.06) 100%); }
+.cp-tile.lu-tile { height: 168px; }
+.lu-tile svg { width: 136px !important; height: 136px !important; }
+.cp-sticker.lu-s1 { left: -40px; transform: rotate(-2deg); font-size: 50px; }
+.cp-sticker.lu-s2 { right: -40px; transform: rotate(-2deg); font-size: 44px; }
+.lu-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+.lu-title { margin: 0; font-size: 50px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
+.cp-meta.lu-meta { margin: 0; font-size: 30px; }
+.lu-meta i { height: 30px; }
+.lu-logo { height: 44px; width: auto; }
