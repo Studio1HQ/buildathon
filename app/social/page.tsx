@@ -452,12 +452,12 @@ function PlainQr({ rows, className }: { rows: string[]; className?: string }) {
 }
 
 /** Kolkata announcement, black and white: glassy Buildathon pill, Bengali greeting, one line, register link, the memorial. */
-function IgKolkata() {
+function IgKolkata({ blue = false }: { blue?: boolean }) {
   return (
-    <div className="so igbw">
+    <div className={`so igbw${blue ? " igbw-blue" : ""}`}>
       <div className="so-grid" aria-hidden />
       <img src="/social/kolkata-memorial-bw.png" alt="Victoria Memorial, Kolkata" className="igbw-photo" />
-      <span className="igbw-pill">
+      <span className={blue ? "lh-pill igbw-bpill" : "igbw-pill"}>
         <Wordmark size="small" />
       </span>
       <span className="igbw-credit">
@@ -554,6 +554,27 @@ function FormJudges() {
   );
 }
 
+/** Card banner for the Studio1 hackathons page, 1280 x 800: grainy blue, white lockup, the memorial. */
+function WebCard() {
+  return (
+    <div className="so wc">
+      <img src="/social/kolkata-memorial-bw.png" alt="" className="wc-photo" />
+      <div className="wc-copy">
+        <span className="wc-edition">
+          <b>2026</b>
+          <em>EDITION</em>
+        </span>
+        <Wordmark size="hero" />
+        <p className="wc-meta">
+          <span>12 – 26 Dec 2026</span>
+          <i aria-hidden />
+          <span>Online + Kolkata</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
@@ -588,6 +609,8 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
       />
     );
   if (asset === "ig-kolkata") return <IgKolkata />;
+  if (asset === "ig-kolkata-blue") return <IgKolkata blue />;
+  if (asset === "web-card") return <WebCard />;
   if (asset === "sp-partners")
     return (
       <SpCall

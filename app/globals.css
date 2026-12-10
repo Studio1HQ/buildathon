@@ -2016,3 +2016,45 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .lhf-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 40px, #000 220px); mask-image: linear-gradient(90deg, transparent 0, transparent 40px, #000 220px); }
 .lhf-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 30px, #000 115px); mask-image: linear-gradient(90deg, transparent 0, transparent 30px, #000 115px); }
 .lhf-art { right: 0; transform: scaleX(-1); -webkit-mask-image: none; mask-image: none; }
+
+/* Kolkata, grainy blue version: white type over the judges texture */
+.so.igbw.igbw-blue { background: #3955e5 url("/social/judges-sky.png") top left / 1080px auto repeat; color: #fff; }
+.igbw-blue .so-grid { display: none; }
+.igbw-blue .igbw-bn, .igbw-blue .igbw-line, .igbw-blue .igbw-year, .igbw-blue .igbw-ed { color: #fff; }
+.igbw-blue .igbw-link { color: rgba(255, 255, 255, 0.75); }
+.igbw-blue .igbw-link b { color: #fff; }
+.so.igbw.igbw-blue .igbw-bpill { top: 64px; left: 70px; transform: none; z-index: 3; padding: 14px 28px 16px; }
+.igbw-blue .igbw-bpill .wm-word { font-size: 40px; }
+.igbw-blue .igbw-bpill .wm-meta { padding-left: 18px; }
+.igbw-blue .igbw-bpill .wm-by { font-size: 17px; }
+.igbw-blue .igbw-bpill .wm-by img { height: 21px !important; }
+.igbw-blue .igbw-photo { filter: drop-shadow(0 -10px 40px rgba(10, 20, 90, 0.35)); }
+
+/* Studio1 hackathons page card, 1280 x 800 */
+.so.wc { width: 1280px; height: 800px; padding: 0; overflow: hidden; color: #fff; background: #3955e5 url("/social/judges-sky.png") top left / 1080px auto repeat; }
+.so.wc > * { position: absolute !important; }
+.wc-photo { right: -20px; bottom: 0; width: 720px; height: auto; z-index: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px); mask-image: linear-gradient(90deg, transparent 0, #000 140px); filter: drop-shadow(0 -20px 50px rgba(10, 20, 90, 0.35)); }
+.wc-copy { left: 88px; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 34px; text-align: left; }
+.wc-copy .wordmark { align-items: flex-start; }
+.wc-copy .wordmark-hero .wm-word { font-size: 150px; color: #fff; }
+.wc-copy .wordmark-hero .wm-meta { margin-top: 18px; }
+.wc-copy .wordmark-hero .wm-by { font-size: 24px; color: rgba(255, 255, 255, 0.85); }
+.wc-copy .wm-by-label { color: rgba(255, 255, 255, 0.85) !important; }
+.wc-copy .wordmark-hero .wm-by img { height: 30px; filter: brightness(0) invert(1); }
+.wc-edition { display: flex; flex-direction: column; gap: 6px; }
+.wc-edition b { font-size: 44px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.wc-edition em { font-style: normal; font-family: var(--pixel); font-size: 18px; letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.85); }
+.wc-meta { margin: 0; display: flex; align-items: center; gap: 18px; font-size: 28px; font-weight: 500; letter-spacing: -0.01em; }
+.wc-meta i { width: 6px; height: 6px; background: rgba(255, 255, 255, 0.6); }
+
+/* Kolkata blue: stronger, clearer type */
+.so.igbw.igbw-blue::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 75% 55% at 18% 18%, rgba(8, 18, 90, 0.42), transparent 70%); }
+.igbw-blue .igbw-head, .igbw-blue .igbw-credit, .so.igbw.igbw-blue .igbw-bpill { z-index: 4; }
+.igbw-blue .igbw-bn { font-size: 112px; text-shadow: 0 4px 28px rgba(5, 12, 70, 0.45); }
+.igbw-blue .igbw-line { margin-top: 30px; font-size: 42px; font-weight: 600; letter-spacing: -0.025em; text-shadow: 0 2px 18px rgba(5, 12, 70, 0.45); }
+.igbw-blue .igbw-link { margin-top: 16px; font-size: 27px; color: #fff; text-shadow: 0 2px 14px rgba(5, 12, 70, 0.4); }
+.igbw-blue .igbw-link b { font-weight: 700; }
+.igbw-blue .igbw-year { font-size: 52px; text-shadow: 0 2px 14px rgba(5, 12, 70, 0.4); }
+.igbw-blue .igbw-ed { font-size: 22px; }
+.igbw-blue .igbw-bpill { background: rgba(10, 18, 90, 0.35) !important; }
+.so.igbw.igbw-blue::before { z-index: 0; }
