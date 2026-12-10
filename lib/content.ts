@@ -42,7 +42,7 @@ export const site = {
     "build event",
     "AI hackathon",
   ],
-  contact: "contact@studio1hq.com",
+  contact: "community@studio1hq.com",
 };
 
 export const nav = [
