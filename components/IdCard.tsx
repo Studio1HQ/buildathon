@@ -21,7 +21,7 @@ const ACCENTS = [
 ];
 
 // The photo frame on the card, in card units.
-const PHOTO = { x: 116, y: 212, w: 848, h: 720, r: 14 };
+const PHOTO = { x: 204, y: 446, w: 672, h: 594, r: 6 };
 
 type Assets = {
   sans: string;
@@ -193,117 +193,87 @@ function tint(hex: string, t: number) {
 }
 
 function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
+  const fg = "#0f0f0f";
+  const muted = "#6f6f74";
   const ink = c.accent === "#0f0f0f";
-  const face = ink ? "#17171a" : c.accent; // card colour
-  const fg = ink ? "#f4f4f5" : "#0b0b0c"; // text on the card
-  const glow = ink ? "#9aa3b2" : c.accent; // neon edge
   ctx.save();
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   ctx.textBaseline = "alphabetic";
 
-  // Dark stage with a soft neon bloom behind the card.
-  ctx.fillStyle = "#08080a";
-  ctx.fillRect(0, 0, W, H);
-  const bloom = ctx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, 820);
-  const [gr, gg, gb] = rgb(glow);
-  bloom.addColorStop(0, `rgba(${gr}, ${gg}, ${gb}, 0.32)`);
-  bloom.addColorStop(1, `rgba(${gr}, ${gg}, ${gb}, 0)`);
-  ctx.fillStyle = bloom;
+  // Background: light at the top, full brand colour at the bottom.
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, tint(c.accent, ink ? 0.9 : 0.86));
+  bg.addColorStop(0.45, tint(c.accent, ink ? 0.55 : 0.45));
+  bg.addColorStop(1, tint(c.accent, ink ? 0 : -0.12));
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // The card, with a neon glow around its edge.
-  const CX = 56;
-  const CY = 56;
+  // Pixel fade: small squares placed by an ordered (Bayer) dither, so the
+  // field builds up smoothly toward the bottom and clears behind the footer.
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const CELL = 18;
+  for (let gy = 0; gy * CELL < H; gy++) {
+    const y = gy * CELL;
+    const rise = Math.min(1, Math.max(0, (y - H * 0.38) / (H * 0.5)));
+    const fall = Math.min(1, Math.max(0, (H - 104 - y) / 70));
+    const level = rise * fall * 0.62;
+    if (level <= 0) continue;
+    for (let gx = 0; gx * CELL < W; gx++) {
+      if (BAYER[(gy % 4) * 4 + (gx % 4)] / 16 >= level) continue;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+      ctx.fillRect(gx * CELL + 2, y + 2, CELL - 4, CELL - 4);
+    }
+  }
+
+  // Top bar: Studio1 left, edition right.
+  ctx.drawImage(a.studio, 56, 54, (669 / 160) * 46, 46);
+  ctx.fillStyle = fg;
+  ctx.textAlign = "right";
+  ctx.font = `500 40px ${a.sans}`;
+  ctx.fillText("2026", W - 56, 92);
+  ctx.font = `500 20px ${a.pixel}`;
+  spaced(ctx, "EDITION", W - 56, 124, 3, "right");
+
+  // The white card.
+  const CX = 172;
+  const CY = 192;
   const CW = W - CX * 2;
-  const CH = H - CY * 2;
+  const CH = 1000;
   ctx.save();
-  ctx.shadowColor = `rgba(${gr}, ${gg}, ${gb}, 0.85)`;
-  ctx.shadowBlur = 70;
-  rr(ctx, CX, CY, CW, CH, 24);
-  ctx.fillStyle = face;
+  ctx.shadowColor = "rgba(15, 15, 15, 0.22)";
+  ctx.shadowBlur = 60;
+  ctx.shadowOffsetY = 24;
+  rr(ctx, CX, CY, CW, CH, 6);
+  ctx.fillStyle = "#fff";
   ctx.fill();
-  ctx.restore();
-
-  // Card texture: light from the top, a fine pixel grid and faint scanlines.
-  ctx.save();
-  rr(ctx, CX, CY, CW, CH, 24);
-  ctx.clip();
-  const shade = ctx.createLinearGradient(0, CY, 0, CY + CH);
-  shade.addColorStop(0, "rgba(255, 255, 255, 0.14)");
-  shade.addColorStop(0.55, "rgba(255, 255, 255, 0)");
-  shade.addColorStop(1, "rgba(0, 0, 0, 0.16)");
-  ctx.fillStyle = shade;
-  ctx.fillRect(CX, CY, CW, CH);
-  ctx.fillStyle = ink ? "rgba(255, 255, 255, 0.035)" : "rgba(0, 0, 0, 0.045)";
-  for (let x = CX; x < CX + CW; x += 12) ctx.fillRect(x, CY, 1, CH);
-  for (let y = CY; y < CY + CH; y += 12) ctx.fillRect(CX, y, CW, 1);
-  ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
-  for (let y = CY; y < CY + CH; y += 4) ctx.fillRect(CX, y, CW, 1.5);
-  ctx.restore();
-
-  // Bright neon rim.
-  ctx.save();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = `rgba(255, 255, 255, ${ink ? 0.22 : 0.45})`;
-  rr(ctx, CX + 1.5, CY + 1.5, CW - 3, CH - 3, 23);
-  ctx.stroke();
   ctx.restore();
 
   const L = PHOTO.x;
   const R = PHOTO.x + PHOTO.w;
 
-  // Top-left tab: segmented bar, then the status.
-  const TX = CX;
-  const TY = CY;
-  const TW = 440;
-  const TH = 128;
-  const cut = 34;
-  ctx.beginPath();
-  ctx.moveTo(TX + 24, TY);
-  ctx.lineTo(TX + TW, TY);
-  ctx.lineTo(TX + TW, TY + TH - cut);
-  ctx.lineTo(TX + TW - cut, TY + TH);
-  ctx.lineTo(TX, TY + TH);
-  ctx.lineTo(TX, TY + 24);
-  ctx.arcTo(TX, TY, TX + 24, TY, 24);
-  ctx.closePath();
-  ctx.fillStyle = ink ? "rgba(255, 255, 255, 0.07)" : "rgba(255, 255, 255, 0.2)";
-  ctx.fill();
-
-  const segs = 12;
-  const segW = 22;
-  const segH = 22;
-  const skew = 8;
-  for (let i = 0; i < segs; i++) {
-    const x = L + i * (segW + 5);
-    const y = TY + 34;
-    ctx.beginPath();
-    ctx.moveTo(x + skew, y);
-    ctx.lineTo(x + segW + skew, y);
-    ctx.lineTo(x + segW, y + segH);
-    ctx.lineTo(x, y + segH);
-    ctx.closePath();
-    ctx.fillStyle = i < 9 ? fg : ink ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.18)";
-    ctx.fill();
-  }
-  ctx.fillStyle = fg;
-  ctx.globalAlpha = 0.7;
-  ctx.font = `500 22px ${a.pixel}`;
-  const sw = spaced(ctx, "STATUS", L, TY + 96, 3, "left");
-  ctx.globalAlpha = 1;
-  ctx.font = `700 26px ${a.sans}`;
+  // "I'M APPROVED for"
   ctx.textAlign = "left";
-  ctx.fillText("APPROVED", L + sw + 16, TY + 97);
-
-  // Top right: Studio1 symbol and the edition.
-  ctx.drawImage(ink ? a.markLight : a.mark, R - 52, TY + 30, 52, 52);
   ctx.fillStyle = fg;
-  ctx.globalAlpha = 0.7;
-  ctx.font = `500 20px ${a.pixel}`;
-  spaced(ctx, "2026 EDITION", R, TY + 110, 3, "right");
-  ctx.globalAlpha = 1;
+  ctx.font = `700 24px ${a.sans}`;
+  const lead = "I'M APPROVED";
+  ctx.fillText(lead, L, 252);
+  const lw = ctx.measureText(lead).width;
+  ctx.fillStyle = muted;
+  ctx.font = `400 24px ${a.sans}`;
+  ctx.fillText(" for", L + lw, 252);
 
-  // Photo, outlined like pixel art.
+  // Wordmark, spanning the photo width.
+  const size = (PHOTO.w / wordmarkWidth(ctx, a, 100)) * 100;
+  ctx.fillStyle = fg;
+  wordmark(ctx, a, L, 374, size);
+
+  // Dates.
+  ctx.font = `500 22px ${a.sans}`;
+  ctx.fillStyle = muted;
+  ctx.textAlign = "left";
+  ctx.fillText("12.12.2026 – 26.12.2026", L, 420);
+
+  // Photo.
   ctx.save();
   rr(ctx, PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h, PHOTO.r);
   ctx.clip();
@@ -311,59 +281,38 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
     const p = photoRect(c.photo, c.zoom, c.pos);
     ctx.drawImage(c.photo, p.dx, p.dy, p.dw, p.dh);
   } else {
-    ctx.fillStyle = ink ? "#232327" : tint(c.accent, 0.3);
+    ctx.fillStyle = "#ecebe8";
     ctx.fillRect(PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h);
-    drawFit(ctx, a.smiley, 470, 470, 140);
-    ctx.fillStyle = fg;
-    ctx.globalAlpha = 0.6;
+    drawFit(ctx, a.smiley, 470, 650, 140);
+    ctx.fillStyle = "#a1a1a6";
     ctx.font = `500 24px ${a.sans}`;
     ctx.textAlign = "center";
-    ctx.fillText("Your photo", 540, 680);
-    ctx.globalAlpha = 1;
+    ctx.fillText("Your photo", 540, 850);
   }
-  ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-  for (let y = PHOTO.y; y < PHOTO.y + PHOTO.h; y += 4) ctx.fillRect(PHOTO.x, y, PHOTO.w, 1.5);
   ctx.restore();
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = "#0b0b0c";
-  rr(ctx, PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h, PHOTO.r);
-  ctx.stroke();
 
-  // Series line.
-  const num = (hash(c.name.trim().toLowerCase() || "guest") % 9000) + 1000;
+  // Name, then "HACKER" with the optional handle or college.
   ctx.fillStyle = fg;
-  ctx.font = `500 28px ${a.pixel}`;
-  spaced(ctx, `BUILDATHON 2026 · #${num}`, L, 1000, 2, "left");
-  const right = c.handle.trim() ? c.handle.trim().toUpperCase() : "HACKER";
-  ctx.font = `500 26px ${a.pixel}`;
-  let rs = 26;
-  while (ctx.measureText(right).width + right.length * 2 > 300 && rs > 14) {
-    rs -= 1;
-    ctx.font = `500 ${rs}px ${a.pixel}`;
-  }
-  spaced(ctx, right, R, 1000, 2, "right");
+  ctx.textAlign = "center";
+  ctx.fillText(fitText(ctx, c.name.trim() || "Your Name", PHOTO.w, 700, 46, 26, a.sans), 540, 1108);
+  const tag = ["HACKER", c.handle.trim().toUpperCase()].filter(Boolean).join("  ·  ");
+  let ts = 21;
+  const tagWidth = (sz: number) => {
+    ctx.font = `500 ${sz}px ${a.pixel}`;
+    return [...tag].reduce((t, ch) => t + ctx.measureText(ch).width, 0) + 3 * (tag.length - 1);
+  };
+  while (tagWidth(ts) > PHOTO.w && ts > 12) ts -= 1;
+  ctx.font = `500 ${ts}px ${a.pixel}`;
+  ctx.fillStyle = "#47474c";
+  spaced(ctx, tag, 540, 1150, 3, "center");
 
-  // Name, big and bold.
+  // Bottom of the poster.
+  ctx.fillStyle = "#fff";
   ctx.textAlign = "left";
-  ctx.fillText(fitText(ctx, c.name.trim() || "Your Name", PHOTO.w, 800, 112, 48, a.sans), L, 1112);
-
-  // Bottom row: Buildathon wordmark and "HACKER", Studio1 box at the right.
-  wordmark(ctx, a, L, 1222, 64);
-  const ww = wordmarkWidth(ctx, a, 64);
-  if (c.handle.trim()) {
-    ctx.globalAlpha = 0.7;
-    ctx.font = `500 22px ${a.pixel}`;
-    spaced(ctx, "HACKER", L + ww + 26, 1216, 3, "left");
-    ctx.globalAlpha = 1;
-  }
-  const BS = 92;
-  const BX = R - BS;
-  const BY = 1146;
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = fg;
-  rr(ctx, BX, BY, BS, BS, 10);
-  ctx.stroke();
-  ctx.drawImage(ink ? a.markLight : a.mark, BX + 22, BY + 22, BS - 44, BS - 44);
+  ctx.font = `500 30px ${a.sans}`;
+  ctx.fillText("studio1hq.com", 56, H - 54);
+  ctx.font = `500 20px ${a.pixel}`;
+  spaced(ctx, "#BUILDATHON2026", W - 56, H - 58, 3, "right");
 
   ctx.restore();
 }
