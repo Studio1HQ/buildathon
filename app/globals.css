@@ -1889,3 +1889,40 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .so.igk .igk-vm { left: 50%; bottom: -30px; width: 960px; height: auto; transform: translateX(-50%); filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.18)); }
 .so.igk .igk-vm { width: 820px; bottom: 0; }
 .igk-sun { bottom: 240px; width: 640px; height: 640px; margin-left: -320px; background: radial-gradient(circle, rgba(121, 195, 255, 0.35), rgba(121, 195, 255, 0.12) 55%, transparent 70%); }
+
+/* Kolkata v2: the photo cut-out */
+.igk-head { top: 170px; }
+.igk .ig3-call { font-size: 80px; }
+.igk .ig3-word { font-size: 92px; }
+.igk .ig3-copy { margin-top: 24px; }
+.so.igk .igk-photo { left: 0; top: 400px; width: 1080px; height: auto; z-index: 0 !important; filter: drop-shadow(0 30px 40px rgba(60, 40, 20, 0.18)); }
+.so.igk .igk-photo { top: 470px; }
+
+/* Call posters, grid design v2 */
+.so.sp2 { padding: 150px 96px 96px; align-items: flex-start; text-align: left; }
+.sp2-top .wordmark { flex-direction: row; align-items: center; gap: 18px; }
+.sp2-top .wm-word { font-size: 52px; }
+.sp2-top .wm-meta { margin: 0; padding-left: 18px; border-left: 1.5px solid rgba(15, 15, 15, 0.15); }
+.sp2-top .wm-by { margin: 0 !important; font-size: 20px; }
+.sp2-top .wm-by img { height: 26px !important; }
+.sp2-call { margin: 46px 0 0; font-size: 38px; font-weight: 600; letter-spacing: -0.02em; color: #0f0f0f; }
+.sp2-apply { margin: 12px 0 0; font-size: 24px; color: #55555a; }
+.sp2-apply b { color: #0f0f0f; font-weight: 600; border-bottom: 2px solid #2f8cff; padding-bottom: 1px; }
+.sp2-title { margin: 40px 0 0; max-width: 860px; font-size: 92px; font-weight: 500; letter-spacing: -0.05em; line-height: 1.02; }
+.sp2-body { margin: 32px 0 0; max-width: 880px; font-size: 28px; line-height: 1.5; color: #3a3a3e; }
+.sp2-cards { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; }
+.sp2-cards li { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 28px; border-radius: 24px; background: #fff; box-shadow: inset 0 -5px 0 rgba(15, 15, 15, 0.04), 0 18px 34px -26px rgba(15, 15, 15, 0.35); }
+.sp2-ico { height: 62px; width: auto; align-self: flex-start; margin-bottom: 8px; }
+.sp2-cards b { font-size: 26px; font-weight: 600; }
+.sp2-cards span { font-size: 19px; line-height: 1.45; color: #55555a; }
+
+/* Kolkata v3: whole memorial in an arch window */
+.igk-head { top: 150px; }
+.igk-line { margin: 0; display: flex; align-items: center; gap: 18px; }
+.igk .igk-line .ig3-call { font-size: 72px; }
+.igk .igk-line .ig3-word { margin: 0; font-size: 72px; padding: 6px 20px 12px; }
+.igk .ig3-copy { font-size: 30px; margin-top: 24px; }
+.igk-arch { left: 50%; bottom: 0; width: 740px; height: 930px; margin-left: -370px; border-radius: 370px 370px 0 0; overflow: hidden; background: linear-gradient(180deg, #f3e3cf 0%, #ead9c2 60%, #e2cfb5 100%); box-shadow: inset 0 0 0 2px rgba(120, 90, 50, 0.08); }
+.so.igk .igk-arch .igk-photo { position: absolute; left: 0; bottom: 0; top: auto; width: 100%; height: auto; filter: none; }
+.so.sp2 { padding-top: 200px; }
+.sp2 .so-tl { width: 260px; }

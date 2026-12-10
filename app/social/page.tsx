@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Wordmark } from "@/components/Logo";
 import { SITE_QR } from "@/lib/qr-site";
 import { LUMA_QR } from "@/lib/qr-luma";
-import { VICTORIA } from "@/lib/victoria";
 import { Voxel, sprites } from "@/components/Voxel";
 import { site, timeline } from "@/lib/content";
 
@@ -445,8 +444,10 @@ function IgKolkata() {
         <Wordmark size="small" />
       </span>
       <div className="ig3-head igk-head">
-        <p className="ig3-call">Namaskar,</p>
-        <p className="ig3-word">Kolkata</p>
+        <p className="igk-line">
+          <span className="ig3-call">Namaskar,</span>
+          <span className="ig3-word">Kolkata</span>
+        </p>
         <p className="ig3-copy">
           Buildathon is coming home. <b>Build live in Kolkata.</b>
         </p>
@@ -455,9 +456,54 @@ function IgKolkata() {
         </p>
       </div>
       <span className="igk-date">12 – 26 Dec 2026</span>
-      <div className="igk-sun" aria-hidden />
-      <Voxel sprite={VICTORIA} className="igk-vm" />
+      <div className="igk-arch">
+        <img src="/social/kolkata-memorial.webp" alt="Victoria Memorial, Kolkata" className="igk-photo" />
+      </div>
     </div>
+  );
+}
+
+/** Call poster (grid design): logo, black call line, apply link, headline, body, three perk cards, Studio1 footer. */
+function SpCall({
+  call,
+  apply,
+  title,
+  body,
+  cards,
+  flip = false,
+}: {
+  call: string;
+  apply: string;
+  title: ReactNode;
+  body: string;
+  cards: { icon: S; title: string; text: string }[];
+  flip?: boolean;
+}) {
+  return (
+    <Page className="sp2">
+      <Bricks sprite={cluster(12, 9, flip ? 81 : 82, "tl")} className={`so-tl${flip ? " so-blur" : ""}`} />
+      <Bricks sprite={cluster(10, 8, flip ? 83 : 84, "tr")} className={`so-tr${flip ? "" : " so-blur"}`} />
+      <Bricks sprite={cluster(10, 7, 85, "br")} className="so-br-sm" />
+      <div className="sp2-top">
+        <Wordmark size="small" />
+      </div>
+      <p className="sp2-call">{call}</p>
+      <p className="sp2-apply">
+        Apply at <b>{apply}</b>
+      </p>
+      <h1 className="sp2-title">{title}</h1>
+      <p className="sp2-body">{body}</p>
+      <ul className="sp2-cards">
+        {cards.map((c) => (
+          <li key={c.title}>
+            <Voxel sprite={sprites[c.icon]} className="sp2-ico" />
+            <b>{c.title}</b>
+            <span>{c.text}</span>
+          </li>
+        ))}
+      </ul>
+      <Foot link="studio1hq.com" />
+    </Page>
   );
 }
 
@@ -495,6 +541,35 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
       />
     );
   if (asset === "ig-kolkata") return <IgKolkata />;
+  if (asset === "sp-partners")
+    return (
+      <SpCall
+        call="Call for community partners"
+        apply="buildathon.studio1hq.com/community-partners"
+        title={<>Bring your community to the <span className="px-letter">b</span>uild.</>}
+        body="Run a tech club, a college chapter or a developer community? Partner with Buildathon 2026 by Studio1."
+        cards={[
+          { icon: "heart", title: "Reach", text: "Your community featured on the site and socials" },
+          { icon: "star", title: "Access", text: "Seats for your members at the final day" },
+          { icon: "trophy", title: "Credit", text: "Logo and shout-outs at the closing ceremony" },
+        ]}
+      />
+    );
+  if (asset === "sp-sponsors")
+    return (
+      <SpCall
+        flip
+        call="Call for sponsors"
+        apply="buildathon.studio1hq.com/sponsors"
+        title={<>Back the people who <span className="px-letter">b</span>uild.</>}
+        body="Buildathon 2026 by Studio1 brings developers, designers and students together to ship open-source projects. Put your brand in front of them."
+        cards={[
+          { icon: "heart", title: "Reach", text: "Logo on the site, socials and stage" },
+          { icon: "team", title: "Talent", text: "Meet builders who ship" },
+          { icon: "gift", title: "Product", text: "Get your tools into real projects" },
+        ]}
+      />
+    );
   if (asset === "luma") return <LumaCover />;
   if (asset === "luma-people") return <LumaPeople />;
 
