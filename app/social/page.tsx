@@ -331,6 +331,7 @@ function IgCall({
   c1,
   c2,
   size,
+  stretch = 1,
 }: {
   word: string;
   giant: [string, string];
@@ -339,6 +340,7 @@ function IgCall({
   c1: string;
   c2: string;
   size: number;
+  stretch?: number;
 }) {
   const letters = (text: string, offset: number) =>
     [...text].map((ch, i) => (
@@ -348,10 +350,9 @@ function IgCall({
     ));
   return (
     <div className={`so ig3 ig3-${giant[0] === "Spon" ? "sponsors" : "partners"}`} style={{ ["--c1" as string]: c1, ["--c2" as string]: c2 }}>
-      <div className="ig3-bar">
+      <span className="lp-pill ig3-pill">
         <Wordmark size="small" />
-        <span className="ig3-link">luma.com/qspcxw8k</span>
-      </div>
+      </span>
       <div className="ig3-head">
         <p className="ig3-call">Call for</p>
         <p className="ig3-word">{word}</p>
@@ -363,10 +364,11 @@ function IgCall({
       </div>
       <span className="ig3-tag ig3-tag-1">{tags[0]}</span>
       <span className="ig3-tag ig3-tag-2">{tags[1]}</span>
-      <div className="ig3-giant" style={{ fontSize: size }} aria-hidden>
+      <div className="ig3-giant" style={{ fontSize: size, ["--sx" as string]: stretch }} aria-hidden>
         <div>{letters(giant[0], 0)}</div>
         <div>{letters(giant[1], 1)}</div>
       </div>
+      <span className="ig3-apply">Apply at buildathon.studio1hq.com</span>
     </div>
   );
 }
@@ -386,7 +388,8 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         tags={["Reach", "Access"]}
         c1="#1f6fe0"
         c2="#f5b81c"
-        size={432}
+        size={420}
+        stretch={1.02}
       />
     );
   if (asset === "ig-sponsors")
@@ -401,7 +404,8 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         tags={["Reach", "Talent"]}
         c1="#f26a1b"
         c2="#1f6fe0"
-        size={490}
+        size={430}
+        stretch={1.22}
       />
     );
   if (asset === "luma") return <LumaCover />;
