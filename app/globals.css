@@ -1627,3 +1627,13 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .so.lu .wordmark-hero .wm-by { margin-top: 8px; font-size: 22px; }
 .so.lu .wordmark-hero .wm-by img { height: 28px; }
 .lu-art { display: block; width: 760px; height: auto; margin: auto; }
+
+/* Luma cover 2, 1080 x 1080: group illustration */
+.so.lp { height: 1080px; padding: 84px 80px 0; align-items: center; text-align: center; background: #f3eddf; }
+.lp-art { position: absolute !important; left: 0; bottom: 0; width: 1080px; height: auto; z-index: 0 !important; }
+.so.lp .wordmark-hero .wm-word { font-size: 128px; }
+.so.lp .wordmark-hero .wm-by { margin-top: 8px; font-size: 21px; }
+.so.lp .wordmark-hero .wm-by img { height: 27px; }
+.lp-copy { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 30px; }
+.lp-eyebrow { font-family: var(--pixel); font-size: 16px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a8374; }
+.lp-head { margin: 0; font-size: 38px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: #1f1e1c; white-space: nowrap; }

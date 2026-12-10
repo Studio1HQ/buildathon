@@ -206,10 +206,25 @@ function LumaCover() {
   );
 }
 
+/** Second Luma cover, 1080 x 1080: the group illustration full bleed, the logo and the call above it. */
+function LumaPeople() {
+  return (
+    <div className="so lp">
+      <img src="/social/luma-people.png" alt="" className="lp-art" />
+      <Wordmark size="hero" />
+      <div className="lp-copy">
+        <span className="lp-eyebrow">Call for</span>
+        <p className="lp-head">Community partners &amp; sponsors</p>
+      </div>
+    </div>
+  );
+}
+
 export default async function Social({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset = "register" } = await searchParams;
 
   if (asset === "luma") return <LumaCover />;
+  if (asset === "luma-people") return <LumaPeople />;
 
   if (asset === "partners") {
     return (
