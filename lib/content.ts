@@ -16,8 +16,9 @@ export const site = {
   rulebookUrl: "/rulebook", // Rule book page on this site
   studioUrl: "https://www.studio1hq.com/", // Studio1 main website
   discordUrl: "https://discord.gg/cCbjnxVhzx", // Studio One Discord server
-  partnerFormUrl: "https://forms.gle/your-community-partner-form", // Google Form (community partners)
-  sponsorFormUrl: "https://forms.gle/your-sponsor-form", // Google Form (sponsors)
+  // One Luma page takes both community partner and sponsor applications.
+  partnerFormUrl: "https://luma.com/qspcxw8k", // Luma (community partners)
+  sponsorFormUrl: "https://luma.com/qspcxw8k", // Luma (sponsors)
   primaryCta: { label: "Register", href: "https://forms.gle/XpffuAsXmFkRS7FW7" },
   url: "www.buildathon.studio1hq.com",
   // The live address of this site, used for search, social previews and llms.txt.

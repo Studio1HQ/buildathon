@@ -78,11 +78,11 @@ export default function Sponsors() {
             <div className="banner">
               <Voxel sprite={sprites.star} className="banner-vox" />
               <div className="banner-text">
-                <h3>One short form</h3>
+                <h3>Apply on Luma</h3>
                 <p>Tell us about your company and goals. We reply within a few days.</p>
               </div>
               <ExternalLink href={site.sponsorFormUrl} className="btn btn-blue">
-                Open the form
+                Apply on Luma
               </ExternalLink>
             </div>
           )}
