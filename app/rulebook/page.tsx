@@ -352,7 +352,19 @@ export default function Rulebook() {
           <Step n={3} title="Connect Geniffy to your coding agent (Path 2; optional on Path 1)">
             <h4>One command for every agent on your machine</h4>
             <CodeBlock lang="bash" code={code.setup} />
-            <p>It finds Claude Code, Cursor, VS Code, Codex, OpenCode, Windsurf and Gemini CLI, shows the changes, asks you to confirm, and leaves your existing MCP servers alone. Then sign in once in each app.</p>
+            <p>It finds Claude Code, Cursor, VS Code, Codex, OpenCode, Windsurf and Gemini CLI, shows the changes, asks you to confirm, and leaves your existing MCP servers alone. It only writes each app&apos;s config: it doesn&apos;t sign you in. Sign in once inside each app, which is where the <b>Allow</b> page opens:</p>
+            <Table
+              head={["App", "Sign in"]}
+              rows={[
+                ["Claude Code", <span key="cc"><C>/mcp</C>, choose <b>geniffy</b>, then <b>Authenticate</b></span>],
+                ["Cursor", "Cursor Settings, MCP: connect geniffy"],
+                ["VS Code", "The MCP servers list: start geniffy and sign in"],
+                ["Codex", <C key="cx">codex mcp login geniffy</C>],
+                ["OpenCode", <C key="oc">opencode mcp auth geniffy</C>],
+                ["Any other app", "Sign in when it asks"],
+              ]}
+            />
+            <p>Then ask the agent &ldquo;What do you remember about this project?&rdquo;. On a new account it should say nothing is known yet, instead of guessing.</p>
 
             <h4>Claude Code plugin (recommended: opens each session with a briefing and saves the session)</h4>
             <CodeBlock lang="bash" code={code.plugin} />
