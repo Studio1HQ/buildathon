@@ -364,11 +364,28 @@ function IgCall({
       </div>
       <span className="ig3-tag ig3-tag-1">{tags[0]}</span>
       <span className="ig3-tag ig3-tag-2">{tags[1]}</span>
-      <div className="ig3-giant" style={{ fontSize: size, ["--sx" as string]: stretch }} aria-hidden>
-        <div>{letters(giant[0], 0)}</div>
-        <div>{letters(giant[1], 1)}</div>
-      </div>
-      <span className="ig3-apply">Apply at buildathon.studio1hq.com</span>
+      <svg className="ig3-giant" viewBox="0 0 1080 710" aria-hidden>
+        {[giant[0], giant[1]].map((line, li) => {
+          const y = li === 0 ? 318 : 612;
+          const text = (fill: (i: number) => string, dx: number) => (
+            <text x={-12 + dx} y={y + dx} textLength={1104} lengthAdjust="spacingAndGlyphs" className="ig3-gtext">
+              {[...line].map((ch, i) => (
+                <tspan key={i} fill={fill(i)}>
+                  {ch}
+                </tspan>
+              ))}
+            </text>
+          );
+          return (
+            <g key={li}>
+              {[30, 24, 18, 12, 6].map((d) => (
+                <g key={d}>{text(() => "#1c1c1f", d)}</g>
+              ))}
+              {text((i) => ((i + li) % 2 === 0 ? c1 : c2), 0)}
+            </g>
+          );
+        })}
+      </svg>
     </div>
   );
 }
