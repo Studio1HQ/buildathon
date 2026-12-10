@@ -1622,15 +1622,8 @@ body:has(.so) .topbar, body:has(.brand) .topbar { display: none; }
 .cp-logo { margin-top: 40px; }
 
 /* Luma cover, 1080 x 1080 */
-.so.lu { height: 1080px; padding: 76px 80px 0; align-items: center; background: #fef8ea; }
+.so.lu { height: 1080px; padding: 80px 80px 80px; align-items: center; background: #fef8ea; }
 .so.lu .wordmark-hero .wm-word { font-size: 140px; }
 .so.lu .wordmark-hero .wm-by { margin-top: 8px; font-size: 22px; }
 .so.lu .wordmark-hero .wm-by img { height: 28px; }
-.lu-call { margin-top: 26px; padding: 12px 24px 13px; border-radius: 999px; background: #1f1e1c; color: #fff; font-family: var(--pixel); font-size: 21px; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: inset 0 -4px 0 rgba(255, 255, 255, 0.12); }
-.lu-art { display: block; width: 850px; height: auto; margin-top: auto; }
-.lu-px { position: absolute !important; z-index: 0 !important; width: 120px; height: 120px; }
-.lu-px i { position: absolute; width: 30px; height: 30px; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.16), inset 0 3px 0 rgba(255, 255, 255, 0.28); }
-.lu-tl { top: 0; left: 0; }
-.lu-br { right: 0; bottom: 0; }
-.lu-tr { top: 60px; right: 60px; width: 90px; height: 90px; }
-.lu-bl { bottom: 60px; left: 60px; width: 90px; height: 90px; }
+.lu-art { display: block; width: 760px; height: auto; margin: auto; }
