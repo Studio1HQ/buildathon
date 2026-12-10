@@ -55,7 +55,7 @@ export const facts = [
   { v: "Hybrid", k: "Online round + final day", icon: "laptop" },
   { v: "2", k: "Members per team", icon: "team" },
   { v: "To be revealed", k: "Offline venue · final day", icon: "pin", tba: true },
-  { v: "₹20K+", k: "Prizes, goodies & swag", icon: "trophy" },
+  { v: "₹20K+", k: "Prizes, swag & career opportunities", icon: "trophy" },
 ];
 
 // From "Build with Studio1.xlsx"
@@ -88,8 +88,8 @@ export const agenda = [
     date: "12 – 19 December",
     icon: "cursor",
     items: [
-      ["Mode", "Online, from anywhere"],
-      ["Build", "Your project, open source"],
+      ["Mode", "Online, anywhere"],
+      ["Build", "Open-source project"],
       ["Due", "Submit by 19 Dec"],
     ],
   },
@@ -98,8 +98,8 @@ export const agenda = [
     date: "20 – 23 December",
     icon: "calendar",
     items: [
-      ["20–22", "Project evaluation"],
-      ["23", "Team approvals"],
+      ["Judging", "20 – 22 Dec"],
+      ["Results", "23 Dec"],
       ["Next", "Shortlist announced"],
     ],
   },
@@ -110,7 +110,7 @@ export const agenda = [
     items: [
       ["Time", "To be announced"],
       ["Venue", "To be revealed"],
-      ["Then", "Demos & closing ceremony"],
+      ["Then", "Demos & closing"],
     ],
   },
 ];
@@ -155,6 +155,7 @@ export const faq = [
   { q: "Is it free?", a: "Yes. Registration is free." },
   { q: "How does the hybrid format work?", a: "The first round is online from 12 to 19 December. Shortlisted teams build live on 26 December." },
   { q: "Where is the final day?", a: "The venue and timings will be announced soon." },
+  { q: "Is Studio1 hiring?", a: "Yes. Studio1 is hiring, and the Buildathon is a great way to show us what you can build." },
 ];
 
 // Brand kit: downloadable files in /public/brand-kit (shown in the footer).

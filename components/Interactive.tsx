@@ -121,7 +121,10 @@ export function Reveal() {
     );
     document.querySelectorAll(".reveal, .stagger").forEach((el) => io.observe(el));
 
-    if (reduce) return () => io.disconnect();
+    // Phones and touch screens: no scroll-linked movement. Art stays where the
+    // layout puts it, so it can never drift over text while scrolling.
+    const still = window.matchMedia("(max-width: 820px), (hover: none)").matches;
+    if (reduce || still) return () => io.disconnect();
 
     // Parallax: each object starts at its CSS position (offset 0) and only
     // drifts once its section is scrolled into view, so nothing shifts on
