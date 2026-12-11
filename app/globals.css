@@ -2401,3 +2401,25 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .idv-blank { left: 130px; top: 1160px; z-index: 2; margin: 0; font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
 .idv-blank { top: 1170px; left: 150px; color: var(--rc); opacity: 1; font-size: 20px; }
 .idv-blank { top: 1150px; }
+
+/* ID card version 3, 1000 x 1340 */
+.so.idt { width: 1000px; height: 1340px; padding: 0; background: #2a2a2c; overflow: hidden; }
+.so.idt > * { position: absolute !important; }
+.idt-sleeve { left: 70px; top: 50px; width: 860px; height: 1240px; border-radius: 34px; background: rgba(255, 255, 255, 0.9); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.9), inset 0 0 0 10px rgba(225,225,228,0.9), 0 40px 60px -30px rgba(0,0,0,0.7); padding: 64px 26px 26px; }
+.idt-slot { position: absolute; top: 18px; left: 50%; width: 150px; height: 26px; margin-left: -75px; border-radius: 13px; background: #2a2a2c; }
+.idt-card { position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: #fff; }
+.idt-panel { position: absolute; left: 0; right: 0; top: 0; height: 820px; background: var(--rc); overflow: hidden; }
+.idt-a1, .idt-a2 { position: absolute; height: auto; filter: drop-shadow(0 26px 30px rgba(0,0,0,0.28)); }
+.idt-a1 { width: 360px; right: -70px; top: 260px; transform: rotate(12deg); }
+.idt-a2 { width: 260px; right: 160px; bottom: -40px; transform: rotate(-10deg); z-index: 2; }
+.idt-photo { position: absolute; left: -10px; bottom: 0; width: 600px; height: auto; filter: grayscale(0.15) contrast(1.04); z-index: 1; }
+.idt-hacker { position: absolute; left: 50px; top: 300px; margin: 0; font-size: 190px; font-weight: 800; letter-spacing: -0.06em; color: #fff; z-index: 1; }
+.idt-name { position: absolute; right: 40px; top: 46px; z-index: 3; padding: 14px 32px 16px; border-radius: 999px; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; color: #fff; background: rgba(255, 255, 255, 0.24); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45); backdrop-filter: blur(8px); }
+.idt-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; display: flex; align-items: center; gap: 40px; padding: 0 56px; }
+.idt-dots { display: flex; flex-direction: column; gap: 18px; }
+.idt-dots i { width: 38px; height: 38px; border-radius: 50%; }
+.idt-mark { font-size: 230px; font-weight: 800; line-height: 0.8; color: #151515; }
+.idt-role { display: flex; flex-direction: column; gap: 12px; }
+.idt-role b { font-size: 58px; font-weight: 800; letter-spacing: -0.035em; color: #151515; }
+.idt-role span { font-size: 28px; color: #555; text-transform: uppercase; letter-spacing: 0.02em; }
+.idt-hacker { top: 170px; font-size: 160px; }
