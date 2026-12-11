@@ -1512,6 +1512,50 @@ function IdCardV3({ role, person }: { role: Role; person?: string }) {
   );
 }
 
+/** ID card version 4, 1000 x 1400: dark holder, role-colour panel, duotone halftone portrait. */
+const V4_COLOR: Record<Role, string> = { organiser: "#ff9a4d", judge: "#7fb2ff", participant: "#86e96a" };
+const V4_TITLE: Record<Role, string> = { organiser: "Organiser", judge: "Judge", participant: "Hacker" };
+
+function IdCardV4({ role, person }: { role: Role; person?: string }) {
+  const p = person ? PEOPLE_IDC[person] : undefined;
+  const fid = `v4-${role}-${person ?? "x"}`;
+  return (
+    <div className="so idf" style={{ ["--vc" as string]: V4_COLOR[role] }}>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+        <filter id={fid} colorInterpolationFilters="sRGB">
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncA type="identity" />
+          </feComponentTransfer>
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1 0 0 0 1.05" result="ink" />
+          <feFlood floodColor="#0f1d1c" />
+          <feComposite in2="ink" operator="in" />
+        </filter>
+      </svg>
+      <div className="idf-holder">
+        <span className="idf-slot" aria-hidden />
+        <div className="idf-panel">
+          <div className="idf-text">
+            <b>{p ? p.name : V4_TITLE[role]}</b>
+            <span>{p ? V4_TITLE[role] : "Write your name below"}</span>
+          </div>
+          {p ? (
+            <div className="idf-photo">
+              <img src={p.photo.replace(".webp", "-ink.png")} alt={p.name} />
+              <div className="idf-dots" aria-hidden />
+            </div>
+          ) : (
+            <div className="idf-write" />
+          )}
+          <div className="idf-mark">
+            <Wordmark size="small" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -1568,6 +1612,10 @@ export default async function Social({
   if (asset === "web-card") return <WebCard />;
   if (asset === "story-cat") return <StoryCat />;
   if (asset === "prize-tickets") return <PrizeTickets />;
+  if (asset.startsWith("idv4-")) {
+    const [, role, person] = asset.split("-");
+    if (role in ROLES) return <IdCardV4 role={role as Role} person={person} />;
+  }
   if (asset.startsWith("idv3-")) {
     const [, role, person] = asset.split("-");
     if (role in ROLES) return <IdCardV3 role={role as Role} person={person} />;

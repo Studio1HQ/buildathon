@@ -2423,3 +2423,29 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .idt-role b { font-size: 58px; font-weight: 800; letter-spacing: -0.035em; color: #151515; }
 .idt-role span { font-size: 28px; color: #555; text-transform: uppercase; letter-spacing: 0.02em; }
 .idt-hacker { top: 170px; font-size: 160px; }
+
+/* ID card version 4, 1000 x 1400 */
+.so.idf { width: 1000px; height: 1400px; padding: 0; background: #d9c3a3; overflow: hidden; }
+.so.idf > * { position: absolute !important; }
+.idf-holder { left: 90px; top: 60px; width: 820px; height: 1280px; border-radius: 34px; background: #0f1d1c; padding: 170px 44px 44px; box-shadow: 0 50px 70px -40px rgba(60, 35, 10, 0.7); }
+.idf-slot { position: absolute; top: 70px; left: 50%; width: 200px; height: 44px; margin-left: -100px; border-radius: 22px; box-shadow: inset 0 0 0 4px rgba(255,255,255,0.22); }
+.idf-panel { position: relative; width: 100%; height: 100%; border-radius: 14px; background: var(--vc); overflow: hidden; color: #0f1d1c; }
+.idf-text { position: absolute; left: 54px; top: 64px; z-index: 2; display: flex; flex-direction: column; gap: 18px; }
+.idf-text b { font-size: 92px; font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; max-width: 640px; }
+.idf-text span { font-size: 22px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.idf-photo { position: absolute; right: 0; bottom: 0; width: 640px; height: 760px; }
+.idf-photo img { position: absolute; right: -10px; bottom: 0; width: 660px; height: auto; }
+.idf-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--vc) 1.1px, transparent 1.6px); background-size: 6px 6px; opacity: 0.55; mix-blend-mode: normal; }
+.idf-write { position: absolute; left: 54px; right: 54px; top: 380px; height: 420px; border: 3px dashed rgba(15, 29, 28, 0.45); border-radius: 22px; }
+.idf-mark { position: absolute; left: 54px; bottom: 48px; z-index: 2; }
+.idf-mark .wordmark { align-items: flex-start; }
+.idf-mark .wm-word { font-size: 64px !important; color: #0f1d1c; }
+.idf-mark .wm-meta { margin-top: 6px !important; }
+.idf-mark .wm-by { font-size: 18px !important; color: #0f1d1c; }
+.idf-mark .wm-by-label { color: #0f1d1c !important; }
+.idf-mark .wm-by img { height: 24px !important; filter: brightness(0) saturate(100%); }
+.idf-photo { right: 0; bottom: 0; width: 660px; height: 780px; }
+.idf-dots { display: none; }
+.idf-photo { width: 600px; }
+.idf-photo img { right: -60px; width: 620px; }
+.idf-mark { padding: 18px 26px 14px 0; background: linear-gradient(90deg, var(--vc) 70%, transparent); border-radius: 0 18px 18px 0; }
