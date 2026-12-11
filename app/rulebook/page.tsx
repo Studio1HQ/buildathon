@@ -9,6 +9,7 @@ import { Voxel, sprites } from "@/components/Voxel";
 import { nav, site } from "@/lib/content";
 import { OPEN_INNOVATION, STATEMENTS, code as psCode } from "@/lib/problemStatements";
 import Link from "next/link";
+import { RbSideNav, type RbGroup } from "./RbSideNav";
 
 export const metadata: Metadata = {
   title: "Rule book",
@@ -71,6 +72,14 @@ const TOC = [
   ["checklist", "Demo and submission"],
   ["troubleshooting", "Troubleshooting"],
   ["resources", "Resources"],
+];
+
+const GROUPS: RbGroup[] = [
+  { title: "Handbook", items: [["inside", "What's inside"], ["golden-rule", "Golden rule"], ["eligibility", "Eligibility"], ["tracks", "Problem statements"]] },
+  { title: "The event", items: [["timeline", "Timeline"], ["build-rules", "Build rules"], ["submission", "Submission"], ["judging", "Judging"]] },
+  { title: "Fair play", items: [["disqualification", "Disqualification"], ["conduct", "Code of conduct"], ["ownership", "Ownership"], ["help", "Getting help"]] },
+  { title: "Build with Geniffy", items: [["what", "The two paths"], ["quickstart", "Quickstart"], ["pattern", "Path 1: product"], ["agents", "Path 2: coding agents"], ["prompts", "Agent prompts"]] },
+  { title: "Ship it", items: [["ideas", "Project ideas"], ["checklist", "Demo and submission"], ["troubleshooting", "Troubleshooting"], ["resources", "Resources"]] },
 ];
 
 const code = {
@@ -254,6 +263,10 @@ export default function Rulebook() {
           </h1>
           <p className="hero-intro">Everything you need to build with Geniffy, in one page.</p>
         </header>
+
+        <div className="rb-body">
+        <RbSideNav groups={GROUPS} />
+        <div className="rb-main">
 
         <div className="rb-golden">
           <span className="rb-rule-tag">The golden rule</span>
@@ -890,6 +903,8 @@ export default function Rulebook() {
             Open Discord
           </ExternalLink>
         </aside>
+        </div>
+        </div>
       </main>
 
       <Footer />
