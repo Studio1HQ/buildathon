@@ -1434,7 +1434,7 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
         </defs>
         <rect x="104" y="114" width="792" height="1092" rx="38" fill="#e6e9ec" />
         {p ? (
-          <image href={p.photo} x="64" y="290" width="872" height="960" preserveAspectRatio="xMidYMax slice" clipPath={`url(#${id}-in)`} style={{ filter: "grayscale(1) contrast(1.08)" }} />
+          <image href={p.photo} x="100" y="370" width="800" height="880" preserveAspectRatio="xMidYMax slice" clipPath={`url(#${id}-in)`} style={{ filter: "grayscale(1) contrast(1.08)" }} />
         ) : (
           <rect x="104" y="114" width="792" height="1092" rx="38" fill={r.color} opacity="0.08" />
         )}
@@ -1559,6 +1559,17 @@ function IdCardV4({ role, person }: { role: Role; person?: string }) {
   );
 }
 
+/** Single v2 card hanging on a lanyard over a dark backdrop. */
+function V2Mockup({ role, person }: { role: Role; person?: string }) {
+  return (
+    <div className="so v2m">
+      <div className="v2m-card">
+        <IdCardV2 role={role} person={person} />
+      </div>
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -1622,6 +1633,10 @@ export default async function Social({
   if (asset.startsWith("idv3-")) {
     const [, role, person] = asset.split("-");
     if (role in ROLES) return <IdCardV3 role={role as Role} person={person} />;
+  }
+  if (asset.startsWith("mockv2-")) {
+    const [, role, person] = asset.split("-");
+    if (role in ROLES) return <V2Mockup role={role as Role} person={person} />;
   }
   if (asset.startsWith("idv2-")) {
     const [, role, person] = asset.split("-");

@@ -2509,3 +2509,18 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .idv-field { left: 170px; width: 660px; top: 790px; height: 170px; border: 3px solid var(--rc); background: #fff; }
 .idv-field-team { top: 990px; }
 .idv-qr { left: 680px; top: 1050px; width: 168px; height: 168px; }
+/* v2: rounded card corners; single-card lanyard mockup */
+.so.idv { border-radius: 64px; }
+.so.v2m { width: 1600px; height: 2000px; padding: 0; overflow: hidden; background: radial-gradient(ellipse 80% 65% at 50% 42%, #2a2a2f, #0b0b0c 75%); }
+.so.v2m > * { position: absolute !important; }
+.v2m-strap { left: 50%; top: -20px; width: 70px; height: 300px; margin-left: -35px; border-radius: 6px; background: linear-gradient(90deg, #c9c9cc, #f3f3f4 50%, #b9b9bd); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+.v2m-card { left: 425px; top: 330px; width: 750px; height: 1088px; transform: rotate(-1.5deg); }
+.v2m-card .idm-clip { top: -140px; width: 120px; height: 230px; margin-left: -60px; }
+.v2m-scale { position: absolute; inset: 0; border-radius: 48px; overflow: hidden; box-shadow: 0 60px 80px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.v2m-scale .so.idv { position: absolute; left: 0; top: 0; transform: scale(0.75); transform-origin: 0 0; }
+.v2m-paper { border-radius: 48px; }
+/* v2 mockup v2: card on light grey, soft shadow; QR smaller and inset */
+.so.v2m { width: 1000px; height: 1340px; background: linear-gradient(180deg, #e8ebee, #d4d9dd); }
+.v2m-card { left: 100px; top: 90px; width: 800px; height: 1160px; transform: none; border-radius: 52px; box-shadow: 0 40px 60px -30px rgba(20, 30, 40, 0.45), 0 4px 12px rgba(20, 30, 40, 0.12); }
+.v2m-card .so.idv { position: absolute; left: 0; top: 0; transform: scale(0.8); transform-origin: 0 0; }
+.idv-qr { left: 698px; top: 1072px; width: 124px; height: 124px; }
