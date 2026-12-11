@@ -213,7 +213,7 @@ const SUBMIT: ReactNode[] = [
   </>,
 ];
 
-const CHECKLIST = [
+const CHECKLIST: ReactNode[] = [
   "The demo shows all four steps: save, return, retrieve and continue",
   "Geniffy saves and retrieves information in the core flow, not only in a hello-world call",
   "Path 1: each end user has their own space, and the app recalls memory before the AI responds",
@@ -221,7 +221,9 @@ const CHECKLIST = [
   "GENIFFY_API_KEY is used only in server code or your terminal, is not committed, and a .env.example is included",
   "Only test or consented data is stored, and each user's memory is kept separate",
   "The README explains where and how Geniffy is used, with links to the files",
-  "The 3-minute video and the developer feedback form are submitted",
+  <span>
+    The 3-minute video and the <A href={FEEDBACK_FORM}>developer feedback form</A> are submitted
+  </span>,
   "Bonus: “Forget me” or correcting a memory (Path 1), or Review turned on for the team space (Path 2)",
 ];
 
@@ -569,8 +571,8 @@ export default function Rulebook() {
           </p>
           <h3>Checklist</h3>
           <ul className="rb-check">
-            {CHECKLIST.map((c) => (
-              <li key={c}>
+            {CHECKLIST.map((c, i) => (
+              <li key={i}>
                 <span className="rb-box" aria-hidden />
                 {c}
               </li>
