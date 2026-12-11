@@ -2380,3 +2380,24 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .idm-m2 { left: 860px; top: 150px; transform: rotate(1.2deg); }
 .idm-m3 { left: 140px; top: 1090px; transform: rotate(0.8deg); }
 .idm-m4 { left: 850px; top: 1060px; transform: rotate(-1deg); }
+
+/* ID card version 2, 1000 x 1340 */
+.so.idv { width: 1000px; height: 1340px; padding: 0; background: linear-gradient(180deg, #e4e7ea, #d3d8dc); overflow: hidden; color: #fff6e8; }
+.so.idv > * { position: absolute !important; }
+.idv-art { inset: 0; width: 1000px; height: 1340px; z-index: 0; }
+.idv-event { top: 130px; left: 470px; z-index: 2; }
+.idv-event .wordmark { align-items: flex-start; }
+.idv-event .wm-word { font-size: 74px !important; color: #fff6e8; }
+.idv-event .wm-meta { margin-top: 10px !important; }
+.idv-event .wm-by { font-size: 22px !important; }
+.idv-event .wm-by-label { color: #fff6e8 !important; }
+.idv-event .wm-by img { height: 28px !important; filter: brightness(0) invert(1); }
+.idv-date { top: 300px; left: 720px; width: 170px; z-index: 2; display: flex; flex-direction: column; align-items: center; line-height: 0.95; }
+.idv-date span { font-size: 52px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+.idv-date b { font-size: 50px; font-weight: 800; letter-spacing: -0.04em; }
+.idv-side { left: 80px; top: 1000px; z-index: 2; margin: 0; transform-origin: 0 0; transform: rotate(-90deg); white-space: nowrap; font-size: 22px; font-weight: 500; letter-spacing: 0.01em; }
+.idv-name { left: 130px; top: 1078px; z-index: 2; margin: 0; font-size: 112px; font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+.idv-hacker { left: 0; right: 0; top: 560px; z-index: 2; margin: 0; text-align: center; font-size: 230px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: var(--rc); }
+.idv-blank { left: 130px; top: 1160px; z-index: 2; margin: 0; font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+.idv-blank { top: 1170px; left: 150px; color: var(--rc); opacity: 1; font-size: 20px; }
+.idv-blank { top: 1150px; }

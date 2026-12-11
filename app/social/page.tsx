@@ -1416,6 +1416,59 @@ function IdMockup() {
   );
 }
 
+/** ID card version 2, 1000 x 1340: thick rounded frame with tabs, the person breaking out of it. */
+function IdCardV2({ role, person }: { role: Role; person?: string }) {
+  const r = ROLES[role];
+  const p = person ? PEOPLE_IDC[person] : undefined;
+  const id = `v2-${role}-${person ?? "x"}`;
+  return (
+    <div className="so idv" style={{ ["--rc" as string]: r.color }}>
+      <svg className="idv-art" viewBox="0 0 1000 1340" aria-hidden>
+        <defs>
+          <mask id={`${id}-win`}>
+            <rect width="1000" height="1340" fill="#fff" />
+            <rect x="104" y="114" width="792" height="1092" rx="38" fill="#000" />
+          </mask>
+          <clipPath id={`${id}-in`}>
+            <rect x="104" y="114" width="792" height="1092" rx="38" />
+          </clipPath>
+          <clipPath id={`${id}-out`}>
+            <path d="M880 620 H1000 V1340 H860 V1230 H880 Z" />
+          </clipPath>
+        </defs>
+        {p ? (
+          <image href={p.photo} x="120" y="300" width="780" height="858" preserveAspectRatio="xMidYMax slice" clipPath={`url(#${id}-in)`} style={{ filter: "grayscale(1) contrast(1.08)" }} />
+        ) : (
+          <rect x="104" y="114" width="792" height="1092" fill={r.color} opacity="0.12" />
+        )}
+        <rect x="56" y="66" width="888" height="1188" rx="64" fill={r.color} mask={`url(#${id}-win)`} />
+        <rect x="430" y="96" width="480" height="214" rx="40" fill={r.color} />
+        <rect x="700" y="270" width="210" height="190" rx="40" fill={r.color} />
+        <rect x="90" y="1040" width="760" height="190" rx="40" fill={r.color} />
+        {!p && <rect x="122" y="1070" width="696" height="130" rx="24" fill="#fff6e8" />}
+      </svg>
+      <div className="idv-event">
+        <Wordmark size="small" />
+      </div>
+      <div className="idv-date">
+        <span>Dec</span>
+        <b>12–26</b>
+      </div>
+      <p className="idv-side">
+        {r.label.toLowerCase()}&nbsp;&nbsp;|&nbsp;&nbsp;kolkata&nbsp;&nbsp;|&nbsp;&nbsp;buildathon.studio1hq.com
+      </p>
+      {p ? (
+        <p className="idv-name">{p.name.toLowerCase()}</p>
+      ) : (
+        <>
+          <p className="idv-hacker">hacker</p>
+          <p className="idv-blank">write your name</p>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -1472,6 +1525,10 @@ export default async function Social({
   if (asset === "web-card") return <WebCard />;
   if (asset === "story-cat") return <StoryCat />;
   if (asset === "prize-tickets") return <PrizeTickets />;
+  if (asset.startsWith("idv2-")) {
+    const [, role, person] = asset.split("-");
+    if (role in ROLES) return <IdCardV2 role={role as Role} person={person} />;
+  }
   if (asset.startsWith("idc-")) {
     const [, role, person] = asset.split("-");
     if (role === "mockup") return <IdMockup />;
