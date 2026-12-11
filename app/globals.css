@@ -2557,3 +2557,28 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
   .tier-community .tier-logos { width: 100%; max-width: 100%; gap: 12px; }
   .tier-community .tier-tile { width: calc(50% - 6px); height: 128px; }
 }
+
+
+/* Backed by: one grid of cards like Judges & mentors, tier shown under each logo */
+.backers { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 900px; margin: 0 auto; }
+.backer { width: 270px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px 22px; border-radius: 28px; background: var(--soft); box-shadow: inset 0 -4px 0 rgba(15, 15, 15, 0.07), inset 0 2px 0 #fff; transition: transform 0.35s var(--ease); text-decoration: none; color: inherit; }
+.backer:hover { transform: translateY(-5px); }
+.backer-logo { height: 96px; width: 100%; display: grid; place-items: center; }
+.backer-logo img { display: block; width: auto; height: auto; max-width: 82%; max-height: 64px; object-fit: contain; pointer-events: none; -webkit-touch-callout: none; }
+.backer-logo img[data-name="react kolkata"], .backer-logo img[data-name="titanium robotics community"], .backer-logo img[data-name="fiem acm student chapter"], .backer-logo img[data-name="gdg on campus gcelt"], .backer-logo img[data-name="iei students' chapter cse"] { max-height: 84px; }
+.backer-logo img[data-name="caltech circle"], .backer-logo img[data-name="nexbuildon community"], .backer-logo img[data-name="gdg on campus fiem"], .backer-logo img[data-name="coding club jisce"] { max-height: 92px; }
+.backer-logo img[data-name="taku"] { max-height: 44px; }
+.backer-logo img[data-name="gdg on campus rcciit"] { max-width: 92%; }
+.backer-tier { margin: 0; font-size: 14px; color: var(--muted); }
+.backer-main { color: var(--accent); font-weight: 600; }
+.backer-partner { color: var(--fg); font-weight: 600; }
+@media (max-width: 640px) {
+  .backers { gap: 10px; }
+  .backer { width: calc(50% - 5px); padding: 18px 12px 16px; border-radius: 22px; }
+  .backer-logo { height: 76px; }
+  .backer-logo img { max-height: 52px; }
+  .backer-logo img[data-name] { max-height: 66px; }
+  .backer-logo img[data-name="taku"] { max-height: 34px; }
+}
+.backers + .backers { margin-top: 14px; }
+@media (max-width: 640px) { .backers + .backers { margin-top: 10px; } }
