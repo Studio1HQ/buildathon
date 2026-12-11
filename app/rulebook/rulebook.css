@@ -203,13 +203,13 @@
   .rb-side-item i { flex: none; width: 16px; height: 16px; display: grid; place-items: center; }
   .rb-side-item i::before { content: ""; width: 8px; height: 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px #d6d6db; transition: all 0.2s ease; }
   .rb-side-item[data-active] { color: var(--fg); font-weight: 500; }
-  .rb-side-item[data-active] i::before { width: 16px; height: 16px; background: radial-gradient(circle at 50% 45%, #9fd2ff 0 30%, #4aa8ff 70%); box-shadow: 0 0 0 3px rgba(74, 168, 255, 0.22), 0 0 12px rgba(74, 168, 255, 0.6); }
+  .rb-side-item[data-active] i::before { width: 10px; height: 10px; background: var(--blue); box-shadow: none; }
   .rb-rail { display: block; position: fixed; top: calc(var(--topbar) + 24px); bottom: 24px; right: 22px; width: 10px; z-index: 4; background: repeating-linear-gradient(to bottom, #d8d8de 0 2px, transparent 2px 9px); }
   .rb-rail span { position: absolute; top: 0; left: 0; right: 0; background: repeating-linear-gradient(to bottom, var(--blue) 0 2px, transparent 2px 9px); transition: height 0.15s linear; }
 }
 
 /* Polish: calmer headings, real list markers, section dividers, tighter code */
-.rb-main .rb-sec, .rb > .rb-sec { margin-top: 48px; padding-top: 44px; border-top: 1px solid #ececef; }
+.rb-main .rb-sec, .rb > .rb-sec { margin-top: 24px; padding-top: 56px; border-top: 0; }
 .rb-part + .rb-sec { margin-top: 32px; padding-top: 24px; border-top: 0; }
 .rb-sec h2 { font-size: clamp(26px, 3vw, 32px); letter-spacing: -0.025em; margin-bottom: 16px; }
 .rb-sec h3 { font-size: 19px; margin-top: 32px; }
