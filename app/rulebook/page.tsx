@@ -7,6 +7,8 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { SetupPrompt } from "@/components/SetupPrompt";
 import { Voxel, sprites } from "@/components/Voxel";
 import { nav, site } from "@/lib/content";
+import { OPEN_INNOVATION, STATEMENTS, code as psCode } from "@/lib/problemStatements";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Rule book",
@@ -48,6 +50,18 @@ const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
 );
 
 const TOC = [
+  ["inside", "Handbook"],
+  ["golden-rule", "Golden rule"],
+  ["eligibility", "Eligibility"],
+  ["tracks", "Problem statements"],
+  ["timeline", "Timeline"],
+  ["build-rules", "Build rules"],
+  ["submission", "Submission"],
+  ["judging", "Judging"],
+  ["disqualification", "Disqualification"],
+  ["conduct", "Code of conduct"],
+  ["ownership", "Ownership"],
+  ["help", "Getting help"],
   ["what", "The two paths"],
   ["quickstart", "Quickstart"],
   ["pattern", "Path 1: product"],
@@ -55,7 +69,6 @@ const TOC = [
   ["prompts", "Agent prompts"],
   ["ideas", "Project ideas"],
   ["checklist", "Demo and submission"],
-  ["judging", "Judging"],
   ["troubleshooting", "Troubleshooting"],
   ["resources", "Resources"],
 ];
@@ -227,14 +240,6 @@ const CHECKLIST: ReactNode[] = [
   "Bonus: “Forget me” or correcting a memory (Path 1), or Review turned on for the team space (Path 2)",
 ];
 
-const JUDGING = [
-  ["Real value", "Solves a real problem for a user or a developer."],
-  ["Genuine use of Geniffy", "Geniffy saves and retrieves information that matters to the product or the work."],
-  ["Memory used well", "The later session or agent uses the right memories, and isn't thrown by wrong or outdated ones."],
-  ["Working, clear demo", "Save, return, retrieve and continue, live or in the video, without hand-waving."],
-  ["Responsible handling", "Test or consented data, each user's memory kept separate, the key kept on the server, and a way to forget."],
-];
-
 export default function Rulebook() {
   return (
     <>
@@ -249,6 +254,14 @@ export default function Rulebook() {
           </h1>
           <p className="hero-intro">Everything you need to build with Geniffy, in one page.</p>
         </header>
+
+        <div className="rb-golden">
+          <span className="rb-rule-tag">The golden rule</span>
+          <p className="rb-golden-meta">Buildathon 2026 by Studio1 · Online hack 12–19 Dec 2026 · Live final 26 Dec 2026</p>
+          <p>
+            Every project must be <b>built with Geniffy</b> and <b>built on Geniffy</b>. Projects without a working Geniffy integration will not be selected, judged or awarded. No exceptions.
+          </p>
+        </div>
 
         <SetupPrompt />
 
@@ -273,6 +286,243 @@ export default function Rulebook() {
             ))}
           </ol>
         </nav>
+
+
+        <section id="inside" className="rb-sec">
+          <h2>1. What&apos;s inside this handbook</h2>
+          <Table
+            head={["Page", "What it's for"]}
+            rows={[
+              [<a key="r" href="#golden-rule" className="rb-link">This rule book</a>, "Rules, eligibility, submission and judging"],
+              [<a key="h" href="#what" className="rb-link">Hacker guide: build with Geniffy</a>, "Geniffy setup: account, API key, MCP, SDK, the core pattern and copy-paste prompts (further down this page)"],
+              [<Link key="p" href="/problem-statements" className="rb-link">Problem statements</Link>, "Five problem statements and the Open Innovation track"],
+            ]}
+          />
+          <p>
+            <b>How to use it:</b> read the rules first, set up Geniffy with the hacker guide, then pick a problem statement (or bring your own through Open Innovation).
+          </p>
+        </section>
+
+        <section id="golden-rule" className="rb-sec">
+          <h2>2. The golden rule: Geniffy is mandatory</h2>
+          <p>Studio1 Buildathon is a memory-first buildathon. Every project must use Geniffy in two ways:</p>
+          <Table
+            head={["Requirement", "What it means", "How we check"]}
+            rows={[
+              [<b key="on">Built on Geniffy</b>, "Your product uses Geniffy (SDK, REST API or MCP) as its memory layer in the core user flow", "Code review of your repo and the live demo"],
+              [<b key="with">Built with Geniffy</b>, "Your team's coding agent (Claude Code, Cursor, Codex, VS Code, Windsurf and others) is connected to Geniffy over MCP while you build", "A screenshot or short clip of the agent connected, plus a note in your README"],
+            ]}
+          />
+          <h3>What counts as a valid Geniffy integration</h3>
+          <ul className="rb-yes">
+            <li>
+              The app <b>recalls</b> memory (<C>briefing</C>, <C>context</C>, <C>ask</C> or <C>search</C>) before the AI responds or acts
+            </li>
+            <li>
+              The app <b>saves</b> new memories from real user interactions (<C>memories.add</C>, files, transcripts or MCP <C>remember</C>)
+            </li>
+            <li>
+              Each end user (or team, object or agent, depending on your design) has <b>its own space</b>
+            </li>
+            <li>
+              The demo shows memory working <b>across sessions</b>: close the app, reopen it, and it remembers
+            </li>
+          </ul>
+          <h3>What does not count</h3>
+          <ul className="rb-no">
+            <li>A single hello-world call that the product doesn&apos;t depend on</li>
+            <li>Memory as a side feature you could delete without the product changing</li>
+            <li>A different memory or vector store as the main memory, with Geniffy only for show</li>
+            <li>All users sharing one space</li>
+            <li>Faked or pre-recorded memory results in the live demo</li>
+          </ul>
+          <p className="rb-callout rb-callout-warn">
+            <b>Selection gate.</b> Before judging, every submission goes through a Geniffy check. Projects that fail it are marked <b>not eligible</b> and are not scored, however good the rest of the project is.
+          </p>
+        </section>
+
+        <section id="eligibility" className="rb-sec">
+          <h2>3. Eligibility and teams</h2>
+          <ul className="rb-list">
+            <li>Open to students, working professionals and hobbyists</li>
+            <li>
+              One person can be part of only <b>one team</b>
+            </li>
+            <li>Every team member should create their own Geniffy account (the Pro trial needs no card) so their coding agent gets memory</li>
+            <li>Team changes after the build starts must be approved by the organisers</li>
+          </ul>
+        </section>
+
+        <section id="tracks" className="rb-sec">
+          <h2>4. Problem statements</h2>
+          <p>
+            Teams choose <b>one</b> problem statement. Full briefs, and a copy-as-Markdown version for your coding agent, are on the{" "}
+            <Link href="/problem-statements" className="rb-link">
+              problem statements page
+            </Link>
+            .
+          </p>
+          <Table
+            head={["Code", "Problem statement", "In one line"]}
+            rows={[...STATEMENTS, OPEN_INNOVATION].map((ps, i) => [
+              <Link key={i} href={`/problem-statements#${psCode(i + 1).toLowerCase()}`} className="rb-link">
+                {psCode(i + 1)}
+              </Link>,
+              ps.title,
+              ps.summary,
+            ])}
+          />
+        </section>
+
+        <section id="timeline" className="rb-sec">
+          <h2>5. Timeline</h2>
+          <p>The buildathon is hybrid: an online build round, an evaluation round, and a live final day for shortlisted teams.</p>
+          <Table
+            head={["Date", "Stage", "What happens"]}
+            rows={[
+              ["10 Dec 2026", "Launch", "Buildathon announced; rule book, hacker guide and problem statements published"],
+              ["12 Dec 2026", "Stage 1 begins: online hack", "Form your team, set up Geniffy (account, API key, MCP, SDK), pick a problem statement and start building your open-source project"],
+              ["12–19 Dec 2026", "Online build period", "Build in your public repo, commit regularly, and keep your coding agent connected to Geniffy over MCP"],
+              ["19 Dec 2026", "Final submission deadline", "Submit your repo, README, demo video and Geniffy proof. Late submissions are not accepted"],
+              ["20–22 Dec 2026", "Stage 2: evaluation and judging", "Geniffy eligibility check, then scoring of eligible projects"],
+              ["23 Dec 2026", "Results", "Shortlisted teams announced for the final day"],
+              ["26 Dec 2026", "Stage 3: live final day", "Shortlisted teams do a final build on site, then live demos, winners and closing"],
+            ]}
+          />
+          <p className="rb-note">Timings and the final-day venue will be announced soon. Dates, venue and prizes are provisional and may change; always check the official buildathon site.</p>
+        </section>
+
+        <section id="build-rules" className="rb-sec">
+          <h2>6. Build rules</h2>
+          <ul className="rb-list">
+            <li>
+              <b>Fresh work:</b> all project code must be written during the online hack (12–19 Dec), with final-day improvements on 26 Dec for shortlisted teams. Open-source libraries, frameworks, templates and boilerplates are allowed.
+            </li>
+            <li>
+              <b>Pre-existing work:</b> if you build on something you made earlier, disclose it in your README; judges score only what was built during the event.
+            </li>
+            <li>
+              <b>AI tools are encouraged:</b> use any coding agent or AI tool, as long as it is connected to Geniffy over MCP.
+            </li>
+            <li>
+              <b>Any stack:</b> any language, framework, LLM or cloud. Geniffy offers Python and TypeScript SDKs and a REST API.
+            </li>
+            <li>
+              <b>Keys and secrets:</b> never commit <C>GENIFFY_API_KEY</C> or any other key. Use environment variables and include a <C>.env.example</C>. Rotate a leaked key immediately.
+            </li>
+            <li>
+              <b>Data:</b> use synthetic or your own data. Do not upload real personal, medical or financial data about other people.
+            </li>
+          </ul>
+        </section>
+
+        <section id="submission" className="rb-sec">
+          <h2>7. Submission requirements</h2>
+          <ul className="rb-check">
+            {[
+              <>
+                No API keys committed; <C>.env.example</C> included
+              </>,
+              "The README explains where and how Geniffy is used, with file links",
+              "Bonus: a \u201cForget me\u201d or correct-memory feature",
+            ].map((c, i) => (
+              <li key={i}>
+                <span className="rb-box" aria-hidden />
+                {c}
+              </li>
+            ))}
+          </ul>
+          <p className="rb-note">
+            Use the{" "}
+            <Link href="/brand-kit#github" className="rb-link">
+              GitHub README template
+            </Link>{" "}
+            and the{" "}
+            <Link href="/brand-kit#deck" className="rb-link">
+              presentation template
+            </Link>
+            . The full list of what to hand in is under <a href="#checklist" className="rb-link">Demo and submission</a>.
+          </p>
+        </section>
+
+        <section id="judging" className="rb-sec">
+          <h2>8. Judging</h2>
+          <h3>Stage 1: Geniffy eligibility check (pass or fail)</h3>
+          <p>During evaluation (20–22 Dec), organisers check every submission against the golden rule. Only projects that pass move to scoring.</p>
+          <h3>Stage 2: Scoring</h3>
+          <Table
+            head={["Criterion", "Weight", "What judges look for"]}
+            rows={[
+              [<b key="1">Geniffy depth</b>, "30%", "Memory is the core of the product; smart use of spaces, recall methods, correct and forget; remove Geniffy and the product breaks"],
+              [<b key="2">Technical execution</b>, "20%", "It works, it's reliable and the code is clean"],
+              [<b key="3">Problem and impact</b>, "20%", "A real problem, clear users and a believable reason they'd use it"],
+              [<b key="4">Memory moment and demo</b>, "15%", "A clear, live, cross-session moment where memory changes what the app does"],
+              [<b key="5">UX and creativity</b>, "15%", "Easy to use, original and thoughtful; users can see and control their memory"],
+            ]}
+          />
+          <h3>Stage 3: Live final day (shortlisted teams, 26 Dec)</h3>
+          <p>Shortlisted teams are announced on 23 Dec and come to the live final day to build further and demo.</p>
+          <ul className="rb-list">
+            <li>
+              Demos must be <b>live</b>; a backup video is allowed only if the venue&apos;s internet fails
+            </li>
+            <li>Judges may ask you to restart the app or add a new memory live</li>
+          </ul>
+        </section>
+
+        <section id="disqualification" className="rb-sec">
+          <h2>9. Disqualification</h2>
+          <p>A team may be disqualified for:</p>
+          <ul className="rb-no">
+            <li>No working Geniffy integration, or Geniffy used only for show</li>
+            <li>Faking the memory demo</li>
+            <li>Committing other people&apos;s keys or misusing someone else&apos;s account</li>
+            <li>Harassment or breaking the code of conduct</li>
+            <li>Missing the submission deadline</li>
+          </ul>
+        </section>
+
+        <section id="conduct" className="rb-sec">
+          <h2>10. Code of conduct</h2>
+          <ul className="rb-list">
+            <li>Be respectful and inclusive to every participant, mentor, judge and volunteer</li>
+            <li>No harassment, discrimination or offensive content in projects or conversations</li>
+            <li>Help other teams when you can; it&apos;s a community event</li>
+            <li>Report any issue to an organiser immediately</li>
+          </ul>
+        </section>
+
+        <section id="ownership" className="rb-sec">
+          <h2>11. Ownership and privacy</h2>
+          <ul className="rb-list">
+            <li>By submitting, teams allow Studio1 to showcase project names, descriptions, screenshots and demo videos</li>
+            <li>Teams are responsible for the data their app stores in Geniffy; delete test spaces you no longer need</li>
+          </ul>
+        </section>
+
+        <section id="help" className="rb-sec">
+          <h2>12. Getting help</h2>
+          <ul className="rb-list">
+            <li>
+              <b>Geniffy setup or bugs:</b> report them on the <A href={site.discordUrl}>Studio1 Discord server</A>
+            </li>
+            <li>
+              <b>Rules questions:</b> ask any organiser. Organiser decisions are final.
+            </li>
+            <li>
+              <b>Docs:</b> <A href="https://docs.geniffy.com">docs.geniffy.com</A> · <b>Status:</b> <A href="https://geniffy.com/status">geniffy.com/status</A>
+            </li>
+          </ul>
+          <p className="rb-callout">
+            <b>Recall, respond, remember.</b> If your demo shows the app remembering something from an earlier session, you are using Geniffy the right way.
+          </p>
+        </section>
+
+        <div className="rb-part">
+          <span className="rb-rule-tag">Hacker guide</span>
+          <h2>Build with Geniffy</h2>
+          <p>Setup, the core pattern, copy-paste prompts and troubleshooting.</p>
+        </div>
 
         <section id="what" className="rb-sec">
           <h2>What is Geniffy, and the two paths</h2>
@@ -578,11 +828,6 @@ export default function Rulebook() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section id="judging" className="rb-sec">
-          <h2>Judging</h2>
-          <Table head={["Judges look for", "What that means"]} rows={JUDGING.map(([k, v]) => [k, v])} />
         </section>
 
         <section id="troubleshooting" className="rb-sec">

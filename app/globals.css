@@ -2619,3 +2619,18 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 
 /* Top bar: third item only where there is room */
 @media (max-width: 760px) { .topbar-wide { display: none; } }
+
+/* Brand kit: GitHub README template */
+.kit-gh-section { padding-top: 24px; }
+.kit-gh-thumb { position: relative; }
+.kit-gh-thumb img { aspect-ratio: 4 / 1; object-fit: cover; }
+.kit-gh-file { position: absolute; left: 14px; bottom: 14px; display: inline-flex; padding: 6px 10px; border-radius: 8px; background: rgba(15, 15, 16, 0.78); color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.kit-gh-outline { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: rd; }
+.kit-gh-outline li { counter-increment: rd; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: var(--soft); font-size: 13px; font-weight: 500; color: #3a3a3e; }
+.kit-gh-outline li::before { content: counter(rd, decimal-leading-zero); font-family: var(--pixel); font-size: 11px; color: var(--accent); }
+.kit-gh-tree { box-sizing: border-box; width: 100%; max-width: 1130px; margin: 18px auto 0; text-align: left; padding: 22px 24px; border-radius: 20px; background: #0f0f10; color: #e9e9ee; }
+.kit-gh-tree .deck-kicker { margin: 0 0 12px; color: #79c3ff; }
+.kit-gh-tree pre { margin: 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.7; white-space: pre; }
+.deck-actions .btn svg { width: 18px; height: 18px; }
+.deck-actions button.btn { border: 0; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; }
+@media (max-width: 860px) { .kit-gh-outline { justify-content: center; } }

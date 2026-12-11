@@ -6,41 +6,170 @@ import { Nav, Reveal } from "@/components/Interactive";
 import { ExternalLink, Footer } from "@/components/Site";
 import { DiscordLogo } from "@/components/DiscordLogo";
 import { nav, site } from "@/lib/content";
-import { PATH_1, PATH_2, type PS } from "@/lib/problemStatements";
-import { PsCopyMd } from "./PsCopyMd";
+import { OPEN_INNOVATION, STATEMENTS, code, type PS } from "@/lib/problemStatements";
+import { PsCopyMd, PsCopyOne } from "./PsCopyMd";
+import { PsBrief } from "./PsBrief";
 
 export const metadata: Metadata = {
   title: "Problem statements",
   description:
-    "Buildathon 2026 problem statements are live. Pick one of eleven problems across two paths, Geniffy inside a product or Geniffy across coding agents, or open innovation, and build memory that comes back when it is needed. Registrations open until 19 Dec 2026.",
+    "Buildathon 2026 problem statements are live. Five agentic AI problem statements, including Web3 and rural India, and open innovation: build an AI agent that plans, acts and remembers with Geniffy, and show real impact. Registrations open until 19 Dec 2026.",
   alternates: { canonical: "/problem-statements" },
   openGraph: { url: "/problem-statements", title: "Problem statements | Buildathon 2026 by Studio1" },
 };
 
-const TONES = ["blue", "orange", "green", "purple", "pink", "yellow"] as const;
+const ArrowIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
 
-function Card({ ps, n }: { ps: PS; n: number }) {
+const RESOURCES = [
+  {
+    label: "Rule book",
+    meta: "Setup, judging, submission",
+    href: "/rulebook",
+    tone: "blue",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h13" />
+        <path d="M9 7h6M9 11h4" />
+      </svg>
+    ),
+  },
+  {
+    label: "Logos and brand assets",
+    meta: "PNG and SVG",
+    href: "/brand-kit",
+    tone: "logo",
+    // eslint-disable-next-line @next/next/no-img-element
+    icon: <img src="/brand-kit/buildathon-icon.svg" alt="" />,
+  },
+  {
+    label: "GitHub template",
+    meta: "README.md and banner",
+    href: "/brand-kit#github",
+    tone: "dark",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.3-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.74.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "Presentation template",
+    meta: "PPTX and PDF",
+    href: "/brand-kit#deck",
+    tone: "orange",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4" />
+      </svg>
+    ),
+  },
+];
+
+function Resources() {
   return (
-    <article className="ps-card" data-tone={TONES[(n - 1) % TONES.length]}>
-      <div className="ps-card-top">
-        <span className="ps-code">PS-{String(n).padStart(2, "0")}</span>
-        <span className="ps-track">{ps.track}</span>
+    <nav className="ps-res" aria-label="Resources">
+      {RESOURCES.map((r) => (
+        <Link key={r.href} href={r.href} className="ps-res-btn" data-res={r.tone}>
+          <i className="ps-res-icon" data-res={r.tone} aria-hidden>
+            {r.icon}
+          </i>
+          {r.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+const TONES = ["blue", "orange", "green", "purple", "pink"] as const;
+
+function Brief({ ps }: { ps: PS }) {
+  return (
+    <>
+      <div className="ps-body">
+        <div className="ps-col">
+          <h4>The problem</h4>
+          <p>{ps.problem}</p>
+          <h4>Who it hurts</h4>
+          <p>{ps.who}</p>
+        </div>
+        <div className="ps-col">
+          <h4>What to build</h4>
+          <p>{ps.build}</p>
+          <h4>Must have</h4>
+          <ul className="ps-list">
+            {ps.must.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+        </div>
       </div>
+      <div className="ps-foot">
+        <div className="ps-geniffy">
+          <h4>Build it with Geniffy</h4>
+          <ul className="ps-list">
+            {ps.geniffy.map((g) => (
+              <li key={g}>{g}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="ps-demo">
+          <h4>The demo</h4>
+          <p>{ps.demo}</p>
+          <p className="ps-stretch">
+            <b>Stretch</b> {ps.stretch}
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Meta({ ps, c }: { ps: PS; c: string }) {
+  return (
+    <div className="ps-card-meta">
+      <span className="ps-code">{c}</span>
+      <span className="ps-track">{ps.track}</span>
+    </div>
+  );
+}
+
+function Title({ ps }: { ps: PS }) {
+  return (
+    <>
       <h3>{ps.title}</h3>
-      <dl>
-        <div>
-          <dt>The problem</dt>
-          <dd>{ps.problem}</dd>
-        </div>
-        <div>
-          <dt>What to build</dt>
-          <dd>{ps.build}</dd>
-        </div>
-        <div>
-          <dt>Where Geniffy fits</dt>
-          <dd>{ps.fit}</dd>
-        </div>
-      </dl>
+      <p className="ps-hook">{ps.hook}</p>
+      <p className="ps-summary">{ps.summary}</p>
+    </>
+  );
+}
+
+function Card({ ps, n, open }: { ps: PS; n: number; open?: boolean }) {
+  const c = code(n);
+  const tone = open ? undefined : TONES[(n - 1) % TONES.length];
+  const spectrum = open && (
+    <div className="ps-spectrum" aria-hidden>
+      {TONES.map((t) => (
+        <span key={t} data-tone={t} />
+      ))}
+    </div>
+  );
+  return (
+    <article id={c.toLowerCase()} className={open ? "ps-card ps-card-open" : "ps-card"} data-tone={tone}>
+      {spectrum}
+      <PsCopyOne n={n} code={c} />
+      <Meta ps={ps} c={c} />
+      <Title ps={ps} />
+      <div className="ps-actions">
+        <PsBrief n={n} code={c} label={`${c} ${ps.title}`} tone={tone} dark={open} meta={<>{spectrum}<Meta ps={ps} c={c} /></>}>
+          <Title ps={ps} />
+          <Brief ps={ps} />
+        </PsBrief>
+      </div>
     </article>
   );
 }
@@ -60,7 +189,7 @@ export default function ProblemStatements() {
           <h1 className="page-title">
             Pro<span className="px-letter">b</span>lem statements
           </h1>
-          <p className="hero-intro">Pick one of eleven problems and build memory that comes back when it is needed.</p>
+          <p className="hero-intro">Five agentic AI problems and open innovation. Build an agent that remembers, and show real impact.</p>
           <p className="ps-meta">Online round 12 – 19 Dec · Registrations open till {site.registrationDeadline}</p>
           <div className="ctas">
             <ExternalLink href={site.registerUrl} className="btn btn-blue">
@@ -80,66 +209,26 @@ export default function ProblemStatements() {
           <p>
             Your project must <b>save useful information with Geniffy and bring it back when it is needed later</b>. The demo shows four steps: save, return, retrieve and continue.
           </p>
+          <p>
+            <b>Real impact, not a chatbot.</b> Don&apos;t build a basic chatbot or a thin wrapper around a model. Build an agent that takes real actions for a real user, and show what changes for them because it remembers.
+          </p>
           <p className="rb-rule-warn">Projects whose demo doesn&apos;t show Geniffy saving and bringing back information are not eligible for judging.</p>
         </div>
 
-        <section id="path-1" className="rb-sec">
+        <Resources />
+
+        <section id="statements" className="rb-sec">
           <div className="ps-head">
-            <span className="rb-way-tag">Path 1 · Geniffy inside a product</span>
-            <h2>Give every user a memory</h2>
-            <p>Build a consumer app or website with the Python or TypeScript SDK, or the REST API. One space per user.</p>
+            <span className="rb-way-tag">Agentic AI</span>
+            <h2>Build an agent that remembers</h2>
+            <p>Choose one of five problem statements or open innovation. Every project is an AI agent that plans, acts and remembers, built with Geniffy. Open a brief for the details, or copy it as Markdown for your coding agent.</p>
           </div>
           <div className="ps-grid">
-            {PATH_1.map((ps, i) => (
+            {STATEMENTS.map((ps, i) => (
               <Card key={ps.title} ps={ps} n={i + 1} />
             ))}
+            <Card ps={OPEN_INNOVATION} n={STATEMENTS.length + 1} open />
           </div>
-        </section>
-
-        <section id="path-2" className="rb-sec">
-          <div className="ps-head">
-            <span className="rb-way-tag">Path 2 · Geniffy across coding agents</span>
-            <h2>Give your agents a shared memory</h2>
-            <p>Build a coding workflow with the MCP server or the coding-agent plugins. One shared space for the project.</p>
-          </div>
-          <div className="ps-grid">
-            {PATH_2.map((ps, i) => (
-              <Card key={ps.title} ps={ps} n={PATH_1.length + i + 1} />
-            ))}
-          </div>
-        </section>
-
-        <section id="open-innovation" className="rb-sec">
-          <div className="ps-head">
-            <span className="rb-way-tag">Open innovation · Either path</span>
-            <h2>Bring your own problem</h2>
-            <p>Don&apos;t see your idea above? Solve a problem you care about, on Path 1 or Path 2.</p>
-          </div>
-          <article className="ps-card ps-card-open">
-            <div className="ps-card-top">
-              <span className="ps-code">PS-{String(PATH_1.length + PATH_2.length + 1).padStart(2, "0")}</span>
-              <span className="ps-track">Open innovation</span>
-            </div>
-            <h3>Your problem, your product, with memory at its core</h3>
-            <dl>
-              <div>
-                <dt>The problem</dt>
-                <dd>Any real problem a user or a developer faces where forgetting costs time, trust or money.</dd>
-              </div>
-              <div>
-                <dt>What to build</dt>
-                <dd>An app, website or AI-assisted workflow of your own design, in any domain.</dd>
-              </div>
-              <div>
-                <dt>Where Geniffy fits</dt>
-                <dd>Geniffy saves and brings back information in the core flow, not only in a hello-world call.</dd>
-              </div>
-              <div>
-                <dt>The same bar</dt>
-                <dd>Judged on the same criteria as every other statement. The demo shows save, return, retrieve and continue.</dd>
-              </div>
-            </dl>
-          </article>
         </section>
 
         <aside className="rb-help ps-help">
