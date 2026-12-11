@@ -2634,3 +2634,34 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .deck-actions .btn svg { width: 18px; height: 18px; }
 .deck-actions button.btn { border: 0; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; }
 @media (max-width: 860px) { .kit-gh-outline { justify-content: center; } }
+
+/* Experiment: top bar in the hackathons strip style (grid, Victoria Memorial, wordmark, white button) */
+:root { --topbar: 40px; }
+.topbar.tb { gap: 12px; padding: 0 16px; background: #0f0f0f; color: #fff; text-decoration: none; }
+.topbar.tb::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.07; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 12px 12px; }
+.tb-bricks { position: relative; width: 28px; height: 14px; flex-shrink: 0; }
+.tb-text { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; line-height: 1; }
+.tb-text img { height: 16px; width: auto; display: block; }
+.tb-sep { color: rgba(255, 255, 255, 0.35); }
+.tb-detail { color: rgba(255, 255, 255, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-cta { position: relative; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 5px 12px; border-radius: 999px; background: #fff; color: #0f0f0f; font-size: 13px; font-weight: 500; line-height: 1; transition: transform 0.2s; }
+.topbar.tb:hover .tb-cta { transform: translateY(-1px); }
+.tb-mem { position: absolute; top: 0; bottom: 0; width: min(520px, 36vw); pointer-events: none; opacity: 0.6; mix-blend-mode: screen; background: url("/topbar/memorial-strip.webp") no-repeat; background-size: 340px auto; filter: grayscale(1) contrast(1.15); }
+.tb-mem-r { right: 0; background-position: right 40px top -86px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%); mask-image: linear-gradient(90deg, transparent, #000 70%); }
+.tb-mem-l { left: 0; background-position: left 40px top -86px; -webkit-mask-image: linear-gradient(270deg, transparent, #000 70%); mask-image: linear-gradient(270deg, transparent, #000 70%); }
+@media (max-width: 760px) {
+  :root { --topbar: 36px; }
+  .tb-sep, .tb-detail { display: none; }
+  .tb-text img { height: 15px; }
+  .tb-cta { font-size: 12px; }
+}
+@media (max-width: 640px) { .tb-mem { width: 40vw; background-size: 220px auto; background-position-y: -58px; } .tb-mem-l { display: none; } }
+.tb-text img { flex-shrink: 0; }
+@media (max-width: 1000px) { .tb-more { display: none; } }
+@media (max-width: 420px) {
+  .topbar.tb { gap: 10px; padding: 0 10px; }
+  .tb-bricks { width: 20px; height: 10px; }
+  .tb-text img { height: 13px; }
+  .tb-cta { padding: 5px 10px; font-size: 11.5px; }
+}
+@media (max-width: 340px) { .tb-bricks { display: none; } }

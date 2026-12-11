@@ -126,22 +126,36 @@ const BRICKS_LEFT = brickStrip(false);
 const BRICKS_RIGHT = brickStrip(true);
 
 /** Thin line across the very top: registration status and deadline, pixels at both ends. */
+/* Pixel bricks in the Buildathon colours */
+const STRIP_BRICKS: [number, number, string][] = [
+  [0, 1, "#2f8cff"], [1, 0, "#ffc72c"], [1, 1, "#f26a1b"], [2, 1, "#2fbf4a"], [3, 0, "#ff6fa8"], [3, 1, "#5b4bdb"],
+];
+function StripBricks({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg viewBox="0 0 4 2" className="tb-bricks" style={flip ? { transform: "scaleX(-1)" } : undefined} shapeRendering="crispEdges" aria-hidden>
+      {STRIP_BRICKS.map(([x, y, fill]) => <rect key={`${x}-${y}`} x={x} y={y} width={0.92} height={0.92} fill={fill} />)}
+    </svg>
+  );
+}
+
 export function TopBar() {
   return (
-    <div className="topbar">
-      <Voxel sprite={BRICKS_LEFT} className="topbar-px topbar-px-left" />
-      <a href="/problem-statements" className="topbar-text">
-        <span className="topbar-live" aria-hidden />
-        <span>
-          <b>Buildathon is live</b>
-        </span>
-        <span className="topbar-sep" aria-hidden>/</span>
-        <span>Problem statements out</span>
-        <span className="topbar-sep topbar-wide" aria-hidden>/</span>
-        <span className="topbar-wide">Registrations open till {site.registrationDeadline}</span>
-        <span className="topbar-arrow" aria-hidden>→</span>
-      </a>
-      <Voxel sprite={BRICKS_RIGHT} className="topbar-px topbar-px-right" />
-    </div>
+    <a href="/problem-statements" className="topbar tb" aria-label={`Buildathon is live: problem statements out, registrations open till ${site.registrationDeadline}. View problems`}>
+      {/* the Victoria Memorial, blended faintly into both ends */}
+      <span className="tb-mem tb-mem-l" aria-hidden />
+      <span className="tb-mem tb-mem-r" aria-hidden />
+      <StripBricks />
+      <span className="tb-text">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/topbar/buildathon-wordmark-white.png" alt="Buildathon" />
+        <span className="tb-sep" aria-hidden>/</span>
+        <span className="tb-detail">Problem statements are live<span className="tb-more"> · Registrations open till {site.registrationDeadline}</span></span>
+      </span>
+      <span className="tb-cta">
+        View problems
+        <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </span>
+      <StripBricks flip />
+    </a>
   );
 }
