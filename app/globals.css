@@ -2559,26 +2559,50 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 }
 
 
-/* Backed by: one grid of cards like Judges & mentors, tier shown under each logo */
-.backers { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 900px; margin: 0 auto; }
-.backer { width: 270px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px 22px; border-radius: 28px; background: var(--soft); box-shadow: inset 0 -4px 0 rgba(15, 15, 15, 0.07), inset 0 2px 0 #fff; transition: transform 0.35s var(--ease); text-decoration: none; color: inherit; }
-.backer:hover { transform: translateY(-5px); }
-.backer-logo { height: 96px; width: 100%; display: grid; place-items: center; }
-.backer-logo img { display: block; width: auto; height: auto; max-width: 82%; max-height: 64px; object-fit: contain; pointer-events: none; -webkit-touch-callout: none; }
-.backer-logo img[data-name="react kolkata"], .backer-logo img[data-name="titanium robotics community"], .backer-logo img[data-name="fiem acm student chapter"], .backer-logo img[data-name="gdg on campus gcelt"], .backer-logo img[data-name="iei students' chapter cse"] { max-height: 84px; }
-.backer-logo img[data-name="caltech circle"], .backer-logo img[data-name="nexbuildon community"], .backer-logo img[data-name="gdg on campus fiem"], .backer-logo img[data-name="coding club jisce"] { max-height: 92px; }
-.backer-logo img[data-name="taku"] { max-height: 44px; }
-.backer-logo img[data-name="gdg on campus rcciit"] { max-width: 92%; }
-.backer-tier { margin: 0; font-size: 14px; color: var(--muted); }
-.backer-main { color: var(--accent); font-weight: 600; }
-.backer-partner { color: var(--fg); font-weight: 600; }
-@media (max-width: 640px) {
-  .backers { gap: 10px; }
-  .backer { width: calc(50% - 5px); padding: 18px 12px 16px; border-radius: 22px; }
-  .backer-logo { height: 76px; }
-  .backer-logo img { max-height: 52px; }
-  .backer-logo img[data-name] { max-height: 66px; }
-  .backer-logo img[data-name="taku"] { max-height: 34px; }
+
+/* Backed by v4: tier sections kept, every card the exact size of a judge card, pixel-notched tier labels */
+.tiers { width: 100%; max-width: 960px; margin: 0 auto; gap: 44px; }
+.tier { position: relative; width: 100%; gap: 22px; --tc: #111; }
+.tier-main { --tc: var(--accent); }
+.tier-community { --tc: #2f7cf6; }
+.tier::before { content: ""; position: absolute; left: 0; right: 0; top: 21px; height: 2px; background: var(--tc); opacity: 0.55; }
+.tier .tier-name, .tier-main .tier-name {
+  position: relative; z-index: 1; margin: 0; padding: 11px 30px 10px; border-radius: 0; box-shadow: none;
+  background: var(--tc); color: #fff; font-size: 17px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2;
+  clip-path: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
 }
-.backers + .backers { margin-top: 14px; }
-@media (max-width: 640px) { .backers + .backers { margin-top: 10px; } }
+.tier .tier-logos, .tier-community .tier-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: 100%; max-width: none; margin: 0; }
+.tier .tier-tile, .tier-main .tier-tile, .tier-community .tier-tile, .tier-community .tier-main .tier-tile { width: calc((100% - 28px) / 3); max-width: none; height: 209px; padding: 26px; border-radius: 28px; }
+.tier .tier-logo, .tier-main .tier-logo, .tier-community .tier-logo, .tier-community .tier-logo[data-name="react kolkata"], .tier-community .tier-logo[data-name="caltech circle"] { max-width: 82%; max-height: 112px; }
+.tier .tier-logo[data-name="geniffy"] { max-height: 64px; }
+.tier .tier-logo[data-name="taku"] { max-height: 58px; }
+.tier-community .tier-logo[data-name="coding club jisce"] { max-height: 128px; }
+.tier-community .tier-logo[data-name="gdg on campus rcciit"] { max-height: 56px; max-width: 90%; }
+.tier-community .tier-logo[data-name="c0de"] { max-height: 56px; }
+@media (max-width: 760px) {
+  .tiers { gap: 34px; }
+  .tier .tier-name, .tier-main .tier-name { font-size: 14px; padding: 9px 22px 8px; }
+  .tier::before { top: 17px; }
+  .tier .tier-logos, .tier-community .tier-logos { gap: 10px; }
+  .tier .tier-tile, .tier-main .tier-tile, .tier-community .tier-tile, .tier-community .tier-main .tier-tile { width: calc((100% - 10px) / 2); height: 197px; padding: 18px; border-radius: 24px; }
+  .tier .tier-logo, .tier-community .tier-logo, .tier-community .tier-logo[data-name] { max-height: 92px; }
+  .tier .tier-logo[data-name="geniffy"], .tier-community .tier-logo[data-name="gdg on campus rcciit"], .tier-community .tier-logo[data-name="c0de"] { max-height: 44px; }
+  .tier .tier-logo[data-name="taku"] { max-height: 44px; }
+}
+@media (max-width: 760px) {
+  .tier .tier-tile, .tier-main .tier-tile, .tier-community .tier-tile, .tier-community .tier-main .tier-tile { padding: 12px; }
+  .tier .tier-logo, .tier-community .tier-logo, .tier-community .tier-logo[data-name] { max-width: 94%; }
+  .tier .tier-logo[data-name="geniffy"], .tier .tier-logo[data-name="taku"] { max-height: 52px; }
+  .tier-community .tier-logo[data-name="react kolkata"] { max-height: 70px; }
+}
+
+/* Backed by v5: plain headings above each group, no lines; Elite sponsor and Partner side by side */
+.tiers { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 14px; row-gap: 40px; }
+.tier::before { display: none; }
+.tier-main, .tier-partner { width: calc((100% - 28px) / 3); }
+.tier-main .tier-tile, .tier-partner .tier-tile { width: 100%; }
+.tier-community { width: 100%; }
+@media (max-width: 760px) {
+  .tiers { flex-direction: row; column-gap: 10px; row-gap: 30px; }
+  .tier-main, .tier-partner { width: calc((100% - 10px) / 2); }
+}
