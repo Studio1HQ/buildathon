@@ -201,12 +201,16 @@ const DEMO_STEPS = [
   ["4. Continue", "Show how that memory helps the AI continue the task or serve the user."],
 ];
 
-const SUBMIT = [
+const FEEDBACK_FORM = "https://forms.gle/mLqomeCAViCzQPEN7";
+
+const SUBMIT: ReactNode[] = [
   "A working demo",
   "Source code or a repository",
   "A short README showing where Geniffy is used, with links to the files",
   "A 3-minute video of the save-and-return experience",
-  "The short developer feedback form",
+  <>
+    The short <A href={FEEDBACK_FORM}>developer feedback form</A>
+  </>,
 ];
 
 const CHECKLIST = [
@@ -555,8 +559,8 @@ export default function Rulebook() {
           <h2>Demo and submission</h2>
           <h3>What to submit</h3>
           <ul className="rb-list">
-            {SUBMIT.map((s) => (
-              <li key={s}>{s}</li>
+            {SUBMIT.map((s, i) => (
+              <li key={i}>{s}</li>
             ))}
           </ul>
           <h3>Your 3-minute video</h3>
