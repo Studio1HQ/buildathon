@@ -13,7 +13,7 @@ import { PsBrief } from "./PsBrief";
 export const metadata: Metadata = {
   title: "Problem statements",
   description:
-    "Buildathon 2026 problem statements are live. Five agentic AI problem statements, including Web3 and rural India, and open innovation: build an AI agent that plans, acts and remembers with Geniffy, and show real impact. Registrations open until 19 Dec 2026.",
+    "Buildathon 2026 problem statements are live. Five real problems from Kolkata and Bengal: hospitals, neighbourhood shops, monsoon waterlogging, farming and crypto scams, plus open innovation. Build a working product with Geniffy and show real impact. Registrations open until 19 Dec 2026.",
   alternates: { canonical: "/problem-statements" },
   openGraph: { url: "/problem-statements", title: "Problem statements | Buildathon 2026 by Studio1" },
 };
@@ -189,7 +189,7 @@ export default function ProblemStatements() {
           <h1 className="page-title">
             Pro<span className="px-letter">b</span>lem statements
           </h1>
-          <p className="hero-intro">Five agentic AI problems and open innovation. Build an agent that remembers, and show real impact.</p>
+          <p className="hero-intro">Five real problems from Kolkata and Bengal, and open innovation. Build a product that remembers, and show real impact.</p>
           <p className="ps-meta">Online round 12 – 19 Dec · Registrations open till {site.registrationDeadline}</p>
           <div className="ctas">
             <ExternalLink href={site.registerUrl} className="btn btn-blue">
@@ -210,7 +210,7 @@ export default function ProblemStatements() {
             Your project must <b>save useful information with Geniffy and bring it back when it is needed later</b>. The demo shows four steps: save, return, retrieve and continue.
           </p>
           <p>
-            <b>Real impact, not a chatbot.</b> Don&apos;t build a basic chatbot or a thin wrapper around a model. Build an agent that takes real actions for a real user, and show what changes for them because it remembers.
+            <b>Real impact, not a chatbot.</b> Don&apos;t build a basic chatbot or a thin wrapper around a model. Build a working product that solves a real problem for a real user, and show what changes for them because it remembers.
           </p>
           <p className="rb-rule-warn">Projects whose demo doesn&apos;t show Geniffy saving and bringing back information are not eligible for judging.</p>
         </div>
@@ -219,9 +219,9 @@ export default function ProblemStatements() {
 
         <section id="statements" className="rb-sec">
           <div className="ps-head">
-            <span className="rb-way-tag">Agentic AI</span>
-            <h2>Build an agent that remembers</h2>
-            <p>Choose one of five problem statements or open innovation. Every project is an AI agent that plans, acts and remembers, built with Geniffy. Open a brief for the details, or copy it as Markdown for your coding agent.</p>
+            <span className="rb-way-tag">Real problems</span>
+            <h2>Pick a problem worth solving</h2>
+            <p>Choose one of five problem statements or open innovation. Every project is a working product that solves a real problem and remembers, built with Geniffy. Open a brief for the details, or copy it as Markdown for your coding agent.</p>
           </div>
           <div className="ps-grid">
             {STATEMENTS.map((ps, i) => (

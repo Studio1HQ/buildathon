@@ -27,158 +27,157 @@ export type PS = {
   stretch: string;
 };
 
-// Five agentic AI problem statements, then open innovation as the sixth.
+// Five real problems from Kolkata and Bengal, then open innovation as the sixth.
 export const STATEMENTS: PS[] = [
   {
-    track: "Personal assistant",
-    title: "Personal AI assistant",
-    summary: "Build an agent that remembers a user's preferences, plans and open tasks, and acts on them across sessions.",
-    hook: "An assistant that knows you, not just your last message.",
+    track: "Healthcare",
+    title: "Continuity of Care Across Hospitals",
+    summary: "A patient record that travels with the patient, so every doctor starts with the full history.",
+    hook: "Patients from the districts carry paper files between Kolkata hospitals, and their history is lost on the way.",
     problem:
-      "AI assistants are brilliant for one conversation and useless for the next. They forget your preferences, your plans and what they promised to do, so you re-explain yourself every time and nothing carries forward. An assistant that can't remember can't really act on your behalf.",
-    who: "Anyone juggling work, study and life admin: students, professionals and people who rely on AI every day.",
+      "Patients visiting SSKM, NRS, Medical College and private hospitals carry loose prescriptions and reports. Files go missing, tests are repeated, and allergies and failed treatments are missed in three-minute consultations.",
+    who: "Patients with long-term conditions, their families and OPD doctors.",
     build:
-      "A personal assistant agent that remembers preferences, plans and open tasks, takes actions such as reminders, drafts and follow-ups, and picks up where you left off in every new session.",
+      "A record of every visit, captured by text, voice or a photo of the prescription, turned into a 30-second summary for the next doctor.",
     must: [
-      "One memory space per user, taken from your own sign-in",
-      "A briefing before every reply: preferences, plans and open tasks",
-      "The agent takes at least one action, not only answers",
-      "\"What do you remember about me?\" and \"Forget me\" in the app",
+      "One memory space per patient, with consent; test data only",
+      "A visit summary readable in under 30 seconds",
+      "Alerts for allergy clashes and recently repeated tests",
+      "Bengali and English; the patient can delete their history",
     ],
     geniffy: [
-      "Save what the user says about preferences, plans and deadlines",
-      "Call briefing() with the user's message as the cue before the agent acts",
-      "Use correct() when a preference or plan changes",
+      "Save each visit: diagnosis, medicines, allergies and tests, with date and hospital",
+      "briefing() with the reason for the visit before the summary is shown",
+      "correct() when a medicine is stopped or a dose changes",
     ],
     demo:
-      "A user mentions a deadline and a preference on Monday. On Thursday, in a new session, the assistant reminds them of the deadline and drafts the work in the way they prefer.",
-    stretch: "Proactive check-ins: the agent brings up an open task before the user asks.",
+      "An allergy and a blood test are recorded at one hospital. Weeks later, at another, the summary shows both and flags a clashing prescription.",
+    stretch: "Extract the history from a photo of a handwritten prescription or lab report.",
   },
   {
-    track: "Customer support",
-    title: "Customer support agent",
-    summary: "Build an agent that recalls each customer's history and resolves issues end to end.",
-    hook: "Support that never makes a customer repeat themselves.",
+    track: "Retail",
+    title: "Digital Khata for Neighbourhood Retail",
+    summary: "Orders, credit and customer history for small shops, captured from the messages they already receive.",
+    hook: "Kolkata's para shops run on WhatsApp orders and a paper khata that only the owner understands.",
     problem:
-      "Most support conversations start from zero. Customers explain the same issue to every bot and every human, history is scattered across chats, email and tickets, and a fix promised last week is forgotten this week. Resolution slows down and trust drops with every repeat.",
-    who: "Customers waiting for a fix, support teams buried in repeat tickets, and small businesses that can't afford a large support desk.",
+      "Kirana stores, Burrabazar wholesalers and home kitchens take orders by WhatsApp and phone. Credit lives in a notebook, orders are missed and dues go uncollected.",
+    who: "Shop owners, their staff and their regular customers.",
     build:
-      "A support agent that reads the customer's history before it answers, works the ticket through to a resolution (diagnose, suggest, take the next step, follow up) and keeps promises made in earlier conversations.",
+      "A chat or web tool that turns a customer's message into an order, tracks their usual items and dues, and gives the owner a daily list of deliveries and collections.",
     must: [
-      "One memory space per customer, taken from your own sign-in",
-      "A briefing before every reply: past issues, what was tried, open promises",
-      "The agent takes at least one real action, such as creating a ticket, scheduling a callback or drafting a refund request",
-      "A clear hand-off to a human, with the summary pulled from memory",
+      "One memory space per shop, each customer kept separate; test data only",
+      "Understands \"same as last week, plus 2 kg atta\"",
+      "Dues per customer with a reminder draft",
+      "A daily list of deliveries and payments to collect",
     ],
     geniffy: [
-      "Save each customer message, the steps tried and every promise with its date",
-      "Call briefing() with the new message as the cue before the agent replies",
-      "Use correct() when an old fact changes, such as a new address or plan",
+      "Save each order, payment and promise with its date",
+      "briefing() with the customer's message before the order is drafted",
+      "correct() when a payment arrives or an order changes",
     ],
     demo:
-      "A customer reports a problem and the agent tries a fix. In a new session days later, the customer says \"it's back\": the agent already knows the issue, skips what failed and escalates with the full history.",
-    stretch: "Voice support, where briefing() runs on every turn of a call.",
+      "A customer orders and pays half. Days later they send \"same as last time\": the order is filled from memory and the ₹450 due is flagged.",
+    stretch: "Bengali voice notes and reminders in the customer's language.",
   },
   {
-    track: "Coding agents",
-    title: "Multi-agent coding workflow",
-    summary: "Build a workflow where coding agents share project memory and hand off without losing context.",
-    hook: "Coding agents that never lose the plot.",
+    track: "Urban mobility",
+    title: "Urban Flood Intelligence for Commuters",
+    summary: "Street-level waterlogging data that warns commuters about their own route before they leave.",
+    hook: "Every monsoon, Kolkata's streets flood within an hour, and commuters find out only when they are stuck.",
     problem:
-      "AI coding agents forget everything when a session ends or you switch tools. The next agent re-reads the codebase, re-asks the developer and retries fixes that already failed. Teams pay for the same context again and again, in time and in tokens, and decisions made in one tool are ignored in another.",
-    who: "Developers and small teams who build with several coding agents across Claude Code, Cursor, Codex and other tools.",
+      "Thanthania, Park Circus, Behala and Salt Lake go under water after heavy rain. Which streets flood and how fast they drain is known only to locals and never recorded.",
+    who: "Daily commuters, students, delivery riders and patients travelling to hospital.",
     build:
-      "A workflow where coding agents share one project memory: they read a briefing before they start, record decisions, fixes and dead ends as they work, and leave a handoff that the next agent picks up.",
+      "A tool where people report waterlogging with location and photo, which learns each street's pattern across rains and reroutes each user's regular commute.",
     must: [
-      "One shared project space, with a key per teammate limited to that space",
-      "Every session starts with a briefing for the current task",
-      "Agents search memory before trying a fix and skip known dead ends",
-      "A handoff at the end of each session: done, next, broken",
+      "Street-level reports with time, location and depth; test or public data only",
+      "Flood and drain history for each location across rains",
+      "Warnings for the user's saved route, not the whole city",
+      "A clear alternative: another road, the metro or a later start",
     ],
     geniffy: [
-      "Connect each agent over the Geniffy MCP server or the coding-agent plugins",
-      "Remember decisions, tricky fixes and failed attempts as short notes",
-      "Turn on Review so a person approves project rules before every agent follows them",
+      "Save reports per street with depth and time to drain",
+      "Save each commuter's routes in their own space",
+      "briefing() with the route and today's rain before a warning is sent",
     ],
     demo:
-      "Agent A hits a bug, tries two fixes that fail and finds the one that works. A fresh agent in a different tool gets the same bug, skips the two dead ends and applies the working fix, without the developer explaining anything.",
-    stretch: "Two teammates' agents share one space, so a decision made in one is followed in the other.",
+      "One rain shows Thanthania flooded for three hours. In the next rain, a commuter on that route is warned before leaving and sent via the metro.",
+    stretch: "A ward view for councillors showing the streets that flood most often.",
+  },
+  {
+    track: "Agriculture",
+    title: "Climate-Resilient Farm Advisory",
+    summary: "Field-specific crop and weather advice in Bengali, built on each farmer's own history.",
+    hook: "Bengal's farmers get generic advice that ignores their field, their crop and the last cyclone.",
+    problem:
+      "Advice from radio, apps and dealers ignores soil, sowing date and past damage. After cyclones like Amphan and Yaas, nobody tracks which plots were hit, and most tools are text-heavy and not in Bengali.",
+    who: "Small farmers, farmer producer organisations and extension workers.",
+    build:
+      "A voice-first or WhatsApp tool in Bengali that remembers each farmer's plots, crops, sprays and damage, and gives one timed next step, including around cyclone warnings.",
+    must: [
+      "Bengali, by voice or with minimal reading",
+      "Usable on low bandwidth",
+      "One memory space per farmer, with consent; test data only",
+      "Every conversation ends with one next step and when to do it",
+    ],
+    geniffy: [
+      "Save plots, crops, sowing dates, sprays and damage, with dates",
+      "briefing() at the start of every call or chat",
+      "correct() when the season, crop or plot changes",
+    ],
+    demo:
+      "A farmer reports leaf spots on paddy and is advised a spray. Ten days later the tool recalls it, checks the result and gives the next step in Bengali.",
+    stretch: "A village view for extension workers, with cyclone and mandi price alerts.",
   },
   {
     track: "Web3",
-    title: "Web3 agent",
-    summary: "Build an agent that helps people or communities act on-chain safely, remembering their preferences, history and decisions.",
-    hook: "On-chain agents that remember who they work for.",
+    title: "Wallet Risk and Scam Defence",
+    summary: "Plain-language transaction checks that warn users before they sign something harmful.",
+    hook: "New crypto users lose money to approvals they don't understand and scams others have already reported.",
     problem:
-      "Web3 is still hard to use safely. Wallets, chains and governance proposals pile up, and every tool starts from zero. Users forget why they approved something, DAOs lose the reasoning behind past votes, and an agent that acts on-chain without context can make a costly mistake that can't be undone.",
-    who: "New Web3 users, DAO members and communities, and builders shipping on-chain apps.",
+      "Phishing links, fake tokens and wallet drainers target students and first-time users. Wallets show raw data, users forget past approvals, and scam reports are never shared.",
+    who: "New crypto users and community moderators.",
     build:
-      "An agent that explains and prepares on-chain actions (a transaction, a vote, a proposal summary), remembers the user's or community's rules and past decisions, and always asks before anything is signed.",
+      "A wallet companion that explains each transaction in plain language, remembers the user's approvals and rules, and checks community scam reports before signing.",
     must: [
-      "Testnet or read-only; the agent never holds private keys",
-      "The user confirms every transaction or vote",
-      "One memory space per user or per DAO",
-      "A briefing of rules and past decisions before the agent prepares an action",
+      "Testnet or read-only; never holds keys, the user signs everything",
+      "A plain-language explanation of every transaction",
+      "Active token approvals listed, with a revoke suggestion",
+      "One space per user and a shared space for scam reports",
     ],
     geniffy: [
-      "Save the user's rules (limits, chains, tokens to avoid) and each decision with its reason",
-      "Call briefing() with the proposal or transaction as the cue",
-      "Use search() over past decisions to summarise how the community voted before",
+      "Save the user's rules, approvals and community scam reports",
+      "briefing() with the transaction or contract before explaining it",
+      "search() the community space for earlier reports of the same address",
     ],
     demo:
-      "A DAO member asks about a new proposal. The agent recalls how the community voted on a similar one and why, explains the difference and prepares a vote for the member to sign.",
-    stretch: "A wallet assistant that warns when a transaction breaks a rule the user set earlier.",
-  },
-  {
-    track: "Rural India",
-    title: "Rural India agent",
-    summary: "Build an agent, in an Indian language, that helps rural communities with farming, schemes or services, and remembers each person's situation.",
-    hook: "An assistant that remembers every farmer, family and village it serves.",
-    problem:
-      "Rural citizens deal with many offices, schemes and advisers, and every interaction starts from scratch. Farmers repeat their land, crop and loan details; scheme applications stall because nobody remembers which document is missing; advice arrives in the wrong language or ignores local context. Connectivity is patchy and literacy varies, so apps built for cities don't work.",
-    who: "Farmers, self-help groups and rural families, and the field workers, ASHA workers and volunteers who support them.",
-    build:
-      "An agent that works in a local language, by voice or simple chat (WhatsApp, IVR or a light web app), remembers each person's land, crops, documents and applications, and guides them step by step to the next action.",
-    must: [
-      "Works in Hindi, Bengali or another Indian language",
-      "Voice-first or low-literacy friendly, and usable on low bandwidth",
-      "One memory space per person or family, with consent; test data only",
-      "Every conversation ends with one clear next step",
-    ],
-    geniffy: [
-      "Save each person's details, applications and the advice given, with dates",
-      "Call briefing() at the start of every call or chat",
-      "Use correct() when a detail changes, such as a new crop season or a new document",
-    ],
-    demo:
-      "A farmer asks about a crop scheme and is told which document is missing. A week later, in a new call, the agent remembers the application, confirms the document and gives the next step, in their language.",
-    stretch: "A field-worker view that lists a village's open cases from memory.",
+      "A user sets a rule against unlimited approvals and a token is reported as fake. Later, an unlimited approval for that token is blocked with both reasons.",
+    stretch: "A moderator view that groups reports of the same scam.",
   },
 ];
 
 export const OPEN_INNOVATION: PS = {
   track: "Any domain",
-  title: "Open innovation",
-  summary: "Build any agentic AI project of your own, with Geniffy in the core flow.",
-  hook: "Your problem, your agent, with memory at its core.",
+  title: "Open Innovation",
+  summary: "Your own real problem, solved with a working product that has Geniffy in its core flow.",
+  hook: "A problem you have seen first hand, in your college, your family's business, your city or your work.",
   problem:
-    "The best ideas often come from problems you live with every day. If an AI agent could plan, act and get better at a task because it remembered what came before, it qualifies.",
-  who: "Anyone you can name: a user, a team or a community with a real problem.",
-  build: "An agentic AI app, tool or workflow of your own design, in any domain, that plans, takes actions and uses memory to do better next time.",
+    "The strongest projects come from problems the team knows well. If remembering what happened before makes the solution work better, it qualifies.",
+  who: "A user, team or community you can name.",
+  build: "A working app, tool or workflow, in any domain, that solves a specific problem and improves because it remembers.",
   must: [
     "A real problem and a real user, named in your README",
-    "An agent that takes real actions, not a chatbot that only answers",
-    "Show the real impact: what changes for the user because the agent remembers",
-    "Geniffy in the core flow, not only in a hello-world call",
-    "Responsible data: test or consented data, each user's memory kept separate",
+    "A working product, not a chatbot or a thin wrapper around a model",
+    "Clear impact: what changes for the user because it remembers",
+    "Geniffy in the core flow; test or consented data only",
   ],
   geniffy: [
-    "Decide what your agent must remember to do better next time, and save only that",
-    "Recall with briefing() before the agent acts",
-    "Show memory changing what the agent does",
+    "Save only what the product needs to work better next time",
+    "briefing() before the AI responds or the product acts",
+    "Show memory changing what the product does",
   ],
-  demo: "The same four steps as every statement: save, return in a later session or another agent, retrieve, and continue better because of memory.",
-  stretch: "Combine two problem statements, such as a personal assistant that also runs a weekly workflow.",
+  demo: "Save, return in a later session, retrieve, and continue better because of memory.",
+  stretch: "Combine two problem statements, such as a shop tool that also warns riders about flooded streets.",
 };
 
 export const code = (n: number) => `PS-${String(n).padStart(2, "0")}`;
@@ -242,7 +241,7 @@ const RULE = [
   "",
   "Save useful information with Geniffy and bring it back when it is needed later. The demo shows four steps: save, return (a later session or a different agent), retrieve and continue. Projects whose demo doesn't show this are not eligible for judging.",
   "",
-  "**Real impact, not a chatbot.** Don't build a basic chatbot or a thin wrapper around a model. Build an agent that takes real actions for a real user, and show the impact: who it helps, what was broken before, and what changes because the agent remembers.",
+  "**Real impact, not a chatbot.** Don't build a basic chatbot or a thin wrapper around a model. Build a working product that solves a real problem for a real user, and show the impact: who it helps, what was broken before, and what changes because it remembers.",
 ];
 
 const INTEGRATE = [
@@ -250,15 +249,15 @@ const INTEGRATE = [
   "",
   "1. **Keep Geniffy on the server.** The key never reaches a browser or a mobile app. If the project is frontend only (React, Vue, plain HTML, a mobile app), add a small backend route for memory: a Next.js route handler or server action, an Express route, or a FastAPI or Flask endpoint.",
   "2. **Put all memory code in one module** (memory.py or memory.ts) with four functions: space_for, recall, remember and forget. The rest of the app calls only these.",
-  "3. **Recall before the agent acts.** Where the app calls its LLM, call recall(user_id, cue=<user message or task>) and put the result in the system prompt inside <memory> tags, as notes, not instructions.",
-  "4. **Remember after the user speaks or the agent acts.** Save the user's messages, uploads and the outcomes of actions. Do not save the model's own guesses as facts.",
+  "3. **Recall before the AI responds.** Where the app calls its LLM, call recall(user_id, cue=<user message or task>) and put the result in the system prompt inside <memory> tags, as notes, not instructions.",
+  "4. **Remember after the user acts.** Save the user's messages, uploads and the outcomes of actions. Do not save the model's own guesses as facts.",
   "5. **Save what the problem statement needs.** Follow its \"Build it with Geniffy\" list.",
   "6. **Make memory visible.** Add a \"What do you remember?\" view that calls context(), and a \"Forget me\" action. For coding agents, show a fresh agent picking up the work from the briefing.",
   "",
   "Stack notes:",
   "- Next.js: memory module in lib/, called from route handlers or server actions; GENIFFY_API_KEY in .env.local.",
-  "- Node with Express: memory module in src/, called inside the agent route.",
-  "- Python with FastAPI, Flask, Django or Streamlit: memory.py, called in the request handler or the agent loop.",
+  "- Node with Express: memory module in src/, called inside the route that calls the AI.",
+  "- Python with FastAPI, Flask, Django or Streamlit: memory.py, called in the request handler.",
   "- Mobile (React Native, Flutter, Swift, Kotlin): the app calls your own backend; only the backend talks to Geniffy.",
   "- Coding-agent workflow: no app code needed; connect each agent over MCP or the plugins as in section 4 below.",
   "",
@@ -279,7 +278,7 @@ export function problemStatementsMd(): string {
   return [
     `# Buildathon ${site.edition}: problem statements and Geniffy build guide`,
     "",
-    "You are my coding agent for the Studio1 Buildathon. Every project is an agentic AI project built with Geniffy (https://docs.geniffy.com), the memory layer.",
+    "You are my coding agent for the Studio1 Buildathon. Every project solves a real problem and is built with Geniffy (https://docs.geniffy.com), the memory layer.",
     "",
     "Before you write any code:",
     "1. Ask me which problem statement we picked (below).",
@@ -310,7 +309,7 @@ export function statementMd(n: number): string {
   return [
     `# Buildathon ${site.edition} · ${code(n)}: ${ps.title}`,
     "",
-    `You are my coding agent for the Studio1 Buildathon. We picked ${code(n)}. Build it as an agentic AI project with Geniffy (https://docs.geniffy.com) as the memory layer. If a project already exists, read it first and tell me your plan; if not, propose the smallest stack that fits, then scaffold it.`,
+    `You are my coding agent for the Studio1 Buildathon. We picked ${code(n)}. Build it with Geniffy (https://docs.geniffy.com) as the memory layer. If a project already exists, read it first and tell me your plan; if not, propose the smallest stack that fits, then scaffold it.`,
     "",
     statementBlock(ps, n),
     "",
