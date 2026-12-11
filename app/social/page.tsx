@@ -1434,11 +1434,11 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
         </defs>
         <rect x="104" y="114" width="792" height="1092" rx="38" fill="#e6e9ec" />
         {p ? (
-          <image href={p.photo} x="100" y="370" width="800" height="880" preserveAspectRatio="xMidYMax slice" clipPath={`url(#${id}-in)`} style={{ filter: "grayscale(1) contrast(1.08)" }} />
+          <image href={p.photo} x="120" y="366" width="780" height="858" preserveAspectRatio="xMidYMax slice" clipPath={`url(#${id}-in)`} style={{ filter: "grayscale(1) contrast(1.08)" }} />
         ) : (
           <rect x="104" y="114" width="792" height="1092" rx="38" fill={r.color} opacity="0.08" />
         )}
-        <rect x="0" y="0" width="1000" height="1340" fill={r.color} mask={`url(#${id}-win)`} />
+        <rect x="56" y="16" width="888" height="1238" rx="64" fill={r.color} mask={`url(#${id}-win)`} />
         <rect x="430" y="96" width="480" height="214" rx="40" fill={r.color} />
         <rect x="700" y="270" width="210" height="190" rx="40" fill={r.color} />
         {p && <rect x="90" y="1040" width="760" height="190" rx="40" fill={r.color} />}
@@ -1560,14 +1560,9 @@ function IdCardV4({ role, person }: { role: Role; person?: string }) {
 }
 
 /** Single v2 card hanging on a lanyard over a dark backdrop. */
+/** The v2 card as presented on its light backdrop (same as the card render). */
 function V2Mockup({ role, person }: { role: Role; person?: string }) {
-  return (
-    <div className="so v2m">
-      <div className="v2m-card">
-        <IdCardV2 role={role} person={person} />
-      </div>
-    </div>
-  );
+  return <IdCardV2 role={role} person={person} />;
 }
 
 export default async function Social({
