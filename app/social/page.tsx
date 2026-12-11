@@ -1247,7 +1247,7 @@ type Role = keyof typeof ROLES;
 
 const PEOPLE_IDC: Record<string, { name: string; photo: string; frame?: { x: number; y: number; w: number } }> = {
   arindam: { name: "Arindam", photo: "/social/team/arindam-majumder.webp" },
-  souradeep: { name: "Souradeep", photo: "/social/team/souradeep-pradhan.webp", frame: { x: 104, y: 250, w: 792 } },
+  souradeep: { name: "Souradeep", photo: "/social/team/souradeep-pradhan.webp", frame: { x: 100, y: 340, w: 800 } },
   indrajit: { name: "Indrajit", photo: "/social/team/indrajit-ari.webp" },
   amitesh: { name: "Amitesh", photo: "/social/team/amitesh-anand.webp" },
 };
@@ -1441,7 +1441,7 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
         <rect x="56" y="16" width="888" height="1238" rx="64" fill={r.color} mask={`url(#${id}-win)`} />
         <rect x="430" y="96" width="480" height="214" rx="40" fill={r.color} />
         <rect x="700" y="270" width="210" height="190" rx="40" fill={r.color} />
-        {p && <rect x="90" y="1040" width="820" height="190" rx="40" fill={r.color} />}
+        {p && <rect x="90" y="1040" width="760" height="190" rx="40" fill={r.color} />}
       </svg>
       <div className="idv-event">
         <Wordmark size="small" />
