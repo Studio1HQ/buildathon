@@ -42,7 +42,7 @@ export const site = {
     "build event",
     "AI hackathon",
   ],
-  contact: "contact@studio1hq.com",
+  contact: "community@studio1hq.com",
 };
 
 export const nav = [
@@ -133,13 +133,15 @@ export const mentors: Person[] = [
 ];
 
 // Sponsor logos live in /public/sponsors. `logoText` sets a wordmark beside a
-// symbol-only logo.
+// symbol-only logo. `link` is where a logo click goes when the sponsor has a
+// dub.sh short link (clicks counted in Studio1's Dub workspace); `href` stays the
+// sponsor's own site for llms.txt and search data.
 // Confirmed only. Future AGI is not confirmed yet; its logo is kept in
 // /public/sponsors/futureagi.svg so it can be added back here in one line:
-//   { name: "Future AGI", href: "https://futureagi.com/", logo: "/sponsors/futureagi.svg", tier: "partner" },
-export const sponsors: { name: string; href?: string; logo?: string; logoText?: string; tier: "main" | "partner" | "community" }[] = [
-  { name: "Geniffy", href: "https://geniffy.com/", logo: "/sponsors/geniffy.webp", tier: "main" },
-  { name: "Taku", href: "https://taku.ai/", logo: "/sponsors/taku.svg", tier: "partner" },
+//   { name: "Future AGI", href: "https://futureagi.com/", link: "https://dub.sh/fagi", logo: "/sponsors/futureagi.svg", tier: "partner" },
+export const sponsors: { name: string; href?: string; link?: string; logo?: string; logoText?: string; tier: "main" | "partner" | "community" }[] = [
+  { name: "Geniffy", href: "https://geniffy.com/", link: "https://dub.sh/geniffy", logo: "/sponsors/geniffy.webp", tier: "main" },
+  { name: "Taku", href: "https://taku.ai/", link: "https://dub.sh/taku", logo: "/sponsors/taku.svg", tier: "partner" },
   // Community partners (applications via the Luma form). No links on these tiles.
   { name: "React Kolkata", logo: "/sponsors/reactkolkata.webp", tier: "community" },
   { name: "CalTech Circle", logo: "/sponsors/caltech-circle-logo.webp", tier: "community" },

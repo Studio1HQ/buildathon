@@ -131,7 +131,7 @@ export default function Home() {
               <h3>
                 The rule book
               </h3>
-              <p>The one rule, the Geniffy quickstart, agent prompts and the submission checklist.</p>
+              <p>The two paths, the Geniffy quickstart, agent prompts, what to submit and how projects are judged.</p>
             </div>
             <Link href={site.rulebookUrl} className="btn btn-blue btn-icon">
               <Icon name="book" size={18} strokeWidth={1.75} />
@@ -162,8 +162,9 @@ export default function Home() {
                     {list.map((s) => {
                       // eslint-disable-next-line @next/next/no-img-element
                       const mark = s.logo ? <img src={s.logo} alt={s.name} className="tier-logo" data-name={s.name.toLowerCase()} draggable={false} /> : <span className="sponsor-name">{s.name}</span>;
-                      return s.href ? (
-                        <ExternalLink key={s.name} href={s.href} className="tier-tile" aria-label={s.name}>
+                      const url = s.link ?? s.href;
+                      return url ? (
+                        <ExternalLink key={s.name} href={url} className="tier-tile" aria-label={s.name}>
                           {mark}
                         </ExternalLink>
                       ) : (
