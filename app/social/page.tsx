@@ -1235,6 +1235,102 @@ function PrizeTickets() {
   );
 }
 
+/* ---------- Event ID cards, 1000 x 1400: organiser, judge, participant ---------- */
+
+const ROLES = {
+  organiser: { label: "Organiser", color: "#f26a1b", ink: "#b8460c" },
+  judge: { label: "Judge", color: "#2f7cf6", ink: "#1a55c4" },
+  participant: { label: "Hacker", color: "#2fae5b", ink: "#1d7d3e" },
+} as const;
+type Role = keyof typeof ROLES;
+
+const PEOPLE_IDC: Record<string, { name: string; photo: string }> = {
+  arindam: { name: "Arindam", photo: "/social/team/arindam-majumder.webp" },
+  souradeep: { name: "Souradeep", photo: "/social/team/souradeep-pradhan.webp" },
+  indrajit: { name: "Indrajit", photo: "/social/team/indrajit-ari.webp" },
+};
+
+/** Pixel shards behind the card: diagonal bands of tinted blocks with stepped edges. */
+function shardBlocks(seed: number) {
+  const B = 40;
+  const out: { x: number; y: number; o: number }[] = [];
+  const bands = [
+    { x0: -260, slope: 0.62, w: 5 },
+    { x0: 520, slope: 0.62, w: 4 },
+    { x0: 980, slope: -0.55, w: 4 },
+  ];
+  for (const [bi, b] of bands.entries()) {
+    for (let y = 200; y < 1400; y += B) {
+      const cx = b.x0 + (y - 200) * b.slope;
+      const w = b.w + Math.round(rnd(seed + bi * 31 + y) * 3) - 1;
+      for (let k = 0; k < w; k++) {
+        const x = Math.round((cx + k * B) / B) * B;
+        if (x < -B || x > 1000) continue;
+        if ((k === 0 || k === w - 1) && rnd(seed + x * 7 + y * 3) < 0.35) continue;
+        out.push({ x, y, o: rnd(seed + x + y * 5) < 0.3 ? 0.55 : 0.32 });
+      }
+    }
+  }
+  for (let i = 0; i < 26; i++) out.push({ x: Math.floor(rnd(seed + i * 17) * 25) * B, y: 200 + Math.floor(rnd(seed + i * 29) * 30) * B, o: 0.22 });
+  return out;
+}
+
+function IdCardEvent({ role, person }: { role: Role; person?: string }) {
+  const r = ROLES[role];
+  const p = person ? PEOPLE_IDC[person] : undefined;
+  return (
+    <div className="so idc" style={{ ["--rc" as string]: r.color, ["--ri" as string]: r.ink }}>
+      <svg className="idc-shards" viewBox="0 0 1000 1400" shapeRendering="crispEdges" aria-hidden>
+        {shardBlocks(role.length * 13 + (person?.length ?? 3)).map((b, i) => (
+          <rect key={i} x={b.x} y={b.y} width={40} height={40} fill={r.color} opacity={b.o} />
+        ))}
+      </svg>
+      <header className="idc-head">
+        <span className="idc-slot" aria-hidden />
+        <div className="idc-logo">
+          <Wordmark size="small" />
+        </div>
+        <div className="idc-role">
+          <b>{r.label}</b>
+          <em>2026 EDITION</em>
+        </div>
+      </header>
+      <svg className="idc-steps" viewBox="0 0 1000 40" shapeRendering="crispEdges" aria-hidden>
+        {Array.from({ length: 25 }, (_, i) => (rnd(i * 11 + role.length) < 0.45 ? <rect key={i} x={i * 40} y={0} width={40} height={40} fill={r.color} /> : null))}
+      </svg>
+      {p ? (
+        <>
+          <div className="idc-photo">
+            <img src={p.photo} alt={p.name} />
+          </div>
+          <h1 className="idc-name">{p.name}</h1>
+        </>
+      ) : (
+        <>
+          <h1 className="idc-hacker">Hacker</h1>
+          <div className="idc-write idc-write-name">
+            <span>Name</span>
+          </div>
+          <div className="idc-write idc-write-team">
+            <span>Team</span>
+          </div>
+        </>
+      )}
+      <div className="idc-fields">
+        <div>
+          <span>Role</span>
+          <b>{r.label}</b>
+        </div>
+        <div>
+          <span>Event</span>
+          <b>12–26 Dec 2026</b>
+        </div>
+      </div>
+      <p className="idc-fine">Valid for Buildathon 2026 by Studio1 · buildathon.studio1hq.com</p>
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -1291,6 +1387,10 @@ export default async function Social({
   if (asset === "web-card") return <WebCard />;
   if (asset === "story-cat") return <StoryCat />;
   if (asset === "prize-tickets") return <PrizeTickets />;
+  if (asset.startsWith("idc-")) {
+    const [, role, person] = asset.split("-");
+    if (role in ROLES) return <IdCardEvent role={role as Role} person={person} />;
+  }
   if (asset === "luma-kolkata-white") return <LumaKolkata />;
   if (asset === "luma-kolkata-blue") return <LumaKolkata blue />;
   if (asset.startsWith("meet-")) {
