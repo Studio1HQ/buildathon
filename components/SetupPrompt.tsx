@@ -42,7 +42,7 @@ Ask me which path we are on before you start.
 - Turn on "Approve before agents use them" in Skills, Review (https://geniffy.com/app/skills/review) for the team's space.
 
 ## Submission
-- A working demo, the source code or repository, a short README showing where Geniffy is used, a 3-minute video of the save-and-return experience, and the short developer feedback form.
+- A working demo, the source code or repository, a short README showing where Geniffy is used, a 3-minute video of the save-and-return experience, and the short developer feedback form: https://forms.gle/mLqomeCAViCzQPEN7
 
 ## Checklist
 - [ ] The demo shows save, return, retrieve and continue
