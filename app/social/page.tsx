@@ -870,12 +870,12 @@ function WebCard() {
 /** Sponsor announcements, 1080 x 1350, on the grainy blue: tier, logo card, welcome line. */
 const MEET: Record<
   string,
-  { tier: string; name: string; logo: string; size: number; line: string }
+  { tier: string; name: string; logo?: string; size: number; line: string }
 > = {
   geniffy: {
     tier: "Elite Sponsor",
     name: "Geniffy",
-    logo: "/sponsors/geniffy.png",
+    logo: "/sponsors/geniffy.webp",
     size: 120,
     line: "our Elite Sponsor. Every Buildathon project runs on Geniffy memory.",
   },
@@ -896,8 +896,71 @@ const MEET: Record<
   caltech: {
     tier: "Community Partner",
     name: "CalTech Circle",
-    logo: "/sponsors/caltech-circle-logo.png",
+    logo: "/sponsors/caltech-circle-logo.webp",
     size: 250,
+    line: "as our community partner.",
+  },
+  "gdg-fiem": {
+    tier: "Community Partner",
+    name: "GDG On Campus FIEM",
+    logo: "/sponsors/gdg-on-campus-fiem.webp",
+    size: 250,
+    line: "as our community partner.",
+  },
+  nexbuildon: {
+    tier: "Community Partner",
+    name: "NexBuildOn Community",
+    logo: "/sponsors/nexbuildon-community.webp",
+    size: 250,
+    line: "as our community partner.",
+  },
+  "fiem-acm": {
+    tier: "Community Partner",
+    name: "FIEM ACM Student Chapter",
+    logo: "/sponsors/fiem-acm-student-chapter.webp",
+    size: 230,
+    line: "as our community partner.",
+  },
+  "gdg-gcelt": {
+    tier: "Community Partner",
+    name: "GDG On Campus GCELT",
+    logo: "/sponsors/gdg-on-campus-gcelt.webp",
+    size: 200,
+    line: "as our community partner.",
+  },
+  "gdg-rcciit": {
+    tier: "Community Partner",
+    name: "GDG On Campus RCCIIT",
+    logo: "/sponsors/gdg-on-campus-rcciit.webp",
+    size: 110,
+    line: "as our community partner.",
+  },
+  titanium: {
+    tier: "Community Partner",
+    name: "Titanium Robotics Community",
+    logo: "/sponsors/titanium-robotics-community.webp",
+    size: 230,
+    line: "as our community partner.",
+  },
+  c0de: {
+    tier: "Community Partner",
+    name: "C0DE",
+    logo: "/sponsors/c0de.webp",
+    size: 120,
+    line: "as our community partner.",
+  },
+  "coding-club-jisce": {
+    tier: "Community Partner",
+    name: "Coding Club JISCE",
+    logo: "/sponsors/coding-club-jisce.webp",
+    size: 270,
+    line: "as our community partner.",
+  },
+  iei: {
+    tier: "Community Partner",
+    name: "IEI Students' Chapter CSE",
+    logo: "/sponsors/iei-students-chapter-cse.webp",
+    size: 220,
     line: "as our community partner.",
   },
 };
@@ -1012,6 +1075,248 @@ const MEET_BOXES: Record<string, number[][]> = {
     [363, 1206, 119, 53],
     [68, 1241, 407, 53],
   ],
+  "gdg-fiem": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 402, 70],
+    [502, 857, 402, 70],
+    [880, 857, 33, 70],
+    [889, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  nexbuildon: [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 432, 70],
+    [502, 857, 432, 70],
+    [911, 857, 33, 70],
+    [919, 857, 60, 70],
+    [68, 906, 411, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  "fiem-acm": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 489, 70],
+    [502, 857, 489, 70],
+    [68, 906, 455, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  "gdg-gcelt": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 432, 70],
+    [502, 857, 432, 70],
+    [910, 857, 33, 70],
+    [918, 857, 60, 70],
+    [68, 906, 411, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  "gdg-rcciit": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 437, 70],
+    [502, 857, 437, 70],
+    [916, 857, 33, 70],
+    [924, 857, 60, 70],
+    [68, 906, 411, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  titanium: [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 329, 70],
+    [68, 906, 223, 70],
+    [502, 857, 329, 70],
+    [68, 906, 223, 70],
+    [267, 906, 33, 70],
+    [276, 906, 455, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  c0de: [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 122, 70],
+    [502, 857, 122, 70],
+    [600, 857, 33, 70],
+    [609, 857, 319, 70],
+    [68, 906, 152, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  "coding-club-jisce": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 342, 70],
+    [502, 857, 342, 70],
+    [820, 857, 33, 70],
+    [829, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  iei: [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 460, 70],
+    [502, 857, 460, 70],
+    [938, 857, 33, 70],
+    [946, 857, 60, 70],
+    [68, 906, 411, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
 };
 
 function MeetSponsor({
@@ -1075,7 +1380,11 @@ function MeetSponsor({
         {m.tier}
       </h1>
       <div className="ms-card">
-        <img src={m.logo} alt={m.name} style={{ maxHeight: m.size }} />
+        {m.logo ? (
+          <img src={m.logo} alt={m.name} style={{ maxHeight: m.size }} />
+        ) : (
+          <span className="ms-card-name">{m.name}</span>
+        )}
       </div>
       <p className="ms-line">
         We&apos;re excited to welcome <b>{m.name}</b>{" "}
@@ -1132,7 +1441,8 @@ function StoryCat() {
         <Wordmark size="small" />
       </span>
       <h1 className="st-title">
-        This is your <span className="px-letter">s</span>ign to register for Buildathon.
+        This is your <span className="px-letter">s</span>ign to register for
+        Buildathon.
       </h1>
       <div className="st-shadow" aria-hidden />
       <div className="st-cta">
@@ -1151,7 +1461,11 @@ function LumaKolkata({ blue = false }: { blue?: boolean }) {
   return (
     <div className={`so lk${blue ? " lk-blue" : ""}`}>
       <img src="/social/topo-large.svg" alt="" className="lk-topo" />
-      <img src="/social/kolkata-memorial-bw.png" alt="Victoria Memorial, Kolkata" className="lk-photo" />
+      <img
+        src="/social/kolkata-memorial-bw.png"
+        alt="Victoria Memorial, Kolkata"
+        className="lk-photo"
+      />
       <div className="lk-lockup">
         <Wordmark size="hero" />
       </div>
@@ -1164,7 +1478,41 @@ function LumaKolkata({ blue = false }: { blue?: boolean }) {
 }
 
 /** Original barcode bars for the ticket stub (x, width). */
-const BARS: number[][] = [[0,4],[8,3],[14,2],[18,2],[23,6],[32,6],[40,3],[47,6],[57,2],[63,4],[69,4],[77,4],[83,2],[87,2],[91,2],[97,6],[105,4],[113,2],[118,2],[124,2],[130,4],[136,3],[141,4],[148,3],[153,2],[159,2],[164,2],[169,4],[175,2],[179,4],[187,2],[193,2],[197,6]];
+const BARS: number[][] = [
+  [0, 4],
+  [8, 3],
+  [14, 2],
+  [18, 2],
+  [23, 6],
+  [32, 6],
+  [40, 3],
+  [47, 6],
+  [57, 2],
+  [63, 4],
+  [69, 4],
+  [77, 4],
+  [83, 2],
+  [87, 2],
+  [91, 2],
+  [97, 6],
+  [105, 4],
+  [113, 2],
+  [118, 2],
+  [124, 2],
+  [130, 4],
+  [136, 3],
+  [141, 4],
+  [148, 3],
+  [153, 2],
+  [159, 2],
+  [164, 2],
+  [169, 4],
+  [175, 2],
+  [179, 4],
+  [187, 2],
+  [193, 2],
+  [197, 6],
+];
 
 function Ticket({ className }: { className: string }) {
   return (
@@ -1179,7 +1527,12 @@ function Ticket({ className }: { className: string }) {
         <span className="tk-sub">Buildathon 2026 · by Studio1</span>
       </div>
       <div className="tk-stub">
-        <svg viewBox="0 0 200 60" className="tk-bars" preserveAspectRatio="none" aria-hidden>
+        <svg
+          viewBox="0 0 200 60"
+          className="tk-bars"
+          preserveAspectRatio="none"
+          aria-hidden
+        >
           {BARS.map(([x, w]) => (
             <rect key={x} x={x} y={0} width={w} height={60} fill="#111" />
           ))}
@@ -1206,14 +1559,39 @@ function PrizeTickets() {
       </h1>
       <p className="pt-sub">for the winners</p>
       <img src="/social/ticket-1.png" alt="" className="tk-img tk-back" />
-      <img src="/social/ticket-2.png" alt="Avengers: Doomsday movie ticket" className="tk-img tk-front" />
+      <img
+        src="/social/ticket-2.png"
+        alt="Avengers: Doomsday movie ticket"
+        className="tk-img tk-front"
+      />
       <svg className="pt-arrow" viewBox="0 0 140 160" fill="none" aria-hidden>
         <defs>
-          <marker id="pt-head" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M1 1 L11 6 L1 11" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+          <marker
+            id="pt-head"
+            viewBox="0 0 12 12"
+            refX="7"
+            refY="6"
+            markerWidth="5"
+            markerHeight="5"
+            orient="auto-start-reverse"
+          >
+            <path
+              d="M1 1 L11 6 L1 11"
+              fill="none"
+              stroke="#fff"
+              strokeWidth={2.4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </marker>
         </defs>
-        <path d="M34 150 C 8 108, 14 52, 118 24" stroke="#fff" strokeWidth={3.4} strokeLinecap="round" markerEnd="url(#pt-head)" />
+        <path
+          d="M34 150 C 8 108, 14 52, 118 24"
+          stroke="#fff"
+          strokeWidth={3.4}
+          strokeLinecap="round"
+          markerEnd="url(#pt-head)"
+        />
       </svg>
       <p className="pt-callout">
         free <b>Avengers: Doomsday</b> movie tickets
@@ -1245,9 +1623,16 @@ const ROLES = {
 } as const;
 type Role = keyof typeof ROLES;
 
-const PEOPLE_IDC: Record<string, { name: string; photo: string; frame?: { x: number; y: number; w: number } }> = {
+const PEOPLE_IDC: Record<
+  string,
+  { name: string; photo: string; frame?: { x: number; y: number; w: number } }
+> = {
   arindam: { name: "Arindam", photo: "/social/team/arindam-majumder.webp" },
-  souradeep: { name: "Souradeep", photo: "/social/team/souradeep-pradhan.webp", frame: { x: 100, y: 340, w: 800 } },
+  souradeep: {
+    name: "Souradeep",
+    photo: "/social/team/souradeep-pradhan.webp",
+    frame: { x: 100, y: 340, w: 800 },
+  },
   indrajit: { name: "Indrajit", photo: "/social/team/indrajit-ari.webp" },
   amitesh: { name: "Amitesh", photo: "/social/team/amitesh-anand.webp" },
 };
@@ -1268,46 +1653,112 @@ function shardBlocks(seed: number) {
       for (let k = 0; k < w; k++) {
         const x = Math.round((cx + k * B) / B) * B;
         if (x < -B || x > 1000) continue;
-        if ((k === 0 || k === w - 1) && rnd(seed + x * 7 + y * 3) < 0.35) continue;
+        if ((k === 0 || k === w - 1) && rnd(seed + x * 7 + y * 3) < 0.35)
+          continue;
         out.push({ x, y, o: rnd(seed + x + y * 5) < 0.3 ? 0.55 : 0.32 });
       }
     }
   }
-  for (let i = 0; i < 26; i++) out.push({ x: Math.floor(rnd(seed + i * 17) * 25) * B, y: 200 + Math.floor(rnd(seed + i * 29) * 30) * B, o: 0.22 });
+  for (let i = 0; i < 26; i++)
+    out.push({
+      x: Math.floor(rnd(seed + i * 17) * 25) * B,
+      y: 200 + Math.floor(rnd(seed + i * 29) * 30) * B,
+      o: 0.22,
+    });
   return out;
 }
 
 /** Torn, brush-like slivers of colour, like the reference. Back layer sits under the photo, front layer over its edges. */
 const SLIVERS_BACK: number[][][] = [
-  [[0, 330], [250, 270], [120, 640], [0, 700]],
-  [[790, 170], [1000, 150], [1000, 560], [900, 600], [860, 380]],
-  [[0, 900], [330, 790], [210, 1060], [0, 1140]],
-  [[700, 760], [1000, 660], [1000, 1010], [820, 960]],
-  [[440, 1040], [690, 1120], [620, 1400], [400, 1400]],
+  [
+    [0, 330],
+    [250, 270],
+    [120, 640],
+    [0, 700],
+  ],
+  [
+    [790, 170],
+    [1000, 150],
+    [1000, 560],
+    [900, 600],
+    [860, 380],
+  ],
+  [
+    [0, 900],
+    [330, 790],
+    [210, 1060],
+    [0, 1140],
+  ],
+  [
+    [700, 760],
+    [1000, 660],
+    [1000, 1010],
+    [820, 960],
+  ],
+  [
+    [440, 1040],
+    [690, 1120],
+    [620, 1400],
+    [400, 1400],
+  ],
 ];
 const SLIVERS_FRONT: number[][][] = [
-  [[160, 560], [300, 430], [250, 700]],
-  [[760, 300], [860, 250], [820, 520]],
-  [[300, 780], [470, 700], [420, 860]],
+  [
+    [160, 560],
+    [300, 430],
+    [250, 700],
+  ],
+  [
+    [760, 300],
+    [860, 250],
+    [820, 520],
+  ],
+  [
+    [300, 780],
+    [470, 700],
+    [420, 860],
+  ],
 ];
 const poly = (pts: number[][]) => pts.map((q) => q.join(",")).join(" ");
 
 function IdCardEvent({ role, person }: { role: Role; person?: string }) {
   const r = ROLES[role];
   const p = person ? PEOPLE_IDC[person] : undefined;
-  const nameSize = p ? Math.min(140, Math.floor(840 / (p.name.length * 0.62 * 1.3))) : 0;
+  const nameSize = p
+    ? Math.min(140, Math.floor(840 / (p.name.length * 0.62 * 1.3)))
+    : 0;
   return (
-    <div className="so idc3" style={{ ["--rc" as string]: r.color, ["--ri" as string]: r.ink }}>
+    <div
+      className="so idc3"
+      style={{ ["--rc" as string]: r.color, ["--ri" as string]: r.ink }}
+    >
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
         <filter id="idc-torn" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.045"
+            numOctaves="3"
+            seed="7"
+            result="n"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="n"
+            scale="26"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
         </filter>
       </svg>
       <svg className="idc3-back" viewBox="0 0 1000 1400" aria-hidden>
         <g filter="url(#idc-torn)">
           {SLIVERS_BACK.map((pts, i) => (
-            <polygon key={i} points={poly(pts)} fill={r.color} opacity={i % 2 ? 0.32 : 0.48} />
+            <polygon
+              key={i}
+              points={poly(pts)}
+              fill={r.color}
+              opacity={i % 2 ? 0.32 : 0.48}
+            />
           ))}
         </g>
       </svg>
@@ -1382,10 +1833,28 @@ function LanyardClip() {
         </linearGradient>
       </defs>
       <rect x="38" y="0" width="44" height="92" rx="4" fill="url(#idm-strap)" />
-      <rect x="30" y="86" width="60" height="22" rx="6" fill="url(#idm-metal)" />
+      <rect
+        x="30"
+        y="86"
+        width="60"
+        height="22"
+        rx="6"
+        fill="url(#idm-metal)"
+      />
       <path d="M60 108 L60 128" stroke="url(#idm-metal)" strokeWidth="8" />
-      <path d="M44 130 Q60 118 76 130 L82 196 Q60 214 38 196 Z" fill="none" stroke="url(#idm-metal)" strokeWidth="8" strokeLinejoin="round" />
-      <path d="M72 150 L66 196" stroke="#4a4a4e" strokeWidth="5" strokeLinecap="round" />
+      <path
+        d="M44 130 Q60 118 76 130 L82 196 Q60 214 38 196 Z"
+        fill="none"
+        stroke="url(#idm-metal)"
+        strokeWidth="8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M72 150 L66 196"
+        stroke="#4a4a4e"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -1418,12 +1887,22 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
   const p = person ? PEOPLE_IDC[person] : undefined;
   const id = `v2-${role}-${person ?? "x"}`;
   return (
-    <div className={`so idv idv-${role}`} style={{ ["--rc" as string]: r.color }}>
+    <div
+      className={`so idv idv-${role}`}
+      style={{ ["--rc" as string]: r.color }}
+    >
       <svg className="idv-art" viewBox="0 0 1000 1340" aria-hidden>
         <defs>
           <mask id={`${id}-win`}>
             <rect width="1000" height="1340" fill="#fff" />
-            <rect x="104" y="114" width="792" height="1092" rx="38" fill="#000" />
+            <rect
+              x="104"
+              y="114"
+              width="792"
+              height="1092"
+              rx="38"
+              fill="#000"
+            />
           </mask>
           <clipPath id={`${id}-in`}>
             <rect x="104" y="114" width="792" height="1092" rx="38" />
@@ -1432,16 +1911,57 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
             <path d="M880 620 H1000 V1340 H860 V1230 H880 Z" />
           </clipPath>
         </defs>
-        <rect x="104" y="114" width="792" height="1092" rx="38" fill="#e6e9ec" />
+        <rect
+          x="104"
+          y="114"
+          width="792"
+          height="1092"
+          rx="38"
+          fill="#e6e9ec"
+        />
         {p ? (
-          <image href={p.photo} x={p.frame?.x ?? 120} y={p.frame?.y ?? 366} width={p.frame?.w ?? 780} height={(p.frame?.w ?? 780) * 1.1} preserveAspectRatio="xMidYMax slice" clipPath={`url(#${id}-in)`} style={{ filter: "grayscale(1) contrast(1.08)" }} />
+          <image
+            href={p.photo}
+            x={p.frame?.x ?? 120}
+            y={p.frame?.y ?? 366}
+            width={p.frame?.w ?? 780}
+            height={(p.frame?.w ?? 780) * 1.1}
+            preserveAspectRatio="xMidYMax slice"
+            clipPath={`url(#${id}-in)`}
+            style={{ filter: "grayscale(1) contrast(1.08)" }}
+          />
         ) : (
-          <rect x="104" y="114" width="792" height="1092" rx="38" fill={r.color} opacity="0.08" />
+          <rect
+            x="104"
+            y="114"
+            width="792"
+            height="1092"
+            rx="38"
+            fill={r.color}
+            opacity="0.08"
+          />
         )}
-        <rect x="56" y="16" width="888" height="1238" rx="64" fill={r.color} mask={`url(#${id}-win)`} />
+        <rect
+          x="56"
+          y="16"
+          width="888"
+          height="1238"
+          rx="64"
+          fill={r.color}
+          mask={`url(#${id}-win)`}
+        />
         <rect x="430" y="96" width="480" height="214" rx="40" fill={r.color} />
         <rect x="700" y="270" width="210" height="190" rx="40" fill={r.color} />
-        {p && <rect x="90" y="1040" width="760" height="190" rx="40" fill={r.color} />}
+        {p && (
+          <rect
+            x="90"
+            y="1040"
+            width="760"
+            height="190"
+            rx="40"
+            fill={r.color}
+          />
+        )}
       </svg>
       <div className="idv-event">
         <Wordmark size="small" />
@@ -1475,8 +1995,16 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
 }
 
 /** ID card version 3, 1000 x 1340: badge in a clear sleeve, colour photo panel, 3D shapes, white footer. */
-const V3_ART: Record<Role, S[]> = { organiser: ["gear", "trophy"], judge: ["star", "medal"], participant: ["rocket", "laptop"] };
-const V3_SUB: Record<Role, string> = { organiser: "Buildathon 2026 · Studio1", judge: "Buildathon 2026 · Jury", participant: "Buildathon 2026 · Builder" };
+const V3_ART: Record<Role, S[]> = {
+  organiser: ["gear", "trophy"],
+  judge: ["star", "medal"],
+  participant: ["rocket", "laptop"],
+};
+const V3_SUB: Record<Role, string> = {
+  organiser: "Buildathon 2026 · Studio1",
+  judge: "Buildathon 2026 · Jury",
+  participant: "Buildathon 2026 · Builder",
+};
 
 function IdCardV3({ role, person }: { role: Role; person?: string }) {
   const r = ROLES[role];
@@ -1517,8 +2045,16 @@ function IdCardV3({ role, person }: { role: Role; person?: string }) {
 }
 
 /** ID card version 4, 1000 x 1400: dark holder, role-colour panel, duotone halftone portrait. */
-const V4_COLOR: Record<Role, string> = { organiser: "#ff9a4d", judge: "#7fb2ff", participant: "#86e96a" };
-const V4_TITLE: Record<Role, string> = { organiser: "Organiser", judge: "Judge", participant: "Hacker" };
+const V4_COLOR: Record<Role, string> = {
+  organiser: "#ff9a4d",
+  judge: "#7fb2ff",
+  participant: "#86e96a",
+};
+const V4_TITLE: Record<Role, string> = {
+  organiser: "Organiser",
+  judge: "Judge",
+  participant: "Hacker",
+};
 
 function IdCardV4({ role, person }: { role: Role; person?: string }) {
   const p = person ? PEOPLE_IDC[person] : undefined;
@@ -1531,7 +2067,11 @@ function IdCardV4({ role, person }: { role: Role; person?: string }) {
           <feComponentTransfer>
             <feFuncA type="identity" />
           </feComponentTransfer>
-          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1 0 0 0 1.05" result="ink" />
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1 0 0 0 1.05"
+            result="ink"
+          />
           <feFlood floodColor="#0f1d1c" />
           <feComposite in2="ink" operator="in" />
         </filter>
@@ -1640,7 +2180,8 @@ export default async function Social({
   if (asset.startsWith("idc-")) {
     const [, role, person] = asset.split("-");
     if (role === "mockup") return <IdMockup />;
-    if (role in ROLES) return <IdCardEvent role={role as Role} person={person} />;
+    if (role in ROLES)
+      return <IdCardEvent role={role as Role} person={person} />;
   }
   if (asset === "luma-kolkata-white") return <LumaKolkata />;
   if (asset === "luma-kolkata-blue") return <LumaKolkata blue />;
@@ -1738,7 +2279,7 @@ export default async function Social({
     return (
       <CallPoster
         tiles={[
-          logo("/sponsors/geniffy.png", "Geniffy"),
+          logo("/sponsors/geniffy.webp", "Geniffy"),
           empty,
           logo("/sponsors/taku.svg", "Taku"),
           empty,

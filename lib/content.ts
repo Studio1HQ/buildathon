@@ -138,11 +138,20 @@ export const mentors: Person[] = [
 // /public/sponsors/futureagi.svg so it can be added back here in one line:
 //   { name: "Future AGI", href: "https://futureagi.com/", logo: "/sponsors/futureagi.svg", tier: "partner" },
 export const sponsors: { name: string; href?: string; logo?: string; logoText?: string; tier: "main" | "partner" | "community" }[] = [
-  { name: "Geniffy", href: "https://geniffy.com/", logo: "/sponsors/geniffy.png", tier: "main" },
+  { name: "Geniffy", href: "https://geniffy.com/", logo: "/sponsors/geniffy.webp", tier: "main" },
   { name: "Taku", href: "https://taku.ai/", logo: "/sponsors/taku.svg", tier: "partner" },
-  { name: "React Kolkata", href: "https://reactkolkata.com/", logo: "/sponsors/reactkolkata.webp", tier: "community" },
-  // Add CalTech Circle's site as href to make the tile a link.
-  { name: "CalTech Circle", logo: "/sponsors/caltech-circle-logo.png", tier: "community" },
+  // Community partners (applications via the Luma form). No links on these tiles.
+  { name: "React Kolkata", logo: "/sponsors/reactkolkata.webp", tier: "community" },
+  { name: "CalTech Circle", logo: "/sponsors/caltech-circle-logo.webp", tier: "community" },
+  { name: "GDG On Campus FIEM", logo: "/sponsors/gdg-on-campus-fiem.webp", tier: "community" },
+  { name: "NexBuildOn Community", logo: "/sponsors/nexbuildon-community.webp", tier: "community" },
+  { name: "FIEM ACM Student Chapter", logo: "/sponsors/fiem-acm-student-chapter.webp", tier: "community" },
+  { name: "GDG On Campus GCELT", logo: "/sponsors/gdg-on-campus-gcelt.webp", tier: "community" },
+  { name: "GDG On Campus RCCIIT", logo: "/sponsors/gdg-on-campus-rcciit.webp", tier: "community" },
+  { name: "Titanium Robotics Community", logo: "/sponsors/titanium-robotics-community.webp", tier: "community" },
+  { name: "C0DE", logo: "/sponsors/c0de.webp", tier: "community" },
+  { name: "Coding Club JISCE", logo: "/sponsors/coding-club-jisce.webp", tier: "community" },
+  { name: "IEI Students' Chapter CSE", logo: "/sponsors/iei-students-chapter-cse.webp", tier: "community" },
 ];
 export const tierLabel = { main: "Elite sponsor", partner: "Partner", community: "Community partner" } as const;
 
