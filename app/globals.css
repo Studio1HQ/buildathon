@@ -2449,3 +2449,39 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .idf-photo { width: 600px; }
 .idf-photo img { right: -60px; width: 620px; }
 .idf-mark { padding: 18px 26px 14px 0; background: linear-gradient(90deg, var(--vc) 70%, transparent); border-radius: 0 18px 18px 0; }
+
+/* ID cards: flat card images only, consistent name / role / logo */
+.idc3-head { padding-top: 0; }
+.idc3-brand .wm-word { font-size: 66px !important; }
+.idc3-brand .wm-by { font-size: 20px !important; }
+.idc3-brand .wm-by img { height: 28px !important; filter: none !important; content: url("/studio1-logo-on-dark.svg"); }
+.idc3-write { top: 520px; height: 420px; }
+
+.idv-event .wm-word { font-size: 80px !important; }
+.idv-event .wm-by { font-size: 24px !important; }
+.idv-event .wm-by img { height: 32px !important; filter: none !important; content: url("/studio1-logo-on-dark.svg"); }
+.idv-name { top: 1062px; }
+.idv-role { left: 132px; top: 1170px; z-index: 2; margin: 0; font-size: 34px; font-weight: 600; letter-spacing: 0.02em; color: #fff6e8; opacity: 0.9; }
+
+.so.idt { background: #fff; }
+.idt-sleeve { left: 0; top: 0; width: 1000px; height: 1340px; border-radius: 0; padding: 0; box-shadow: none; background: #fff; }
+.idt-card { border-radius: 0; }
+.idt-panel { height: 960px; }
+.idt-foot { height: 380px; gap: 34px; }
+.idt-mark .wordmark { align-items: flex-start; }
+.idt-mark .wm-word { font-size: 64px !important; color: #151515; }
+.idt-mark .wm-meta { margin-top: 6px !important; }
+.idt-mark .wm-by { font-size: 20px !important; }
+.idt-mark .wm-by img { height: 26px !important; }
+.idt-role { margin-left: auto; text-align: right; align-items: flex-end; }
+.idt-role b { font-size: 54px; }
+.idt-role span { font-size: 22px; }
+
+.so.idf { background: #0f1d1c; }
+.idf-holder { left: 0; top: 0; width: 1000px; height: 1400px; border-radius: 0; padding: 44px; box-shadow: none; }
+.idf-text b { font-size: 104px; }
+.idf-text span { font-size: 34px; font-weight: 700; letter-spacing: 0.04em; }
+.idf-write { top: 330px; height: 560px; border: 3px solid rgba(15, 29, 28, 0.35); }
+.idf-mark .wm-word { font-size: 72px !important; }
+.idf-mark .wm-by { font-size: 22px !important; }
+.idf-mark .wm-by img { height: 30px !important; filter: none !important; }

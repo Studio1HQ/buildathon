@@ -1310,7 +1310,6 @@ function IdCardEvent({ role, person }: { role: Role; person?: string }) {
         </g>
       </svg>
       <header className="idc3-head">
-        <span className="idc3-slot" aria-hidden />
         <div className="idc3-brand">
           <Wordmark size="small" />
           <i aria-hidden />
@@ -1327,12 +1326,7 @@ function IdCardEvent({ role, person }: { role: Role; person?: string }) {
         </div>
       ) : (
         <>
-          <div className="idc3-write">
-            <span>Write your name</span>
-          </div>
-          <div className="idc3-write idc3-write-sm">
-            <span>Team</span>
-          </div>
+          <div className="idc3-write" />
         </>
       )}
       <svg className="idc3-front" viewBox="0 0 1000 1400" aria-hidden>
@@ -1458,12 +1452,12 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
         {r.label.toLowerCase()}&nbsp;&nbsp;|&nbsp;&nbsp;kolkata&nbsp;&nbsp;|&nbsp;&nbsp;buildathon.studio1hq.com
       </p>
       {p ? (
-        <p className="idv-name">{p.name.toLowerCase()}</p>
-      ) : (
         <>
-          <p className="idv-hacker">hacker</p>
-          <p className="idv-blank">write your name</p>
+          <p className="idv-name">{p.name.toLowerCase()}</p>
+          <p className="idv-role">{r.label.toLowerCase()}</p>
         </>
+      ) : (
+        <p className="idv-hacker">hacker</p>
       )}
     </div>
   );
@@ -1480,7 +1474,6 @@ function IdCardV3({ role, person }: { role: Role; person?: string }) {
   return (
     <div className="so idt" style={{ ["--rc" as string]: r.color }}>
       <div className="idt-sleeve">
-        <span className="idt-slot" aria-hidden />
         <div className="idt-card">
           <div className="idt-panel">
             <Voxel sprite={sprites[a1]} className="idt-a1" />
@@ -1490,7 +1483,7 @@ function IdCardV3({ role, person }: { role: Role; person?: string }) {
             ) : (
               <p className="idt-hacker">hacker</p>
             )}
-            <span className="idt-name">{p ? p.name : "your name"}</span>
+            {p && <span className="idt-name">{p.name}</span>}
           </div>
           <div className="idt-foot">
             <div className="idt-dots" aria-hidden>
@@ -1498,9 +1491,9 @@ function IdCardV3({ role, person }: { role: Role; person?: string }) {
               <i style={{ background: ROLES.judge.color }} />
               <i style={{ background: ROLES.participant.color }} />
             </div>
-            <span className="idt-mark">
-              <span className="px-letter">B</span>
-            </span>
+            <div className="idt-mark">
+              <Wordmark size="small" />
+            </div>
             <div className="idt-role">
               <b>{r.label}.</b>
               <span>{V3_SUB[role]}</span>
@@ -1533,11 +1526,10 @@ function IdCardV4({ role, person }: { role: Role; person?: string }) {
         </filter>
       </svg>
       <div className="idf-holder">
-        <span className="idf-slot" aria-hidden />
         <div className="idf-panel">
           <div className="idf-text">
             <b>{p ? p.name : V4_TITLE[role]}</b>
-            <span>{p ? V4_TITLE[role] : "Write your name below"}</span>
+            {p && <span>{V4_TITLE[role]}</span>}
           </div>
           {p ? (
             <div className="idf-photo">
