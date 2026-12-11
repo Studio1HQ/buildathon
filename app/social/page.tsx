@@ -1477,6 +1477,23 @@ function LumaKolkata({ blue = false }: { blue?: boolean }) {
   );
 }
 
+/** Google Forms header, 1600 x 400 (4:1): the blue Kolkata look, lockup left, the memorial's dome on the right. */
+function GformHeader() {
+  return (
+    <div className="so lk lk-blue gfh">
+      <img src="/social/topo-large.svg" alt="" className="lk-topo gfh-topo" />
+      <img src="/social/kolkata-memorial-bw.png" alt="Victoria Memorial, Kolkata" className="gfh-photo" />
+      <div className="lk-lockup gfh-lockup">
+        <Wordmark size="hero" />
+      </div>
+      <span className="lk-edition gfh-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+    </div>
+  );
+}
+
 /** Original barcode bars for the ticket stub (x, width). */
 const BARS: number[][] = [
   [0, 4],
@@ -2185,6 +2202,7 @@ export default async function Social({
   }
   if (asset === "luma-kolkata-white") return <LumaKolkata />;
   if (asset === "luma-kolkata-blue") return <LumaKolkata blue />;
+  if (asset === "gform-header") return <GformHeader />;
   if (asset.startsWith("meet-")) {
     const contour = asset.endsWith("-contour");
     const id = asset.slice(5).replace(/-contour$/, "");
