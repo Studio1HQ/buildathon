@@ -2485,3 +2485,18 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .idf-mark .wm-word { font-size: 72px !important; }
 .idf-mark .wm-by { font-size: 22px !important; }
 .idf-mark .wm-by img { height: 30px !important; filter: none !important; }
+/* v2 polish: clear role, readable side line on the frame */
+.idv-name { top: 1050px; font-size: 106px; }
+.idv-role { left: 134px; top: 1166px; font-size: 38px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 1; color: #fff6e8; }
+.idv-side { left: 66px; top: 1180px; font-size: 26px; font-weight: 700; line-height: 28px; letter-spacing: 0.06em; color: #fff6e8; text-transform: uppercase; }
+/* v2: white Studio1 logo on organiser cards; participant identity fields */
+.idv-organiser .idv-event .wm-by img { filter: brightness(0) invert(1) !important; }
+.idv-hacker { top: 330px; font-size: 200px; line-height: 0.9; }
+.idv-hacker span { display: block; margin-top: 14px; font-size: 58px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; margin-right: -0.3em; }
+.idv-field { left: 150px; top: 720px; width: 700px; height: 200px; z-index: 2; background: #fff6e8; border-radius: 26px; }
+.idv-field span, .idv-tlabel { font-size: 22px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rc); }
+.idv-field span { position: absolute; left: 30px; top: 24px; }
+.idv-tlabel { left: 152px; top: 1092px; z-index: 2; margin: 0; }
+.idv-hacker { top: 480px; font-size: 176px; }
+.idv-hacker span { font-size: 52px; }
+.idv-field { top: 800px; height: 190px; }

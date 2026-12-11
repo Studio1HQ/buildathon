@@ -1416,7 +1416,7 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
   const p = person ? PEOPLE_IDC[person] : undefined;
   const id = `v2-${role}-${person ?? "x"}`;
   return (
-    <div className="so idv" style={{ ["--rc" as string]: r.color }}>
+    <div className={`so idv idv-${role}`} style={{ ["--rc" as string]: r.color }}>
       <svg className="idv-art" viewBox="0 0 1000 1340" aria-hidden>
         <defs>
           <mask id={`${id}-win`}>
@@ -1449,7 +1449,7 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
         <b>12–26</b>
       </div>
       <p className="idv-side">
-        {r.label.toLowerCase()}&nbsp;&nbsp;|&nbsp;&nbsp;kolkata&nbsp;&nbsp;|&nbsp;&nbsp;buildathon.studio1hq.com
+        {r.label}&nbsp;&nbsp;·&nbsp;&nbsp;Kolkata&nbsp;&nbsp;·&nbsp;&nbsp;buildathon.studio1hq.com
       </p>
       {p ? (
         <>
@@ -1457,7 +1457,16 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
           <p className="idv-role">{r.label.toLowerCase()}</p>
         </>
       ) : (
-        <p className="idv-hacker">hacker</p>
+        <>
+          <p className="idv-hacker">
+            hacker
+            <span>identity</span>
+          </p>
+          <div className="idv-field">
+            <span>Name</span>
+          </div>
+          <p className="idv-tlabel">Team name</p>
+        </>
       )}
     </div>
   );
