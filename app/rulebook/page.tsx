@@ -10,6 +10,7 @@ import { nav, site } from "@/lib/content";
 import { OPEN_INNOVATION, STATEMENTS, code as psCode } from "@/lib/problemStatements";
 import Link from "next/link";
 import { RbSideNav, type RbGroup } from "./RbSideNav";
+import { InlineCopy } from "./InlineCopy";
 
 export const metadata: Metadata = {
   title: "Rule book",
@@ -204,7 +205,7 @@ export GENIFFY_API_KEY="gnf_live_..."   # the team key, not your account key`,
 }`,
 };
 
-const C = ({ children }: { children: ReactNode }) => <code className="rb-inline">{children}</code>;
+const C = ({ children }: { children: ReactNode }) => <InlineCopy>{children}</InlineCopy>;
 
 const Step = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => (
   <div className="rb-step">

@@ -220,3 +220,10 @@
 .rb-list li + li { margin-top: 10px; }
 .rb-code code { font-size: 13px; line-height: 1.55; }
 .rb-code pre { padding: 16px 20px 20px; }
+
+/* Inline code with a copy icon */
+.rb-inline-copy { display: inline-flex; align-items: center; gap: 4px; padding: 1px 3px 1px 6px; vertical-align: baseline; white-space: normal; }
+.rb-inline-copy code { font: inherit; background: none; padding: 0; color: inherit; }
+.rb-inline-copy button { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #9a9aa2; cursor: pointer; transition: color 0.15s, background 0.15s; }
+.rb-inline-copy button:hover { color: var(--fg); background: #e2e2e6; }
+.rb-inline-copy button[data-copied] { color: #17b26a; }
