@@ -24,7 +24,7 @@ export function GET() {
 - Offline final day venue: to be revealed
 - Note: ${site.provisional}
 - Prize pool: ${fact("prize")} in prizes and swag, plus career opportunities (Studio1 is hiring)
-${sponsors.map((s) => `- ${tierLabel[s.tier]}: ${s.name} (${s.href})`).join("\n")}
+${sponsors.map((s) => `- ${tierLabel[s.tier]}: ${s.name}${s.href ? ` (${s.href})` : ""}`).join("\n")}
 - Contact: ${site.contact}
 
 ## Dates (${site.edition})

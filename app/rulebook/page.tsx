@@ -243,7 +243,7 @@ export default function Rulebook() {
 
       <main className="rb">
         <header className="rb-hero">
-          <p className="rb-eyebrow">December 26, 2026</p>
+          <p className="rb-eyebrow">Submission deadline · 19 Dec 2026</p>
           <h1 className="page-title">
             Rule <span className="px-letter">b</span>ook
           </h1>
