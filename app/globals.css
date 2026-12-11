@@ -2305,3 +2305,78 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .idc-fields span { font-family: var(--pixel); font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase; color: #6a6a6a; }
 .idc-fields b { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; }
 .idc-fine { left: 90px; right: 90px; bottom: 120px; z-index: 3; margin: 0; text-align: center; font-size: 20px; color: #555; }
+
+/* Event ID cards v2, closer to the reference */
+.so.idc2 { width: 1000px; height: 1400px; padding: 0; background: #fbfbfa; color: #111; overflow: hidden; }
+.so.idc2 > * { position: absolute !important; }
+.idc2-shards { inset: 0; width: 1000px; height: 1400px; z-index: 0; }
+.idc2-head { left: 0; right: 0; top: 0; height: 190px; z-index: 2; background: var(--rc); display: flex; align-items: center; justify-content: center; padding-top: 34px; color: #fff; }
+.idc2-slot { position: absolute; top: 24px; left: 50%; width: 140px; height: 22px; margin-left: -70px; border-radius: 11px; background: rgba(0, 0, 0, 0.25); box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3); }
+.idc2-brand { display: flex; align-items: center; gap: 28px; }
+.idc2-brand .wordmark { align-items: flex-start; }
+.idc2-brand .wm-word { font-size: 60px !important; color: #fff; }
+.idc2-brand .wm-meta { margin-top: 6px !important; }
+.idc2-brand .wm-by { font-size: 18px !important; }
+.idc2-brand .wm-by-label { color: rgba(255, 255, 255, 0.9) !important; }
+.idc2-brand .wm-by img { height: 24px !important; filter: brightness(0) invert(1); }
+.idc2-brand i { width: 2px; height: 86px; background: rgba(255, 255, 255, 0.55); }
+.idc2-brand b { font-size: 46px; font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-transform: uppercase; }
+.idc2-photo { left: 200px; top: 250px; width: 600px; height: 600px; z-index: 1; overflow: hidden; background: rgba(240, 240, 240, 0.92); display: flex; align-items: flex-end; justify-content: center; }
+.idc2-photo img { width: 540px; height: auto; display: block; filter: grayscale(1) contrast(1.06); }
+.idc2-name { left: -40px; right: -40px; top: 790px; z-index: 3; margin: 0; text-align: center; font-size: 132px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; text-transform: uppercase; transform: scaleX(1.12); }
+.idc2-hacker { left: -40px; right: -40px; top: 290px; z-index: 3; margin: 0; text-align: center; font-size: 190px; font-weight: 900; letter-spacing: -0.045em; line-height: 1; text-transform: uppercase; transform: scaleX(1.1); }
+.idc2-write { left: 110px; right: 110px; top: 560px; height: 260px; z-index: 3; background: rgba(255, 255, 255, 0.92); border: 2px solid rgba(17, 17, 17, 0.18); border-radius: 18px; }
+.idc2-write-sm { top: 850px; height: 120px; }
+.idc2-write span { position: absolute; left: 26px; bottom: 18px; font-family: var(--pixel); font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a8a8a; }
+.idc2-fields { left: 110px; right: 110px; top: 1010px; z-index: 3; display: flex; justify-content: space-between; }
+.idc2-fields div { display: flex; flex-direction: column; gap: 4px; }
+.idc2-fields div:last-child { text-align: right; }
+.idc2-fields span { font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
+.idc2-fields b { font-size: 32px; font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; }
+.idc2-fine { left: 0; right: 0; top: 1120px; z-index: 3; margin: 0; text-align: center; font-size: 17px; line-height: 1.5; color: #666; }
+.idc2-studio { left: 50%; top: 1200px; width: 150px; height: auto; margin-left: -75px; z-index: 3; }
+
+/* Event ID cards v3: reference style */
+.so.idc3 { width: 1000px; height: 1400px; padding: 0; background: #fbfbf9; color: #111; overflow: hidden; }
+.so.idc3 > * { position: absolute !important; }
+.idc3-back, .idc3-front { inset: 0; width: 1000px; height: 1400px; }
+.idc3-back { z-index: 0; }
+.idc3-front { z-index: 2; mix-blend-mode: multiply; }
+.idc3-head { left: 0; right: 0; top: 0; height: 175px; z-index: 3; background: var(--rc); display: flex; align-items: center; justify-content: center; padding-top: 30px; color: #fff; }
+.idc3-slot { position: absolute; top: 22px; left: 50%; width: 130px; height: 20px; margin-left: -65px; border-radius: 10px; background: #1b1b1d; }
+.idc3-brand { display: flex; align-items: center; gap: 26px; }
+.idc3-brand .wordmark { align-items: flex-start; }
+.idc3-brand .wm-word { font-size: 56px !important; color: #fff; }
+.idc3-brand .wm-meta { margin-top: 6px !important; }
+.idc3-brand .wm-by { font-size: 17px !important; }
+.idc3-brand .wm-by-label { color: rgba(255, 255, 255, 0.9) !important; }
+.idc3-brand .wm-by img { height: 22px !important; filter: brightness(0) invert(1); }
+.idc3-brand i { width: 2px; height: 80px; background: rgba(255, 255, 255, 0.55); }
+.idc3-brand b { font-size: 44px; font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-transform: uppercase; }
+.idc3-photo { left: 215px; top: 240px; width: 570px; height: 590px; z-index: 1; overflow: hidden; background: linear-gradient(180deg, #ededed, #e2e2e2); display: flex; align-items: flex-end; justify-content: center; }
+.idc3-photo img { width: 520px; height: auto; display: block; filter: grayscale(1) blur(0.7px) contrast(1.12) brightness(1.03); }
+.idc3-name { left: -60px; right: -60px; top: 770px; z-index: 4; margin: 0; text-align: center; font-weight: 900; letter-spacing: -0.02em; line-height: 1; text-transform: uppercase; transform: scaleX(1.3); color: #0d0d0d; }
+.idc3-hacker { left: -60px; right: -60px; top: 280px; z-index: 4; margin: 0; text-align: center; font-size: 150px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; text-transform: uppercase; transform: scaleX(1.3); color: #0d0d0d; }
+.idc3-write { left: 110px; right: 110px; top: 520px; height: 290px; z-index: 1; background: rgba(255, 255, 255, 0.95); border: 2px solid rgba(17, 17, 17, 0.16); border-radius: 18px; }
+.idc3-write-sm { top: 840px; height: 120px; }
+.idc3-write span { position: absolute; left: 26px; bottom: 18px; font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a8a; }
+.idc3-fields { left: 110px; right: 110px; top: 1000px; z-index: 4; display: flex; justify-content: space-between; }
+.idc3-fields div { display: flex; flex-direction: column; gap: 4px; }
+.idc3-fields div:last-child { text-align: right; }
+.idc3-fields span { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
+.idc3-fields b { font-size: 30px; font-weight: 800; text-transform: uppercase; }
+.idc3-fine { left: 0; right: 0; top: 1105px; z-index: 4; margin: 0; text-align: center; font-size: 16px; line-height: 1.5; color: #666; }
+.idc3-studio { left: 50%; top: 1180px; width: 140px; height: auto; margin-left: -70px; z-index: 4; }
+
+/* Mockup: cards on lanyard clips, dark backdrop */
+.so.idm { width: 1600px; height: 2000px; padding: 0; background: radial-gradient(ellipse 90% 70% at 50% 40%, #232327, #0b0b0c 75%); overflow: hidden; }
+.so.idm > * { position: absolute !important; }
+.idm-card { width: 620px; height: 868px; }
+.idm-scale { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.4); }
+.idm-scale .so.idc3 { position: absolute; left: 0; top: 0; transform: scale(0.62); transform-origin: 0 0; }
+.idm-paper { position: absolute; inset: 0; border-radius: 22px; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply; background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(0,0,0,0.12) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.idm-clip { position: absolute; left: 50%; top: -170px; width: 120px; height: 230px; margin-left: -60px; z-index: 5; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.6)); }
+.idm-m1 { left: 120px; top: 190px; transform: rotate(-1.6deg); }
+.idm-m2 { left: 860px; top: 150px; transform: rotate(1.2deg); }
+.idm-m3 { left: 140px; top: 1090px; transform: rotate(0.8deg); }
+.idm-m4 { left: 850px; top: 1060px; transform: rotate(-1deg); }

@@ -1275,58 +1275,143 @@ function shardBlocks(seed: number) {
   return out;
 }
 
+/** Torn, brush-like slivers of colour, like the reference. Back layer sits under the photo, front layer over its edges. */
+const SLIVERS_BACK: number[][][] = [
+  [[0, 330], [250, 270], [120, 640], [0, 700]],
+  [[790, 170], [1000, 150], [1000, 560], [900, 600], [860, 380]],
+  [[0, 900], [330, 790], [210, 1060], [0, 1140]],
+  [[700, 760], [1000, 660], [1000, 1010], [820, 960]],
+  [[440, 1040], [690, 1120], [620, 1400], [400, 1400]],
+];
+const SLIVERS_FRONT: number[][][] = [
+  [[160, 560], [300, 430], [250, 700]],
+  [[760, 300], [860, 250], [820, 520]],
+  [[300, 780], [470, 700], [420, 860]],
+];
+const poly = (pts: number[][]) => pts.map((q) => q.join(",")).join(" ");
+
 function IdCardEvent({ role, person }: { role: Role; person?: string }) {
   const r = ROLES[role];
   const p = person ? PEOPLE_IDC[person] : undefined;
+  const nameSize = p ? Math.min(140, Math.floor(840 / (p.name.length * 0.62 * 1.3))) : 0;
   return (
-    <div className="so idc" style={{ ["--rc" as string]: r.color, ["--ri" as string]: r.ink }}>
-      <svg className="idc-shards" viewBox="0 0 1000 1400" shapeRendering="crispEdges" aria-hidden>
-        {shardBlocks(role.length * 13 + (person?.length ?? 3)).map((b, i) => (
-          <rect key={i} x={b.x} y={b.y} width={40} height={40} fill={r.color} opacity={b.o} />
-        ))}
+    <div className="so idc3" style={{ ["--rc" as string]: r.color, ["--ri" as string]: r.ink }}>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+        <filter id="idc-torn" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
       </svg>
-      <header className="idc-head">
-        <span className="idc-slot" aria-hidden />
-        <div className="idc-logo">
+      <svg className="idc3-back" viewBox="0 0 1000 1400" aria-hidden>
+        <g filter="url(#idc-torn)">
+          {SLIVERS_BACK.map((pts, i) => (
+            <polygon key={i} points={poly(pts)} fill={r.color} opacity={i % 2 ? 0.32 : 0.48} />
+          ))}
+        </g>
+      </svg>
+      <header className="idc3-head">
+        <span className="idc3-slot" aria-hidden />
+        <div className="idc3-brand">
           <Wordmark size="small" />
-        </div>
-        <div className="idc-role">
-          <b>{r.label}</b>
-          <em>2026 EDITION</em>
+          <i aria-hidden />
+          <b>
+            {r.label}
+            <br />
+            Pass
+          </b>
         </div>
       </header>
-      <svg className="idc-steps" viewBox="0 0 1000 40" shapeRendering="crispEdges" aria-hidden>
-        {Array.from({ length: 25 }, (_, i) => (rnd(i * 11 + role.length) < 0.45 ? <rect key={i} x={i * 40} y={0} width={40} height={40} fill={r.color} /> : null))}
-      </svg>
       {p ? (
-        <>
-          <div className="idc-photo">
-            <img src={p.photo} alt={p.name} />
-          </div>
-          <h1 className="idc-name">{p.name}</h1>
-        </>
+        <div className="idc3-photo">
+          <img src={p.photo} alt={p.name} />
+        </div>
       ) : (
         <>
-          <h1 className="idc-hacker">Hacker</h1>
-          <div className="idc-write idc-write-name">
-            <span>Name</span>
+          <div className="idc3-write">
+            <span>Write your name</span>
           </div>
-          <div className="idc-write idc-write-team">
+          <div className="idc3-write idc3-write-sm">
             <span>Team</span>
           </div>
         </>
       )}
-      <div className="idc-fields">
+      <svg className="idc3-front" viewBox="0 0 1000 1400" aria-hidden>
+        <g filter="url(#idc-torn)">
+          {SLIVERS_FRONT.map((pts, i) => (
+            <polygon key={i} points={poly(pts)} fill={r.color} opacity={0.5} />
+          ))}
+        </g>
+      </svg>
+      {p ? (
+        <h1 className="idc3-name" style={{ fontSize: nameSize }}>
+          {p.name}
+        </h1>
+      ) : (
+        <h1 className="idc3-hacker">Hacker</h1>
+      )}
+      <div className="idc3-fields">
         <div>
           <span>Role</span>
           <b>{r.label}</b>
         </div>
         <div>
-          <span>Event</span>
-          <b>12–26 Dec 2026</b>
+          <span>Edition</span>
+          <b>2026</b>
         </div>
       </div>
-      <p className="idc-fine">Valid for Buildathon 2026 by Studio1 · buildathon.studio1hq.com</p>
+      <p className="idc3-fine">
+        This card admits the holder to Buildathon 2026 by Studio1.
+        <br />
+        12–26 Dec 2026 · buildathon.studio1hq.com
+      </p>
+      <img src="/studio1-logo.svg" alt="Studio1" className="idc3-studio" />
+    </div>
+  );
+}
+
+/** All the cards hanging on lanyard clips on a dark backdrop, like the reference photo. */
+function LanyardClip() {
+  return (
+    <svg className="idm-clip" viewBox="0 0 120 230" aria-hidden>
+      <defs>
+        <linearGradient id="idm-metal" x1="0" x2="1">
+          <stop offset="0" stopColor="#6d6d70" />
+          <stop offset="0.45" stopColor="#e8e8ea" />
+          <stop offset="1" stopColor="#5a5a5e" />
+        </linearGradient>
+        <linearGradient id="idm-strap" x1="0" x2="1">
+          <stop offset="0" stopColor="#cfcfd2" />
+          <stop offset="0.5" stopColor="#f4f4f5" />
+          <stop offset="1" stopColor="#bdbdc1" />
+        </linearGradient>
+      </defs>
+      <rect x="38" y="0" width="44" height="92" rx="4" fill="url(#idm-strap)" />
+      <rect x="30" y="86" width="60" height="22" rx="6" fill="url(#idm-metal)" />
+      <path d="M60 108 L60 128" stroke="url(#idm-metal)" strokeWidth="8" />
+      <path d="M44 130 Q60 118 76 130 L82 196 Q60 214 38 196 Z" fill="none" stroke="url(#idm-metal)" strokeWidth="8" strokeLinejoin="round" />
+      <path d="M72 150 L66 196" stroke="#4a4a4e" strokeWidth="5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IdMockup() {
+  const cards: [Role, string | undefined, string][] = [
+    ["organiser", "souradeep", "m1"],
+    ["judge", "arindam", "m2"],
+    ["organiser", "indrajit", "m3"],
+    ["participant", undefined, "m4"],
+  ];
+  return (
+    <div className="so idm">
+      {cards.map(([role, person, pos]) => (
+        <div key={pos} className={`idm-card idm-${pos}`}>
+          <LanyardClip />
+          <div className="idm-scale">
+            <IdCardEvent role={role} person={person} />
+          </div>
+          <div className="idm-paper" aria-hidden />
+        </div>
+      ))}
     </div>
   );
 }
@@ -1389,6 +1474,7 @@ export default async function Social({
   if (asset === "prize-tickets") return <PrizeTickets />;
   if (asset.startsWith("idc-")) {
     const [, role, person] = asset.split("-");
+    if (role === "mockup") return <IdMockup />;
     if (role in ROLES) return <IdCardEvent role={role as Role} person={person} />;
   }
   if (asset === "luma-kolkata-white") return <LumaKolkata />;
