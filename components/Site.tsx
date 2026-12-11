@@ -58,6 +58,7 @@ export function ExternalLink({ href, className, children }: { href: string; clas
 export function Footer() {
   const links = [
     { label: "Rule book", href: site.rulebookUrl },
+    { label: "Problem statements", href: "/problem-statements" },
     { label: "Partners", href: "/community-partners" },
     { label: "Sponsor", href: sponsorCta.href },
     { label: "Discord", href: site.discordUrl, ext: true },
@@ -129,15 +130,17 @@ export function TopBar() {
   return (
     <div className="topbar">
       <Voxel sprite={BRICKS_LEFT} className="topbar-px topbar-px-left" />
-      <ExternalLink href={site.registerUrl} className="topbar-text">
+      <a href="/problem-statements" className="topbar-text">
         <span className="topbar-live" aria-hidden />
-        <span>Registrations open</span>
-        <span className="topbar-sep" aria-hidden>/</span>
         <span>
-          Deadline <b>{site.registrationDeadline}</b>
+          <b>Buildathon is live</b>
         </span>
+        <span className="topbar-sep" aria-hidden>/</span>
+        <span>Problem statements out</span>
+        <span className="topbar-sep topbar-wide" aria-hidden>/</span>
+        <span className="topbar-wide">Registrations open till {site.registrationDeadline}</span>
         <span className="topbar-arrow" aria-hidden>→</span>
-      </ExternalLink>
+      </a>
       <Voxel sprite={BRICKS_RIGHT} className="topbar-px topbar-px-right" />
     </div>
   );

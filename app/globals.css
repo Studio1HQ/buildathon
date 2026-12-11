@@ -2616,3 +2616,6 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .gfh .gfh-edition { top: 56px; right: 64px; }
 .gfh .lk-edition b { font-size: 50px; }
 .gfh .lk-edition em { font-size: 19px; }
+
+/* Top bar: third item only where there is room */
+@media (max-width: 760px) { .topbar-wide { display: none; } }
