@@ -5,6 +5,7 @@ import { Wordmark } from "@/components/Logo";
 import { Icon } from "@/components/ui/compose-icons";
 import { SITE_QR } from "@/lib/qr-site";
 import { LUMA_QR } from "@/lib/qr-luma";
+import { JUDGES_QR } from "@/lib/qr-judges";
 import { Voxel, sprites } from "@/components/Voxel";
 import { site, timeline } from "@/lib/content";
 
@@ -1240,7 +1241,7 @@ function PrizeTickets() {
 const ROLES = {
   organiser: { label: "Organiser", color: "#f26a1b", ink: "#b8460c" },
   judge: { label: "Judge", color: "#2f7cf6", ink: "#1a55c4" },
-  participant: { label: "Hacker", color: "#2fae5b", ink: "#1d7d3e" },
+  participant: { label: "Hacker", color: "#5b4bdb", ink: "#4433b8" },
 } as const;
 type Role = keyof typeof ROLES;
 
@@ -1248,6 +1249,7 @@ const PEOPLE_IDC: Record<string, { name: string; photo: string }> = {
   arindam: { name: "Arindam", photo: "/social/team/arindam-majumder.webp" },
   souradeep: { name: "Souradeep", photo: "/social/team/souradeep-pradhan.webp" },
   indrajit: { name: "Indrajit", photo: "/social/team/indrajit-ari.webp" },
+  amitesh: { name: "Amitesh", photo: "/social/team/amitesh-anand.webp" },
 };
 
 /** Pixel shards behind the card: diagonal bands of tinted blocks with stepped edges. */
@@ -1430,16 +1432,16 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
             <path d="M880 620 H1000 V1340 H860 V1230 H880 Z" />
           </clipPath>
         </defs>
+        <rect x="104" y="114" width="792" height="1092" rx="38" fill="#e6e9ec" />
         {p ? (
-          <image href={p.photo} x="120" y="300" width="780" height="858" preserveAspectRatio="xMidYMax slice" clipPath={`url(#${id}-in)`} style={{ filter: "grayscale(1) contrast(1.08)" }} />
+          <image href={p.photo} x="64" y="290" width="872" height="960" preserveAspectRatio="xMidYMax slice" clipPath={`url(#${id}-in)`} style={{ filter: "grayscale(1) contrast(1.08)" }} />
         ) : (
-          <rect x="104" y="114" width="792" height="1092" fill={r.color} opacity="0.12" />
+          <rect x="104" y="114" width="792" height="1092" rx="38" fill={r.color} opacity="0.08" />
         )}
-        <rect x="56" y="66" width="888" height="1188" rx="64" fill={r.color} mask={`url(#${id}-win)`} />
+        <rect x="0" y="0" width="1000" height="1340" fill={r.color} mask={`url(#${id}-win)`} />
         <rect x="430" y="96" width="480" height="214" rx="40" fill={r.color} />
         <rect x="700" y="270" width="210" height="190" rx="40" fill={r.color} />
-        <rect x="90" y="1040" width="760" height="190" rx="40" fill={r.color} />
-        {!p && <rect x="122" y="1070" width="696" height="130" rx="24" fill="#fff6e8" />}
+        {p && <rect x="90" y="1040" width="760" height="190" rx="40" fill={r.color} />}
       </svg>
       <div className="idv-event">
         <Wordmark size="small" />
@@ -1448,13 +1450,11 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
         <span>Dec</span>
         <b>12–26</b>
       </div>
-      <p className="idv-side">
-        {r.label}&nbsp;&nbsp;·&nbsp;&nbsp;Kolkata&nbsp;&nbsp;·&nbsp;&nbsp;buildathon.studio1hq.com
-      </p>
       {p ? (
         <>
           <p className="idv-name">{p.name.toLowerCase()}</p>
           <p className="idv-role">{r.label.toLowerCase()}</p>
+          <PlainQr rows={JUDGES_QR} className="idv-qr" light />
         </>
       ) : (
         <>
@@ -1465,7 +1465,9 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
           <div className="idv-field">
             <span>Name</span>
           </div>
-          <p className="idv-tlabel">Team name</p>
+          <div className="idv-field idv-field-team">
+            <span>Team name</span>
+          </div>
         </>
       )}
     </div>

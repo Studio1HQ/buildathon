@@ -2500,3 +2500,12 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .idv-hacker { top: 480px; font-size: 176px; }
 .idv-hacker span { font-size: 52px; }
 .idv-field { top: 800px; height: 190px; }
+/* v2: card fills the image, hanger space on top, QR beside the name */
+.so.idv { height: 1450px; background: var(--rc); }
+.so.idv > * { margin-top: 110px; }
+.idv-qr { left: 690px; top: 1060px; width: 150px; height: 150px; z-index: 2; }
+/* v2 participant: centred title and fields */
+.idv-hacker { top: 500px; }
+.idv-field { left: 170px; width: 660px; top: 790px; height: 170px; border: 3px solid var(--rc); background: #fff; }
+.idv-field-team { top: 990px; }
+.idv-qr { left: 680px; top: 1050px; width: 168px; height: 168px; }
