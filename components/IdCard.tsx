@@ -296,16 +296,16 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
   const L = PHOTO.x;
   const R = PHOTO.x + PHOTO.w;
 
-  // "I'M APPROVED for"
+  // "I'M PARTICIPATING in"
   ctx.textAlign = "left";
   ctx.fillStyle = fg;
   ctx.font = `700 24px ${a.sans}`;
-  const lead = "I'M APPROVED";
+  const lead = "I'M PARTICIPATING";
   ctx.fillText(lead, L, 252);
   const lw = ctx.measureText(lead).width;
   ctx.fillStyle = muted;
   ctx.font = `400 24px ${a.sans}`;
-  ctx.fillText(" for", L + lw, 252);
+  ctx.fillText(" in", L + lw, 252);
 
   // Wordmark, spanning the photo width.
   const size = (PHOTO.w / wordmarkWidth(ctx, a, 100)) * 100;
@@ -382,29 +382,29 @@ const TAGS = "#Buildathon2026 #Studio1 #Hackathon #BuildInPublic #OpenSource #De
 
 const CAPTIONS = [
   {
-    id: "approved",
-    label: "Approved",
-    text: `I'm approved for Buildathon 2026 by @Studio1HQ.\n\nOne week of building online, followed by one day to ship it live, ${site.dateDisplay}.\n\n${TAGS}`,
+    id: "participating",
+    label: "Participating",
+    text: `I'm participating in Buildathon 2026 by @Studio1HQ.\n\nOne week of building online, followed by one day to ship it live, ${site.dateDisplay}.\n\n${TAGS}`,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    text: `I'm pleased to share that I've been approved for Buildathon 2026, hosted by @Studio1HQ.\n\nThe format: one week of building an open-source project online, followed by one day to demo it live, ${site.dateDisplay}.\n\nLooking forward to learning from the community and shipping something real.\n\n${TAGS} #TechCommunity`,
+    text: `I'm pleased to share that I'm participating in Buildathon 2026, hosted by @Studio1HQ.\n\nThe format: one week of building an open-source project online, followed by one day to demo it live, ${site.dateDisplay}.\n\nLooking forward to learning from the community and shipping something real.\n\n${TAGS} #TechCommunity`,
   },
   {
     id: "x",
     label: "Short (X)",
-    text: `Approved for Buildathon 2026 by @Studio1HQ. One week online, one day live. Time to build.\n\n#Buildathon2026 #BuildInPublic`,
+    text: `Participating in Buildathon 2026 by @Studio1HQ. One week online, one day live. Time to build.\n\n#Buildathon2026 #BuildInPublic`,
   },
   {
     id: "team",
     label: "Team",
-    text: `My teammate and I have been approved for Buildathon 2026 by @Studio1HQ.\n\nSeven days to build, one day to ship it live, ${site.dateDisplay}.\n\n${TAGS} #TeamWork`,
+    text: `My teammate and I are participating in Buildathon 2026 by @Studio1HQ.\n\nSeven days to build, one day to ship it live, ${site.dateDisplay}.\n\n${TAGS} #TeamWork`,
   },
   {
     id: "instagram",
     label: "Instagram",
-    text: `Approved for Buildathon 2026 by @Studio1HQ.\n\nOne week online. One day live. ${site.dateDisplay}.\n\n${TAGS} #CodingLife #TechEvents`,
+    text: `Participating in Buildathon 2026 by @Studio1HQ.\n\nOne week online. One day live. ${site.dateDisplay}.\n\n${TAGS} #CodingLife #TechEvents`,
   },
 ];
 
