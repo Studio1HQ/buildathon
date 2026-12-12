@@ -25,6 +25,10 @@ export type PS = {
   demo: string;
   /** Optional extra credit. */
   stretch: string;
+  /** Three or four project ideas to start from. */
+  ideas: string[];
+  /** What similar projects did at other hackathons, described without naming other memory tools. */
+  seen: string;
 };
 
 // Five real problems from Kolkata and Bengal, then open innovation as the sixth.
@@ -53,6 +57,13 @@ export const STATEMENTS: PS[] = [
     demo:
       "An allergy and a blood test are recorded at one hospital. Weeks later, at another, the summary shows both and flags a clashing prescription.",
     stretch: "Extract the history from a photo of a handwritten prescription or lab report.",
+    ideas: [
+      "A WhatsApp front desk for a clinic that remembers each patient's last visit and the follow-up the doctor asked for",
+      "A caregiver app for elderly parents that tracks medicines, doses and the next check-up",
+      "A pharmacy assistant that flags a new prescription that clashes with an old allergy",
+    ],
+    seen:
+      "Top projects at recent AI hackathons included a patient memory built from medical reports that retires a report once a newer one replaces it, and a memory aid with a caregiver dashboard that won a Pan-IIT hackathon.",
   },
   {
     track: "Retail",
@@ -78,31 +89,46 @@ export const STATEMENTS: PS[] = [
     demo:
       "A customer orders and pays half. Days later they send \"same as last time\": the order is filled from memory and the ₹450 due is flagged.",
     stretch: "Bengali voice notes and reminders in the customer's language.",
+    ideas: [
+      "A home-kitchen order bot that remembers each customer's usual order and how spicy they like it",
+      "A wholesaler's agent that follows up on every promised delivery date and payment",
+      "A tailor or repair shop tracker that remembers each job and the day it was promised",
+    ],
+    seen: "A voice receptionist for property brokers that recognises returning callers won a prize at a recent memory hackathon.",
   },
   {
-    track: "Urban mobility",
-    title: "Urban Flood Intelligence for Commuters",
-    summary: "Street-level waterlogging data that warns commuters about their own route before they leave.",
-    hook: "Every monsoon, Kolkata's streets flood within an hour, and commuters find out only when they are stuck.",
+    track: "Education",
+    title: "Adaptive Tutoring from Past Mistakes",
+    summary: "A tutor that remembers why each student got something wrong and plans the next lesson around it.",
+    hook: "Students across Bengal repeat the same mistakes for months, because no app or tutor remembers why they got them wrong.",
     problem:
-      "Thanthania, Park Circus, Behala and Salt Lake go under water after heavy rain. Which streets flood and how fast they drain is known only to locals and never recorded.",
-    who: "Daily commuters, students, delivery riders and patients travelling to hospital.",
+      "Coaching apps and mock tests track marks, not misunderstanding. Every new AI chat starts from zero, and a teacher with a batch of 60 for Madhyamik, HS or WBJEE can't follow each student's gaps.",
+    who: "Students preparing for Madhyamik, HS, WBJEE, JEE, NEET or placements, and their teachers and coaching centres.",
     build:
-      "A tool where people report waterlogging with location and photo, which learns each street's pattern across rains and reroutes each user's regular commute.",
+      "A tutor that saves each wrong answer with the misconception behind it, plans the next session around those, and retires a mistake once the student gets it right a few times.",
     must: [
-      "Street-level reports with time, location and depth; test or public data only",
-      "Flood and drain history for each location across rains",
-      "Warnings for the user's saved route, not the whole city",
-      "A clear alternative: another road, the metro or a later start",
+      "One memory space per student; test data only",
+      "Misconceptions saved, not only scores",
+      "A mastered mistake is corrected, so it stops coming back",
+      "A teacher view of the most common mistakes across a batch",
+      "Bengali or English",
     ],
     geniffy: [
-      "Save reports per street with depth and time to drain",
-      "Save each commuter's routes in their own space",
-      "briefing() with the route and today's rain before a warning is sent",
+      "Save each attempt with the student's own reasoning and the date",
+      "briefing() with the topic before the tutor asks or explains",
+      "correct() when a misconception is mastered; the earlier note stays in its history",
+      "Add the syllabus or notes once with memories.add_file() in a shared space for the batch",
     ],
     demo:
-      "One rain shows Thanthania flooded for three hours. In the next rain, a commuter on that route is warned before leaving and sent via the metro.",
-    stretch: "A ward view for councillors showing the streets that flood most often.",
+      "A student gets a fractions question wrong because they add the denominators. Days later the tutor opens with a question aimed at that mistake; after two right answers it is marked mastered and stops coming up.",
+    stretch: "Spoken practice in Bengali or English, where the coach remembers each pronunciation slip.",
+    ideas: [
+      "A DSA interview coach that remembers your repeat bugs, such as off-by-one errors and missed edge cases",
+      "A teacher's assistant that plans tomorrow's class from the batch's most common mistakes",
+      "A spoken-English coach for first-generation college students",
+    ],
+    seen:
+      "A per-student mastery tracker and a tutor that groups students by the mistake they make, not by their score, took top prizes at two recent memory hackathons.",
   },
   {
     track: "Agriculture",
@@ -128,31 +154,45 @@ export const STATEMENTS: PS[] = [
     demo:
       "A farmer reports leaf spots on paddy and is advised a spray. Ten days later the tool recalls it, checks the result and gives the next step in Bengali.",
     stretch: "A village view for extension workers, with cyclone and mandi price alerts.",
+    ideas: [
+      "A crop diary over a phone call that remembers last season's seed, pests and yield",
+      "An input-shop assistant that remembers what each farmer bought, and what is still on credit",
+      "A scheme helper that tracks which document each farmer is still missing",
+    ],
+    seen: "A farm agent that kept a memory of past cases, and wrote each outcome back, placed third at a Pan-IIT AI hackathon.",
   },
   {
-    track: "Web3",
-    title: "Wallet Risk and Scam Defence",
-    summary: "Plain-language transaction checks that warn users before they sign something harmful.",
-    hook: "New crypto users lose money to approvals they don't understand and scams others have already reported.",
+    track: "Developer tools",
+    title: "Shared Memory for Coding Agents",
+    summary: "Coding agents that share one project memory, so a fresh agent never repeats a failed fix.",
+    hook: "Student teams and startups in Kolkata build with three coding agents at once, and each one starts every session blank.",
     problem:
-      "Phishing links, fake tokens and wallet drainers target students and first-time users. Wallets show raw data, users forget past approvals, and scam reports are never shared.",
-    who: "New crypto users and community moderators.",
+      "Claude Code, Cursor, Codex and OpenCode forget everything when a session ends. The next agent re-reads the codebase, retries fixes that already failed and asks the developer again, so the team pays twice in time and tokens.",
+    who: "Developers and small teams who build with several coding agents, and open-source maintainers who answer the same issue again and again.",
     build:
-      "A wallet companion that explains each transaction in plain language, remembers the user's approvals and rules, and checks community scam reports before signing.",
+      "A workflow where agents read a briefing before they start, record decisions, fixes and dead ends as they work, and leave a handoff that the next agent, in any tool, picks up. This is Path 2 in the rule book.",
     must: [
-      "Testnet or read-only; never holds keys, the user signs everything",
-      "A plain-language explanation of every transaction",
-      "Active token approvals listed, with a revoke suggestion",
-      "One space per user and a shared space for scam reports",
+      "One shared project space, with a key per teammate limited to that space",
+      "Agents search what was tried and failed before any fix, and skip known dead ends",
+      "A handoff at the end of each session: done, next, broken",
+      "One number in the demo: steps, minutes or tokens saved against the same task with memory off",
     ],
     geniffy: [
-      "Save the user's rules, approvals and community scam reports",
-      "briefing() with the transaction or contract before explaining it",
-      "search() the community space for earlier reports of the same address",
+      "Connect each agent over the Geniffy MCP server or the plugins for Claude Code, Cursor, Codex and OpenCode",
+      "briefing() with the task at the start of every session",
+      "Turn on Review so a person approves a learned skill before teammates' agents follow it",
+      "correct() when a fix stops working",
     ],
     demo:
-      "A user sets a rule against unlimited approvals and a token is reported as fake. Later, an unlimited approval for that token is blocked with both reasons.",
-    stretch: "A moderator view that groups reports of the same scam.",
+      "Agent A hits a bug, tries two fixes that fail and finds the one that works. A fresh agent in a different tool gets the same bug, skips both dead ends and applies the working fix, and a counter shows what memory saved.",
+    stretch: "An on-call agent that says \"this looks like last Tuesday's outage\" and brings back the step that fixed it.",
+    ideas: [
+      "A PR-review agent that remembers the team's past review comments",
+      "An issue-triage bot for an open-source repo that knows which answer closed which issue",
+      "An on-call assistant, fed by alerts, that recalls similar past incidents and their fixes",
+    ],
+    seen:
+      "Top projects at a recent memory hackathon included incident memories that recall similar past outages, and a coding-agent memory that flags decisions that have gone stale.",
   },
 ];
 
@@ -170,6 +210,7 @@ export const OPEN_INNOVATION: PS = {
     "A working product, not a chatbot or a thin wrapper around a model",
     "Clear impact: what changes for the user because it remembers",
     "Geniffy in the core flow; test or consented data only",
+    "Memory carries the demo: with Geniffy off, the key moment fails",
   ],
   geniffy: [
     "Save only what the product needs to work better next time",
@@ -177,7 +218,14 @@ export const OPEN_INNOVATION: PS = {
     "Show memory changing what the product does",
   ],
   demo: "Save, return in a later session, retrieve, and continue better because of memory.",
-  stretch: "Combine two problem statements, such as a shop tool that also warns riders about flooded streets.",
+  stretch: "Combine two problem statements, such as a farm advisory that also keeps each farmer's credit with the local input shop.",
+  ideas: [
+    "Monsoon flood alerts that learn which streets waterlog and how fast they drain, and warn each commuter about their own route",
+    "A wallet companion that remembers your approvals and the community's scam reports (testnet or read-only, never holding keys)",
+    "A personal assistant that keeps the promises you make to yourself: deadlines, habits and follow-ups",
+  ],
+  seen:
+    "Top projects at a recent memory hackathon included a research tool that stops citing retracted papers, and game characters whose memories spread as rumours.",
 };
 
 export const code = (n: number) => `PS-${String(n).padStart(2, "0")}`;
@@ -206,6 +254,11 @@ function statementBlock(ps: PS, n: number, h = "##"): string {
     `**The demo.** ${ps.demo}`,
     "",
     `**Stretch.** ${ps.stretch}`,
+    "",
+    "**Idea starters:**",
+    list(ps.ideas),
+    "",
+    `**Seen before.** ${ps.seen}`,
   ].join("\n");
 }
 
