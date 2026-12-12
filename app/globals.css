@@ -2665,3 +2665,134 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
   .tb-cta { padding: 5px 10px; font-size: 11.5px; }
 }
 @media (max-width: 340px) { .tb-bricks { display: none; } }
+
+/* Social: Problem statements are live (Instagram, blue Kolkata) */
+.igps .igbw-head { top: 210px; }
+.igps-live { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 30px; padding: 12px 22px 13px; border-radius: 999px; background: #fff; color: #1f3fd6; font-family: var(--pixel); font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; }
+.igps-live i { width: 12px; height: 12px; background: #2fbf4a; box-shadow: 0 0 0 4px rgba(47, 191, 74, 0.25); }
+.igps-title { margin: 0; font-size: 112px; font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; color: #fff; }
+.igps .igbw-link { margin-top: 34px; font-size: 26px; }
+.igps .igbw-link b { color: #fff; }
+.igps .igbw-head { top: 190px; }
+.igps-live { margin-bottom: 26px; }
+.igps-title { font-size: 104px; }
+.igps .igbw-link { margin-top: 30px; font-size: 23px; }
+.igps .igbw-link { font-size: 21px; }
+
+/* Social: flat problem statements poster */
+.so.igfl { padding: 0; background: #1f3fc4; color: #cfe0ff; overflow: hidden; }
+.so.igfl > * { position: absolute !important; }
+.igfl-waves { inset: 0; width: 100%; height: 100%; }
+.igfl-icon { top: 96px; left: 50%; width: 120px; height: auto; translate: -50% 0; image-rendering: pixelated; }
+.igfl-head { top: 262px; left: 0; right: 0; text-align: center; }
+.igfl-kicker { margin: 0; font-family: var(--pixel); font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: #9cbcff; }
+.igfl-title { margin: 22px 0 0; font-size: 92px; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; color: #cfe0ff; }
+.igfl-link { margin: 26px 0 0; font-size: 25px; font-weight: 500; color: #cfe0ff; }
+.igfl-mem { left: 0; bottom: 0; width: 1080px; height: 640px; overflow: visible; }
+.igfl-frieze { font-family: var(--sans); font-size: 30px; font-weight: 800; letter-spacing: 0.14em; fill: #e6efff; }
+.igfl-mem { height: 505px; }
+.igfl-mem { left: -90px; width: 1260px; height: 590px; }
+.igfl-icon { top: 120px; }
+.igfl-head { top: 296px; }
+.igfl-title { font-size: 98px; }
+
+/* Problem statements post: the colour Victoria Memorial photo on the blue texture */
+.so.igps .igps-photo { left: 0; top: 90px; width: 1080px; height: auto; z-index: 1; }
+.igps .igbw-head { top: 186px; }
+.igps-title { font-size: 98px; }
+
+.igps .igbw-head { top: 236px; right: 70px; }
+.igps .igps-title { font-size: 76px; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+.igps-line { margin: 22px 0 0; font-size: 27px; color: rgba(255, 255, 255, 0.82); }
+.igps-title + .igps-line { margin-top: 34px; }
+.igps-line b { color: #fff; font-weight: 700; border-bottom: 2.5px solid #ff8a3d; padding-bottom: 3px; }
+
+.igps-qr { right: 70px; top: 372px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.igps-qr span { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+.igps-qr-code { display: block; width: 156px; height: 156px; border-radius: 12px; }
+
+/* Problem statements post v3: Meet-our layout */
+.so.ms.igps .igps-building { left: 90px; top: 500px; width: 900px; height: auto; z-index: 2; filter: drop-shadow(0 24px 30px rgba(10, 20, 80, 0.35)); }
+.so.ms.igps .igps-sub { top: 950px; font-size: 36px; }
+.so.ms.igps .igps-building { top: 446px; }
+.so.ms.igps .igps-sub { top: 912px; }
+
+/* v4: memorial stacked at the bottom, link and QR above it */
+.so.ms.igps .igps-building { left: 0; top: auto; bottom: 0; width: 1080px; filter: none; }
+.so.ms.igps .igps-sub { top: 436px; right: 80px; font-size: 36px; }
+.so.ms.igps .ms-foot { top: 580px; bottom: auto; align-items: flex-end; }
+/* Problem statements post: deep orange grain instead of blue */
+.so.ms.igps { background: #e8581a url("/social/orange-grain.png") top left / 512px 512px repeat; }
+.so.ms.igps .lh-pill { background: rgba(110, 30, 0, 0.26); }
+.so.ms.igps .ms-tier { text-shadow: 0 4px 30px rgba(90, 25, 0, 0.35); }
+.so.ms.igps .ms-line b { color: #1c1c1f; }
+.so.ms.igps .ms-contour { opacity: 0.55; }
+.so.ms.igps .ms-tier { text-shadow: none; }
+.so.ms.igps .ms-contour { opacity: 0.45; }
+/* Problem statements post: polish on orange */
+.so.ms.igps::before { background: radial-gradient(ellipse 120% 80% at 50% 35%, transparent 55%, rgba(120, 30, 0, 0.28) 100%); }
+.so.ms.igps .ms-contour { opacity: 0.3; }
+.so.ms.igps .lh-pill { background: rgba(70, 18, 0, 0.3); }
+.so.ms.igps .ms-line b { color: #ffe1c2; }
+.so.ms.igps .ms-foot span { color: rgba(255, 255, 255, 0.9); }
+.so.ms.igps .ms-foot b { color: #fff; }
+
+/* Now live label: inset pill like the brand pill, green status dot */
+.so.ms.igps .igps-live { top: 236px; left: 80px; margin: 0; display: inline-flex; align-items: center; gap: 14px; padding: 12px 24px 13px 20px; border-radius: 999px; background: rgba(70, 18, 0, 0.3); box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3), inset 0 -1.5px 0 rgba(255, 255, 255, 0.22); font-family: var(--pixel); font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
+.so.ms.igps .igps-live i { width: 12px; height: 12px; border-radius: 3px; background: #3ddc6b; box-shadow: 0 0 0 4px rgba(61, 220, 107, 0.22); }
+.so.ms.igps .ms-tier { top: 312px; }
+.so.ms.igps .ms-foot { top: 548px; }
+
+/* Back to the plain kicker with the line; explore link sits right under the subline */
+.so.ms.igps .ms-tier { top: 306px; }
+.so.ms.igps .ms-foot { top: 562px; align-items: flex-start; }
+.so.ms.igps .ms-foot { top: 520px; }
+
+/* Hero: three buttons, equal width when stacked on phones */
+@media (max-width: 560px) {
+  .hero .ctas { flex-direction: column; align-items: center; gap: 10px; }
+  .hero .ctas .btn { width: min(300px, 100%); justify-content: center; }
+}
+
+/* Meet our Community Partners: every partner in one post */
+.msa-grid { top: 456px; left: 80px; right: 80px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.msa-row { display: flex; justify-content: center; gap: 14px; }
+.msa-tile { display: grid; place-items: center; width: 218px; height: 100px; border-radius: 22px; background: #fff; box-shadow: 0 6px 0 -1px #ffc72c, 0 11px 0 -1px #f26a1b, 0 26px 30px -18px rgba(5, 12, 70, 0.55); }
+.msa-tile img { max-width: 78%; max-height: 70%; width: auto; height: auto; object-fit: contain; }
+.msa-grid { top: 452px; gap: 22px; }
+.msa-row { gap: 16px; }
+.msa-tile { width: 214px; height: 98px; overflow: hidden; }
+.msa-tile img { display: block; max-width: 164px; max-height: 64px; }
+.msa-tile img { max-width: 178px; max-height: 80px; }
+.msa-tile img[alt="Coding Club JISCE"], .msa-tile img[alt="The Code Bird"], .msa-tile img[alt="HackerRank Campus Crew AEC"], .msa-tile img[alt="RCCTechZ RCCIIT"] { max-height: 86px; }
+.msa-tile img[alt="GDG on Campus FIEM"], .msa-tile img[alt="Caltech Circle"], .msa-tile img[alt="NexBuildOn Community"] { max-height: 88px; }
+.msa .ms-meet i { width: 220px; }
+
+/* Instagram: 200+ registrations on day one */
+.igr .ms-meet i { width: 260px; }
+.igr-num { top: 290px; left: 66px; margin: 0; font-size: 330px; font-weight: 700; letter-spacing: -0.06em; line-height: 1; color: #fff; text-shadow: 0 6px 40px rgba(5, 12, 70, 0.35); }
+.igr-num span { color: #ffc72c; margin-left: 6px; }
+.igr-word { top: 626px; left: 80px; margin: 0; font-size: 96px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.so.ms .igr-line { top: 800px; font-size: 40px; }
+.so.ms .igr-line { top: 790px; line-height: 1.35; }
+.igr .ms-when { top: 968px; }
+
+/* 200+ registrations, green edition */
+.so.ms.igr-g { background: #0e7a4b url("/social/green-grain.png") top left / 512px 512px repeat; }
+.so.ms.igr-g::before { background: radial-gradient(ellipse 80% 45% at 30% 30%, rgba(0, 40, 20, 0.35), transparent 70%); }
+.igr-g .lh-pill { background: rgba(0, 45, 22, 0.32); }
+.igr-g .igr-num { text-shadow: 0 6px 40px rgba(0, 40, 20, 0.35); }
+.igr-g .igr-num span, .igr-g .ms-line b { color: #c6f36b; }
+.igr-g .ms-when svg { stroke: #c6f36b; }
+.igr-g .ms-when svg [fill="currentColor"], .igr-g .ms-when svg g { fill: #c6f36b; }
+.igr-g .ms-contour { opacity: 0.8; }
+/* Green edition: 200+ and "registrations" centred as one block */
+.igr-g .igr-num { left: 0; right: 0; text-align: center; }
+.igr-g .igr-word { left: 0; right: 0; text-align: center; }
+.igr-g .ms-meet { left: 0; right: 0; justify-content: center; }
+.igr-g .ms-meet i { width: 120px; }
+.igr-g .ms-meet::before { content: ""; width: 120px; height: 2px; background: #fff; order: -1; }
+.so.ms.igr-g .igr-line { left: 0; right: 0; text-align: center; }
+.igr-g .ms-when { left: 0; right: 0; justify-content: center; }
+.igr-g .ms-meet i::after { display: none; }
+.igr-g .ms-meet i, .igr-g .ms-meet::before { display: none; }

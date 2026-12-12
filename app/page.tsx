@@ -59,6 +59,10 @@ export default function Home() {
               <ExternalLink href={site.registerUrl} className="btn btn-blue">
                 Register now
               </ExternalLink>
+              <Link href="/problem-statements" className="btn btn-dark btn-icon hero-ps">
+                <Icon name="brief" size={18} strokeWidth={1.75} />
+                Problem statements
+              </Link>
               <Link href={site.rulebookUrl} className="btn btn-soft btn-icon">
                 <Icon name="book" size={18} strokeWidth={1.75} />
                 Read the rule book

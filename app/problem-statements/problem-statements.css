@@ -184,3 +184,36 @@
   .ps-res-btn { flex: none; height: 46px; font-size: 14px; }
   .ps-res-icon { width: 32px; height: 32px; }
 }
+
+/* Responsive: resources become a tidy 2x2 grid instead of a clipped scroller; phone type tightened */
+.ps-meta, .rb.ps .hero-intro { text-wrap: balance; }
+@media (max-width: 1000px) {
+  .ps-res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-right: 0; padding: 2px; overflow: visible; }
+  .ps-res-btn { flex: none; min-width: 0; justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .rb.ps .rb-rule { margin-top: 36px; padding: 22px 20px; border-radius: 20px; }
+  .rb.ps .rb-rule p { font-size: 16px; line-height: 1.6; }
+  .rb.ps .rb-hero .hero-intro { font-size: 16px; }
+  .ps .ctas { flex-direction: column; align-items: center; gap: 12px; }
+  .ps-help { padding: 22px 20px; border-radius: 20px; }
+}
+@media (max-width: 520px) {
+  .ps-res-btn { height: auto; min-height: 52px; padding: 8px 14px 9px 8px; border-radius: 18px; white-space: normal; line-height: 1.25; font-size: 13.5px; gap: 9px; text-align: left; }
+  .ps-res-icon { width: 30px; height: 30px; }
+  .ps-res-icon svg { width: 16px; height: 16px; }
+  .ps-card h3 { font-size: 20px !important; }
+  .ps-card-meta { padding-right: 104px; }
+  .ps-help .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 350px) {
+  .ps-res { grid-template-columns: 1fr; }
+  .ps-card { padding: 18px 16px; }
+  .ps-copy { top: 14px; right: 14px; }
+}
+.ps-split-main, .ps-split-copy { white-space: nowrap; }
+@media (max-width: 360px) {
+  .ps-split { height: 48px; padding: 5px; }
+  .ps-split-main { padding: 0 12px 2px 16px; font-size: 15px; }
+  .ps-split-copy { height: 38px; padding: 0 13px 0 11px; font-size: 13px; }
+}

@@ -144,16 +144,22 @@ export const sponsors: { name: string; href?: string; link?: string; logo?: stri
   { name: "Taku", href: "https://taku.ai/", link: "https://dub.sh/taku", logo: "/sponsors/taku.svg", tier: "partner" },
   // Community partners (applications via the Luma form). No links on these tiles.
   { name: "React Kolkata", logo: "/sponsors/reactkolkata.webp", tier: "community" },
-  { name: "CalTech Circle", logo: "/sponsors/caltech-circle-logo.webp", tier: "community" },
-  { name: "GDG On Campus FIEM", logo: "/sponsors/gdg-on-campus-fiem.webp", tier: "community" },
+  { name: "Caltech Circle", logo: "/sponsors/caltech-circle-logo.webp", tier: "community" },
+  { name: "GDG on Campus FIEM", logo: "/sponsors/gdg-on-campus-fiem.webp", tier: "community" },
   { name: "NexBuildOn Community", logo: "/sponsors/nexbuildon-community.webp", tier: "community" },
-  { name: "FIEM ACM Student Chapter", logo: "/sponsors/fiem-acm-student-chapter.webp", tier: "community" },
-  { name: "GDG On Campus GCELT", logo: "/sponsors/gdg-on-campus-gcelt.webp", tier: "community" },
-  { name: "GDG On Campus RCCIIT", logo: "/sponsors/gdg-on-campus-rcciit.webp", tier: "community" },
+  { name: "ACM Student Chapter FIEM", logo: "/sponsors/fiem-acm-student-chapter.webp", tier: "community" },
+  { name: "GDG on Campus GCELT", logo: "/sponsors/gdg-on-campus-gcelt.webp", tier: "community" },
+  { name: "GDG on Campus RCCIIT", logo: "/sponsors/gdg-on-campus-rcciit.webp", tier: "community" },
   { name: "Titanium Robotics Community", logo: "/sponsors/titanium-robotics-community.webp", tier: "community" },
   { name: "C0DE", logo: "/sponsors/c0de.webp", tier: "community" },
   { name: "Coding Club JISCE", logo: "/sponsors/coding-club-jisce.webp", tier: "community" },
   { name: "IEI Students' Chapter CSE", logo: "/sponsors/iei-students-chapter-cse.webp", tier: "community" },
+  { name: "HackerRank Campus Crew AEC", logo: "/sponsors/hackerrank-campus-crew-aec.webp", tier: "community" },
+  { name: "GDG on Campus MSIT", logo: "/sponsors/gdg-on-campus-msit.webp", tier: "community" },
+  { name: "GDG on Campus TIU", logo: "/sponsors/gdg-on-campus-tiu.webp", tier: "community" },
+  { name: "The Code Bird", logo: "/sponsors/the-code-bird.webp", tier: "community" },
+  { name: "IEI Students' Chapter ECE", logo: "/sponsors/iei-students-chapter-ece.webp", tier: "community" },
+  { name: "RCCTechZ RCCIIT", logo: "/sponsors/rcctechz-rcciit.webp", tier: "community" },
 ];
 export const tierLabel = { main: "Elite sponsor", partner: "Partner", community: "Community partner" } as const;
 
