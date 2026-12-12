@@ -7,7 +7,7 @@ import { SITE_QR } from "@/lib/qr-site";
 import { LUMA_QR } from "@/lib/qr-luma";
 import { JUDGES_QR } from "@/lib/qr-judges";
 import { Voxel, sprites } from "@/components/Voxel";
-import { site, timeline } from "@/lib/content";
+import { site, sponsors, timeline } from "@/lib/content";
 
 /**
  * Social posters, 1080 x 1350 (4:5, Instagram and LinkedIn feed size).
@@ -766,6 +766,165 @@ function IgKolkata({ blue = false }: { blue?: boolean }) {
   );
 }
 
+/** Problem statements are live: the Meet-our layout (contour lines on blue) with the Victoria Memorial photo. */
+const PS_BOXES: [number, number, number, number][] = [
+  [60, 50, 560, 120], [850, 50, 180, 120], [60, 235, 960, 300], [60, 560, 960, 250], [0, 820, 1080, 530],
+];
+function IgProblemsLive() {
+  return (
+    <div className="so ms igps">
+      <svg className="ms-contour" viewBox="0 0 1080 1350" aria-hidden>
+        <defs>
+          <filter id="ps-soft">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+          <mask id="ps-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+            <rect width="1080" height="1350" fill="#fff" />
+            <g fill="#4a4a4a" filter="url(#ps-soft)">
+              {PS_BOXES.map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} rx={18} />)}
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#ps-gaps)">
+          <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
+        </g>
+      </svg>
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <p className="ms-meet">
+        Now live <i aria-hidden />
+      </p>
+      <h1 className="ms-tier" style={{ fontSize: 100, whiteSpace: "nowrap" }}>
+        Problem Statements
+      </h1>
+      <img src="/social/victoria-building.png" alt="Victoria Memorial, Kolkata" className="igps-building" />
+      <p className="ms-line igps-sub">
+        Real-world challenges rooted in <b>Kolkata and Bengal</b>.
+      </p>
+      <div className="ms-foot">
+        <span>
+          Explore the <b>problem statements</b>
+          <br />
+          buildathon.studio1hq.com/problem-statements
+        </span>
+        <div className="ms-qr">
+          <span>Scan to register</span>
+          <PlainQr rows={SITE_QR} className="ms-qr-code" light />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Flat Victoria Memorial (wide front view: four corner towers, central dome, arched pavilion, colonnade). Drawn in photo coordinates. */
+function FlatMemorial() {
+  const L = "#d6e4ff", M = "#aac4ff", D = "#7399ef", X = "#2c4dbb";
+  const cols = (x0: number, x1: number, y: number, h: number, n: number, w: number, c = D) =>
+    Array.from({ length: n }, (_, i) => <rect key={`c${x0}-${y}-${i}`} x={x0 + ((x1 - x0 - w) * i) / (n - 1)} y={y} width={w} height={h} fill={c} />);
+  const wins = (x0: number, x1: number, y: number, n: number, w = 5, h = 9) =>
+    Array.from({ length: n }, (_, i) => <rect key={`w${x0}-${y}-${i}`} x={x0 + ((x1 - x0 - w) * i) / (n - 1)} y={y} width={w} height={h} rx={w / 2} fill={D} />);
+  const dome = (x0: number, x1: number, base: number, h: number, c = L) => {
+    const cx = (x0 + x1) / 2;
+    return <path d={`M${x0} ${base} Q${x0} ${base - h} ${cx} ${base - h - 2} Q${x1} ${base - h} ${x1} ${base} Z`} fill={c} />;
+  };
+  const finial = (cx: number, top: number, h = 10) => (
+    <g>
+      <rect x={cx - 1.2} y={top} width={2.4} height={h} fill={M} />
+      <circle cx={cx} cy={top} r={2} fill={L} />
+    </g>
+  );
+  /** A corner tower: body, two stages, cupola dome. */
+  const tower = (x0: number, x1: number, base: number, top: number, tall = false) => {
+    const w = x1 - x0, s1 = top + (base - top) * (tall ? 0.42 : 0.5), s2 = top + (base - top) * (tall ? 0.2 : 0.22);
+    return (
+      <g key={`t${x0}`}>
+        <rect x={x0} y={s1} width={w} height={base - s1} fill={L} />
+        <rect x={x0 - 2} y={s1 - 3} width={w + 4} height={4} fill={M} />
+        {wins(x0 + w * 0.3, x1 - w * 0.3, s1 + 18, 2, 6, 12)}
+        <rect x={x0 + w * 0.12} y={s2} width={w * 0.76} height={s1 - s2} fill={M} />
+        {cols(x0 + w * 0.16, x1 - w * 0.16 - 0.1, s2 + 4, s1 - s2 - 6, 4, w * 0.08, D)}
+        <rect x={x0 + w * 0.22} y={top + 8} width={w * 0.56} height={s2 - top - 6} fill={L} />
+        {cols(x0 + w * 0.27, x1 - w * 0.27, top + 12, s2 - top - 14, 3, w * 0.07, M)}
+        {dome(x0 + w * 0.2, x1 - w * 0.2, top + 9, (x1 - x0) * 0.32)}
+        {finial((x0 + x1) / 2, top + 9 - (x1 - x0) * 0.32 - 10)}
+      </g>
+    );
+  };
+  return (
+    <svg viewBox="30 360 685 320" className="igfl-mem" aria-hidden preserveAspectRatio="xMidYMax meet">
+      {/* main facade */}
+      <rect x="95" y="556" width="560" height="110" fill={M} />
+      <rect x="92" y="551" width="566" height="7" fill={L} />
+      {wins(120, 160, 590, 3)}{wins(262, 290, 590, 2)}{wins(380, 465, 590, 5)}{wins(575, 635, 600, 1)}
+      {wins(262, 290, 625, 2)}{wins(380, 465, 625, 5)}
+      {/* central block, drum, dome, lantern, angel */}
+      <rect x="292" y="528" width="178" height="138" fill={L} />
+      <rect x="288" y="523" width="186" height="7" fill={M} />
+      {wins(310, 450, 560, 6, 6, 12)}{wins(310, 450, 610, 6, 6, 12)}
+      <rect x="306" y="466" width="118" height="58" fill={M} />
+      {cols(310, 420, 472, 48, 9, 5, D)}
+      <rect x="302" y="461" width="126" height="7" fill={L} />
+      {dome(310, 420, 463, 44)}
+      {[448, 436].map((y) => <path key={y} d={`M${318 + (448 - y) * 0.6} ${y} Q365 ${y - 6} ${412 - (448 - y) * 0.6} ${y}`} stroke={M} strokeWidth="2" fill="none" />)}
+      <rect x="357" y="398" width="16" height="20" fill={M} />
+      {dome(355, 375, 399, 8)}
+      <path d="M365 389 l-1 -10 l-6 -6 l5 2 l2 -4 l2 4 l5 -2 l-6 6 z" fill={X} />
+      {/* left pavilion with the great arch */}
+      <rect x="165" y="530" width="88" height="136" fill={L} />
+      <rect x="161" y="524" width="96" height="7" fill={M} />
+      <path d="M163 524 L209 506 L255 524 Z" fill={L} />
+      <path d="M187 666 V580 A22 22 0 0 1 231 580 V666 Z" fill={X} />
+      <path d="M187 580 A22 22 0 0 1 231 580" stroke={M} strokeWidth="4" fill="none" />
+      {finial(209, 496)}
+      {/* small domes on the roofline */}
+      {[[262, 282], [440, 460], [180, 192], [226, 238]].map(([a, b]) => <g key={a}>{dome(a, b, 528, (b - a) * 0.6)}{finial((a + b) / 2, 528 - (b - a) * 0.6 - 9, 8)}</g>)}
+      {/* colonnade on the right */}
+      <rect x="568" y="592" width="74" height="74" fill={L} />
+      <rect x="566" y="586" width="78" height="7" fill={M} />
+      {cols(572, 638, 598, 64, 7, 4, D)}
+      {/* towers: far left, front right (tallest), far right */}
+      {tower(40, 110, 666, 482)}
+      {tower(470, 570, 666, 386, true)}
+      {tower(638, 708, 666, 478)}
+      {/* hedge line */}
+      <rect x="30" y="664" width="685" height="16" fill={X} />
+      {Array.from({ length: 24 }, (_, i) => <path key={i} d={`M${70 + i * 25} 664 q4 -14 8 0 z`} fill={X} />)}
+    </svg>
+  );
+}
+
+/** Problem statements are live, flat poster: logo, centred headline, wavy pattern, flat memorial. */
+function IgProblemsFlat() {
+  return (
+    <div className="so igfl">
+      <svg className="igfl-waves" aria-hidden>
+        <defs>
+          <pattern id="igfl-w" width="60" height="22" patternUnits="userSpaceOnUse">
+            <path d="M0 11 Q15 2 30 11 T60 11" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="3" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#igfl-w)" />
+      </svg>
+      <img src="/brand-kit/buildathon-icon.svg" alt="" className="igfl-icon" />
+      <div className="igfl-head">
+        <p className="igfl-kicker">Buildathon 2026 · Kolkata</p>
+        <h1 className="igfl-title">
+          Problem statements
+          <br />
+          are live
+        </h1>
+        <p className="igfl-link">buildathon.studio1hq.com/problem-statements</p>
+      </div>
+      <FlatMemorial />
+    </div>
+  );
+}
+
 /** Call poster (grid design): logo, black call line, apply link, headline, body, three perk cards, Studio1 footer. */
 function SpCall({
   call,
@@ -961,6 +1120,48 @@ const MEET: Record<
     name: "IEI Students' Chapter CSE",
     logo: "/sponsors/iei-students-chapter-cse.webp",
     size: 220,
+    line: "as our community partner.",
+  },
+  "hackerrank-aec": {
+    tier: "Community Partner",
+    name: "HackerRank Campus Crew AEC",
+    logo: "/sponsors/hackerrank-campus-crew-aec.webp",
+    size: 250,
+    line: "as our community partner.",
+  },
+  "gdg-msit": {
+    tier: "Community Partner",
+    name: "GDG on Campus MSIT",
+    logo: "/sponsors/gdg-on-campus-msit.webp",
+    size: 110,
+    line: "as our community partner.",
+  },
+  "gdg-tiu": {
+    tier: "Community Partner",
+    name: "GDG on Campus TIU",
+    logo: "/sponsors/gdg-on-campus-tiu.webp",
+    size: 220,
+    line: "as our community partner.",
+  },
+  "code-bird": {
+    tier: "Community Partner",
+    name: "The Code Bird",
+    logo: "/sponsors/the-code-bird.webp",
+    size: 260,
+    line: "as our community partner.",
+  },
+  "iei-ece": {
+    tier: "Community Partner",
+    name: "IEI Students' Chapter ECE",
+    logo: "/sponsors/iei-students-chapter-ece.webp",
+    size: 250,
+    line: "as our community partner.",
+  },
+  rcctechz: {
+    tier: "Community Partner",
+    name: "RCCTechZ RCCIIT",
+    logo: "/sponsors/rcctechz-rcciit.webp",
+    size: 250,
     line: "as our community partner.",
   },
 };
@@ -1317,7 +1518,304 @@ const MEET_BOXES: Record<string, number[][]> = {
     [363, 1206, 119, 53],
     [68, 1241, 407, 53],
   ],
+  "hackerrank-aec": [
+    [64,  48,  547,  123],
+    [877,  54,  139,  118],
+    [64,  484,  952,  352],
+    [816,  1058,  200,  244],
+    [68,  242,  193,  63],
+    [263,  261,  324,  26],
+    [62,  284,  813,  139],
+    [68,  857,  458,  70],
+    [502,  857,  474,  70],
+    [68,  906,  99,  70],
+    [502,  857,  474,  70],
+    [68,  906,  99,  70],
+    [143,  906,  33,  70],
+    [151,  906,  455,  70],
+    [68,  992,  285,  72],
+    [114,  997,  239,  61],
+    [375,  992,  169,  72],
+    [421,  997,  123,  61],
+    [68,  1206,  116,  53],
+    [160,  1206,  111,  53],
+    [160,  1206,  111,  53],
+    [247,  1206,  58,  53],
+    [281,  1206,  106,  53],
+    [281,  1206,  106,  53],
+    [363,  1206,  119,  53],
+    [68,  1241,  407,  53],
+  ],
+  "gdg-msit": [
+    [64,  48,  547,  123],
+    [877,  54,  139,  118],
+    [64,  484,  952,  352],
+    [816,  1058,  200,  244],
+    [68,  242,  193,  63],
+    [263,  261,  324,  26],
+    [62,  284,  813,  139],
+    [68,  857,  458,  70],
+    [502,  857,  396,  70],
+    [502,  857,  396,  70],
+    [874,  857,  33,  70],
+    [883,  857,  123,  70],
+    [68,  906,  348,  70],
+    [68,  992,  285,  72],
+    [114,  997,  239,  61],
+    [375,  992,  169,  72],
+    [421,  997,  123,  61],
+    [68,  1206,  116,  53],
+    [160,  1206,  111,  53],
+    [160,  1206,  111,  53],
+    [247,  1206,  58,  53],
+    [281,  1206,  106,  53],
+    [281,  1206,  106,  53],
+    [363,  1206,  119,  53],
+    [68,  1241,  407,  53],
+  ],
+  "gdg-tiu": [
+    [64,  48,  547,  123],
+    [877,  54,  139,  118],
+    [64,  484,  952,  352],
+    [816,  1058,  200,  244],
+    [68,  242,  193,  63],
+    [263,  261,  324,  26],
+    [62,  284,  813,  139],
+    [68,  857,  458,  70],
+    [502,  857,  368,  70],
+    [502,  857,  368,  70],
+    [846,  857,  33,  70],
+    [855,  857,  123,  70],
+    [68,  906,  348,  70],
+    [68,  992,  285,  72],
+    [114,  997,  239,  61],
+    [375,  992,  169,  72],
+    [421,  997,  123,  61],
+    [68,  1206,  116,  53],
+    [160,  1206,  111,  53],
+    [160,  1206,  111,  53],
+    [247,  1206,  58,  53],
+    [281,  1206,  106,  53],
+    [281,  1206,  106,  53],
+    [363,  1206,  119,  53],
+    [68,  1241,  407,  53],
+  ],
+  "code-bird": [
+    [64,  48,  547,  123],
+    [877,  54,  139,  118],
+    [64,  484,  952,  352],
+    [816,  1058,  200,  244],
+    [68,  242,  193,  63],
+    [263,  261,  324,  26],
+    [62,  284,  813,  139],
+    [68,  857,  458,  70],
+    [502,  857,  261,  70],
+    [502,  857,  261,  70],
+    [739,  857,  33,  70],
+    [747,  857,  123,  70],
+    [68,  906,  348,  70],
+    [68,  992,  285,  72],
+    [114,  997,  239,  61],
+    [375,  992,  169,  72],
+    [421,  997,  123,  61],
+    [68,  1206,  116,  53],
+    [160,  1206,  111,  53],
+    [160,  1206,  111,  53],
+    [247,  1206,  58,  53],
+    [281,  1206,  106,  53],
+    [281,  1206,  106,  53],
+    [363,  1206,  119,  53],
+    [68,  1241,  407,  53],
+  ],
+  "iei-ece": [
+    [64,  48,  547,  123],
+    [877,  54,  139,  118],
+    [64,  484,  952,  352],
+    [816,  1058,  200,  244],
+    [68,  242,  193,  63],
+    [263,  261,  324,  26],
+    [62,  284,  813,  139],
+    [68,  857,  458,  70],
+    [502,  857,  459,  70],
+    [502,  857,  459,  70],
+    [937,  857,  33,  70],
+    [946,  857,  60,  70],
+    [68,  906,  411,  70],
+    [68,  992,  285,  72],
+    [114,  997,  239,  61],
+    [375,  992,  169,  72],
+    [421,  997,  123,  61],
+    [68,  1206,  116,  53],
+    [160,  1206,  111,  53],
+    [160,  1206,  111,  53],
+    [247,  1206,  58,  53],
+    [281,  1206,  106,  53],
+    [281,  1206,  106,  53],
+    [363,  1206,  119,  53],
+    [68,  1241,  407,  53],
+  ],
+  "rcctechz": [
+    [64,  48,  547,  123],
+    [877,  54,  139,  118],
+    [64,  484,  952,  352],
+    [816,  1058,  200,  244],
+    [68,  242,  193,  63],
+    [263,  261,  324,  26],
+    [62,  284,  813,  139],
+    [68,  857,  458,  70],
+    [502,  857,  332,  70],
+    [502,  857,  332,  70],
+    [810,  857,  33,  70],
+    [819,  857,  123,  70],
+    [68,  906,  348,  70],
+    [68,  992,  285,  72],
+    [114,  997,  239,  61],
+    [375,  992,  169,  72],
+    [421,  997,  123,  61],
+    [68,  1206,  116,  53],
+    [160,  1206,  111,  53],
+    [160,  1206,  111,  53],
+    [247,  1206,  58,  53],
+    [281,  1206,  106,  53],
+    [281,  1206,  106,  53],
+    [363,  1206,  119,  53],
+    [68,  1241,  407,  53],
+  ],
 };
+
+/** Instagram post, 1080 x 1350: every community partner in one grid, rows of 3 and 4. */
+function MeetAllCommunity() {
+  const list = sponsors.filter((s) => s.tier === "community");
+  const rows: (typeof list)[] = [];
+  for (let i = 0, n = 3; i < list.length; i += n, n = n === 3 ? 4 : 3) rows.push(list.slice(i, i + n));
+  return (
+    <div className="so ms msa">
+      <svg className="ms-contour" viewBox="0 0 1080 1350" aria-hidden>
+        <defs>
+          <filter id="msa-soft">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+          <mask id="msa-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+            <rect width="1080" height="1350" fill="#fff" />
+            <g fill="#4a4a4a" filter="url(#msa-soft)">
+              {[[64, 48, 547, 123], [877, 54, 139, 118], [68, 236, 640, 66], [62, 292, 960, 124], [70, 446, 940, 610], [64, 1070, 300, 230], [560, 1180, 460, 110]].map(([x, y, w, h], i) => (
+                <rect key={i} x={x} y={y} width={w} height={h} rx={18} />
+              ))}
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#msa-gaps)">
+          <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
+        </g>
+      </svg>
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <p className="ms-meet">
+        Thank you to our <i aria-hidden />
+      </p>
+      <h1 className="ms-tier" style={{ fontSize: 96 }}>
+        Community Partners
+      </h1>
+      <div className="msa-grid">
+        {rows.map((r, i) => (
+          <div key={i} className="msa-row">
+            {r.map((s) => (
+              <span key={s.name} className="msa-tile">
+                <img src={s.logo} alt={s.name} />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="ms-foot">
+        <span>
+          Want to <b>sponsor</b> or <b>partner</b> with us?
+          <br />
+          buildathon.studio1hq.com/sponsors
+        </span>
+        <div className="ms-qr">
+          <span>Scan to register</span>
+          <PlainQr rows={SITE_QR} className="ms-qr-code" light />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Instagram post, 1080 x 1350: 200+ registrations on day one. Same system as the Meet posts. */
+function IgRegistrations({ green = false }: { green?: boolean }) {
+  return (
+    <div className={green ? "so ms igr igr-g" : "so ms igr"}>
+      <svg className="ms-contour" viewBox="0 0 1080 1350" aria-hidden>
+        <defs>
+          <filter id="igr-soft">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+          <mask id="igr-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+            <rect width="1080" height="1350" fill="#fff" />
+            <g fill="#4a4a4a" filter="url(#igr-soft)">
+              {[[64, 48, 547, 123], [877, 54, 139, 118], [68, 236, 560, 66], [56, 300, 700, 330], [62, 620, 900, 120], [68, 790, 900, 150], [68, 960, 560, 80], [64, 1070, 300, 230], [560, 1180, 460, 110]].map(([x, y, w, h], i) => (
+                <rect key={i} x={x} y={y} width={w} height={h} rx={18} />
+              ))}
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#igr-gaps)">
+          <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
+        </g>
+      </svg>
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <p className="ms-meet">
+        In the first day <i aria-hidden />
+      </p>
+      <h1 className="igr-num">
+        200<span>+</span>
+      </h1>
+      <p className="igr-word">registrations</p>
+      <p className="ms-line igr-line">
+        Thank you, <b>builders</b>.
+        <br />
+        Registrations stay open till <b style={{ whiteSpace: "nowrap" }}>{site.registrationDeadline}</b>.
+      </p>
+      <div className="ms-when">
+        <span>
+          <Icon name="calendar" size={30} strokeWidth={1.6} className="ms-ico" />
+          12–26 Dec 2026
+        </span>
+        <i aria-hidden />
+        <span>
+          <svg viewBox="0 0 24 24" className="ms-ico" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          Kolkata
+        </span>
+      </div>
+      <div className="ms-foot">
+        <span>
+          <b>Register your team</b>
+          <br />
+          buildathon.studio1hq.com
+        </span>
+        <div className="ms-qr">
+          <span>Scan to register</span>
+          <PlainQr rows={SITE_QR} className="ms-qr-code" light />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function MeetSponsor({
   id,
@@ -2175,6 +2673,8 @@ export default async function Social({
     );
   if (asset === "ig-kolkata") return <IgKolkata />;
   if (asset === "ig-kolkata-blue") return <IgKolkata blue />;
+  if (asset === "ig-problems-live") return <IgProblemsLive />;
+  if (asset === "ig-problems-flat") return <IgProblemsFlat />;
   if (asset === "web-card") return <WebCard />;
   if (asset === "story-cat") return <StoryCat />;
   if (asset === "prize-tickets") return <PrizeTickets />;
@@ -2203,6 +2703,9 @@ export default async function Social({
   if (asset === "luma-kolkata-white") return <LumaKolkata />;
   if (asset === "luma-kolkata-blue") return <LumaKolkata blue />;
   if (asset === "gform-header") return <GformHeader />;
+  if (asset === "ig-registrations") return <IgRegistrations />;
+  if (asset === "ig-registrations-green") return <IgRegistrations green />;
+  if (asset === "meet-all-community") return <MeetAllCommunity />;
   if (asset.startsWith("meet-")) {
     const contour = asset.endsWith("-contour");
     const id = asset.slice(5).replace(/-contour$/, "");
