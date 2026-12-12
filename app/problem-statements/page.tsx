@@ -13,7 +13,7 @@ import { PsBrief } from "./PsBrief";
 export const metadata: Metadata = {
   title: "Problem statements",
   description:
-    "Buildathon 2026 problem statements are live. Five real problems from Kolkata and Bengal: hospitals, neighbourhood shops, monsoon waterlogging, farming and crypto scams, plus open innovation. Build a working product with Geniffy and show real impact. Registrations open until 19 Dec 2026.",
+    "Buildathon 2026 problem statements are live. Five real problems from Kolkata and Bengal: hospitals, neighbourhood shops, classrooms, farming and coding teams, plus open innovation. Build a working product with Geniffy and show real impact. Registrations open until 19 Dec 2026.",
   alternates: { canonical: "/problem-statements" },
   openGraph: { url: "/problem-statements", title: "Problem statements | Buildathon 2026 by Studio1" },
 };
@@ -124,6 +124,17 @@ function Brief({ ps }: { ps: PS }) {
             <b>Stretch</b> {ps.stretch}
           </p>
         </div>
+      </div>
+      <div className="ps-ideas">
+        <h4>Idea starters</h4>
+        <ul className="ps-list">
+          {ps.ideas.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+        <p className="ps-seen">
+          <b>Seen before</b> {ps.seen}
+        </p>
       </div>
     </>
   );
