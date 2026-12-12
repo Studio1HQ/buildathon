@@ -78,9 +78,10 @@
 .ps-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; background: var(--t-solid); }
 
 .ps-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
-.ps-geniffy, .ps-demo { padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--t-edge); }
-.ps-stretch { margin-top: 12px !important; padding-top: 12px; border-top: 1px dashed var(--t-edge); font-size: 14.5px !important; color: #3a3a3e !important; }
-.ps-stretch b { margin-right: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-ink); }
+.ps-geniffy, .ps-demo, .ps-ideas { padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--t-edge); }
+.ps-ideas { margin-top: 12px; }
+.ps-stretch, .ps-seen { margin-top: 12px !important; padding-top: 12px; border-top: 1px dashed var(--t-edge); font-size: 14.5px !important; color: #3a3a3e !important; }
+.ps-stretch b, .ps-seen b { margin-right: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-ink); }
 
 /* Card copy button: small, pinned to the top-right corner */
 .ps-copy { position: absolute; top: 18px; right: 18px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px 0 9px; border: 0; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.01em; color: #fff; background: var(--t-solid, #0f0f10); cursor: pointer; transition: background 0.2s ease, transform 0.2s var(--ease); }
@@ -101,13 +102,14 @@
 .ps-card-open .ps-hook, .ps-card-open p, .ps-card-open .ps-list li { color: rgba(255, 255, 255, 0.82) !important; }
 .ps-card-open .ps-code { color: #fff; }
 .ps-card-open .ps-track { color: #fff; }
-.ps-card-open .ps-geniffy, .ps-card-open .ps-demo { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
+.ps-card-open .ps-geniffy, .ps-card-open .ps-demo, .ps-card-open .ps-ideas { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
 /* Each heading and bullet takes one of the five colours */
 .ps-card-open .ps-col:nth-child(1) h4 { color: #79b6ff; }
 .ps-card-open .ps-col:nth-child(2) h4 { color: #ff9a5c; }
 .ps-card-open .ps-geniffy h4 { color: #4ed68f; }
 .ps-card-open .ps-demo h4 { color: #a993ff; }
-.ps-card-open .ps-stretch b { color: #ff7fb0; }
+.ps-card-open .ps-stretch b, .ps-card-open .ps-seen b { color: #ff7fb0; }
+.ps-card-open .ps-ideas h4 { color: #79b6ff; }
 .ps-card-open .ps-col:nth-child(1) .ps-list li::before { background: #2f8cff; }
 .ps-card-open .ps-col:nth-child(2) .ps-list li::before { background: #f26a1b; }
 .ps-card-open .ps-geniffy .ps-list li::before { background: #17b26a; }
@@ -142,7 +144,7 @@
   .ps-card { padding: 20px 18px 20px; border-radius: 18px; }
   .ps-card-open { padding-top: 28px; }
   .ps-body, .ps-foot { grid-template-columns: 1fr; gap: 18px; }
-  .ps-geniffy, .ps-demo { padding: 16px; }
+  .ps-geniffy, .ps-demo, .ps-ideas { padding: 16px; }
     .ps-dialog h3 { font-size: 22px; }
 }
 
