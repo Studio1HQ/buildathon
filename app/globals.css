@@ -2796,3 +2796,32 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-
 .igr-g .ms-when { left: 0; right: 0; justify-content: center; }
 .igr-g .ms-meet i::after { display: none; }
 .igr-g .ms-meet i, .igr-g .ms-meet::before { display: none; }
+
+/* Green registrations: slot reels for the number, and the site's voxels */
+.igr-slot { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.igr-win { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+.igr-reel { display: flex; flex-direction: column; will-change: transform; }
+.igr-reel b { display: block; height: 1em; line-height: 1; font-weight: inherit; text-align: center; }
+.igr-g .igr-slot .igr-plus { display: inline-block; vertical-align: top; line-height: 1; margin-left: 6px; color: #c6f36b; transform-origin: 50% 55%; }
+.so.ms .igr-vox { height: auto; filter: drop-shadow(0 18px 20px rgba(0, 30, 15, 0.35)); }
+.so.ms .igr-v1 { left: 34px; top: 470px; width: 118px; transform: rotate(-14deg); }
+.so.ms .igr-v2 { right: 300px; top: 176px; width: 70px; transform: rotate(12deg); }
+.so.ms .igr-v3 { right: 64px; top: 620px; width: 96px; transform: rotate(10deg); }
+.so.ms .igr-v4 { left: 520px; top: 1120px; width: 112px; transform: rotate(-8deg); }
+.igr-g .igr-slot .igr-win, .igr-g .igr-slot .igr-reel { color: #fff; }
+.so.ms .igr-v2 { right: 200px; top: 186px; }
+/* Taller reel windows with soft top and bottom fades; rows 1.4em apart so nothing peeks in at rest */
+.igr-g .igr-slot { top: 224px; line-height: 1.4; }
+.igr-g .igr-win { height: 1.4em; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%); }
+.igr-g .igr-reel b { height: 1.4em; line-height: 1.4; }
+.igr-g .igr-slot .igr-plus { line-height: 1.4; }
+.so.ms .igr-v1 { left: 56px; top: 604px; width: 104px; }
+/* Reel window back to the digit height, with a lighter fade, so the spin stays between the kicker and "registrations" */
+.igr-g .igr-slot { top: 290px; line-height: 1; }
+.igr-g .igr-win { height: 1em; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 11%, #000 89%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 11%, #000 89%, transparent 100%); }
+.igr-g .igr-reel b { height: 1em; line-height: 1; }
+.igr-g .igr-slot .igr-plus { line-height: 1; }
+/* Thank-you post: 21 partners in six rows of 3 and 4 */
+.msa-grid { top: 448px; gap: 16px; }
+.msa-tile { height: 84px; }
+.msa-tile img { max-height: 68px; }
