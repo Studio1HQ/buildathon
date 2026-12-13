@@ -160,6 +160,10 @@ export const sponsors: { name: string; href?: string; link?: string; logo?: stri
   { name: "The Code Bird", logo: "/sponsors/the-code-bird.webp", tier: "community" },
   { name: "IEI Students' Chapter ECE", logo: "/sponsors/iei-students-chapter-ece.webp", tier: "community" },
   { name: "RCCTechZ RCCIIT", logo: "/sponsors/rcctechz-rcciit.webp", tier: "community" },
+  { name: "ByteMonk GCECT", logo: "/sponsors/bytemonk-gcect.webp", tier: "community" },
+  { name: "HackTropica", logo: "/sponsors/hacktropica.webp", tier: "community" },
+  { name: "IEEE SB AOT", logo: "/sponsors/ieee-sb-aot.webp", tier: "community" },
+  { name: "GDG on Campus KGEC", logo: "/sponsors/gdg-on-campus-kgec.webp", tier: "community" },
 ];
 export const tierLabel = { main: "Elite sponsor", partner: "Partner", community: "Community partner" } as const;
 
