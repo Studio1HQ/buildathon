@@ -78,10 +78,19 @@ export function Voxel({
     return c && c !== "." ? c : null;
   };
 
-  const sides: React.ReactNode[] = [];
-  const fronts: React.ReactNode[] = [];
+  // Few SVG elements, many shapes: each colour is one <path> of sub-shapes instead of one element per pixel.
+  // Keeps the page light (the home page has thousands of voxel pixels).
+  const n = (v: number) => Math.round(v * 100) / 100;
 
-  // Sides: paint from the far (top-right) blocks to the near (bottom-left) ones.
+  // Sides: paint from the far (top-right) blocks to the near (bottom-left) ones; consecutive faces
+  // that share a colour are merged, so the paint order stays the same.
+  const sideRuns: { fill: string; stroke: string; d: string }[] = [];
+  const addSide = (fill: string, stroke: string, pts: number[]) => {
+    const seg = `M${n(pts[0])} ${n(pts[1])}L${n(pts[2])} ${n(pts[3])}L${n(pts[4])} ${n(pts[5])}L${n(pts[6])} ${n(pts[7])}Z`;
+    const last = sideRuns[sideRuns.length - 1];
+    if (last && last.fill === fill && last.stroke === stroke) last.d += seg;
+    else sideRuns.push({ fill, stroke, d: seg });
+  };
   for (let y = 0; y < h; y++) {
     for (let x = w - 1; x >= 0; x--) {
       const c = at(x, y);
@@ -89,31 +98,16 @@ export function Voxel({
       const col = PALETTE[c] ?? "#999";
       const X = x * unit;
       const Y = y * unit + d;
-      if (!at(x, y - 1)) {
-        sides.push(
-          <polygon
-            key={`t${x}-${y}`}
-            points={`${X},${Y} ${X + unit},${Y} ${X + unit + d},${Y - d} ${X + d},${Y - d}`}
-            fill={shade(col, 0.28)}
-            stroke={shade(col, 0.1)}
-            strokeWidth={0.6}
-          />,
-        );
-      }
-      if (!at(x + 1, y)) {
-        sides.push(
-          <polygon
-            key={`r${x}-${y}`}
-            points={`${X + unit},${Y} ${X + unit + d},${Y - d} ${X + unit + d},${Y + unit - d} ${X + unit},${Y + unit}`}
-            fill={shade(col, -0.3)}
-            stroke={shade(col, -0.38)}
-            strokeWidth={0.6}
-          />,
-        );
-      }
+      if (!at(x, y - 1)) addSide(shade(col, 0.28), shade(col, 0.1), [X, Y, X + unit, Y, X + unit + d, Y - d, X + d, Y - d]);
+      if (!at(x + 1, y)) addSide(shade(col, -0.3), shade(col, -0.38), [X + unit, Y, X + unit + d, Y - d, X + unit + d, Y + unit - d, X + unit, Y + unit]);
     }
   }
 
+  // Fronts: one path per colour, then one shared highlight path on top.
+  const fronts = new Map<string, string>();
+  let shine = "";
+  const hw = n(unit - 1.6);
+  const hh = n(unit * 0.45);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const c = at(x, y);
@@ -121,12 +115,8 @@ export function Voxel({
       const col = PALETTE[c] ?? "#999";
       const X = x * unit;
       const Y = y * unit + d;
-      fronts.push(
-        <g key={`f${x}-${y}`}>
-          <rect x={X} y={Y} width={unit} height={unit} fill={col} stroke={shade(col, -0.14)} strokeWidth={0.8} />
-          <rect x={X + 0.8} y={Y + 0.8} width={unit - 1.6} height={unit * 0.45} fill="#fff" opacity={0.14} />
-        </g>,
-      );
+      fronts.set(col, (fronts.get(col) ?? "") + `M${n(X)} ${n(Y)}h${unit}v${unit}h-${unit}Z`);
+      shine += `M${n(X + 0.8)} ${n(Y + 0.8)}h${hw}v${hh}h-${hw}Z`;
     }
   }
 
@@ -139,8 +129,13 @@ export function Voxel({
       aria-label={title}
       aria-hidden={title ? undefined : true}
     >
-      {sides}
-      {fronts}
+      {sideRuns.map((r, i) => (
+        <path key={`s${i}`} d={r.d} fill={r.fill} stroke={r.stroke} strokeWidth={0.6} />
+      ))}
+      {[...fronts].map(([col, dd]) => (
+        <path key={col} d={dd} fill={col} stroke={shade(col, -0.14)} strokeWidth={0.8} />
+      ))}
+      {shine && <path d={shine} fill="#fff" opacity={0.14} />}
     </svg>
   );
 }
