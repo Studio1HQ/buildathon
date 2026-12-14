@@ -365,7 +365,7 @@ export default function Home() {
             })}
           </div>
           <div className="cta-cards stagger">
-            <Link href={`${sponsorCta.href}#apply`} className="cta-card">
+            <Link href={sponsorCta.href} className="cta-card">
               <Voxel sprite={sprites.heart} className="cta-vox" />
               <span className="cta-text">
                 <strong>Become a sponsor</strong>
@@ -373,7 +373,7 @@ export default function Home() {
               </span>
               <span className="cta-arrow" aria-hidden>→</span>
             </Link>
-            <Link href="/community-partners#apply" className="cta-card">
+            <Link href="/community-partners" className="cta-card">
               <Voxel sprite={sprites.star} className="cta-vox" />
               <span className="cta-text">
                 <strong>Become a community partner</strong>

@@ -4030,3 +4030,44 @@ html.sd-lock { overflow: hidden; }
 @media (max-width: 600px) { .sd-list li { padding: 10px 12px; } }
 @media (max-width: 600px) and (max-height: 720px) { .sd-list li { padding: 8px 10px; } .sd-num { width: 20px; height: 20px; } }
 @media (min-width: 601px) { .sd-caution p { white-space: nowrap; } }
+
+/* Phones: hero buttons two across (Register, Problem statements), Submit full width below */
+@media (max-width: 560px) {
+  .hero .ctas { display: grid; grid-template-columns: 1fr 1fr; width: min(360px, 100%); margin-left: auto; margin-right: auto; gap: 10px; }
+  .hero .ctas > .btn { width: 100%; min-width: 0; padding-left: 12px; padding-right: 12px; justify-content: center; white-space: nowrap; font-size: 15px; }
+  .hero .ctas > .hero-submit { grid-column: 1 / -1; }
+  .hero .ctas > .btn-icon > svg:first-child { flex: none; }
+}
+@media (max-width: 380px) {
+  .hero .ctas > .btn { font-size: 14px; padding-left: 8px; padding-right: 8px; gap: 6px; }
+  .hero .ctas > a.btn-dark.btn-icon > svg { display: none; }
+}
+/* Phones: hero art at the bottom sits fully inside the hero (no hard cut at its edge) */
+@media (max-width: 560px) {
+  .hero:not(.hero-sub) .f-tv { width: 84px; bottom: 14px; left: 6px; }
+  .hero:not(.hero-sub) .f-picture { width: 78px; bottom: 14px; right: 6px; }
+  .hero:not(.hero-sub) .f-trophy { bottom: 22px; width: 50px; left: calc(50% - 25px); }
+}
+/* Phones: Ready to build buttons side by side */
+@media (max-width: 560px) {
+  .final .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(380px, 100%); margin-left: auto; margin-right: auto; }
+  .final .ctas .btn { width: 100%; min-width: 0; padding-left: 10px; padding-right: 10px; justify-content: center; white-space: nowrap; font-size: 15px; }
+}
+@media (max-width: 380px) { .final .ctas .btn { font-size: 14px; gap: 6px; } }
+/* Phones: shadows of the hero art fade out past the hero instead of being cut into a hard line */
+@media (max-width: 560px) {
+  .hero:not(.hero-sub) { overflow: visible; overflow-x: clip; }
+  .hero:not(.hero-sub) + * { position: relative; }
+}
+/* Narrow phones: gear and heart move out of the text and button area, into the gaps beside the trophy */
+@media (max-width: 399px) {
+  .hero:not(.hero-sub) .floater.f-gear { top: auto; bottom: 92px; left: 30%; width: 34px; }
+  .hero:not(.hero-sub) .floater.f-heart { top: auto; bottom: 96px; right: 30%; left: auto; width: 28px; }
+  .hero:not(.hero-sub) .floater.f-cursor { display: none; }
+}
+@media (max-width: 399px) { .hero:not(.hero-sub) .floater.f-gear, .hero:not(.hero-sub) .floater.f-heart { display: none; } }
+/* Phones: Submit your project centred under the pair, same width as one button */
+@media (max-width: 560px) {
+  .hero .ctas > .hero-submit { grid-column: 1 / -1; justify-self: center; width: calc((100% - 10px) / 2); min-width: 180px; }
+}
+@media (max-width: 560px) { .hero:not(.hero-sub) .floater.f-gear, .hero:not(.hero-sub) .floater.f-heart, .hero:not(.hero-sub) .floater.f-cursor { display: none; } }
