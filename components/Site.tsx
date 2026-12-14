@@ -149,7 +149,7 @@ export function TopBar() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/topbar/buildathon-wordmark-white.png" alt="Buildathon" />
         <span className="tb-sep" aria-hidden>/</span>
-        <span className="tb-detail">Problem statements are live<span className="tb-more"> · Registrations open till {site.registrationDeadline}</span></span>
+        <span className="tb-detail">Problem statements and submissions are live<span className="tb-more"> · Submissions open till {site.registrationDeadline}</span></span>
       </span>
       <span className="tb-cta">
         View problems

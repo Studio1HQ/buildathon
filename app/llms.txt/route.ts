@@ -21,7 +21,7 @@ export function GET() {
 - Cost: free to register
 - Who can join: students, professionals and hobbyists
 - Registration deadline: ${site.registrationDeadline} 2026
-- Offline final day venue: to be revealed
+- Offline final day venue: Regent Education and Research Foundation (RERF), Barrackpore, Kolkata
 - Note: ${site.provisional}
 - Prize pool: ${fact("prize")} in prizes and swag, plus career opportunities (Studio1 is hiring)
 ${sponsors.map((s) => `- ${tierLabel[s.tier]}: ${s.name}${s.href ? ` (${s.href})` : ""}`).join("\n")}

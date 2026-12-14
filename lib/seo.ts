@@ -48,7 +48,7 @@ export function jsonLd() {
           { "@type": "VirtualLocation", url: abs() },
           {
             "@type": "Place",
-            name: "Final day venue in Kolkata (to be revealed)",
+            name: "Regent Education and Research Foundation (RERF), Barrackpore",
             address: { "@type": "PostalAddress", addressLocality: "Kolkata", addressRegion: "West Bengal", addressCountry: "IN" },
             geo: { "@type": "GeoCoordinates", latitude: 22.5726, longitude: 88.3639 },
           },

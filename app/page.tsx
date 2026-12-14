@@ -2,9 +2,10 @@ import type React from "react";
 import Link from "next/link";
 import { Icon } from "@/components/ui/compose-icons";
 import { Faq, Nav, Reveal } from "@/components/Interactive";
-import { Wordmark } from "@/components/Logo";
+import { Px, Wordmark } from "@/components/Logo";
 import { ExternalLink, Footer, PixelTitle, SectionHead, SideVox } from "@/components/Site";
 import { DiscordLogo } from "@/components/DiscordLogo";
+import { CountUp } from "@/components/CountUp";
 import { Voxel, sprites } from "@/components/Voxel";
 import { faq, buildDay, judges, nav, rounds, site, sponsorCta, sponsors, tierLabel, timeline, welcome, type Person } from "@/lib/content";
 import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
@@ -109,11 +110,10 @@ export default function Home() {
                 <Icon name="brief" size={18} strokeWidth={1.75} />
                 Problem statements
               </Link>
-              <button type="button" className="btn btn-green btn-icon hero-submit" disabled aria-disabled="true" title="Submissions open soon">
+              <ExternalLink href={site.submitUrl} className="btn btn-green btn-icon hero-submit">
                 <Icon name="upload" size={18} strokeWidth={1.75} />
                 Submit your project
-
-              </button>
+              </ExternalLink>
             </div>
           </div>
         </section>
@@ -131,7 +131,7 @@ export default function Home() {
               <span key={i} className="pb-bit" style={b} aria-hidden />
             ))}
             <span className="pb-label">{welcome.prize.label}</span>
-            <strong className="prize-big prize-title" aria-label={welcome.prize.amount}><PixelTitle text="₹20,000[+]" /></strong>
+            <strong className="prize-big prize-title" aria-label={welcome.prize.amount}><CountUp to={20000} prefix="₹" suffix={<Px>+</Px>} /></strong>
             <p className="prize-line">{welcome.prize.detail}</p>
           </div>
           <div className="welcome-body">
@@ -141,8 +141,17 @@ export default function Home() {
                 <img src="/studio1-logo.svg" alt="Studio1" />
               </a>
               . This December, Buildathon runs in <mark className="wb-hl">two rounds</mark>. Every registered team takes on a <mark className="wb-hl">one-week online build</mark> between <mark className="wb-hl">12 and 19 December</mark>, and the top teams meet at{" "}
-              <span className="venue-blur" role="img" aria-label="a venue to be revealed" title="Venue to be revealed">
-                <span aria-hidden>Venue reveal soon</span>
+              <span className="venue-reveal">
+                <a href={site.venue.mapsUrl} target="_blank" rel="noopener noreferrer" className="venue-name">
+                  {site.venue.short}
+                </a>
+                <span className="venue-card" aria-hidden>
+                  <img src="/venue/rerf-campus.webp" alt="" loading="lazy" />
+                  <span className="venue-card-text">
+                    <b>{site.venue.name}</b>
+                    <span>{site.venue.area} · Open in Google Maps</span>
+                  </span>
+                </span>
               </span>{" "}
               on <mark className="wb-hl">26 December</mark> for a <mark className="wb-hl">one-day Buildathon</mark> from 10 AM, with the closing ceremony at 5 PM. Bring a team of your own, or find the people who think differently and build something none of you could make alone.
             </p>
@@ -249,7 +258,7 @@ export default function Home() {
             <i aria-hidden />
             <span>{buildDay.hours}</span>
             <i aria-hidden />
-            <span>Venue to be revealed</span>
+            <a href={site.venue.mapsUrl} target="_blank" rel="noopener noreferrer" className="hd-venue">{site.venue.short}</a>
           </p>
           <ol className="hd-flow stagger">
             {buildDay.items.map((h, i) => (
@@ -355,7 +364,7 @@ export default function Home() {
             })}
           </div>
           <div className="cta-cards stagger">
-            <Link href={sponsorCta.href} className="cta-card">
+            <Link href={`${sponsorCta.href}#apply`} className="cta-card">
               <Voxel sprite={sprites.heart} className="cta-vox" />
               <span className="cta-text">
                 <strong>Become a sponsor</strong>
@@ -363,7 +372,7 @@ export default function Home() {
               </span>
               <span className="cta-arrow" aria-hidden>→</span>
             </Link>
-            <Link href="/community-partners" className="cta-card">
+            <Link href="/community-partners#apply" className="cta-card">
               <Voxel sprite={sprites.star} className="cta-vox" />
               <span className="cta-text">
                 <strong>Become a community partner</strong>

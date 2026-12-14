@@ -13,6 +13,13 @@ export const site = {
   registrationDeadline: "19 Dec",
   // Paste the real links here.
   registerUrl: "https://forms.gle/XpffuAsXmFkRS7FW7", // Google Form
+  submitUrl: "https://forms.gle/zukiuRFkHS3NA7Ga9",
+  venue: {
+    short: "RERF, Barrackpore",
+    name: "Regent Education and Research Foundation",
+    area: "Barrackpore, Kolkata",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Regent+Education+and+Research+Foundation+Barrackpore+Kolkata",
+  }, // Google Form: project submissions
   rulebookUrl: "/rulebook", // Rule book page on this site
   studioUrl: "https://www.studio1hq.com/", // Studio1 main website
   discordUrl: "https://discord.gg/cCbjnxVhzx", // Studio One Discord server
@@ -68,7 +75,7 @@ export const nav = [
 export const facts = [
   { v: "Hybrid", k: "Online round + final day", icon: "laptop" },
   { v: "2", k: "Members per team", icon: "team" },
-  { v: "Offline", k: "Venue to be revealed", icon: "pin" },
+  { v: "Offline", k: "RERF, Barrackpore", icon: "pin" },
   { v: "₹20K+", k: "Prizes, swag & careers", icon: "coins" },
 ];
 
@@ -151,8 +158,8 @@ export const agenda = [
     date: "26 December",
     icon: "trophy",
     items: [
-      ["Time", "To be announced"],
-      ["Venue", "To be revealed"],
+      ["Time", "10 AM – 5 PM"],
+      ["Venue", "RERF, Barrackpore"],
       ["Then", "Demos & closing"],
     ],
   },
@@ -226,7 +233,7 @@ export const faq = [
   { q: "Who can take part?", a: "Students, professionals and hobbyists, in teams of two." },
   { q: "Is it free?", a: "Yes. Registration is free." },
   { q: "How does the hybrid format work?", a: "The first round is online from 12 to 19 December. Shortlisted teams build live on 26 December." },
-  { q: "Where is the final day?", a: "The venue and timings will be announced soon." },
+  { q: "Where is the final day?", a: "At Regent Education and Research Foundation (RERF), Barrackpore, Kolkata, on 26 December, from 10 AM with the closing ceremony at 5 PM." },
   { q: "Is Studio1 hiring?", a: "Yes. Studio1 is hiring, and the Buildathon is a great way to show us what you can build." },
 ];
 

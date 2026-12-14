@@ -55,8 +55,41 @@ export default function CommunityPartners() {
           </div>
         </section>
 
+        <section id="apply" className="section reveal">
+          <SideVox name="cursor" side="right" top="130px" size={80} tilt={-14} />
+          <SectionHead tag="Apply" title="Partner wit[h] us" icon="heart" />
+          {embedUrl ? (
+            <iframe className="form-embed" src={embedUrl} title="Community partner application" loading="lazy" />
+          ) : (
+            <div className="banner">
+              <Voxel sprite={sprites.star} className="banner-vox" />
+              <div className="banner-text">
+                <h3>Apply on Luma</h3>
+                <p>Tell us about your community. We reply within a few days.</p>
+              </div>
+              <ExternalLink href={site.partnerFormUrl} className="btn btn-blue">
+                Apply on Luma
+              </ExternalLink>
+            </div>
+          )}
+        </section>
+
+        <section className="section reveal">
+          <SideVox name="rainbow" side="left" top="90px" size={130} tilt={-12} />
+          <SectionHead tag="Why partner" title="W[h]at you get" icon="star" />
+          <div className="agenda">
+            {partnerPerks.map((p) => (
+              <article key={p.title} className="day">
+                <Voxel sprite={sprites[p.icon as keyof typeof sprites]} className="day-vox" />
+                <h3>{p.title}</h3>
+                <p className="day-date">{p.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="partners" className="section reveal">
-          <SectionHead tag="Community partners" title="Our communit[y]" icon="heart" />
+          <SectionHead tag="Community partners" title="Our communit[y]" icon="rainbow" />
           <div className="tier cp-all">
             <div className="tier-logos">
               {sponsors
@@ -77,39 +110,6 @@ export default function CommunityPartners() {
                 })}
             </div>
           </div>
-        </section>
-
-        <section className="section reveal">
-          <SideVox name="rainbow" side="left" top="90px" size={130} tilt={-12} />
-          <SectionHead tag="Why partner" title="W[h]at you get" icon="star" />
-          <div className="agenda">
-            {partnerPerks.map((p) => (
-              <article key={p.title} className="day">
-                <Voxel sprite={sprites[p.icon as keyof typeof sprites]} className="day-vox" />
-                <h3>{p.title}</h3>
-                <p className="day-date">{p.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="apply" className="section reveal">
-          <SideVox name="cursor" side="right" top="130px" size={80} tilt={-14} />
-          <SectionHead tag="Apply" title="Partner wit[h] us" icon="heart" />
-          {embedUrl ? (
-            <iframe className="form-embed" src={embedUrl} title="Community partner application" loading="lazy" />
-          ) : (
-            <div className="banner">
-              <Voxel sprite={sprites.star} className="banner-vox" />
-              <div className="banner-text">
-                <h3>Apply on Luma</h3>
-                <p>Tell us about your community. We reply within a few days.</p>
-              </div>
-              <ExternalLink href={site.partnerFormUrl} className="btn btn-blue">
-                Apply on Luma
-              </ExternalLink>
-            </div>
-          )}
         </section>
       </main>
 

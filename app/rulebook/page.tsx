@@ -403,7 +403,7 @@ export default function Rulebook() {
               ["26 Dec 2026", "Stage 3: live final day", "Shortlisted teams do a final build on site, then live demos, winners and closing"],
             ]}
           />
-          <p className="rb-note">Timings and the final-day venue will be announced soon. Dates, venue and prizes are provisional and may change; always check the official buildathon site.</p>
+          <p className="rb-note">The final day is at Regent Education and Research Foundation (RERF), Barrackpore, Kolkata, from 10 AM to 5 PM. Dates, venue and prizes are provisional and may change; always check the official buildathon site.</p>
         </section>
 
         <section id="build-rules" className="rb-sec">

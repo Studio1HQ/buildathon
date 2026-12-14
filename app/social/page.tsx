@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { Wordmark } from "@/components/Logo";
 import { Icon } from "@/components/ui/compose-icons";
 import { SITE_QR } from "@/lib/qr-site";
+import { CENSUS_QR } from "@/lib/qr-census";
+import { SUBMIT_QR } from "@/lib/qr-submit";
 import { LUMA_QR } from "@/lib/qr-luma";
 import { JUDGES_QR } from "@/lib/qr-judges";
 import { Voxel, sprites } from "@/components/Voxel";
@@ -694,6 +696,28 @@ function IgCall({
 }
 
 /** A plain black-and-white QR code with a quiet zone. */
+/** Styled QR: rounded finder eyes and softly rounded modules, one colour, no tile. Stays scannable (error correction M). */
+function StyledQr({ rows, className, color = "#1f4fd8", label = "QR code" }: { rows: string[]; className?: string; color?: string; label?: string }) {
+  const n = rows.length;
+  const inEye = (x: number, y: number) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  const eyes = [[0, 0], [n - 7, 0], [0, n - 7]];
+  return (
+    <svg viewBox={`-1 -1 ${n + 2} ${n + 2}`} className={className} aria-label={label}>
+      {rows.flatMap((r, y) =>
+        [...r].map((c, x) =>
+          c === "1" && !inEye(x, y) ? <rect key={`${x}-${y}`} x={x + 0.06} y={y + 0.06} width={0.88} height={0.88} rx={0.3} fill={color} /> : null,
+        ),
+      )}
+      {eyes.map(([ex, ey]) => (
+        <g key={`${ex}-${ey}`}>
+          <rect x={ex + 0.5} y={ey + 0.5} width={6} height={6} rx={1.1} fill="none" stroke={color} strokeWidth={1} />
+          <rect x={ex + 2} y={ey + 2} width={3} height={3} rx={0.75} fill={color} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function PlainQr({
   rows,
   className,
@@ -3063,7 +3087,7 @@ function SwagBase({ gaps, children }: { gaps: number[][]; children: React.ReactN
   );
 }
 
-/** Studio1 + Genify Developer Census badge: a stacked folder-tab card, drawn in code. */
+/** Studio1 + Geniffy Developer Census badge: a stacked folder-tab card, drawn in code. */
 function CensusBadge({ className }: { className?: string }) {
   const card = "M40 0 H640 C662 0 676 8 686 22 L734 98 C744 112 758 120 776 120 H950 C978 120 1000 142 1000 170 V485 C1000 507 982 525 960 525 H40 C18 525 0 507 0 485 V40 C0 18 18 0 40 0 Z";
   return (
@@ -3077,7 +3101,7 @@ function CensusBadge({ className }: { className?: string }) {
       <div className="cb-top">
         <img src="/studio1-logo-on-dark.svg" alt="Studio1" />
         <i>+</i>
-        <span>GENIFY</span>
+        <span className="cb-geniffy-lock"><img src="/social/geniffy-mark-white.png" alt="" className="cb-geniffy-mark" /><img src="/social/geniffy-wordmark-white.png" alt="Geniffy" className="cb-geniffy" /></span>
       </div>
       <p className="cb-word cb-w1">DEVELOPER</p>
       <p className="cb-word cb-w2">CENSUS</p>
@@ -3093,7 +3117,7 @@ function SwagDrop() {
       <CensusBadge className="cz-badge" />
       <h1 className="sd-big cz-big">Giveaway<span>.</span></h1>
       <p className="ms-line cz-line">
-        Fill the <b>Studio1 + Genify Developer Census</b>. The best response wins <b>Studio1 tees</b>.
+        Fill the <b>Studio1 + Geniffy Developer Census</b>. The best response wins <b>Studio1 tees and goodies</b>.
       </p>
       <div className="ms-foot cz-foot">
         <span className="cz-reg">
@@ -3102,8 +3126,8 @@ function SwagDrop() {
           buildathon.studio1hq.com
         </span>
         <div className="ms-qr cz-qr">
-          <span>Scan to register</span>
-          <PlainQr rows={SITE_QR} className="ms-qr-code" bare color="#1f4fd8" />
+          <span>Scan to fill the census</span>
+          <StyledQr rows={CENSUS_QR} className="ms-qr-code" color="#1f4fd8" label="QR code to fill the Developer Census" />
         </div>
       </div>
     </SwagBase>
@@ -3168,10 +3192,13 @@ function SubmissionsLive({ story = false }: { story?: boolean }) {
       <img src="/social/topo.svg" alt="" className="sl-topo" />
       <img src="/social/victoria-cutout.png" alt="Victoria Memorial, Kolkata" className="sl-pic" />
       <div className="sl-shade" />
-      <header className="sl-top">
+      <span className="lh-pill ms-pill sl-pill">
         <Wordmark size="small" />
-        <span className="sl-ed">2026</span>
-      </header>
+      </span>
+      <span className="ms-edition sl-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
       <p className="sl-kick">Round 1 · Online build</p>
       <h1 className="sl-head">Submissions<br />are live.</h1>
       <section className="sl-panel">
@@ -3181,7 +3208,7 @@ function SubmissionsLive({ story = false }: { story?: boolean }) {
           <p className="sl-url">buildathon.studio1hq.com</p>
         </div>
         <div className="sl-qrbox">
-          <PlainQr rows={SITE_QR} className="sl-qr" bare color="#ffffff" />
+          <PlainQr rows={SUBMIT_QR} className="sl-qr" bare color="#ffffff" />
           <span>Scan to submit</span>
         </div>
       </section>
