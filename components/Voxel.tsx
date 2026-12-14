@@ -237,15 +237,17 @@ const coins: Sprite = [
 
 /** A single coin, face on: amber rim, inner ring, orange centre mark. */
 const coin: Sprite = [
-  "..yyyyy..",
-  ".yYYYYYy.",
-  "yYYyyyYYy",
-  "yYyYYYyYy",
-  "yYyYoYyYy",
-  "yYyYYYyYy",
-  "yYYyyyYYy",
-  ".yYYYYYy.",
-  "..yyyyy..",
+  "...yyyyy...",
+  ".yyYYYYYyy.",
+  ".yYWWYYYYy.",
+  "yYWYyyyYYYy",
+  "yYYyYYYyYYy",
+  "yYYyYYYyYYy",
+  "yYYyYYYyYYy",
+  "yYYYyyyYYYy",
+  ".yYYYYYYYy.",
+  ".yyYYYYYyy.",
+  "...yyyyy...",
 ];
 
 const picture: Sprite = [

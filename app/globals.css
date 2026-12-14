@@ -3626,3 +3626,91 @@ pre code { overflow-wrap: anywhere; word-break: break-word; }
 .cz-foot { bottom: 56px; }
 .cz-big { top: 868px; }
 .cz-line { top: 1034px; }
+
+/* ===== Social: all-in-one event poster (dark, bento grid) ===== */
+.ep { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #0f1015 url("/social/ink-grain.png") top left / 512px 512px repeat; color: #fff; font-family: var(--font-figtree), system-ui, sans-serif; }
+.ep > * { position: absolute; }
+.ep-topo { inset: 0; width: 1080px; height: 1350px; opacity: 0.07; pointer-events: none; }
+.ep-glow { border-radius: 50%; filter: blur(90px); pointer-events: none; }
+.ep-glow-a { left: -160px; top: -120px; width: 620px; height: 520px; background: rgba(47, 107, 255, 0.28); }
+.ep-glow-b { right: -180px; top: 300px; width: 560px; height: 520px; background: rgba(242, 98, 15, 0.2); }
+.ep-top { left: 64px; right: 64px; top: 56px; display: flex; align-items: center; justify-content: space-between; }
+.ep-pill { display: inline-flex; padding: 16px 30px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.ep-pill .wordmark { flex-direction: row; align-items: center; gap: 18px; }
+.ep-pill .wm-word { font-size: 46px; color: #fff; }
+.ep-pill .wm-by { font-size: 19px; }
+.ep-pill .wm-by img { height: 24px !important; content: url("/studio1-logo-on-dark.svg"); }
+.ep-pill .wm-by-label { color: rgba(255, 255, 255, 0.6); }
+.ep-ed { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ep-ed b { font-size: 44px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.ep-ed em { font-style: normal; font-family: var(--pixel); font-size: 17px; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.6); }
+.ep-kicker { left: 64px; top: 214px; margin: 0; font-family: var(--pixel); font-size: 21px; letter-spacing: 0.16em; text-transform: uppercase; color: #ffc21a; }
+.ep-head { left: 64px; right: 64px; top: 252px; margin: 0; font-size: 74px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.02; }
+.ep-head span { color: rgba(255, 255, 255, 0.5); }
+.ep-grid { left: 64px; right: 64px; top: 446px; height: 560px; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
+.ep-tile { position: relative; overflow: hidden; border-radius: 28px; padding: 28px 30px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 20px 40px rgba(0, 0, 0, 0.3); }
+.ep-tile p { margin: 0; }
+.ep-label { font-family: var(--pixel); font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }
+.ep-note { margin-top: 10px !important; font-size: 21px; line-height: 1.3; font-weight: 500; opacity: 0.85; }
+.ep-vox { position: absolute; right: 22px; top: 22px; width: 62px; height: auto; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.25)); }
+.ep-prize { grid-column: 1 / 3; background: linear-gradient(135deg, #ffd34d, #ffb000); color: #1a1405; display: flex; flex-direction: column; justify-content: flex-end; }
+.ep-prize .ep-vox { width: 96px; right: 28px; top: 26px; }
+.ep-amount { font-size: 112px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; margin-top: 12px !important; }
+.ep-team { background: linear-gradient(160deg, #22c46a, #11934d); display: flex; flex-direction: column; justify-content: flex-end; }
+.ep-big { font-size: 120px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; margin-top: 6px !important; }
+.ep-r1 { background: linear-gradient(160deg, #3c74ff, #1f4fd8); display: flex; flex-direction: column; justify-content: flex-end; }
+.ep-r2 { background: linear-gradient(160deg, #ff7a2a, #e0520a); display: flex; flex-direction: column; justify-content: flex-end; }
+.ep-h { margin-top: 10px !important; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
+.ep-date { margin-top: 10px !important; font-size: 21px; font-weight: 600; opacity: 0.9; }
+.ep-tracks { background: linear-gradient(160deg, #7b5cff, #5638e0); }
+.ep-tracks ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.ep-tracks li { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; padding-left: 18px; position: relative; }
+.ep-tracks li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; background: #ffc21a; }
+.ep-bar { left: 64px; right: 64px; top: 1030px; bottom: 60px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 0 30px 0 40px; border-radius: 28px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.ep-bar p { margin: 0; }
+.ep-bar-big { margin-top: 8px !important; font-size: 54px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.ep-bar-url { margin-top: 14px !important; font-size: 23px; font-weight: 500; color: rgba(255, 255, 255, 0.7); }
+.ep-bar-qr { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ep-qr { width: 176px; height: 176px; border-radius: 14px; }
+.ep-bar-qr span { font-size: 17px; font-weight: 600; color: rgba(255, 255, 255, 0.75); }
+
+/* Story (9:16): taller, more air */
+.ep.ep-story { height: 1920px; }
+.ep-story .ep-topo { height: 1920px; width: 1536px; }
+.ep-story .ep-top { top: 120px; }
+.ep-story .ep-kicker { top: 330px; font-size: 24px; }
+.ep-story .ep-head { top: 376px; font-size: 96px; }
+.ep-story .ep-grid { top: 640px; height: 860px; grid-template-columns: 1fr 1fr; grid-template-rows: 1.1fr 1fr 1fr; }
+.ep-story .ep-prize { grid-column: 1 / 3; }
+.ep-story .ep-amount { font-size: 140px; }
+.ep-story .ep-tracks { grid-column: 2; grid-row: 3; }
+.ep-story .ep-team { grid-column: 1; grid-row: 3; }
+.ep-story .ep-bar { top: 1540px; bottom: 140px; }
+.ep-story .ep-glow-b { top: 700px; }
+.ep-tracks ul { margin-top: 12px; gap: 4px; }
+.ep-tracks li { font-size: 19.5px; }
+.ep-prize .ep-vox { width: 78px; right: 30px; top: 28px; }
+.ep-amount { font-size: 104px; }
+.ep-story .ep-tracks li { font-size: 24px; }
+.ep-story .ep-tracks ul { gap: 8px; }
+.ep-tracks { padding-top: 24px; padding-bottom: 20px; }
+.ep-tracks ul { margin-top: 10px; gap: 3px; }
+/* Story: bigger type, taller grid so every track fits */
+.ep-story .ep-grid { top: 630px; height: 960px; }
+.ep-story .ep-bar { top: 1622px; bottom: 96px; }
+.ep-story .ep-label { font-size: 20px; }
+.ep-story .ep-note { font-size: 25px; }
+.ep-story .ep-h { font-size: 42px; }
+.ep-story .ep-date { font-size: 25px; }
+.ep-story .ep-big { font-size: 140px; }
+.ep-story .ep-vox { width: 72px; }
+.ep-story .ep-prize .ep-vox { width: 96px; }
+.ep-story .ep-tracks li { font-size: 25px; }
+.ep-story .ep-tracks ul { gap: 6px; margin-top: 14px; }
+.ep-story .ep-bar-big { font-size: 62px; }
+.ep-story .ep-bar-url { font-size: 26px; }
+.ep-story .ep-qr { width: 190px; height: 190px; }
+.ep-story .ep-top { top: 110px; }
+.ep-story .ep-pill .wm-word { font-size: 54px; }
+.ep-story .ep-grid { top: 610px; height: 940px; grid-template-rows: 1fr 0.85fr 1.3fr; }
+.ep-story .ep-bar { top: 1580px; bottom: 80px; }

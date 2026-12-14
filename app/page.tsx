@@ -29,12 +29,12 @@ const CAL_TONES = ["blue", "orange", "green", "purple", "pink", "yellow"] as con
 
 /** Prize banner decoration: a few coin stacks and loose pixel bits, scattered. */
 const PB_COINS: React.CSSProperties[] = [
-  { left: "6%", top: "18%", width: 58, transform: "rotate(-14deg)" },
-  { left: "13%", bottom: "14%", width: 38, transform: "rotate(12deg)", opacity: 0.9 },
-  { left: "3%", top: "56%", width: 26, transform: "rotate(20deg)", opacity: 0.75 },
-  { right: "7%", top: "20%", width: 50, transform: "rotate(10deg)" },
-  { right: "14%", bottom: "16%", width: 34, transform: "rotate(-16deg)", opacity: 0.85 },
-  { right: "3%", top: "62%", width: 24, transform: "rotate(-8deg)", opacity: 0.7 },
+  { left: "6%", top: "18%", width: 58 },
+  { left: "13%", bottom: "14%", width: 38, opacity: 0.9 },
+  { left: "3%", top: "56%", width: 26, opacity: 0.75 },
+  { right: "7%", top: "20%", width: 50 },
+  { right: "14%", bottom: "16%", width: 34, opacity: 0.85 },
+  { right: "3%", top: "62%", width: 24, opacity: 0.7 },
 ]
 const PB_BITS: React.CSSProperties[] = [
   { left: "18%", top: "14%", width: 12, height: 12 },
