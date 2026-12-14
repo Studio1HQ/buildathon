@@ -234,6 +234,8 @@ export const faq = [
   { q: "Is it free?", a: "Yes. Registration is free." },
   { q: "How does the hybrid format work?", a: "The first round is online from 12 to 19 December. Shortlisted teams build live on 26 December." },
   { q: "Where is the final day?", a: "At Regent Education and Research Foundation (RERF), Barrackpore, Kolkata, on 26 December, from 10 AM with the closing ceremony at 5 PM." },
+  { q: "How do I submit my project?", a: "Submissions are live. Submit your project through the form linked from the Submit your project button on the site, by 19 December." },
+  { q: "What are the problem statements?", a: "Six tracks: healthcare, retail, education, agriculture, developer tools and open innovation. Full briefs are on the problem statements page." },
   { q: "Is Studio1 hiring?", a: "Yes. Studio1 is hiring, and the Buildathon is a great way to show us what you can build." },
 ];
 
