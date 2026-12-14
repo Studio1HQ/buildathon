@@ -91,7 +91,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${figtree.variable} ${GeistPixelSquare.variable}`}>
+    <html lang="en" className={`${figtree.variable} ${GeistPixelSquare.variable}`} suppressHydrationWarning>
       <body>
         <script
           type="application/ld+json"

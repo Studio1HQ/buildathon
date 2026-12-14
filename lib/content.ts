@@ -75,13 +75,46 @@ export const prizes = {
   ],
 };
 
+// Homepage: the welcome block under the hero.
+export const welcome = {
+  lead: "Compete with the sharpest builders around you. Whatever you are building towards, this is one room you do not want to miss.",
+  prize: { amount: "₹20,000+", label: "Prize pool", detail: "In credits, goodies, swag, prizes, careers and more" },
+};
+
+// Homepage: the three format cards.
+export const rounds = [
+  { k: "Round 1", mode: "Online", title: "One-week online build", date: "12 – 19 Dec", body: "Every registered team builds from anywhere and submits by 19 December." },
+  { k: "Round 2", mode: "Offline", title: "10-hour Buildathon day", date: "26 Dec", body: "The top teams build, demo and are judged live at the venue." },
+];
+
+// Homepage: the Buildathon day flow. 10 AM to 8 PM; lunch is the one meal served.
+export const buildDay = {
+  date: "26 December 2026",
+  hours: "10 AM – 8 PM",
+  note: "Timings are provisional and may change.",
+  items: [
+    { from: "10:00", to: "10:45", title: "Entry opens", body: "Registration and arrival", icon: "pin" },
+    { from: "10:45", to: "11:00", title: "Inauguration", icon: "star" },
+    { from: "11:00", to: "13:30", title: "Build time starts", icon: "laptop" },
+    { from: "13:30", to: "14:15", title: "Lunch break", meal: true, icon: "pizza" },
+    { from: "14:15", to: "16:30", title: "Build continues", icon: "chip" },
+    { from: "16:30", to: "17:00", title: "Quiz round", icon: "bulb" },
+    { from: "17:00", to: "18:00", title: "Build continues", icon: "chip" },
+    { from: "18:00", to: "18:30", title: "Project submission announcement", icon: "bolt" },
+    { from: "18:30", to: "18:45", title: "Project submission closes", icon: "upload" },
+    { from: "18:45", to: "19:30", title: "Final evaluation", icon: "check" },
+    { from: "19:30", to: "19:50", title: "Results and closing", icon: "trophy" },
+    { from: "19:50", to: "20:00", title: "Wrap up", icon: "heart" },
+  ],
+};
+
 export const timeline = [
-  { date: "10 Dec", title: "Launch", icon: "rocket" },
-  { date: "12 – 19 Dec", title: "Online hack period", icon: "laptop" },
-  { date: "19 Dec", title: "Final hack submission", icon: "upload" },
+  { date: "10 Dec", title: "Registrations open", icon: "rocket" },
+  { date: "12 – 19 Dec", title: "Online build round", icon: "laptop" },
+  { date: "19 Dec", title: "Submissions close", icon: "upload" },
   { date: "20 – 22 Dec", title: "Project evaluation", icon: "star" },
-  { date: "23 Dec", title: "Team approvals", icon: "check" },
-  { date: "26 Dec", title: "Final build & demo", icon: "trophy" },
+  { date: "23 Dec", title: "Top teams announced", icon: "check" },
+  { date: "26 Dec", title: "Buildathon day", icon: "trophy" },
 ];
 
 export const agenda = [

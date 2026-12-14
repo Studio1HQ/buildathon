@@ -1,11 +1,33 @@
+import type React from "react";
 import Link from "next/link";
 import { Icon } from "@/components/ui/compose-icons";
 import { Faq, Nav, Reveal } from "@/components/Interactive";
 import { Wordmark } from "@/components/Logo";
-import { ExternalLink, Footer, SectionHead, SideVox } from "@/components/Site";
+import { ExternalLink, Footer, PixelTitle, SectionHead, SideVox } from "@/components/Site";
 import { DiscordLogo } from "@/components/DiscordLogo";
 import { Voxel, sprites } from "@/components/Voxel";
-import { agenda, facts, faq, judges, mentors, nav, site, sponsorCta, sponsors, tierLabel, timeline, type Person } from "@/lib/content";
+import { faq, buildDay, judges, nav, rounds, site, sponsorCta, sponsors, tierLabel, timeline, welcome, type Person } from "@/lib/content";
+import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
+
+const TONES = ["blue", "orange", "green", "purple", "pink"] as const;
+
+/** Prize banner decoration: a few coin stacks and loose pixel bits, scattered. */
+const PB_COINS: React.CSSProperties[] = [
+  { left: "5%", top: "16%", width: 64, transform: "rotate(-12deg)" },
+  { left: "11%", bottom: "12%", width: 40, transform: "rotate(10deg)", opacity: 0.9 },
+  { right: "6%", top: "22%", width: 56, transform: "scaleX(-1) rotate(-8deg)" },
+  { right: "13%", bottom: "14%", width: 34, transform: "rotate(14deg)", opacity: 0.85 },
+];
+const PB_BITS: React.CSSProperties[] = [
+  { left: "18%", top: "14%", width: 12, height: 12 },
+  { left: "21%", top: "22%", width: 8, height: 8, opacity: 0.6 },
+  { left: "3%", top: "58%", width: 10, height: 10, opacity: 0.7 },
+  { left: "17%", bottom: "26%", width: 8, height: 8, opacity: 0.55 },
+  { right: "19%", top: "12%", width: 10, height: 10, opacity: 0.75 },
+  { right: "4%", top: "60%", width: 12, height: 12 },
+  { right: "22%", bottom: "20%", width: 8, height: 8, opacity: 0.6 },
+  { right: "9%", bottom: "8%", width: 10, height: 10, opacity: 0.7 },
+];
 
 type SpriteName = keyof typeof sprites;
 
@@ -20,15 +42,21 @@ const floaters: [SpriteName, string][] = [
   ["picture", "f-picture"],
 ];
 
+/** Placeholder names: only their length shows, blurred. The real lineup is not in the page. */
+const HIDDEN_NAMES = ["Xxxxxx Xxxxxxxx", "Xxxxx Xxxxxx", "Xxxxxxx Xxxxx"];
+
 function People({ list }: { list: Person[] }) {
   return (
     <div className="people stagger">
       {list.map((p, i) => (
-        <div key={i} className="person">
-          <span className="avatar">
-            <Voxel sprite={sprites.question} />
+        <div key={i} className="person judge">
+          <span className="avatar judge-avatar">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/judges/judge-${(i % 3) + 1}.webp`} alt="" draggable={false} />
           </span>
-          <p className="person-name">{p.name}</p>
+          <p className="person-name judge-name" aria-label="Judge to be announced">
+            <span aria-hidden>{HIDDEN_NAMES[i % HIDDEN_NAMES.length]}</span>
+          </p>
           <p className="person-role">{p.role}</p>
         </div>
       ))}
@@ -71,43 +99,80 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ABOUT */}
+        {/* WELCOME */}
         <section id="about" className="section reveal">
           <SideVox name="rainbow" side="left" top="90px" size={130} tilt={-12} />
-                    <SectionHead tag="About" title="Hack online. Bui[l]d it live." icon="smiley" />
-          <div className="facts stagger">
-            {facts.map((f) => (
-              <div key={f.k} className="fact">
-                <Voxel sprite={sprites[f.icon as SpriteName]} className="fact-vox" />
-                <span className="fact-v">{f.v}</span>
-                <span className="fact-k">{f.k}</span>
-              </div>
+          <SectionHead tag="Welcome" title="Welcome to Bui[l]dathon" icon="smiley" />
+          <p className="welcome-lead">{welcome.lead}</p>
+          <div className="prize-card prize-banner">
+            {PB_COINS.map((c, i) => (
+              <Voxel key={i} sprite={sprites.coins} className={`pb-coin pb-coin-${i + 1}`} style={c} />
             ))}
+            {PB_BITS.map((b, i) => (
+              <span key={i} className="pb-bit" style={b} aria-hidden />
+            ))}
+            <span className="pb-label">{welcome.prize.label}</span>
+            <strong className="prize-big prize-title" aria-label={welcome.prize.amount}><PixelTitle text="₹20,000[+]" /></strong>
+            <p className="prize-line">{welcome.prize.detail}</p>
           </div>
-          <p className="provisional">{site.provisional}</p>
+          <div className="welcome-body">
+            <p>
+              Buildathon 2026 is by{" "}
+              <a href="https://www.studio1hq.com" target="_blank" rel="noopener noreferrer" className="wb-studio">
+                <img src="/studio1-logo.svg" alt="Studio1" />
+              </a>
+              . This December, Buildathon runs in <mark className="wb-hl">two rounds</mark>. Every registered team takes on a <mark className="wb-hl">one-week online build</mark> between <mark className="wb-hl">12 and 19 December</mark>, and the top teams meet at{" "}
+              <span className="venue-blur" role="img" aria-label="a venue to be revealed" title="Venue to be revealed">
+                <span aria-hidden>Venue reveal soon</span>
+              </span>{" "}
+              on <mark className="wb-hl">26 December</mark> for a <mark className="wb-hl">10-hour Buildathon day</mark>. Bring a team of your own, or find the people who think differently and build something none of you could make alone.
+            </p>
+            <p>
+              Buildathon is for ambitious first attempts, long debugging sessions, practical mentorship and a final demo you can be proud to ship. On Buildathon day, <mark className="wb-hl">lunch is on us</mark>, so your team can stay focused on building.
+            </p>
+          </div>
         </section>
 
-        {/* HOW IT WORKS */}
+        {/* FORMAT */}
         <section id="format" className="section reveal">
           <SideVox name="cursor" side="right" top="130px" size={80} tilt={-14} />
-          <SectionHead tag="Format" title="T[h]ree stages" icon="gear" />
-          <div className="agenda stagger">
-            {agenda.map((a, i) => (
-              <article key={a.title} className="day">
-                <span className="day-step px-text">0{i + 1}</span>
-                <Voxel sprite={sprites[a.icon as SpriteName]} className="day-vox" />
-                <h3>{a.title}</h3>
-                <p className="day-date">{a.date}</p>
-                <ul>
-                  {a.items.map(([k, v]) => (
-                    <li key={k}>
-                      <span className="px-text">{k}</span>
-                      {v}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+          <SectionHead tag="Format" title="How it wor[k]s" icon="gear" />
+          <p className="fmt-sub">Two rounds: a one-week online build, then a 10-hour Buildathon day.</p>
+          <div className="fmt-grid stagger">
+            <article className="fmt-card">
+              <Voxel sprite={sprites.calendar} className="fmt-vox" />
+              <span className="fmt-k">Format</span>
+              <h3>Two rounds</h3>
+              <p>One&#8209;week online build → top teams → 10&#8209;hour Buildathon day.</p>
+            </article>
+            <article className="fmt-card">
+              <Voxel sprite={sprites.coins} className="fmt-vox" />
+              <span className="fmt-k">Prize pool</span>
+              <h3>{welcome.prize.amount}</h3>
+              <p>In credits, goodies, swag, prizes and careers at Studio1.</p>
+            </article>
+            <Link href="#domains" className="fmt-card fmt-link">
+              <Voxel sprite={sprites.bulb} className="fmt-vox" />
+              <span className="fmt-k">Domains</span>
+              <h3>{STATEMENTS.length + 1} Domains</h3>
+              <p>{STATEMENTS.length} real problem statements and one open innovation track. Each team picks one.</p>
+            </Link>
+          </div>
+          <div className="rounds-panel">
+            <div className="rounds-head">
+              <h3>Rounds</h3>
+              <p>Every team builds in the online round. The best teams come to Buildathon day.</p>
+            </div>
+            <div className="rounds-grid">
+              {rounds.map((r) => (
+                <article key={r.k} className="round-card">
+                  <span className="fmt-k">{r.k} · {r.mode}</span>
+                  <strong className="round-date">{r.date}</strong>
+                  <h4>{r.title}</h4>
+                  <p>{r.body}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -119,12 +184,74 @@ export default function Home() {
             {timeline.map((t, i) => (
               <li key={t.title} className={i === timeline.length - 1 ? "last" : ""}>
                 <Voxel sprite={sprites[t.icon as SpriteName]} className="t-vox" />
+                <span className="t-step px-text">{String(i + 1).padStart(2, "0")}</span>
                 <span className="t-date">{t.date}</span>
                 <span className="t-title">{t.title}</span>
               </li>
             ))}
           </ol>
           <p className="provisional">{site.provisional}</p>
+        </section>
+
+        {/* BUILDATHON DAY */}
+        <section id="buildathon-day" className="section reveal">
+          <SideVox name="tv" side="right" top="110px" size={110} tilt={10} />
+          <SectionHead tag="Buildathon day" title="Buildathon [d]ay flow" icon="trophy" />
+          <p className="hd-meta">
+            <span>{buildDay.date}</span>
+            <i aria-hidden />
+            <span>{buildDay.hours}</span>
+            <i aria-hidden />
+            <span>Venue to be revealed</span>
+          </p>
+          <ol className="hd-flow stagger">
+            {buildDay.items.map((h, i) => (
+              <li key={i} className={h.meal ? "hd-meal" : undefined}>
+                <Voxel sprite={sprites[h.icon as SpriteName]} className="hd-vox" />
+                <span className="hd-time px-text">
+                  {h.from} – {h.to}
+                </span>
+                <span className="hd-title">
+                  {h.title}
+                  {h.body && <span className="hd-body">{h.body}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="provisional">{buildDay.note}</p>
+        </section>
+
+        {/* DOMAINS */}
+        <section id="domains" className="section reveal">
+          <SideVox name="bulb" side="left" top="100px" size={90} tilt={-8} />
+          <SectionHead tag="Domains" title="Pick a trac[k]" icon="bulb" />
+          <div className="tracks stagger">
+            {[...STATEMENTS, OPEN_INNOVATION].map((ps, i) => {
+              const open = i === STATEMENTS.length;
+              return (
+                <Link key={ps.title} href={`/problem-statements#${code(i + 1).toLowerCase()}`} className={open ? "track track-open" : "track"} data-tone={open ? undefined : TONES[i % TONES.length]}>
+                  {open && (
+                    <span className="track-spectrum" aria-hidden>
+                      {TONES.map((t) => <span key={t} data-tone={t} />)}
+                    </span>
+                  )}
+                  <span className="track-meta">
+                    <span className="track-k">{code(i + 1)}</span>
+                    <span className="track-d">{ps.track}</span>
+                  </span>
+                  <strong>{ps.title}</strong>
+                  <span className="track-hook">{ps.hook}</span>
+                  <span className="track-go">Read more</span>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="ctas">
+            <Link href="/problem-statements" className="btn btn-dark btn-icon">
+              <Icon name="brief" size={18} strokeWidth={1.75} />
+              View problem statements
+            </Link>
+          </div>
         </section>
 
         {/* RULE BOOK */}
@@ -144,11 +271,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* JUDGES + MENTORS */}
+        {/* JUDGES */}
         <section id="judges" className="section reveal">
           <SideVox name="bulb" side="left" top="90px" size={90} tilt={-8} />
-          <SectionHead tag="Jury" title="Ju[d]ges & mentors" icon="question" />
-          <People list={[...judges, ...mentors]} />
+          <SectionHead tag="Jury" title="Meet the [j]udges" icon="question" />
+          <People list={judges} />
         </section>
 
         {/* SPONSORS */}
