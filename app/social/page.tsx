@@ -2779,6 +2779,132 @@ function V2Mockup({ role, person }: { role: Role; person?: string }) {
   return <IdCardV2 role={role} person={person} />;
 }
 
+
+/* ===== Studio1 Discord milestone: 1,200+ members, retro broadcast look ===== */
+const DISCORD_PATH =
+  "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z";
+
+/** Wireframe sphere tipped towards the viewer (orthographic), only the front half drawn. */
+function spherePaths(R: number, cx: number, cy: number, tilt: number) {
+  const ca = Math.cos(tilt), sa = Math.sin(tilt), out: string[] = [];
+  const proj = (lat: number, lon: number) => {
+    const x = R * Math.cos(lat) * Math.sin(lon), y = R * Math.sin(lat), z = R * Math.cos(lat) * Math.cos(lon);
+    return { X: cx + x, Y: cy - (y * ca - z * sa), Z: y * sa + z * ca };
+  };
+  const trace = (pts: { X: number; Y: number; Z: number }[]) => {
+    let d = "";
+    pts.forEach((p, i) => {
+      if (p.Z < -0.5) return;
+      const prev = pts[i - 1];
+      d += `${!prev || prev.Z < -0.5 ? "M" : "L"}${p.X.toFixed(1)} ${p.Y.toFixed(1)}`;
+    });
+    if (d) out.push(d);
+  };
+  const N = 120, rad = Math.PI / 180;
+  for (const lat of [-60, -30, 0, 30, 60]) trace(Array.from({ length: N + 1 }, (_, i) => proj(lat * rad, (i / N) * 2 * Math.PI)));
+  for (let lon = 0; lon < 360; lon += 22.5) trace(Array.from({ length: N + 1 }, (_, i) => proj((-90 + (i / N) * 180) * rad, lon * rad)));
+  return out;
+}
+
+function DiscordGlobe() {
+  const R = 250, cx = 270, cy = 270;
+  const paths = spherePaths(R, cx, cy, 24 * (Math.PI / 180));
+  return (
+    <svg className="dc-globe" viewBox="0 0 540 540" aria-hidden>
+      <defs>
+        <filter id="dc-glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.4" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <g fill="none" stroke="#e6e9ea" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" filter="url(#dc-glow)" opacity="0.88">
+        <circle cx={cx} cy={cy} r={R} strokeWidth="6" />
+        {paths.map((d, i) => <path key={i} d={d} />)}
+      </g>
+    </svg>
+  );
+}
+
+/** Fixed starfield: tiny specks plus a few four-point sparkles (seeded, so every render matches). */
+const DC_STARS = (() => {
+  let seed = 11;
+  const r = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  return Array.from({ length: 110 }, () => ({ x: r() * 1080, y: r() * 1350, s: r() < 0.85 ? 1 + r() * 1.6 : 2.4 + r() * 1.4, o: 0.25 + r() * 0.6 }));
+})();
+const DC_SPARKS = [
+  { x: 150, y: 210, s: 18 }, { x: 930, y: 300, s: 14 }, { x: 110, y: 760, s: 12 }, { x: 1000, y: 780, s: 18 }, { x: 860, y: 120, s: 10 }, { x: 120, y: 930, s: 11 }, { x: 960, y: 1130, s: 13 },
+];
+/** Shooting stars: head position, trail length, thickness and angle (degrees, pointing down-right). */
+const DC_SHOOTING = [
+  { x: 330, y: 150, l: 240, w: 3, a: 28 },
+  { x: 1000, y: 470, l: 170, w: 2.4, a: 32 },
+  { x: 250, y: 1185, l: 150, w: 2.2, a: 26 },
+];
+function DiscordStars() {
+  return (
+    <svg className="dc3-stars" viewBox="0 0 1080 1350" aria-hidden>
+      <defs>
+        <linearGradient id="dc-trail" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#e9eef0" stopOpacity="0" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0.95" />
+        </linearGradient>
+      </defs>
+      {DC_SHOOTING.map((m, i) => (
+        <g key={`m${i}`} transform={`translate(${m.x} ${m.y}) rotate(${m.a})`}>
+          <rect x={-m.l} y={-m.w / 2} width={m.l} height={m.w} rx={m.w / 2} fill="url(#dc-trail)" />
+          <circle cx="0" cy="0" r={m.w * 1.1} fill="#fff" />
+        </g>
+      ))}
+      {DC_STARS.map((t, i) => <circle key={i} cx={t.x} cy={t.y} r={t.s / 2} fill="#e9eef0" opacity={t.o} />)}
+      {DC_SPARKS.map((t, i) => (
+        <path key={`k${i}`} d={`M${t.x} ${t.y - t.s}L${t.x + t.s * 0.16} ${t.y - t.s * 0.16}L${t.x + t.s} ${t.y}L${t.x + t.s * 0.16} ${t.y + t.s * 0.16}L${t.x} ${t.y + t.s}L${t.x - t.s * 0.16} ${t.y + t.s * 0.16}L${t.x - t.s} ${t.y}L${t.x - t.s * 0.16} ${t.y - t.s * 0.16}Z`} fill="#f2f6f7" opacity="0.85" />
+      ))}
+    </svg>
+  );
+}
+
+function DiscordMilestone() {
+  return (
+    <div className="dc dc3">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap');`}</style>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+        <filter id="dc-rough">
+          <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.55" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" />
+        </filter>
+        <filter id="dc-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="3" /><feColorMatrix type="saturate" values="0" /></filter>
+      </svg>
+
+      <DiscordStars />
+
+      <div className="dc3-lockup">
+        <div className="dc3-mark">
+          <div className="dc3-globe-clip"><DiscordGlobe /></div>
+          <svg className="dc3-clyde" viewBox="0 0 24 24" aria-hidden><path d={DISCORD_PATH} /></svg>
+        </div>
+        <h1 className="dc3-word">DISCORD<sup>®</sup></h1>
+        <p className="dc3-tag">Community milestone</p>
+      </div>
+
+      <div className="dc3-milestone">
+        <p className="dc3-num">1,200+</p>
+        <p className="dc3-lead">builders on the Studio1 Discord</p>
+        <p className="dc3-note">in less than a month. Thank you for being part of it.</p>
+      </div>
+
+      <footer className="dc3-foot">
+        <img src="/studio1-logo-on-dark.svg" alt="Studio1" />
+        <span>studio1hq.com</span>
+      </footer>
+
+      <div className="dc-scan" aria-hidden />
+      <svg className="dc-noise" aria-hidden><rect width="100%" height="100%" filter="url(#dc-grain)" /></svg>
+      <div className="dc-vig" aria-hidden />
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -2865,6 +2991,7 @@ export default async function Social({
   if (asset === "ig-registrations") return <IgRegistrations />;
   if (asset === "ig-registrations-green") return <IgRegistrations green />;
   if (asset === "meet-all-community") return <MeetAllCommunity />;
+  if (asset === "discord-1200") return <DiscordMilestone />;
   if (asset.startsWith("meet-")) {
     const contour = asset.endsWith("-contour");
     const id = asset.slice(5).replace(/-contour$/, "");
