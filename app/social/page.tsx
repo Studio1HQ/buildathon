@@ -699,11 +699,13 @@ function PlainQr({
   className,
   light = false,
   bare = false,
+  color,
 }: {
   rows: string[];
   className?: string;
   light?: boolean;
   bare?: boolean;
+  color?: string;
 }) {
   const n = rows.length;
   return (
@@ -725,7 +727,7 @@ function PlainQr({
               y={y}
               width={1.02}
               height={1.02}
-              fill={light ? "#fff" : "#000"}
+              fill={color ?? (light ? "#fff" : "#000")}
             />
           ) : null,
         ),
@@ -2905,6 +2907,210 @@ function DiscordMilestone() {
   );
 }
 
+/** Venue drop: the Buildathon day venue, in the design-tool "drop" style with contour lines. */
+function VenueDrop() {
+  return (
+    <div className="vd">
+      <img src="/social/topo.svg" alt="" className="vd-topo" />
+      <header className="vd-top">
+        <img src="/studio1-logo.svg" alt="Studio1" className="vd-logo" />
+        <span className="vd-handle">@STUDIO1HQ</span>
+      </header>
+
+      <div className="vd-title">
+        <h1>Venue <em>Drop</em></h1>
+        <i className="vd-h tl" /><i className="vd-h tr" /><i className="vd-h bl" /><i className="vd-h br" />
+        <span className="vd-tag vd-tag-title">title-venue-drop</span>
+      </div>
+
+      <span className="vd-side vd-side-l">BUILDATHON<br />2026</span>
+      <span className="vd-side vd-side-r">FINAL DAY<br />VENUE</span>
+      <i className="vd-chip" />
+
+      <div className="vd-dots" />
+      <div className="vd-photo-wrap">
+        <div className="vd-shadow" />
+        <img src="/social/venue-rerf.webp" alt="RERF campus, Barrackpore" className="vd-photo" />
+        <div className="vd-sel">
+          <i className="vd-h tl" /><i className="vd-h tr" /><i className="vd-h bl" /><i className="vd-h br" />
+          <span className="vd-tag vd-tag-photo">rerf-campus</span>
+        </div>
+      </div>
+      <svg className="vd-cursor" viewBox="0 0 24 24" aria-hidden><path d="M3 2l17 9-7.5 1.8L9.8 20z" fill="#111" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" /></svg>
+      <span className="vd-angle">-6°</span>
+
+      <h2 className="vd-big">RERF<em>.</em></h2>
+      <p className="vd-name">Regent Education and Research Foundation</p>
+      <p className="vd-loc">
+        <svg viewBox="0 0 24 24" aria-hidden><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22z" fill="#ff6a13" /><circle cx="12" cy="9.8" r="2.6" fill="#f4f0e8" /></svg>
+        Barrackpore, Kolkata<i>·</i><u>regent.ac.in</u>
+      </p>
+
+      <div className="vd-pill">
+        <span>Final day · 26 Dec · Meet us here</span>
+        <b aria-hidden><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg></b>
+      </div>
+
+      <footer className="vd-foot">
+        <span className="vd-url">buildathon.studio1hq.com</span>
+        <span className="vd-motto">BUILD. DEMO.<br />SEE YOU THERE.</span>
+      </footer>
+    </div>
+  );
+}
+
+/** Venue reveal: the final-day venue, in the meet-post layout, maroon edition. */
+function VenueReveal() {
+  return (
+    <div className="so ms vr">
+      <svg className="ms-contour" viewBox="0 0 1080 1350" aria-hidden>
+        <defs>
+          <filter id="vr-soft">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+          <mask id="vr-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+            <rect width="1080" height="1350" fill="#fff" />
+            <g fill="#4a4a4a" filter="url(#vr-soft)">
+              {[[64, 48, 547, 123], [877, 54, 139, 118], [68, 236, 560, 66], [60, 320, 960, 420], [68, 770, 940, 260], [68, 1060, 700, 80], [64, 1150, 300, 160], [560, 1150, 460, 160]].map(([x, y, w, h], i) => (
+                <rect key={i} x={x} y={y} width={w} height={h} rx={18} />
+              ))}
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#vr-gaps)">
+          <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
+        </g>
+      </svg>
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <p className="ms-meet">
+        Venue reveal <i aria-hidden />
+      </p>
+      <figure className="vr-photo">
+        <img src="/social/venue-rerf.webp" alt="RERF campus, Barrackpore" />
+      </figure>
+      <h1 className="vr-name">RERF</h1>
+      <p className="vr-full">Regent Education and Research Foundation</p>
+      <p className="ms-line vr-line">
+        The <b>final day</b> happens here. Meet us on campus.
+      </p>
+      <div className="ms-when vr-when">
+        <span>
+          <Icon name="calendar" size={30} strokeWidth={1.6} className="ms-ico" />
+          26 Dec 2026
+        </span>
+        <i aria-hidden />
+        <span>
+          <svg viewBox="0 0 24 24" className="ms-ico" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          RERF, Barrackpore, Kolkata
+        </span>
+      </div>
+      <div className="ms-foot vr-foot">
+        <span className="vr-site">
+          <b>Register your team</b>
+          <br />
+          buildathon.studio1hq.com
+        </span>
+        <div className="ms-qr">
+          <span>Scan to register</span>
+          <PlainQr rows={SITE_QR} className="ms-qr-code" light />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Swag drop: Studio1 tee giveaway, in the meet-post layout, violet edition. */
+/** Light paper backdrop shared by the tee carousel: cream grain, contour lines that clear the text. */
+function SwagBase({ gaps, children }: { gaps: number[][]; children: React.ReactNode }) {
+  return (
+    <div className="so ms sd sd-light">
+      <svg className="ms-contour sc-contour" viewBox="0 0 1080 1350" aria-hidden>
+        <defs>
+          <filter id="sc-soft">
+            <feGaussianBlur stdDeviation="18" />
+          </filter>
+          <mask id="sc-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+            <rect width="1080" height="1350" fill="#fff" />
+            <g fill="#000" filter="url(#sc-soft)">
+              {[[64, 48, 547, 123], [877, 54, 139, 118], [68, 236, 600, 66], ...gaps].map(([x, y, w, h], i) => (
+                <rect key={i} x={x} y={y} width={w} height={h} rx={22} />
+              ))}
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#sc-gaps)">
+          <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
+        </g>
+      </svg>
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      {children}
+    </div>
+  );
+}
+
+/** Studio1 + Genify Developer Census badge: a stacked folder-tab card, drawn in code. */
+function CensusBadge({ className }: { className?: string }) {
+  const card = "M40 0 H640 C662 0 676 8 686 22 L734 98 C744 112 758 120 776 120 H950 C978 120 1000 142 1000 170 V485 C1000 507 982 525 960 525 H40 C18 525 0 507 0 485 V40 C0 18 18 0 40 0 Z";
+  return (
+    <div className={`cb ${className ?? ""}`}>
+      <svg viewBox="-4 -4 1140 580" className="cb-shape" aria-hidden>
+        <path d={card} transform="translate(120 34)" fill="#ffc21a" />
+        <path d={card} transform="translate(80 23)" fill="#2f6bff" />
+        <path d={card} transform="translate(40 12)" fill="#f2620f" />
+        <path d={card} fill="#10225a" />
+      </svg>
+      <div className="cb-top">
+        <img src="/studio1-logo-on-dark.svg" alt="Studio1" />
+        <i>+</i>
+        <span>GENIFY</span>
+      </div>
+      <p className="cb-word cb-w1">DEVELOPER</p>
+      <p className="cb-word cb-w2">CENSUS</p>
+    </div>
+  );
+}
+
+function SwagDrop() {
+  return (
+    <SwagBase gaps={[[60, 230, 960, 620], [60, 840, 960, 300], [64, 1150, 960, 160]]}>
+      <img src="/social/studio1-tee.png" alt="Studio1 tee, front" className="sd-front cz-front" />
+      <img src="/social/studio1-tee-back.png" alt="Studio1 tee, back" className="sd-back cz-back" />
+      <CensusBadge className="cz-badge" />
+      <h1 className="sd-big cz-big">Giveaway<span>.</span></h1>
+      <p className="ms-line cz-line">
+        Fill the <b>Studio1 + Genify Developer Census</b>. The best response wins <b>Studio1 tees</b>.
+      </p>
+      <div className="ms-foot cz-foot">
+        <span className="cz-reg">
+          <b>Register your team</b>
+          <br />
+          buildathon.studio1hq.com
+        </span>
+        <div className="ms-qr cz-qr">
+          <span>Scan to register</span>
+          <PlainQr rows={SITE_QR} className="ms-qr-code" bare color="#1f4fd8" />
+        </div>
+      </div>
+    </SwagBase>
+  );
+}
+
+
 export default async function Social({
   searchParams,
 }: {
@@ -2992,6 +3198,9 @@ export default async function Social({
   if (asset === "ig-registrations-green") return <IgRegistrations green />;
   if (asset === "meet-all-community") return <MeetAllCommunity />;
   if (asset === "discord-1200") return <DiscordMilestone />;
+  if (asset === "venue-drop") return <VenueDrop />;
+  if (asset === "venue-reveal") return <VenueReveal />;
+  if (asset === "swag-drop") return <SwagDrop />;
   if (asset.startsWith("meet-")) {
     const contour = asset.endsWith("-contour");
     const id = asset.slice(5).replace(/-contour$/, "");
