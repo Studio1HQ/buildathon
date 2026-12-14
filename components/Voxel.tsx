@@ -235,6 +235,19 @@ const coins: Sprite = [
   "ooooooo..yyyy..",
 ];
 
+/** A single coin, face on: amber rim, inner ring, orange centre mark. */
+const coin: Sprite = [
+  "..yyyyy..",
+  ".yYYYYYy.",
+  "yYYyyyYYy",
+  "yYyYYYyYy",
+  "yYyYoYyYy",
+  "yYyYYYyYy",
+  "yYYyyyYYy",
+  ".yYYYYYy.",
+  "..yyyyy..",
+];
+
 const picture: Sprite = [
   "bbbbbbbbbbbbb",
   "bwwwwwwwwwwwb",
@@ -316,7 +329,7 @@ const bricks = {
   pizza: ["yyyyyyyyy", "YYRYYYRYY", ".YYYYYYY.", ".YRYYGYY.", "..YYYYY..", "..YYRYY..", "...YYY...", "...YYY...", "....Y...."],
 };
 
-export const sprites = { rainbow, gear, smiley, cursor, tv, trophy, coins, picture, heart, bolt, ...bricks };
+export const sprites = { rainbow, gear, smiley, cursor, tv, trophy, coins, coin, picture, heart, bolt, ...bricks };
 
 /** The same voxel drawing as <Voxel>, as plain SVG markup (for CSS background patterns). */
 export function voxelMarkup(sprite: Sprite, unit = 12, depth = 0.5) {

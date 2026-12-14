@@ -10,14 +10,20 @@ import { faq, buildDay, judges, nav, rounds, site, sponsorCta, sponsors, tierLab
 import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
 
 const TONES = ["blue", "orange", "green", "purple", "pink"] as const;
+/** Key dates calendar: December 2026 starts on a Tuesday (one blank cell with Monday first). */
+const CAL_OFFSET = 1;
+const CAL_EVENTS: [number, number][] = [[10, 10], [12, 19], [19, 19], [20, 22], [23, 23], [26, 26]];
+const CAL_TONES = ["blue", "orange", "green", "purple", "pink", "yellow"] as const;
 
 /** Prize banner decoration: a few coin stacks and loose pixel bits, scattered. */
 const PB_COINS: React.CSSProperties[] = [
-  { left: "5%", top: "16%", width: 64, transform: "rotate(-12deg)" },
-  { left: "11%", bottom: "12%", width: 40, transform: "rotate(10deg)", opacity: 0.9 },
-  { right: "6%", top: "22%", width: 56, transform: "scaleX(-1) rotate(-8deg)" },
-  { right: "13%", bottom: "14%", width: 34, transform: "rotate(14deg)", opacity: 0.85 },
-];
+  { left: "6%", top: "18%", width: 58, transform: "rotate(-14deg)" },
+  { left: "13%", bottom: "14%", width: 38, transform: "rotate(12deg)", opacity: 0.9 },
+  { left: "3%", top: "56%", width: 26, transform: "rotate(20deg)", opacity: 0.75 },
+  { right: "7%", top: "20%", width: 50, transform: "rotate(10deg)" },
+  { right: "14%", bottom: "16%", width: 34, transform: "rotate(-16deg)", opacity: 0.85 },
+  { right: "3%", top: "62%", width: 24, transform: "rotate(-8deg)", opacity: 0.7 },
+]
 const PB_BITS: React.CSSProperties[] = [
   { left: "18%", top: "14%", width: 12, height: 12 },
   { left: "21%", top: "22%", width: 8, height: 8, opacity: 0.6 },
@@ -106,7 +112,7 @@ export default function Home() {
           <p className="welcome-lead">{welcome.lead}</p>
           <div className="prize-card prize-banner">
             {PB_COINS.map((c, i) => (
-              <Voxel key={i} sprite={sprites.coins} className={`pb-coin pb-coin-${i + 1}`} style={c} />
+              <Voxel key={i} sprite={sprites.coin} className={`pb-coin pb-coin-${i + 1}`} style={c} />
             ))}
             {PB_BITS.map((b, i) => (
               <span key={i} className="pb-bit" style={b} aria-hidden />
@@ -180,16 +186,44 @@ export default function Home() {
         <section id="timeline" className="section reveal">
           <SideVox name="star" side="left" top="90px" size={100} tilt={-10} />
           <SectionHead tag="Timeline" title="Key d[a]tes" icon="calendar" />
-          <ol className="timeline stagger">
-            {timeline.map((t, i) => (
-              <li key={t.title} className={i === timeline.length - 1 ? "last" : ""}>
-                <Voxel sprite={sprites[t.icon as SpriteName]} className="t-vox" />
-                <span className="t-step px-text">{String(i + 1).padStart(2, "0")}</span>
-                <span className="t-date">{t.date}</span>
-                <span className="t-title">{t.title}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="cal-wrap stagger">
+            <div className="cal" aria-label="December 2026 calendar">
+              <div className="cal-head">
+                <strong>December 2026</strong>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/topbar/buildathon-wordmark-white.png" alt="Buildathon" className="cal-brand-img" />
+              </div>
+              <div className="cal-grid">
+                {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
+                  <span key={d} className="cal-wd">{d}</span>
+                ))}
+                {Array.from({ length: CAL_OFFSET }, (_, i) => <span key={`b${i}`} />)}
+                {Array.from({ length: 31 }, (_, i) => {
+                  const day = i + 1;
+                  const k = CAL_EVENTS.findLastIndex(([s, e]) => day >= s && day <= e);
+                  const ev = k >= 0 ? CAL_EVENTS[k] : null;
+                  const single = ev && ev[0] === ev[1];
+                  return (
+                    <span key={day} className={ev ? (single ? "cal-day cal-on" : "cal-day cal-range") : "cal-day"} data-tone={ev ? CAL_TONES[k] : undefined} data-start={ev && !single && (day === ev[0] || (CAL_OFFSET + i) % 7 === 0) ? "" : undefined} data-end={ev && !single && (day === ev[1] || (CAL_OFFSET + i) % 7 === 6) ? "" : undefined}>
+                      {day}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+            <ol className="cal-list">
+              {timeline.map((t, i) => (
+                <li key={t.title} data-tone={CAL_TONES[i]}>
+                  <i className="cal-dot" aria-hidden />
+                  <span className="cal-date">{t.date}</span>
+                  <span className="cal-text">
+                    <strong>{t.title}</strong>
+                    <span>{t.body}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
           <p className="provisional">{site.provisional}</p>
         </section>
 

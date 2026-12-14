@@ -109,12 +109,12 @@ export const buildDay = {
 };
 
 export const timeline = [
-  { date: "10 Dec", title: "Registrations open", icon: "rocket" },
-  { date: "12 – 19 Dec", title: "Online build round", icon: "laptop" },
-  { date: "19 Dec", title: "Submissions close", icon: "upload" },
-  { date: "20 – 22 Dec", title: "Project evaluation", icon: "star" },
-  { date: "23 Dec", title: "Top teams announced", icon: "check" },
-  { date: "26 Dec", title: "Buildathon day", icon: "trophy" },
+  { date: "10 Dec", title: "Registrations open", body: "Sign up your team of two.", icon: "rocket" },
+  { date: "12 – 19 Dec", title: "Online build round", body: "Build from anywhere, all week.", icon: "laptop" },
+  { date: "19 Dec", title: "Submissions close", body: "Submit your project by 19 December.", icon: "upload" },
+  { date: "20 – 22 Dec", title: "Project evaluation", body: "Judges review every submission.", icon: "star" },
+  { date: "23 Dec", title: "Top teams announced", body: "Shortlisted teams hear from us.", icon: "check" },
+  { date: "26 Dec", title: "Buildathon day", body: "Build and demo live at the venue.", icon: "trophy" },
 ];
 
 export const agenda = [
