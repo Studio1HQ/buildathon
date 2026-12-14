@@ -46,9 +46,34 @@ export function jsonLd() {
         eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
         location: [
           { "@type": "VirtualLocation", url: abs() },
-          { "@type": "Place", name: "Final day venue (to be revealed)", address: "To be announced" },
+          {
+            "@type": "Place",
+            name: "Regent Education and Research Foundation (RERF), Barrackpore",
+            address: { "@type": "PostalAddress", addressLocality: "Barrackpore, Kolkata", addressRegion: "West Bengal", addressCountry: "IN" },
+            geo: { "@type": "GeoCoordinates", latitude: 22.7606, longitude: 88.3765 },
+            hasMap: site.venue.mapsUrl,
+          },
+        ],
+        subEvent: [
+          {
+            "@type": "Event",
+            name: "Round 1: online build and project submission",
+            startDate: "2026-12-12",
+            endDate: "2026-12-19",
+            eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+            location: { "@type": "VirtualLocation", url: site.submitUrl },
+          },
+          {
+            "@type": "Event",
+            name: "Round 2: Buildathon day (final build, judging and closing ceremony)",
+            startDate: "2026-12-26T10:00:00+05:30",
+            endDate: "2026-12-26T18:00:00+05:30",
+            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+            location: { "@type": "Place", name: site.venue.name, address: { "@type": "PostalAddress", addressLocality: "Barrackpore, Kolkata", addressRegion: "West Bengal", addressCountry: "IN" } },
+          },
         ],
         organizer: { "@id": abs("#org") },
+        audience: { "@type": "Audience", audienceType: "Students and developers in Kolkata and across India" },
         sponsor: sponsors.filter((s) => s.tier === "main").map((s) => ({ "@type": "Organization", name: s.name, url: s.href })),
         offers: {
           "@type": "Offer",

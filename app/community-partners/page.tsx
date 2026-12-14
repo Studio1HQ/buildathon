@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Nav, Reveal } from "@/components/Interactive";
 import { ExternalLink, Footer, SectionHead, SideVox } from "@/components/Site";
 import { Voxel, sprites } from "@/components/Voxel";
-import { nav, partnerPerks, site } from "@/lib/content";
+import { nav, partnerPerks, site, sponsors } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Community partners",
@@ -55,20 +55,6 @@ export default function CommunityPartners() {
           </div>
         </section>
 
-        <section className="section reveal">
-          <SideVox name="rainbow" side="left" top="90px" size={130} tilt={-12} />
-          <SectionHead tag="Why partner" title="W[h]at you get" icon="star" />
-          <div className="agenda">
-            {partnerPerks.map((p) => (
-              <article key={p.title} className="day">
-                <Voxel sprite={sprites[p.icon as keyof typeof sprites]} className="day-vox" />
-                <h3>{p.title}</h3>
-                <p className="day-date">{p.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section id="apply" className="section reveal">
           <SideVox name="cursor" side="right" top="130px" size={80} tilt={-14} />
           <SectionHead tag="Apply" title="Partner wit[h] us" icon="heart" />
@@ -86,6 +72,44 @@ export default function CommunityPartners() {
               </ExternalLink>
             </div>
           )}
+        </section>
+
+        <section className="section reveal">
+          <SideVox name="rainbow" side="left" top="90px" size={130} tilt={-12} />
+          <SectionHead tag="Why partner" title="W[h]at you get" icon="star" />
+          <div className="agenda">
+            {partnerPerks.map((p) => (
+              <article key={p.title} className="day">
+                <Voxel sprite={sprites[p.icon as keyof typeof sprites]} className="day-vox" />
+                <h3>{p.title}</h3>
+                <p className="day-date">{p.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="partners" className="section reveal">
+          <SectionHead tag="Community partners" title="Our communit[y]" icon="rainbow" />
+          <div className="tier cp-all">
+            <div className="tier-logos">
+              {sponsors
+                .filter((sp) => sp.tier === "community")
+                .map((sp) => {
+                  // eslint-disable-next-line @next/next/no-img-element
+                  const mark = sp.logo ? <img src={sp.logo} alt={sp.name} className="tier-logo" data-name={sp.name.toLowerCase()} draggable={false} /> : <span className="sponsor-name">{sp.name}</span>;
+                  const url = sp.link ?? sp.href;
+                  return url ? (
+                    <ExternalLink key={sp.name} href={url} className="tier-tile" aria-label={sp.name}>
+                      {mark}
+                    </ExternalLink>
+                  ) : (
+                    <div key={sp.name} className="tier-tile">
+                      {mark}
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
         </section>
       </main>
 

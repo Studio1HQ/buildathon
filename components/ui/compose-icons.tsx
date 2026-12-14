@@ -28,6 +28,13 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M8.5 11h5" />
     </>
   ),
+  upload: (
+    <>
+      <path d="M12 15.5V4" />
+      <path d="M7.5 8.5 12 4l4.5 4.5" />
+      <path d="M4.5 14.5v2.5a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-2.5" />
+    </>
+  ),
   brief: (
     <>
       <rect x="4.5" y="3" width="15" height="18" rx="2.5" />

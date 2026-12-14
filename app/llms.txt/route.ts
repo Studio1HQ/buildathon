@@ -21,7 +21,10 @@ export function GET() {
 - Cost: free to register
 - Who can join: students, professionals and hobbyists
 - Registration deadline: ${site.registrationDeadline} 2026
-- Offline final day venue: to be revealed
+- Offline final day venue: ${site.venue.name} (RERF), ${site.venue.area}. Map: ${site.venue.mapsUrl}
+- Final day: 26 December 2026, 10 AM to 5 PM IST, closing ceremony at 5 PM
+- Problem statements: live (${abs("/problem-statements")})
+- Project submissions: live, open till ${site.registrationDeadline} 2026 (${site.submitUrl})
 - Note: ${site.provisional}
 - Prize pool: ${fact("prize")} in prizes and swag, plus career opportunities (Studio1 is hiring)
 ${sponsors.map((s) => `- ${tierLabel[s.tier]}: ${s.name}${s.href ? ` (${s.href})` : ""}`).join("\n")}
@@ -41,6 +44,8 @@ ${faq.map((f) => `- ${f.q} ${f.a}`).join("\n")}
 - [Community partners](${abs("/community-partners")}): how communities can partner and apply
 - [Sponsors](${abs("/sponsors")}): what sponsors get and how to apply
 - [Register](${site.registerUrl}): registration form (Google Form)
+- [Submit your project](${site.submitUrl}): project submission form (Google Form)
+- [Problem statements](${abs("/problem-statements")}): the six tracks and their full briefs
 - [Rule book](${abs("/rulebook")}): the challenge and its two paths (Geniffy inside a product, or Geniffy across coding agents), quickstart, agent prompts, what to demonstrate and submit, judging and troubleshooting
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

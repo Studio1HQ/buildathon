@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { Wordmark } from "@/components/Logo";
 import { Icon } from "@/components/ui/compose-icons";
 import { SITE_QR } from "@/lib/qr-site";
+import { CENSUS_QR } from "@/lib/qr-census";
+import { SUBMIT_QR } from "@/lib/qr-submit";
 import { LUMA_QR } from "@/lib/qr-luma";
 import { JUDGES_QR } from "@/lib/qr-judges";
 import { Voxel, sprites } from "@/components/Voxel";
@@ -694,16 +696,40 @@ function IgCall({
 }
 
 /** A plain black-and-white QR code with a quiet zone. */
+/** Styled QR: rounded finder eyes and softly rounded modules, one colour, no tile. Stays scannable (error correction M). */
+function StyledQr({ rows, className, color = "#1f4fd8", label = "QR code" }: { rows: string[]; className?: string; color?: string; label?: string }) {
+  const n = rows.length;
+  const inEye = (x: number, y: number) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  const eyes = [[0, 0], [n - 7, 0], [0, n - 7]];
+  return (
+    <svg viewBox={`-1 -1 ${n + 2} ${n + 2}`} className={className} aria-label={label}>
+      {rows.flatMap((r, y) =>
+        [...r].map((c, x) =>
+          c === "1" && !inEye(x, y) ? <rect key={`${x}-${y}`} x={x + 0.06} y={y + 0.06} width={0.88} height={0.88} rx={0.3} fill={color} /> : null,
+        ),
+      )}
+      {eyes.map(([ex, ey]) => (
+        <g key={`${ex}-${ey}`}>
+          <rect x={ex + 0.5} y={ey + 0.5} width={6} height={6} rx={1.1} fill="none" stroke={color} strokeWidth={1} />
+          <rect x={ex + 2} y={ey + 2} width={3} height={3} rx={0.75} fill={color} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function PlainQr({
   rows,
   className,
   light = false,
   bare = false,
+  color,
 }: {
   rows: string[];
   className?: string;
   light?: boolean;
   bare?: boolean;
+  color?: string;
 }) {
   const n = rows.length;
   return (
@@ -725,7 +751,7 @@ function PlainQr({
               y={y}
               width={1.02}
               height={1.02}
-              fill={light ? "#fff" : "#000"}
+              fill={color ?? (light ? "#fff" : "#000")}
             />
           ) : null,
         ),
@@ -1164,6 +1190,34 @@ const MEET: Record<
     size: 250,
     line: "as our community partner.",
   },
+  bytemonk: {
+    tier: "Community Partner",
+    name: "ByteMonk GCECT",
+    logo: "/sponsors/bytemonk-gcect.webp",
+    size: 270,
+    line: "as our community partner.",
+  },
+  hacktropica: {
+    tier: "Community Partner",
+    name: "HackTropica",
+    logo: "/sponsors/hacktropica.webp",
+    size: 130,
+    line: "as our community partner.",
+  },
+  "ieee-aot": {
+    tier: "Community Partner",
+    name: "IEEE SB AOT",
+    logo: "/sponsors/ieee-sb-aot.webp",
+    size: 170,
+    line: "as our community partner.",
+  },
+  "gdg-kgec": {
+    tier: "Community Partner",
+    name: "GDG on Campus KGEC",
+    logo: "/sponsors/gdg-on-campus-kgec.webp",
+    size: 110,
+    line: "as our community partner.",
+  },
 };
 
 /** Where each post's content sits (measured from the rendered post), so the texture stops just short of it. */
@@ -1519,167 +1573,275 @@ const MEET_BOXES: Record<string, number[][]> = {
     [68, 1241, 407, 53],
   ],
   "hackerrank-aec": [
-    [64,  48,  547,  123],
-    [877,  54,  139,  118],
-    [64,  484,  952,  352],
-    [816,  1058,  200,  244],
-    [68,  242,  193,  63],
-    [263,  261,  324,  26],
-    [62,  284,  813,  139],
-    [68,  857,  458,  70],
-    [502,  857,  474,  70],
-    [68,  906,  99,  70],
-    [502,  857,  474,  70],
-    [68,  906,  99,  70],
-    [143,  906,  33,  70],
-    [151,  906,  455,  70],
-    [68,  992,  285,  72],
-    [114,  997,  239,  61],
-    [375,  992,  169,  72],
-    [421,  997,  123,  61],
-    [68,  1206,  116,  53],
-    [160,  1206,  111,  53],
-    [160,  1206,  111,  53],
-    [247,  1206,  58,  53],
-    [281,  1206,  106,  53],
-    [281,  1206,  106,  53],
-    [363,  1206,  119,  53],
-    [68,  1241,  407,  53],
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 474, 70],
+    [68, 906, 99, 70],
+    [502, 857, 474, 70],
+    [68, 906, 99, 70],
+    [143, 906, 33, 70],
+    [151, 906, 455, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
   ],
   "gdg-msit": [
-    [64,  48,  547,  123],
-    [877,  54,  139,  118],
-    [64,  484,  952,  352],
-    [816,  1058,  200,  244],
-    [68,  242,  193,  63],
-    [263,  261,  324,  26],
-    [62,  284,  813,  139],
-    [68,  857,  458,  70],
-    [502,  857,  396,  70],
-    [502,  857,  396,  70],
-    [874,  857,  33,  70],
-    [883,  857,  123,  70],
-    [68,  906,  348,  70],
-    [68,  992,  285,  72],
-    [114,  997,  239,  61],
-    [375,  992,  169,  72],
-    [421,  997,  123,  61],
-    [68,  1206,  116,  53],
-    [160,  1206,  111,  53],
-    [160,  1206,  111,  53],
-    [247,  1206,  58,  53],
-    [281,  1206,  106,  53],
-    [281,  1206,  106,  53],
-    [363,  1206,  119,  53],
-    [68,  1241,  407,  53],
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 396, 70],
+    [502, 857, 396, 70],
+    [874, 857, 33, 70],
+    [883, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
   ],
   "gdg-tiu": [
-    [64,  48,  547,  123],
-    [877,  54,  139,  118],
-    [64,  484,  952,  352],
-    [816,  1058,  200,  244],
-    [68,  242,  193,  63],
-    [263,  261,  324,  26],
-    [62,  284,  813,  139],
-    [68,  857,  458,  70],
-    [502,  857,  368,  70],
-    [502,  857,  368,  70],
-    [846,  857,  33,  70],
-    [855,  857,  123,  70],
-    [68,  906,  348,  70],
-    [68,  992,  285,  72],
-    [114,  997,  239,  61],
-    [375,  992,  169,  72],
-    [421,  997,  123,  61],
-    [68,  1206,  116,  53],
-    [160,  1206,  111,  53],
-    [160,  1206,  111,  53],
-    [247,  1206,  58,  53],
-    [281,  1206,  106,  53],
-    [281,  1206,  106,  53],
-    [363,  1206,  119,  53],
-    [68,  1241,  407,  53],
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 368, 70],
+    [502, 857, 368, 70],
+    [846, 857, 33, 70],
+    [855, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
   ],
   "code-bird": [
-    [64,  48,  547,  123],
-    [877,  54,  139,  118],
-    [64,  484,  952,  352],
-    [816,  1058,  200,  244],
-    [68,  242,  193,  63],
-    [263,  261,  324,  26],
-    [62,  284,  813,  139],
-    [68,  857,  458,  70],
-    [502,  857,  261,  70],
-    [502,  857,  261,  70],
-    [739,  857,  33,  70],
-    [747,  857,  123,  70],
-    [68,  906,  348,  70],
-    [68,  992,  285,  72],
-    [114,  997,  239,  61],
-    [375,  992,  169,  72],
-    [421,  997,  123,  61],
-    [68,  1206,  116,  53],
-    [160,  1206,  111,  53],
-    [160,  1206,  111,  53],
-    [247,  1206,  58,  53],
-    [281,  1206,  106,  53],
-    [281,  1206,  106,  53],
-    [363,  1206,  119,  53],
-    [68,  1241,  407,  53],
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 261, 70],
+    [502, 857, 261, 70],
+    [739, 857, 33, 70],
+    [747, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
   ],
   "iei-ece": [
-    [64,  48,  547,  123],
-    [877,  54,  139,  118],
-    [64,  484,  952,  352],
-    [816,  1058,  200,  244],
-    [68,  242,  193,  63],
-    [263,  261,  324,  26],
-    [62,  284,  813,  139],
-    [68,  857,  458,  70],
-    [502,  857,  459,  70],
-    [502,  857,  459,  70],
-    [937,  857,  33,  70],
-    [946,  857,  60,  70],
-    [68,  906,  411,  70],
-    [68,  992,  285,  72],
-    [114,  997,  239,  61],
-    [375,  992,  169,  72],
-    [421,  997,  123,  61],
-    [68,  1206,  116,  53],
-    [160,  1206,  111,  53],
-    [160,  1206,  111,  53],
-    [247,  1206,  58,  53],
-    [281,  1206,  106,  53],
-    [281,  1206,  106,  53],
-    [363,  1206,  119,  53],
-    [68,  1241,  407,  53],
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 459, 70],
+    [502, 857, 459, 70],
+    [937, 857, 33, 70],
+    [946, 857, 60, 70],
+    [68, 906, 411, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
   ],
   "rcctechz": [
-    [64,  48,  547,  123],
-    [877,  54,  139,  118],
-    [64,  484,  952,  352],
-    [816,  1058,  200,  244],
-    [68,  242,  193,  63],
-    [263,  261,  324,  26],
-    [62,  284,  813,  139],
-    [68,  857,  458,  70],
-    [502,  857,  332,  70],
-    [502,  857,  332,  70],
-    [810,  857,  33,  70],
-    [819,  857,  123,  70],
-    [68,  906,  348,  70],
-    [68,  992,  285,  72],
-    [114,  997,  239,  61],
-    [375,  992,  169,  72],
-    [421,  997,  123,  61],
-    [68,  1206,  116,  53],
-    [160,  1206,  111,  53],
-    [160,  1206,  111,  53],
-    [247,  1206,  58,  53],
-    [281,  1206,  106,  53],
-    [281,  1206,  106,  53],
-    [363,  1206,  119,  53],
-    [68,  1241,  407,  53],
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 332, 70],
+    [502, 857, 332, 70],
+    [810, 857, 33, 70],
+    [819, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  "bytemonk": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 328, 70],
+    [502, 857, 328, 70],
+    [806, 857, 33, 70],
+    [815, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  "hacktropica": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 237, 70],
+    [502, 857, 237, 70],
+    [715, 857, 33, 70],
+    [723, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  "ieee-aot": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 236, 70],
+    [502, 857, 236, 70],
+    [714, 857, 33, 70],
+    [722, 857, 123, 70],
+    [68, 906, 348, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
+  ],
+  "gdg-kgec": [
+    [64, 48, 547, 123],
+    [877, 54, 139, 118],
+    [64, 484, 952, 352],
+    [816, 1058, 200, 244],
+    [68, 242, 193, 63],
+    [263, 261, 324, 26],
+    [62, 284, 813, 139],
+    [68, 857, 458, 70],
+    [502, 857, 411, 70],
+    [502, 857, 411, 70],
+    [889, 857, 33, 70],
+    [897, 857, 60, 70],
+    [68, 906, 411, 70],
+    [68, 992, 285, 72],
+    [114, 997, 239, 61],
+    [375, 992, 169, 72],
+    [421, 997, 123, 61],
+    [68, 1206, 116, 53],
+    [160, 1206, 111, 53],
+    [160, 1206, 111, 53],
+    [247, 1206, 58, 53],
+    [281, 1206, 106, 53],
+    [281, 1206, 106, 53],
+    [363, 1206, 119, 53],
+    [68, 1241, 407, 53],
   ],
 };
 
@@ -1779,9 +1941,32 @@ function IgRegistrations({ green = false }: { green?: boolean }) {
       <p className="ms-meet">
         In the first day <i aria-hidden />
       </p>
-      <h1 className="igr-num">
-        200<span>+</span>
-      </h1>
+      {green ? (
+        <h1 className="igr-num igr-slot">
+          {["2", "0", "0"].map((d, i) => (
+            <span key={i} className="igr-win">
+              <span className="igr-reel" data-d={d} style={{ transform: `translateY(-${d}em)` }}>
+                {Array.from({ length: 70 }, (_, n) => (
+                  <b key={n}>{n % 10}</b>
+                ))}
+              </span>
+            </span>
+          ))}
+          <span className="igr-plus">+</span>
+        </h1>
+      ) : (
+        <h1 className="igr-num">
+          200<span>+</span>
+        </h1>
+      )}
+      {green && (
+        <>
+          <Voxel sprite={sprites.rocket} className="igr-vox igr-v1" />
+          <Voxel sprite={sprites.star} className="igr-vox igr-v2" />
+          <Voxel sprite={sprites.heart} className="igr-vox igr-v3" />
+          <Voxel sprite={sprites.trophy} className="igr-vox igr-v4" />
+        </>
+      )}
       <p className="igr-word">registrations</p>
       <p className="ms-line igr-line">
         Thank you, <b>builders</b>.
@@ -2620,6 +2805,417 @@ function V2Mockup({ role, person }: { role: Role; person?: string }) {
   return <IdCardV2 role={role} person={person} />;
 }
 
+
+/* ===== Studio1 Discord milestone: 1,200+ members, retro broadcast look ===== */
+const DISCORD_PATH =
+  "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z";
+
+/** Wireframe sphere tipped towards the viewer (orthographic), only the front half drawn. */
+function spherePaths(R: number, cx: number, cy: number, tilt: number) {
+  const ca = Math.cos(tilt), sa = Math.sin(tilt), out: string[] = [];
+  const proj = (lat: number, lon: number) => {
+    const x = R * Math.cos(lat) * Math.sin(lon), y = R * Math.sin(lat), z = R * Math.cos(lat) * Math.cos(lon);
+    return { X: cx + x, Y: cy - (y * ca - z * sa), Z: y * sa + z * ca };
+  };
+  const trace = (pts: { X: number; Y: number; Z: number }[]) => {
+    let d = "";
+    pts.forEach((p, i) => {
+      if (p.Z < -0.5) return;
+      const prev = pts[i - 1];
+      d += `${!prev || prev.Z < -0.5 ? "M" : "L"}${p.X.toFixed(1)} ${p.Y.toFixed(1)}`;
+    });
+    if (d) out.push(d);
+  };
+  const N = 120, rad = Math.PI / 180;
+  for (const lat of [-60, -30, 0, 30, 60]) trace(Array.from({ length: N + 1 }, (_, i) => proj(lat * rad, (i / N) * 2 * Math.PI)));
+  for (let lon = 0; lon < 360; lon += 22.5) trace(Array.from({ length: N + 1 }, (_, i) => proj((-90 + (i / N) * 180) * rad, lon * rad)));
+  return out;
+}
+
+function DiscordGlobe() {
+  const R = 250, cx = 270, cy = 270;
+  const paths = spherePaths(R, cx, cy, 24 * (Math.PI / 180));
+  return (
+    <svg className="dc-globe" viewBox="0 0 540 540" aria-hidden>
+      <defs>
+        <filter id="dc-glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.4" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <g fill="none" stroke="#e6e9ea" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" filter="url(#dc-glow)" opacity="0.88">
+        <circle cx={cx} cy={cy} r={R} strokeWidth="6" />
+        {paths.map((d, i) => <path key={i} d={d} />)}
+      </g>
+    </svg>
+  );
+}
+
+/** Fixed starfield: tiny specks plus a few four-point sparkles (seeded, so every render matches). */
+const DC_STARS = (() => {
+  let seed = 11;
+  const r = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  return Array.from({ length: 110 }, () => ({ x: r() * 1080, y: r() * 1350, s: r() < 0.85 ? 1 + r() * 1.6 : 2.4 + r() * 1.4, o: 0.25 + r() * 0.6 }));
+})();
+const DC_SPARKS = [
+  { x: 150, y: 210, s: 18 }, { x: 930, y: 300, s: 14 }, { x: 110, y: 760, s: 12 }, { x: 1000, y: 780, s: 18 }, { x: 860, y: 120, s: 10 }, { x: 120, y: 930, s: 11 }, { x: 960, y: 1130, s: 13 },
+];
+/** Shooting stars: head position, trail length, thickness and angle (degrees, pointing down-right). */
+const DC_SHOOTING = [
+  { x: 330, y: 150, l: 240, w: 3, a: 28 },
+  { x: 1000, y: 470, l: 170, w: 2.4, a: 32 },
+  { x: 250, y: 1185, l: 150, w: 2.2, a: 26 },
+];
+function DiscordStars() {
+  return (
+    <svg className="dc3-stars" viewBox="0 0 1080 1350" aria-hidden>
+      <defs>
+        <linearGradient id="dc-trail" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#e9eef0" stopOpacity="0" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0.95" />
+        </linearGradient>
+      </defs>
+      {DC_SHOOTING.map((m, i) => (
+        <g key={`m${i}`} transform={`translate(${m.x} ${m.y}) rotate(${m.a})`}>
+          <rect x={-m.l} y={-m.w / 2} width={m.l} height={m.w} rx={m.w / 2} fill="url(#dc-trail)" />
+          <circle cx="0" cy="0" r={m.w * 1.1} fill="#fff" />
+        </g>
+      ))}
+      {DC_STARS.map((t, i) => <circle key={i} cx={t.x} cy={t.y} r={t.s / 2} fill="#e9eef0" opacity={t.o} />)}
+      {DC_SPARKS.map((t, i) => (
+        <path key={`k${i}`} d={`M${t.x} ${t.y - t.s}L${t.x + t.s * 0.16} ${t.y - t.s * 0.16}L${t.x + t.s} ${t.y}L${t.x + t.s * 0.16} ${t.y + t.s * 0.16}L${t.x} ${t.y + t.s}L${t.x - t.s * 0.16} ${t.y + t.s * 0.16}L${t.x - t.s} ${t.y}L${t.x - t.s * 0.16} ${t.y - t.s * 0.16}Z`} fill="#f2f6f7" opacity="0.85" />
+      ))}
+    </svg>
+  );
+}
+
+function DiscordMilestone() {
+  return (
+    <div className="dc dc3">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap');`}</style>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+        <filter id="dc-rough">
+          <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.55" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" />
+        </filter>
+        <filter id="dc-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="3" /><feColorMatrix type="saturate" values="0" /></filter>
+      </svg>
+
+      <DiscordStars />
+
+      <div className="dc3-lockup">
+        <div className="dc3-mark">
+          <div className="dc3-globe-clip"><DiscordGlobe /></div>
+          <svg className="dc3-clyde" viewBox="0 0 24 24" aria-hidden><path d={DISCORD_PATH} /></svg>
+        </div>
+        <h1 className="dc3-word">DISCORD<sup>®</sup></h1>
+        <p className="dc3-tag">Community milestone</p>
+      </div>
+
+      <div className="dc3-milestone">
+        <p className="dc3-num">1,200+</p>
+        <p className="dc3-lead">builders on the Studio1 Discord</p>
+        <p className="dc3-note">in less than a month. Thank you for being part of it.</p>
+      </div>
+
+      <footer className="dc3-foot">
+        <img src="/studio1-logo-on-dark.svg" alt="Studio1" />
+        <span>studio1hq.com</span>
+      </footer>
+
+      <div className="dc-scan" aria-hidden />
+      <svg className="dc-noise" aria-hidden><rect width="100%" height="100%" filter="url(#dc-grain)" /></svg>
+      <div className="dc-vig" aria-hidden />
+    </div>
+  );
+}
+
+/** Venue drop: the Buildathon day venue, in the design-tool "drop" style with contour lines. */
+function VenueDrop() {
+  return (
+    <div className="vd">
+      <img src="/social/topo.svg" alt="" className="vd-topo" />
+      <header className="vd-top">
+        <img src="/studio1-logo.svg" alt="Studio1" className="vd-logo" />
+        <span className="vd-handle">@STUDIO1HQ</span>
+      </header>
+
+      <div className="vd-title">
+        <h1>Venue <em>Drop</em></h1>
+        <i className="vd-h tl" /><i className="vd-h tr" /><i className="vd-h bl" /><i className="vd-h br" />
+        <span className="vd-tag vd-tag-title">title-venue-drop</span>
+      </div>
+
+      <span className="vd-side vd-side-l">BUILDATHON<br />2026</span>
+      <span className="vd-side vd-side-r">FINAL DAY<br />VENUE</span>
+      <i className="vd-chip" />
+
+      <div className="vd-dots" />
+      <div className="vd-photo-wrap">
+        <div className="vd-shadow" />
+        <img src="/social/venue-rerf.webp" alt="RERF campus, Barrackpore" className="vd-photo" />
+        <div className="vd-sel">
+          <i className="vd-h tl" /><i className="vd-h tr" /><i className="vd-h bl" /><i className="vd-h br" />
+          <span className="vd-tag vd-tag-photo">rerf-campus</span>
+        </div>
+      </div>
+      <svg className="vd-cursor" viewBox="0 0 24 24" aria-hidden><path d="M3 2l17 9-7.5 1.8L9.8 20z" fill="#111" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" /></svg>
+      <span className="vd-angle">-6°</span>
+
+      <h2 className="vd-big">RERF<em>.</em></h2>
+      <p className="vd-name">Regent Education and Research Foundation</p>
+      <p className="vd-loc">
+        <svg viewBox="0 0 24 24" aria-hidden><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22z" fill="#ff6a13" /><circle cx="12" cy="9.8" r="2.6" fill="#f4f0e8" /></svg>
+        Barrackpore, Kolkata<i>·</i><u>regent.ac.in</u>
+      </p>
+
+      <div className="vd-pill">
+        <span>Final day · 26 Dec · Meet us here</span>
+        <b aria-hidden><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg></b>
+      </div>
+
+      <footer className="vd-foot">
+        <span className="vd-url">buildathon.studio1hq.com</span>
+        <span className="vd-motto">BUILD. DEMO.<br />SEE YOU THERE.</span>
+      </footer>
+    </div>
+  );
+}
+
+/** Venue reveal: the final-day venue, in the meet-post layout, maroon edition. */
+function VenueReveal() {
+  return (
+    <div className="so ms vr">
+      <svg className="ms-contour" viewBox="0 0 1080 1350" aria-hidden>
+        <defs>
+          <filter id="vr-soft">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+          <mask id="vr-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+            <rect width="1080" height="1350" fill="#fff" />
+            <g fill="#4a4a4a" filter="url(#vr-soft)">
+              {[[64, 48, 547, 123], [877, 54, 139, 118], [68, 236, 560, 66], [60, 320, 960, 420], [68, 770, 940, 260], [68, 1060, 700, 80], [64, 1150, 300, 160], [560, 1150, 460, 160]].map(([x, y, w, h], i) => (
+                <rect key={i} x={x} y={y} width={w} height={h} rx={18} />
+              ))}
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#vr-gaps)">
+          <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
+        </g>
+      </svg>
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <p className="ms-meet">
+        Venue reveal <i aria-hidden />
+      </p>
+      <figure className="vr-photo">
+        <img src="/social/venue-rerf.webp" alt="RERF campus, Barrackpore" />
+      </figure>
+      <h1 className="vr-name">RERF</h1>
+      <p className="vr-full">Regent Education and Research Foundation</p>
+      <p className="ms-line vr-line">
+        The <b>final day</b> happens here. Meet us on campus.
+      </p>
+      <div className="ms-when vr-when">
+        <span>
+          <Icon name="calendar" size={30} strokeWidth={1.6} className="ms-ico" />
+          26 Dec 2026
+        </span>
+        <i aria-hidden />
+        <span>
+          <svg viewBox="0 0 24 24" className="ms-ico" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          RERF, Barrackpore, Kolkata
+        </span>
+      </div>
+      <div className="ms-foot vr-foot">
+        <span className="vr-site">
+          <b>Register your team</b>
+          <br />
+          buildathon.studio1hq.com
+        </span>
+        <div className="ms-qr">
+          <span>Scan to register</span>
+          <PlainQr rows={SITE_QR} className="ms-qr-code" light />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Swag drop: Studio1 tee giveaway, in the meet-post layout, violet edition. */
+/** Light paper backdrop shared by the tee carousel: cream grain, contour lines that clear the text. */
+function SwagBase({ gaps, children }: { gaps: number[][]; children: React.ReactNode }) {
+  return (
+    <div className="so ms sd sd-light">
+      <svg className="ms-contour sc-contour" viewBox="0 0 1080 1350" aria-hidden>
+        <defs>
+          <filter id="sc-soft">
+            <feGaussianBlur stdDeviation="18" />
+          </filter>
+          <mask id="sc-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+            <rect width="1080" height="1350" fill="#fff" />
+            <g fill="#000" filter="url(#sc-soft)">
+              {[[64, 48, 547, 123], [877, 54, 139, 118], [68, 236, 600, 66], ...gaps].map(([x, y, w, h], i) => (
+                <rect key={i} x={x} y={y} width={w} height={h} rx={22} />
+              ))}
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#sc-gaps)">
+          <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
+        </g>
+      </svg>
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      {children}
+    </div>
+  );
+}
+
+/** Studio1 + Geniffy Developer Census badge: a stacked folder-tab card, drawn in code. */
+function CensusBadge({ className }: { className?: string }) {
+  const card = "M40 0 H640 C662 0 676 8 686 22 L734 98 C744 112 758 120 776 120 H950 C978 120 1000 142 1000 170 V485 C1000 507 982 525 960 525 H40 C18 525 0 507 0 485 V40 C0 18 18 0 40 0 Z";
+  return (
+    <div className={`cb ${className ?? ""}`}>
+      <svg viewBox="-4 -4 1140 580" className="cb-shape" aria-hidden>
+        <path d={card} transform="translate(120 34)" fill="#ffc21a" />
+        <path d={card} transform="translate(80 23)" fill="#2f6bff" />
+        <path d={card} transform="translate(40 12)" fill="#f2620f" />
+        <path d={card} fill="#10225a" />
+      </svg>
+      <div className="cb-top">
+        <img src="/studio1-logo-on-dark.svg" alt="Studio1" />
+        <i>+</i>
+        <span className="cb-geniffy-lock"><img src="/social/geniffy-mark-white.png" alt="" className="cb-geniffy-mark" /><img src="/social/geniffy-wordmark-white.png" alt="Geniffy" className="cb-geniffy" /></span>
+      </div>
+      <p className="cb-word cb-w1">DEVELOPER</p>
+      <p className="cb-word cb-w2">CENSUS</p>
+    </div>
+  );
+}
+
+function SwagDrop() {
+  return (
+    <SwagBase gaps={[[60, 230, 960, 620], [60, 840, 960, 300], [64, 1150, 960, 160]]}>
+      <img src="/social/studio1-tee.png" alt="Studio1 tee, front" className="sd-front cz-front" />
+      <img src="/social/studio1-tee-back.png" alt="Studio1 tee, back" className="sd-back cz-back" />
+      <CensusBadge className="cz-badge" />
+      <h1 className="sd-big cz-big">Giveaway<span>.</span></h1>
+      <p className="ms-line cz-line">
+        Fill the <b>Studio1 + Geniffy Developer Census</b>. The best response wins <b>Studio1 tees and goodies</b>.
+      </p>
+      <div className="ms-foot cz-foot">
+        <span className="cz-reg">
+          <b>Register your team</b>
+          <br />
+          buildathon.studio1hq.com
+        </span>
+        <div className="ms-qr cz-qr">
+          <span>Scan to fill the census</span>
+          <StyledQr rows={CENSUS_QR} className="ms-qr-code" color="#1f4fd8" label="QR code to fill the Developer Census" />
+        </div>
+      </div>
+    </SwagBase>
+  );
+}
+
+
+/** All-in-one event poster: brand blue, Victoria Memorial, one white fact sheet with the register QR. Feed (4:5) or story (9:16). */
+function EventPoster({ story = false }: { story?: boolean }) {
+  const tracks = ["Healthcare", "Retail", "Education", "Agriculture", "Developer tools", "Open innovation"];
+  const facts = [
+    { k: "Round 1", v: "Online build", d: "12 – 19 Dec" },
+    { k: "Round 2", v: "Buildathon day", d: "26 Dec · RERF, Barrackpore" },
+    { k: "Team", v: "Two builders", d: "Free to enter" },
+  ];
+  return (
+    <div className={story ? "ev ev-story" : "ev"}>
+      <img src="/social/topo.svg" alt="" className="ev-topo" />
+      <header className="ev-top">
+        <Wordmark size="small" />
+        <span className="ev-ed">2026</span>
+      </header>
+      <h1 className="ev-head">One week online.<br />One day to build it live.</h1>
+      <img src="/social/victoria-building.png" alt="Victoria Memorial, Kolkata" className="ev-pic" />
+      <section className="ev-sheet">
+        <div className="ev-prize">
+          <div>
+            <p className="ev-k">Prize pool</p>
+            <p className="ev-amt">₹20,000<span>+</span></p>
+          </div>
+          <p className="ev-prize-note">Credits, goodies, swag, prizes and careers</p>
+        </div>
+        <div className="ev-facts">
+          {facts.map((f) => (
+            <div key={f.k}>
+              <p className="ev-k">{f.k}</p>
+              <p className="ev-v">{f.v}</p>
+              <p className="ev-d">{f.d}</p>
+            </div>
+          ))}
+        </div>
+        <div className="ev-end">
+          <div className="ev-tracks">
+            <p className="ev-k">Six tracks</p>
+            <ul>{tracks.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+          <div className="ev-reg">
+            <PlainQr rows={SITE_QR} className="ev-qr" bare color="#1b2f9e" />
+            <p><b>Register by 19 Dec</b><br />buildathon.studio1hq.com</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/** Submissions live: Victoria Memorial at dusk, one headline, a glass panel with the deadline and QR. Feed (4:5) or story (9:16). */
+function SubmissionsLive({ story = false }: { story?: boolean }) {
+  return (
+    <div className={story ? "sl sl-story" : "sl"}>
+      <div className="sl-sun" />
+      <img src="/social/topo.svg" alt="" className="sl-topo" />
+      <img src="/social/victoria-cutout.png" alt="Victoria Memorial, Kolkata" className="sl-pic" />
+      <div className="sl-shade" />
+      <span className="lh-pill ms-pill sl-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition sl-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <p className="sl-kick">Round 1 · Online build</p>
+      <h1 className="sl-head">Submissions<br />are live.</h1>
+      <section className="sl-panel">
+        <div>
+          <p className="sl-k">Submit your project by</p>
+          <p className="sl-date"><Icon name="calendar" size={64} strokeWidth={1.6} className="sl-cal" />19 December</p>
+          <p className="sl-url">buildathon.studio1hq.com</p>
+        </div>
+        <div className="sl-qrbox">
+          <PlainQr rows={SUBMIT_QR} className="sl-qr" bare color="#ffffff" />
+          <span>Scan to submit</span>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -2706,6 +3302,14 @@ export default async function Social({
   if (asset === "ig-registrations") return <IgRegistrations />;
   if (asset === "ig-registrations-green") return <IgRegistrations green />;
   if (asset === "meet-all-community") return <MeetAllCommunity />;
+  if (asset === "discord-1200") return <DiscordMilestone />;
+  if (asset === "venue-drop") return <VenueDrop />;
+  if (asset === "venue-reveal") return <VenueReveal />;
+  if (asset === "swag-drop") return <SwagDrop />;
+  if (asset === "event-feed") return <EventPoster />;
+  if (asset === "submissions-feed") return <SubmissionsLive />;
+  if (asset === "submissions-story") return <SubmissionsLive story />;
+  if (asset === "event-story") return <EventPoster story />;
   if (asset.startsWith("meet-")) {
     const contour = asset.endsWith("-contour");
     const id = asset.slice(5).replace(/-contour$/, "");

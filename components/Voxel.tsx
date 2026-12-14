@@ -17,13 +17,24 @@ export const PALETTE: Record<string, string> = {
   B: "#2f8cff", // blue
   b: "#79c3ff", // sky
   D: "#1f5fd6", // deep blue
+  N: "#163f99", // navy (outlines)
+  m: "#f6e2b3", // page cream
+  a: "#6fd3ee", // cyan (book cover)
+  A: "#a8ecfa", // light cyan (cover highlight)
+  M: "#d9a866", // page shade
   V: "#5b4bdb", // violet
   K: "#2a2a2a", // ink
   k: "#5a3b22", // brown
   W: "#ffffff", // white
   w: "#e9edf2", // cloud
   L: "#d3d8df", // light grey (calendar date tiles)
+  r: "#b3221c", // dark red (outlines)
+  n: "#9aa3ad", // slate (outlines)
+  c: "#b8560c", // coin edge, dark
+  h: "#e88a12", // coin edge, mid
   P: "#ff6fa8", // pink
+  p: "#d23c78", // deep pink (outlines)
+  q: "#ff9cc4", // light pink (highlight)
   s: "#f7cfa6", // skin, light (pixel people)
   t: "#e0a872", // skin, tan
   u: "#b07443", // skin, brown
@@ -149,16 +160,25 @@ const rainbow = fromFn(17, 9, (x, y) => {
   return i >= 0 && i < bands.length ? bands[i] : ".";
 });
 
-const gear = fromFn(15, 15, (x, y) => {
-  const dx = x - 7, dy = y - 7;
-  const r = Math.hypot(dx, dy);
-  const a = Math.atan2(dy, dx);
-  const tooth = Math.cos(a * 8) > 0.35;
-  if (r < 2.3) return ".";
-  if (r <= 5.2) return r < 3.6 ? "D" : "B";
-  if (r <= 7.2 && tooth) return "b";
-  return ".";
-});
+const gear: Sprite = [
+  ".......NNN.......",
+  "......NbbbN......",
+  "...NN.NbbbN.NN...",
+  "..NbbNNbbBNNBBN..",
+  "..NbbbbbBBBBBBN..",
+  "...NbbbBBBBBBN...",
+  ".NNNbbBNNNBBBNNN.",
+  "NbbbbBN...NBBBBDN",
+  "NbbbBBN...NBBBDDN",
+  "NbbBBBN...NBBDDDN",
+  ".NNNBBBNNNBBDNNN.",
+  "...NBBBBBBBDDN...",
+  "..NBBBBBBBDDDDN..",
+  "..NBBNNBBDNNDDN..",
+  "...NN.NBDDN.NN...",
+  "......NDDDN......",
+  ".......NNN.......",
+];
 
 const smiley: Sprite = [
   "....YYYYY....",
@@ -207,32 +227,55 @@ const tv: Sprite = [
 ];
 
 const trophy: Sprite = [
-  "YYYYYYYYYYY",
-  "Y.YYYYyYY.Y",
-  "Y.YYYyYYY.Y",
-  ".YYYYYYYYy.",
-  "..YYYYYYy..",
-  "...YYYYy...",
-  "....yyy....",
-  ".....y.....",
-  ".....y.....",
-  "...ooooo...",
-  "..KKKKKKK..",
-  "..KKKKKKK..",
+  "...ooooooooo...",
+  "oooyWYYYYYYyooo",
+  "oyoyWYYYYYYyoyo",
+  "oyoyYYYYYYYyoyo",
+  ".oooyYYYYYyooo.",
+  "....oyYYYyo....",
+  ".....oyYyo.....",
+  "......oyo......",
+  "......oYo......",
+  ".....oyYyo.....",
+  "....kkkkkkk....",
+  "....kOOOOOk....",
+  "...kkkkkkkkk...",
 ];
 
-// Prize pool: a stack of gold coins beside one standing coin.
+/** Prize pool: one gold coin, same as the banner coin. */
 const coins: Sprite = [
-  "yYYYYYy........",
-  "ooooooo........",
-  "yYYYYYy..yyyy..",
-  "ooooooo.yYYYYy.",
-  "yYYYYYyyYYooYYy",
-  "oooooooyYYooYYy",
-  "yYYYYYyyYYooYYy",
-  "oooooooyYYooYYy",
-  "yYYYYYy.yYYYYy.",
-  "ooooooo..yyyy..",
+  "......ooooo......",
+  "...oooyyyyyooo...",
+  "..oyWWyYYYyyyyo..",
+  ".oyWWYYYYYYYYyyo.",
+  "oyYYYyyyyyyyYYYyo",
+  "oyYYyyYYYYYyyYYyo",
+  "oyYYyyYYYYYyyYYyo",
+  "oyYYYyyyyyyyYYYyo",
+  "chyyYYYYYYYYYyyhc",
+  "chchyyyyyyyyyhchc",
+  "chchchchchchchchc",
+  ".cchchchchchchcc.",
+  "..ccchchchchccc..",
+  "....ccccccccc....",
+];
+
+/** A gold coin seen at a slight angle: oval face over a ribbed edge, so it reads as a cylinder. */
+const coin: Sprite = [
+  "......ooooo......",
+  "...oooyyyyyooo...",
+  "..oyWWyYYYyyyyo..",
+  ".oyWWYYYYYYYYyyo.",
+  "oyYYYyyyyyyyYYYyo",
+  "oyYYyyYYYYYyyYYyo",
+  "oyYYyyYYYYYyyYYyo",
+  "oyYYYyyyyyyyYYYyo",
+  "chyyYYYYYYYYYyyhc",
+  "chchyyyyyyyyyhchc",
+  "chchchchchchchchc",
+  ".cchchchchchchcc.",
+  "..ccchchchchccc..",
+  "....ccccccccc....",
 ];
 
 const picture: Sprite = [
@@ -250,14 +293,18 @@ const picture: Sprite = [
 ];
 
 const heart: Sprite = [
-  ".PP...PP.",
-  "PPPP.PPPP",
-  "PPPPPPPPP",
-  "PPPPPPPPP",
-  ".PPPPPPP.",
-  "..PPPPP..",
-  "...PPP...",
-  "....P....",
+  "..ppp...ppp..",
+  ".pPPPp.pPPPp.",
+  "pPqqPPpPPPPPp",
+  "pPqPPPPPPPPPp",
+  "pPPPPPPPPPPPp",
+  "pPPPPPPPPPPPp",
+  ".pPPPPPPPPPp.",
+  "..pPPPPPPPp..",
+  "...pPPPPPp...",
+  "....pPPPp....",
+  ".....pPp.....",
+  "......p......",
 ];
 
 const bolt: Sprite = [
@@ -274,49 +321,76 @@ const bolt: Sprite = [
 const bricks = {
   chip: [".G.G.G.G.", "GGGGGGGGG", ".GKKKKKG.", "GGKgggKGG", ".GKgggKG.", "GGKgggKGG", ".GKKKKKG.", "GGGGGGGGG", ".G.G.G.G."],
   book: [
-    "DBBBBBBBBB.",
-    "DBBBBBBBBBw",
-    "DBWWWWWWBBw",
-    "DBWKKKKWBBw",
-    "DBWWWWWWBBw",
-    "DBWLLLWWBBw",
-    "DBWWWWWWBBw",
-    "DBBBBBBBBBw",
-    "DBBBBBBBBBw",
-    "DBBBBBBBBBw",
-    ".wwwwwRRwww",
-    "......RR...",
-    "......RR...",
+    "....................b...",
+    "....................W...",
+    ".NNNNNNNNNNNNNNNNbbWWWbb",
+    ".NDBAAAAAAAAAAAAAAANW...",
+    ".NDBAaaaaaaNaaaaaaaNb...",
+    ".NDBAaaaaaNYNaaaaaaNb...",
+    ".NDBAaaaaaNYNaaaaaaN....",
+    ".NDBAaaaaNYWYNaaaaaN....",
+    ".NDBAaNNNNYWYNNNNaaN....",
+    ".NDBAaNYYYYWYYYyNaaN....",
+    ".NDBAaaNYYYYYYyNaaaN....",
+    ".NDBAaaaNYYYYyNaaaaN....",
+    ".NDBAaaaNYYNYyNaaaaN....",
+    ".NDBAaaNYyNaNyyNaaaN....",
+    ".NDBAaaNyNaaaNyNaaaN....",
+    ".NDBAaaNNaaaaaNNaaaN....",
+    ".NDBAaaaaaaaaaaaaaaN....",
+    ".NDBkkkkkkkkkkkkkkkN....",
+    ".NDBmmmmmmmmmmmmmmMN....",
+    ".NDBMMMMMMMMmmmmmmMN....",
+    ".NDBmmmmmmmmmmmmmmMN....",
+    ".NBBBBBBBBBBBBBBBBBN....",
+    ".NDDDDDDDDDDDDDDDDDN....",
+    ".NNNNNNNNNNNNNNNNNNN....",
   ],
-  bulb: ["..YYY..", ".YYYYY.", "YYYWYYY", "YYYWYYY", "YYYYYYY", ".YYYYY.", "..YYY..", "..www..", "..KKK..", "...K..."],
+  bulb: [
+    "...ooooo...",
+    "..oyYYYyo..",
+    ".oyWWYYYyo.",
+    "oyWWYYYYYyo",
+    "oyWYYYYYYyo",
+    "oyYYYoYYYyo",
+    "oyYYoYoYYyo",
+    ".oyYYoYYyo.",
+    ".oyYYoYYyo.",
+    "..oyYoYyo..",
+    "...nwwwn...",
+    "...nnnnn...",
+    "...nwwwn...",
+    "....KKK....",
+  ],
   calendar: [
-    "...K.....K...",
-    "...K.....K...",
-    "RRRKRRRRRKRRR",
-    "RRRRRRRRRRRRR",
-    "WWWWWWWWWWWWW",
-    "WLLWLLWLLWLLW",
-    "WLLWLLWLLWLLW",
-    "WWWWWWWWWWWWW",
-    "WLLWLLWOOWLLW",
-    "WLLWLLWOOWLLW",
-    "WWWWWWWWWWWWW",
-  ],
-  rocket: ["...w...", "..www..", "..wBw..", "..www..", ".wwwww.", "RwwwwwR", "R.OYO.R", "...O..."],
-  question: [".DDDD.", "DD..DD", "....DD", "...DD.", "..DD..", "..DD..", "......", "..DD.."],
-  pin: [".RRRR.", "RRRRRR", "RRWWRR", "RRWWRR", "RRRRRR", ".RRRR.", "..RR..", "..RR.."],
+    "....K.....K....",
+    "...rKr...rKr...",
+    "rRRRKRRRRRKRRRr",
+    "rRWWRRRRRRRRRRr",
+    "rRRRRRRRRRRRRRr",
+    "nWWWWWWWWWWWWWn",
+    "nWLLWLLWLLWLLWn",
+    "nWLLWLLWLLWLLWn",
+    "nWWWWWWWWWWWWWn",
+    "nWLLWLLWOOWLLWn",
+    "nWLLWLLWOOWLLWn",
+    "nWWWWWWWWWWWWWn",
+    ".nnnnnnnnnnnnn.",
+  ],  rocket: ["...w...", "..www..", "..wBw..", "..www..", ".wwwww.", "RwwwwwR", "R.OYO.R", "...O..."],
+  question: ["..DDDDD..", ".DBbbBBD.", "DBbBBBBBD", "DBBDDDBBD", "DDD..DBBD", "....DBBD.", "...DBBD..", "...DBBD..", "...DDDD..", ".........", "...DDDD..", "...DBBD..", "...DDDD.."],
+  pin: ["...rrrrr...", ".rrRRRRRrr.", ".rRWRRRRRr.", "rRWRRWWRRRr", "rRRRWWWWRRr", "rRRRWWWWRRr", "rRRRRWWRRRr", ".rRRRRRRRr.", ".rrRRRRRrr.", "..rRRRRRr..", "...rRRRr...", "....rRr....", ".....r....."],
   team: ["..OO.....BB..", ".OOOO...BBBB.", "..OO.....BB..", ".OOOO...BBBB.", "OOOOOO.BBBBBB", "OOOOOO.BBBBBB"],
-  laptop: [".KKKKKKKKKK.", ".KbbbbbbbbK.", ".KbBBbbbbbK.", ".KbbbbbbbbK.", ".KbbbbbbbbK.", ".KKKKKKKKKK.", "KKKKKKKKKKKK"],
+  laptop: ["..KKKKKKKKKKK..", "..KDDDDDDDDDK..", "..KDbbbbDDDDK..", "..KDDgggggDDK..", "..KDDDbbbDDDK..", "..KDgggDDDDDK..", "..KDDDDDDDDDK..", "..KKKKKKKKKKK..", ".nwwwwwwwwwwwn.", "nwwwwwLLLwwwwwn", ".nnnnnnnnnnnnn."],
   check: [".........G", "........GG", ".......GG.", "G.....GG..", "GG...GG...", ".GG.GG....", "..GGG.....", "...G......"],
-  upload: ["....B....", "...BBB...", "..BBBBB..", ".BBBBBBB.", "...BBB...", "...BBB...", "...BBB...", "K.......K", "KKKKKKKKK"],
-  star: ["...Y...", "...Y...", "..YYY..", "YYYYYYY", ".YYYYY.", "..YYY..", ".YY.YY.", "YY...YY"],
+  upload: [".....D.....", "....DbD....", "...DbbbD...", "..DbWbbbD..", ".DDDbbbDDD.", "...DbbbD...", "...DbbbD...", "...DbbbD...", "...DDDDD...", "n.........n", "nw.......wn", "nwwwwwwwwwn", "nnnnnnnnnnn"],
+  star: ["......o......", ".....oYo.....", ".....oYo.....", "....oYWYo....", "ooooYWYYYoooo", "oYYYWYYYYYyyo", ".oyYYYYYYYyo.", "..oyYYYYYyo..", "...oYYYYYo...", "..oYYyoyYYo..", "..oYyo.oyYo..", ".oYyo...oyYo.", ".ooo.....ooo."],
   gift: ["..R...R..", "...R.R...", "....R....", "PPPPRPPPP", "PPPPRPPPP", ".PPPRPPP.", ".PPPRPPP.", ".PPPRPPP.", ".PPPRPPP.", ".PPPRPPP."],
   shirt: ["BB.....BB", "BBB.b.BBB", "BBBBBBBBB", ".BBBBBBB.", "..BBWBB..", "..BWWWB..", "..BBWBB..", "..BBBBB..", "..BBBBB.."],
-  medal: ["R.....B", ".R...B.", "..R.B..", "...R...", "..YYY..", ".YYyYY.", ".YyYYY.", ".YYYYY.", "..YYY.."],
-  pizza: ["yyyyyyyyy", "YYRYYYRYY", ".YYYYYYY.", ".YRYYGYY.", "..YYYYY..", "..YYRYY..", "...YYY...", "...YYY...", "....Y...."],
+  medal: ["rRRr...DBBD", ".rRRr.DBBD.", "..rRRDBBD..", "...rRBBD...", "...ooooo...", "..oyYYYyo..", ".oyWYYYYyo.", ".oyYYoYYyo.", ".oyYoooYyo.", ".oyYYoYYyo.", ".oyYYYYYyo.", "..oyYYYyo..", "...ooooo..."],
+  pizza: ["kkkkkkkkkkk", "kOOOOOOOOOk", "kYYYYYYYYYk", ".kYRRYYWYk.", ".kYRRYYYYk.", "..kYYYRRk..", "..kYGYRRk..", "...kYYYk...", "...kYYYk...", "....kYk....", ".....k....."],
 };
 
-export const sprites = { rainbow, gear, smiley, cursor, tv, trophy, coins, picture, heart, bolt, ...bricks };
+export const sprites = { rainbow, gear, smiley, cursor, tv, trophy, coins, coin, picture, heart, bolt, ...bricks };
 
 /** The same voxel drawing as <Voxel>, as plain SVG markup (for CSS background patterns). */
 export function voxelMarkup(sprite: Sprite, unit = 12, depth = 0.5) {

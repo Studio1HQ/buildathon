@@ -13,6 +13,13 @@ export const site = {
   registrationDeadline: "19 Dec",
   // Paste the real links here.
   registerUrl: "https://forms.gle/XpffuAsXmFkRS7FW7", // Google Form
+  submitUrl: "https://forms.gle/zukiuRFkHS3NA7Ga9",
+  venue: {
+    short: "RERF, Barrackpore",
+    name: "Regent Education and Research Foundation",
+    area: "Barrackpore, Kolkata",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Regent+Education+and+Research+Foundation+Barrackpore+Kolkata",
+  }, // Google Form: project submissions
   rulebookUrl: "/rulebook", // Rule book page on this site
   studioUrl: "https://www.studio1hq.com/", // Studio1 main website
   discordUrl: "https://discord.gg/cCbjnxVhzx", // Studio One Discord server
@@ -25,7 +32,7 @@ export const site = {
   // Change it to the real deployed URL (no trailing slash).
   siteUrl: "https://www.buildathon.studio1hq.com",
   description:
-    "Buildathon 2026 by Studio1 (Studio One): a free, hybrid hackathon in teams of two. Hack online from 12 to 19 December 2026, then shortlisted teams build and demo live on 26 December 2026.",
+    "Buildathon 2026 by Studio1 (Studio One): a free, hybrid hackathon in Kolkata, West Bengal, for teams of two. Hack online from 12 to 19 December 2026, then shortlisted teams build and demo live in Kolkata on 26 December 2026.",
   keywords: [
     "Buildathon",
     "Buildathon 2026",
@@ -41,6 +48,18 @@ export const site = {
     "December 2026 hackathon",
     "build event",
     "AI hackathon",
+    "hackathon Kolkata",
+    "hackathon in Kolkata",
+    "Kolkata hackathon 2026",
+    "hackathon in Kolkata December 2026",
+    "tech events in Kolkata",
+    "coding competition Kolkata",
+    "student hackathon Kolkata",
+    "college hackathon Kolkata",
+    "developer events Kolkata",
+    "hackathon West Bengal",
+    "Bengal hackathon",
+    "hackathon Kolkata 2026 free",
   ],
   contact: "community@studio1hq.com",
 };
@@ -56,7 +75,7 @@ export const nav = [
 export const facts = [
   { v: "Hybrid", k: "Online round + final day", icon: "laptop" },
   { v: "2", k: "Members per team", icon: "team" },
-  { v: "Offline", k: "Venue to be revealed", icon: "pin" },
+  { v: "Offline", k: "RERF, Barrackpore", icon: "pin" },
   { v: "₹20K+", k: "Prizes, swag & careers", icon: "coins" },
 ];
 
@@ -75,13 +94,42 @@ export const prizes = {
   ],
 };
 
+// Homepage: the welcome block under the hero.
+export const welcome = {
+  lead: "Compete with the sharpest builders around you. Whatever you are building towards, this is one room you do not want to miss.",
+  prize: { amount: "₹20,000+", label: "Prize pool", detail: "In credits, goodies, swag, prizes, careers and more" },
+};
+
+// Homepage: the three format cards.
+export const rounds = [
+  { k: "Round 1", mode: "Online", title: "One-week online build", date: "12 – 19 Dec", body: "Every registered team builds from anywhere and submits by 19 December." },
+  { k: "Round 2", mode: "Offline", title: "Buildathon day", date: "26 Dec", body: "The top teams build from 10 AM to 4 PM, then the closing ceremony at 5 PM." },
+];
+
+// Homepage: the Buildathon day flow. Building runs 10 AM to 4 PM, closing ceremony at 5 PM; lunch is the one meal served.
+export const buildDay = {
+  date: "26 December 2026",
+  hours: "10 AM – 4 PM · Closing ceremony 5 PM",
+  note: "Timings are provisional and may change.",
+  items: [
+    { from: "10:00", to: "10:30", title: "Registration and check-in", icon: "pin" },
+    { from: "10:30", to: "11:00", title: "Inauguration", icon: "star" },
+    { from: "11:00", to: "16:00", title: "Hack time", icon: "laptop" },
+    { from: "12:00", title: "First judging and feedback round", icon: "bulb" },
+    { from: "13:00", to: "13:45", title: "Lunch break", meal: true, icon: "pizza" },
+    { from: "16:00", title: "Project submission closes", icon: "upload" },
+    { from: "16:00", to: "17:00", title: "Final judging", icon: "medal" },
+    { from: "17:00", to: "onwards", title: "Closing ceremony", body: "Winner announcements and prize distribution", icon: "trophy" },
+  ],
+};
+
 export const timeline = [
-  { date: "10 Dec", title: "Launch", icon: "rocket" },
-  { date: "12 – 19 Dec", title: "Online hack period", icon: "laptop" },
-  { date: "19 Dec", title: "Final hack submission", icon: "upload" },
-  { date: "20 – 22 Dec", title: "Project evaluation", icon: "star" },
-  { date: "23 Dec", title: "Team approvals", icon: "check" },
-  { date: "26 Dec", title: "Final build & demo", icon: "trophy" },
+  { date: "10 Dec", title: "Registrations open", body: "Sign up your team of two.", icon: "rocket" },
+  { date: "12 – 19 Dec", title: "Online build round", body: "Build from anywhere, all week.", icon: "laptop" },
+  { date: "19 Dec", title: "Submissions close", body: "Submit your project by 19 December.", icon: "upload" },
+  { date: "20 – 22 Dec", title: "Project evaluation", body: "Judges review every submission.", icon: "star" },
+  { date: "23 Dec", title: "Top teams announced", body: "Shortlisted teams hear from us.", icon: "check" },
+  { date: "26 Dec", title: "Buildathon day", body: "Build and demo live at the venue.", icon: "trophy" },
 ];
 
 export const agenda = [
@@ -110,8 +158,8 @@ export const agenda = [
     date: "26 December",
     icon: "trophy",
     items: [
-      ["Time", "To be announced"],
-      ["Venue", "To be revealed"],
+      ["Time", "10 AM – 5 PM"],
+      ["Venue", "RERF, Barrackpore"],
       ["Then", "Demos & closing"],
     ],
   },
@@ -120,11 +168,7 @@ export const agenda = [
 export type Person = { name: string; role: string };
 
 // Placeholder names: replace with your real judges and mentors.
-export const judges: Person[] = [
-  { name: "To be announced", role: "Judge" },
-  { name: "To be announced", role: "Judge" },
-  { name: "To be announced", role: "Judge" },
-];
+export const judges: Person[] = Array.from({ length: 6 }, () => ({ name: "To be announced", role: "Judge" }));
 
 export const mentors: Person[] = [
   { name: "To be announced", role: "Mentor" },
@@ -160,6 +204,10 @@ export const sponsors: { name: string; href?: string; link?: string; logo?: stri
   { name: "The Code Bird", logo: "/sponsors/the-code-bird.webp", tier: "community" },
   { name: "IEI Students' Chapter ECE", logo: "/sponsors/iei-students-chapter-ece.webp", tier: "community" },
   { name: "RCCTechZ RCCIIT", logo: "/sponsors/rcctechz-rcciit.webp", tier: "community" },
+  { name: "ByteMonk GCECT", logo: "/sponsors/bytemonk-gcect.webp", tier: "community" },
+  { name: "HackTropica", logo: "/sponsors/hacktropica.webp", tier: "community" },
+  { name: "IEEE SB AOT", logo: "/sponsors/ieee-sb-aot.webp", tier: "community" },
+  { name: "GDG on Campus KGEC", logo: "/sponsors/gdg-on-campus-kgec.webp", tier: "community" },
 ];
 export const tierLabel = { main: "Elite sponsor", partner: "Partner", community: "Community partner" } as const;
 
@@ -185,7 +233,9 @@ export const faq = [
   { q: "Who can take part?", a: "Students, professionals and hobbyists, in teams of two." },
   { q: "Is it free?", a: "Yes. Registration is free." },
   { q: "How does the hybrid format work?", a: "The first round is online from 12 to 19 December. Shortlisted teams build live on 26 December." },
-  { q: "Where is the final day?", a: "The venue and timings will be announced soon." },
+  { q: "Where is the final day?", a: "At Regent Education and Research Foundation (RERF), Barrackpore, Kolkata, on 26 December, from 10 AM with the closing ceremony at 5 PM." },
+  { q: "How do I submit my project?", a: "Submissions are live. Submit your project through the form linked from the Submit your project button on the site, by 19 December." },
+  { q: "What are the problem statements?", a: "Six tracks: healthcare, retail, education, agriculture, developer tools and open innovation. Full briefs are on the problem statements page." },
   { q: "Is Studio1 hiring?", a: "Yes. Studio1 is hiring, and the Buildathon is a great way to show us what you can build." },
 ];
 

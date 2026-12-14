@@ -195,13 +195,13 @@ export default function ProblemStatements() {
         <header className="rb-hero">
           <span className="status">
             <span className="dot" aria-hidden />
-            Problem statements are live
+            Problem statements and submissions are live
           </span>
           <h1 className="page-title">
             Pro<span className="px-letter">b</span>lem statements
           </h1>
           <p className="hero-intro">Five real problems from Kolkata and Bengal, and open innovation. Build a product that remembers, and show real impact.</p>
-          <p className="ps-meta">Online round 12 – 19 Dec · Registrations open till {site.registrationDeadline}</p>
+          <p className="ps-meta">Online round 12 – 19 Dec · Submissions open till {site.registrationDeadline}</p>
           <div className="ctas">
             <ExternalLink href={site.registerUrl} className="btn btn-blue">
               Register your team

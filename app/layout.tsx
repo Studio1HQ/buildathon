@@ -12,7 +12,7 @@ import { ClickSound } from "@/components/ClickSound";
 // Same faces as the Studio One Discord site: Figtree + Geist Pixel Square.
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
 
-const title = `${site.name} ${site.edition} by Studio1 | Hybrid hackathon, 12 to 26 December`;
+const title = `${site.name} ${site.edition} by Studio1 | Hackathon in Kolkata, 12 to 26 December`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
@@ -43,6 +43,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   // Favicon: app/favicon.ico, app/icon.svg and app/apple-icon.png (linked automatically by Next.js)
   formatDetection: { email: false, telephone: false },
+  // Local search: the final day is held in Kolkata, West Bengal
+  other: { "geo.region": "IN-WB", "geo.placename": "Kolkata", "geo.position": "22.5726;88.3639", ICBM: "22.5726, 88.3639" },
 };
 
 // Partner links: www.buildathon.studio1hq.com/?ref=<code>, e.g. ?ref=reactkolkata. The code is kept in this
@@ -91,7 +93,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${figtree.variable} ${GeistPixelSquare.variable}`}>
+    <html lang="en" className={`${figtree.variable} ${GeistPixelSquare.variable}`} suppressHydrationWarning>
       <body>
         <script
           type="application/ld+json"
