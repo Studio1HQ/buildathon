@@ -3111,65 +3111,80 @@ function SwagDrop() {
 }
 
 
-/** All-in-one event poster: bento grid of the key facts with a register QR. Feed (4:5) or story (9:16). */
+/** All-in-one event poster: brand blue, Victoria Memorial, one white fact sheet with the register QR. Feed (4:5) or story (9:16). */
 function EventPoster({ story = false }: { story?: boolean }) {
   const tracks = ["Healthcare", "Retail", "Education", "Agriculture", "Developer tools", "Open innovation"];
+  const facts = [
+    { k: "Round 1", v: "Online build", d: "12 – 19 Dec" },
+    { k: "Round 2", v: "Buildathon day", d: "26 Dec · RERF, Barrackpore" },
+    { k: "Team", v: "Two builders", d: "Free to enter" },
+  ];
   return (
-    <div className={story ? "ep ep-story" : "ep"}>
-      <img src="/social/topo.svg" alt="" className="ep-topo" />
-      <div className="ep-glow ep-glow-a" />
-      <div className="ep-glow ep-glow-b" />
-      <header className="ep-top">
-        <span className="ep-pill"><Wordmark size="small" /></span>
-        <span className="ep-ed"><b>2026</b><em>EDITION</em></span>
+    <div className={story ? "ev ev-story" : "ev"}>
+      <img src="/social/topo.svg" alt="" className="ev-topo" />
+      <header className="ev-top">
+        <Wordmark size="small" />
+        <span className="ev-ed">2026</span>
       </header>
-      <p className="ep-kicker">Hybrid hackathon · Kolkata</p>
-      <h1 className="ep-head">One week online.<br /><span>One day to build it live.</span></h1>
-
-      <div className="ep-grid">
-        <section className="ep-tile ep-prize">
-          <Voxel sprite={sprites.trophy} className="ep-vox" />
-          <p className="ep-label">Prize pool</p>
-          <p className="ep-amount">₹20,000+</p>
-          <p className="ep-note">Credits, goodies, swag, prizes and careers</p>
-        </section>
-        <section className="ep-tile ep-team">
-          <Voxel sprite={sprites.team} className="ep-vox" />
-          <p className="ep-label">Team size</p>
-          <p className="ep-big">2</p>
-          <p className="ep-note">Free to enter</p>
-        </section>
-        <section className="ep-tile ep-r1">
-          <Voxel sprite={sprites.laptop} className="ep-vox" />
-          <p className="ep-label">Round 1</p>
-          <p className="ep-h">Online build</p>
-          <p className="ep-date">12 – 19 Dec</p>
-        </section>
-        <section className="ep-tile ep-r2">
-          <Voxel sprite={sprites.pin} className="ep-vox" />
-          <p className="ep-label">Round 2</p>
-          <p className="ep-h">Buildathon day</p>
-          <p className="ep-date">26 Dec · RERF, Barrackpore</p>
-        </section>
-        <section className="ep-tile ep-tracks">
-          <p className="ep-label">6 tracks</p>
-          <ul>
-            {tracks.map((t) => <li key={t}>{t}</li>)}
-          </ul>
-        </section>
-      </div>
-
-      <footer className="ep-bar">
-        <div className="ep-bar-cell">
-          <p className="ep-label">Registrations open till</p>
-          <p className="ep-bar-big">19 December</p>
-          <p className="ep-bar-url">buildathon.studio1hq.com</p>
+      <h1 className="ev-head">One week online.<br />One day to build it live.</h1>
+      <img src="/social/victoria-building.png" alt="Victoria Memorial, Kolkata" className="ev-pic" />
+      <section className="ev-sheet">
+        <div className="ev-prize">
+          <div>
+            <p className="ev-k">Prize pool</p>
+            <p className="ev-amt">₹20,000<span>+</span></p>
+          </div>
+          <p className="ev-prize-note">Credits, goodies, swag, prizes and careers</p>
         </div>
-        <div className="ep-bar-qr">
-          <PlainQr rows={SITE_QR} className="ep-qr" />
-          <span>Scan to register</span>
+        <div className="ev-facts">
+          {facts.map((f) => (
+            <div key={f.k}>
+              <p className="ev-k">{f.k}</p>
+              <p className="ev-v">{f.v}</p>
+              <p className="ev-d">{f.d}</p>
+            </div>
+          ))}
         </div>
-      </footer>
+        <div className="ev-end">
+          <div className="ev-tracks">
+            <p className="ev-k">Six tracks</p>
+            <ul>{tracks.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+          <div className="ev-reg">
+            <PlainQr rows={SITE_QR} className="ev-qr" bare color="#1b2f9e" />
+            <p><b>Register by 19 Dec</b><br />buildathon.studio1hq.com</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/** Submissions live: Victoria Memorial at dusk, one headline, a glass panel with the deadline and QR. Feed (4:5) or story (9:16). */
+function SubmissionsLive({ story = false }: { story?: boolean }) {
+  return (
+    <div className={story ? "sl sl-story" : "sl"}>
+      <div className="sl-sun" />
+      <img src="/social/topo.svg" alt="" className="sl-topo" />
+      <img src="/social/victoria-cutout.png" alt="Victoria Memorial, Kolkata" className="sl-pic" />
+      <div className="sl-shade" />
+      <header className="sl-top">
+        <Wordmark size="small" />
+        <span className="sl-ed">2026</span>
+      </header>
+      <p className="sl-kick">Round 1 · Online build</p>
+      <h1 className="sl-head">Submissions<br />are live.</h1>
+      <section className="sl-panel">
+        <div>
+          <p className="sl-k">Submit your project by</p>
+          <p className="sl-date"><Icon name="calendar" size={64} strokeWidth={1.6} className="sl-cal" />19 December</p>
+          <p className="sl-url">buildathon.studio1hq.com</p>
+        </div>
+        <div className="sl-qrbox">
+          <PlainQr rows={SITE_QR} className="sl-qr" bare color="#ffffff" />
+          <span>Scan to submit</span>
+        </div>
+      </section>
     </div>
   );
 }
@@ -3265,6 +3280,8 @@ export default async function Social({
   if (asset === "venue-reveal") return <VenueReveal />;
   if (asset === "swag-drop") return <SwagDrop />;
   if (asset === "event-feed") return <EventPoster />;
+  if (asset === "submissions-feed") return <SubmissionsLive />;
+  if (asset === "submissions-story") return <SubmissionsLive story />;
   if (asset === "event-story") return <EventPoster story />;
   if (asset.startsWith("meet-")) {
     const contour = asset.endsWith("-contour");

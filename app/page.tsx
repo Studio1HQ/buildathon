@@ -39,11 +39,11 @@ const PB_COINS: React.CSSProperties[] = [
 const PB_BITS: React.CSSProperties[] = [
   { left: "18%", top: "14%", width: 12, height: 12 },
   { left: "21%", top: "22%", width: 8, height: 8, opacity: 0.6 },
-  { left: "3%", top: "58%", width: 10, height: 10, opacity: 0.7 },
-  { left: "17%", bottom: "26%", width: 8, height: 8, opacity: 0.55 },
+  { left: "8%", top: "44%", width: 10, height: 10, opacity: 0.7 },
+  { left: "21%", bottom: "32%", width: 8, height: 8, opacity: 0.55 },
   { right: "19%", top: "12%", width: 10, height: 10, opacity: 0.75 },
-  { right: "4%", top: "60%", width: 12, height: 12 },
-  { right: "22%", bottom: "20%", width: 8, height: 8, opacity: 0.6 },
+  { right: "9%", top: "46%", width: 12, height: 12 },
+  { right: "23%", bottom: "32%", width: 8, height: 8, opacity: 0.6 },
   { right: "9%", bottom: "8%", width: 10, height: 10, opacity: 0.7 },
 ];
 
@@ -109,10 +109,11 @@ export default function Home() {
                 <Icon name="brief" size={18} strokeWidth={1.75} />
                 Problem statements
               </Link>
-              <Link href={site.rulebookUrl} className="btn btn-soft btn-icon">
-                <Icon name="book" size={18} strokeWidth={1.75} />
-                Read the rule book
-              </Link>
+              <button type="button" className="btn btn-green btn-icon hero-submit" disabled aria-disabled="true" title="Submissions open soon">
+                <Icon name="upload" size={18} strokeWidth={1.75} />
+                Submit your project
+
+              </button>
             </div>
           </div>
         </section>
