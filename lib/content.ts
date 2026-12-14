@@ -84,27 +84,23 @@ export const welcome = {
 // Homepage: the three format cards.
 export const rounds = [
   { k: "Round 1", mode: "Online", title: "One-week online build", date: "12 – 19 Dec", body: "Every registered team builds from anywhere and submits by 19 December." },
-  { k: "Round 2", mode: "Offline", title: "10-hour Buildathon day", date: "26 Dec", body: "The top teams build, demo and are judged live at the venue." },
+  { k: "Round 2", mode: "Offline", title: "Buildathon day", date: "26 Dec", body: "The top teams build from 10 AM to 4 PM, then the closing ceremony at 5 PM." },
 ];
 
-// Homepage: the Buildathon day flow. 10 AM to 8 PM; lunch is the one meal served.
+// Homepage: the Buildathon day flow. Building runs 10 AM to 4 PM, closing ceremony at 5 PM; lunch is the one meal served.
 export const buildDay = {
   date: "26 December 2026",
-  hours: "10 AM – 8 PM",
+  hours: "10 AM – 4 PM · Closing ceremony 5 PM",
   note: "Timings are provisional and may change.",
   items: [
-    { from: "10:00", to: "10:45", title: "Entry opens", body: "Registration and arrival", icon: "pin" },
-    { from: "10:45", to: "11:00", title: "Inauguration", icon: "star" },
-    { from: "11:00", to: "13:30", title: "Build time starts", icon: "laptop" },
-    { from: "13:30", to: "14:15", title: "Lunch break", meal: true, icon: "pizza" },
-    { from: "14:15", to: "16:30", title: "Build continues", icon: "chip" },
-    { from: "16:30", to: "17:00", title: "Quiz round", icon: "bulb" },
-    { from: "17:00", to: "18:00", title: "Build continues", icon: "chip" },
-    { from: "18:00", to: "18:30", title: "Project submission announcement", icon: "bolt" },
-    { from: "18:30", to: "18:45", title: "Project submission closes", icon: "upload" },
-    { from: "18:45", to: "19:30", title: "Final evaluation", icon: "check" },
-    { from: "19:30", to: "19:50", title: "Results and closing", icon: "trophy" },
-    { from: "19:50", to: "20:00", title: "Wrap up", icon: "heart" },
+    { from: "10:00", to: "10:30", title: "Registration and check-in", icon: "pin" },
+    { from: "10:30", to: "11:00", title: "Inauguration", icon: "star" },
+    { from: "11:00", to: "16:00", title: "Hack time", icon: "laptop" },
+    { from: "12:00", title: "First judging and feedback round", icon: "bulb" },
+    { from: "13:00", to: "13:45", title: "Lunch break", meal: true, icon: "pizza" },
+    { from: "16:00", title: "Project submission closes", icon: "upload" },
+    { from: "16:00", to: "17:00", title: "Final judging", icon: "medal" },
+    { from: "17:00", to: "onwards", title: "Closing ceremony", body: "Winner announcements and prize distribution", icon: "trophy" },
   ],
 };
 
@@ -153,11 +149,7 @@ export const agenda = [
 export type Person = { name: string; role: string };
 
 // Placeholder names: replace with your real judges and mentors.
-export const judges: Person[] = [
-  { name: "To be announced", role: "Judge" },
-  { name: "To be announced", role: "Judge" },
-  { name: "To be announced", role: "Judge" },
-];
+export const judges: Person[] = Array.from({ length: 6 }, () => ({ name: "To be announced", role: "Judge" }));
 
 export const mentors: Person[] = [
   { name: "To be announced", role: "Mentor" },

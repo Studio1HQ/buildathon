@@ -10,6 +10,18 @@ import { faq, buildDay, judges, nav, rounds, site, sponsorCta, sponsors, tierLab
 import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
 
 const TONES = ["blue", "orange", "green", "purple", "pink"] as const;
+/** "13:45", "14:30" -> "1:45 – 2:30 PM"; AM/PM is written once unless the slot crosses noon. */
+function slot12(from: string, to?: string) {
+  const parse = (t: string) => {
+    const [h, m] = t.split(":").map(Number);
+    return { t: `${h % 12 || 12}:${String(m).padStart(2, "0")}`, ap: h < 12 ? "AM" : "PM" };
+  };
+  const a = parse(from);
+  if (!to) return `${a.t} ${a.ap}`;
+  if (to === "onwards") return `${a.t} ${a.ap} onwards`;
+  const b = parse(to);
+  return a.ap === b.ap ? `${a.t} – ${b.t} ${b.ap}` : `${a.t} ${a.ap} – ${b.t} ${b.ap}`;
+}
 /** Key dates calendar: December 2026 starts on a Tuesday (one blank cell with Monday first). */
 const CAL_OFFSET = 1;
 const CAL_EVENTS: [number, number][] = [[10, 10], [12, 19], [19, 19], [20, 22], [23, 23], [26, 26]];
@@ -49,7 +61,7 @@ const floaters: [SpriteName, string][] = [
 ];
 
 /** Placeholder names: only their length shows, blurred. The real lineup is not in the page. */
-const HIDDEN_NAMES = ["Xxxxxx Xxxxxxxx", "Xxxxx Xxxxxx", "Xxxxxxx Xxxxx"];
+const HIDDEN_NAMES = ["Xxxxxx Xxxxxxxx", "Xxxxx Xxxxxx", "Xxxxxxx Xxxxx", "Xxxx Xxxxxxxxx", "Xxxxxxxx Xxxx", "Xxxxx Xxxxxxx"];
 
 function People({ list }: { list: Person[] }) {
   return (
@@ -58,7 +70,7 @@ function People({ list }: { list: Person[] }) {
         <div key={i} className="person judge">
           <span className="avatar judge-avatar">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/judges/judge-${(i % 3) + 1}.webp`} alt="" draggable={false} />
+            <img src={`/judges/judge-${(i % 6) + 1}.webp`} alt="" draggable={false} />
           </span>
           <p className="person-name judge-name" aria-label="Judge to be announced">
             <span aria-hidden>{HIDDEN_NAMES[i % HIDDEN_NAMES.length]}</span>
@@ -131,7 +143,7 @@ export default function Home() {
               <span className="venue-blur" role="img" aria-label="a venue to be revealed" title="Venue to be revealed">
                 <span aria-hidden>Venue reveal soon</span>
               </span>{" "}
-              on <mark className="wb-hl">26 December</mark> for a <mark className="wb-hl">10-hour Buildathon day</mark>. Bring a team of your own, or find the people who think differently and build something none of you could make alone.
+              on <mark className="wb-hl">26 December</mark> for a <mark className="wb-hl">one-day Buildathon</mark> from 10 AM, with the closing ceremony at 5 PM. Bring a team of your own, or find the people who think differently and build something none of you could make alone.
             </p>
             <p>
               Buildathon is for ambitious first attempts, long debugging sessions, practical mentorship and a final demo you can be proud to ship. On Buildathon day, <mark className="wb-hl">lunch is on us</mark>, so your team can stay focused on building.
@@ -143,13 +155,13 @@ export default function Home() {
         <section id="format" className="section reveal">
           <SideVox name="cursor" side="right" top="130px" size={80} tilt={-14} />
           <SectionHead tag="Format" title="How it wor[k]s" icon="gear" />
-          <p className="fmt-sub">Two rounds: a one-week online build, then a 10-hour Buildathon day.</p>
+          <p className="fmt-sub">Two rounds: a one-week online build, then one Buildathon day in person.</p>
           <div className="fmt-grid stagger">
             <article className="fmt-card">
               <Voxel sprite={sprites.calendar} className="fmt-vox" />
               <span className="fmt-k">Format</span>
               <h3>Two rounds</h3>
-              <p>One&#8209;week online build → top teams → 10&#8209;hour Buildathon day.</p>
+              <p>One&#8209;week online build → top teams → one Buildathon day.</p>
             </article>
             <article className="fmt-card">
               <Voxel sprite={sprites.coins} className="fmt-vox" />
@@ -204,7 +216,7 @@ export default function Home() {
                   const ev = k >= 0 ? CAL_EVENTS[k] : null;
                   const single = ev && ev[0] === ev[1];
                   return (
-                    <span key={day} className={ev ? (single ? "cal-day cal-on" : "cal-day cal-range") : "cal-day"} data-tone={ev ? CAL_TONES[k] : undefined} data-start={ev && !single && (day === ev[0] || (CAL_OFFSET + i) % 7 === 0) ? "" : undefined} data-end={ev && !single && (day === ev[1] || (CAL_OFFSET + i) % 7 === 6) ? "" : undefined}>
+                    <span key={day} className={ev ? (single ? "cal-day cal-on" : "cal-day cal-range") : "cal-day"} data-tone={ev ? CAL_TONES[k] : undefined} data-start={ev && !single && (day === ev[0] || (CAL_OFFSET + i) % 7 === 0 || CAL_EVENTS.findLastIndex(([s, e]) => day - 1 >= s && day - 1 <= e) !== k) ? "" : undefined} data-end={ev && !single && (day === ev[1] || (CAL_OFFSET + i) % 7 === 6 || CAL_EVENTS.findLastIndex(([s, e]) => day + 1 >= s && day + 1 <= e) !== k) ? "" : undefined}>
                       {day}
                     </span>
                   );
@@ -242,9 +254,7 @@ export default function Home() {
             {buildDay.items.map((h, i) => (
               <li key={i} className={h.meal ? "hd-meal" : undefined}>
                 <Voxel sprite={sprites[h.icon as SpriteName]} className="hd-vox" />
-                <span className="hd-time px-text">
-                  {h.from} – {h.to}
-                </span>
+                <span className="hd-time px-text">{slot12(h.from, h.to)}</span>
                 <span className="hd-title">
                   {h.title}
                   {h.body && <span className="hd-body">{h.body}</span>}
