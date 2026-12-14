@@ -6,6 +6,7 @@ import { Px, Wordmark } from "@/components/Logo";
 import { ExternalLink, Footer, PixelTitle, SectionHead, SideVox } from "@/components/Site";
 import { DiscordLogo } from "@/components/DiscordLogo";
 import { CountUp } from "@/components/CountUp";
+import { SubmitDialog } from "@/components/SubmitDialog";
 import { Voxel, sprites } from "@/components/Voxel";
 import { faq, buildDay, judges, nav, rounds, site, sponsorCta, sponsors, tierLabel, timeline, welcome, type Person } from "@/lib/content";
 import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
@@ -110,10 +111,10 @@ export default function Home() {
                 <Icon name="brief" size={18} strokeWidth={1.75} />
                 Problem statements
               </Link>
-              <ExternalLink href={site.submitUrl} className="btn btn-green btn-icon hero-submit">
+              <SubmitDialog submitUrl={site.submitUrl} registerUrl={site.registerUrl} deadline="19 December" className="btn btn-green btn-icon hero-submit">
                 <Icon name="upload" size={18} strokeWidth={1.75} />
                 Submit your project
-              </ExternalLink>
+              </SubmitDialog>
             </div>
           </div>
         </section>
