@@ -208,6 +208,7 @@ export const sponsors: { name: string; href?: string; link?: string; logo?: stri
   { name: "HackTropica", logo: "/sponsors/hacktropica.webp", tier: "community" },
   { name: "IEEE SB AOT", logo: "/sponsors/ieee-sb-aot.webp", tier: "community" },
   { name: "GDG on Campus KGEC", logo: "/sponsors/gdg-on-campus-kgec.webp", tier: "community" },
+  { name: "InnovateX Engineers Community", logo: "/sponsors/innovatex-engineers-community.webp", tier: "community" },
 ];
 export const tierLabel = { main: "Elite sponsor", partner: "Partner", community: "Community partner" } as const;
 
