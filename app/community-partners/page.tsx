@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Nav, Reveal } from "@/components/Interactive";
 import { ExternalLink, Footer, SectionHead, SideVox } from "@/components/Site";
 import { Voxel, sprites } from "@/components/Voxel";
-import { nav, partnerPerks, site } from "@/lib/content";
+import { nav, partnerPerks, site, sponsors } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Community partners",
@@ -51,6 +51,30 @@ export default function CommunityPartners() {
               <Link href="/" className="btn btn-soft">
                 Back to Buildathon
               </Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="partners" className="section reveal">
+          <SectionHead tag="Community partners" title="Our communit[y]" icon="heart" />
+          <div className="tier cp-all">
+            <div className="tier-logos">
+              {sponsors
+                .filter((sp) => sp.tier === "community")
+                .map((sp) => {
+                  // eslint-disable-next-line @next/next/no-img-element
+                  const mark = sp.logo ? <img src={sp.logo} alt={sp.name} className="tier-logo" data-name={sp.name.toLowerCase()} draggable={false} /> : <span className="sponsor-name">{sp.name}</span>;
+                  const url = sp.link ?? sp.href;
+                  return url ? (
+                    <ExternalLink key={sp.name} href={url} className="tier-tile" aria-label={sp.name}>
+                      {mark}
+                    </ExternalLink>
+                  ) : (
+                    <div key={sp.name} className="tier-tile">
+                      {mark}
+                    </div>
+                  );
+                })}
             </div>
           </div>
         </section>

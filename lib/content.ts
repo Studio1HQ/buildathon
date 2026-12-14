@@ -25,7 +25,7 @@ export const site = {
   // Change it to the real deployed URL (no trailing slash).
   siteUrl: "https://www.buildathon.studio1hq.com",
   description:
-    "Buildathon 2026 by Studio1 (Studio One): a free, hybrid hackathon in teams of two. Hack online from 12 to 19 December 2026, then shortlisted teams build and demo live on 26 December 2026.",
+    "Buildathon 2026 by Studio1 (Studio One): a free, hybrid hackathon in Kolkata, West Bengal, for teams of two. Hack online from 12 to 19 December 2026, then shortlisted teams build and demo live in Kolkata on 26 December 2026.",
   keywords: [
     "Buildathon",
     "Buildathon 2026",
@@ -41,6 +41,18 @@ export const site = {
     "December 2026 hackathon",
     "build event",
     "AI hackathon",
+    "hackathon Kolkata",
+    "hackathon in Kolkata",
+    "Kolkata hackathon 2026",
+    "hackathon in Kolkata December 2026",
+    "tech events in Kolkata",
+    "coding competition Kolkata",
+    "student hackathon Kolkata",
+    "college hackathon Kolkata",
+    "developer events Kolkata",
+    "hackathon West Bengal",
+    "Bengal hackathon",
+    "hackathon Kolkata 2026 free",
   ],
   contact: "community@studio1hq.com",
 };

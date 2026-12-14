@@ -3734,3 +3734,89 @@ pre code { overflow-wrap: anywhere; word-break: break-word; }
 .sl-cal { height: 0.78em; width: 0.78em; filter: none; color: #fff; opacity: 0.92; }
 /* Hero: room for all three buttons on one row on desktop */
 @media (min-width: 1100px) { .hero .ctas { width: max-content; max-width: 92vw; flex-wrap: nowrap; } }
+/* Submissions live: wordmark set in an engraved glass pill (dark sky version) */
+.sl-top .wordmark { padding: 18px 34px 20px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 -1.5px 0 rgba(255, 255, 255, 0.28), 0 1.5px 0 rgba(255, 255, 255, 0.18), 0 14px 34px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.sl-top .wm-word { font-size: 52px; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.18); }
+.sl-top { top: 56px; }
+/* Submissions live: deeper engraving, pill recessed into the sky, letters carved in */
+.sl-top .wordmark {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.16) 55%, rgba(255, 255, 255, 0.06));
+  box-shadow:
+    inset 0 7px 14px rgba(0, 0, 0, 0.6),
+    inset 0 2px 3px rgba(0, 0, 0, 0.55),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -8px 16px rgba(255, 255, 255, 0.05),
+    0 -1.5px 0 rgba(0, 0, 0, 0.35),
+    0 2px 0 rgba(255, 255, 255, 0.2);
+}
+.sl-top .wm-word { color: rgba(236, 242, 255, 0.9); text-shadow: 0 -2px 1px rgba(0, 0, 0, 0.7), 0 2px 0 rgba(255, 255, 255, 0.22); }
+.sl-top .wm-by-label { text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.15); }
+.sl-top .wm-by img { filter: drop-shadow(0 -1.5px 1px rgba(0, 0, 0, 0.6)) drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.18)); }
+
+/* Community partners: compact grid so the section fits without long scrolling */
+.tier-community .tier-logos { gap: 10px; }
+.tier-community .tier-tile, .tier-community .tier-main .tier-tile { width: calc((100% - 50px) / 6); height: 112px; padding: 14px; border-radius: 20px; }
+.tier-community .tier-logo, .tier-community .tier-logo[data-name], .tier-community .tier-logo[data-name="react kolkata"], .tier-community .tier-logo[data-name="caltech circle"] { max-width: 86%; max-height: 62px; }
+.tier-community .tier-logo[data-name="coding club jisce"] { max-height: 70px; }
+.tier-community .tier-logo[data-name="gdg on campus rcciit"], .tier-community .tier-logo[data-name="c0de"] { max-height: 34px; max-width: 92%; }
+@media (max-width: 1024px) {
+  .tier-community .tier-tile, .tier-community .tier-main .tier-tile { width: calc((100% - 30px) / 4); height: 104px; }
+}
+@media (max-width: 640px) {
+  .tier-community .tier-logos { gap: 8px; }
+  .tier-community .tier-tile, .tier-community .tier-main .tier-tile { width: calc((100% - 16px) / 3); height: 84px; padding: 10px; border-radius: 16px; }
+  .tier-community .tier-logo, .tier-community .tier-logo[data-name], .tier-community .tier-logo[data-name="react kolkata"], .tier-community .tier-logo[data-name="caltech circle"] { max-height: 48px; max-width: 90%; }
+  .tier-community .tier-logo[data-name="coding club jisce"] { max-height: 54px; }
+  .tier-community .tier-logo[data-name="gdg on campus rcciit"], .tier-community .tier-logo[data-name="c0de"] { max-height: 26px; }
+}
+/* Community partners page: every partner logo at full size */
+.cp-all { width: 100%; }
+.cp-all .tier-logo[data-name="coding club jisce"] { max-height: 128px; }
+.cp-all .tier-logo[data-name="gdg on campus rcciit"], .cp-all .tier-logo[data-name="c0de"] { max-height: 56px; max-width: 90%; }
+.cp-all .sponsor-name { font-size: 22px; letter-spacing: -0.02em; text-align: center; line-height: 1.2; color: var(--fg); }
+.cp-all div.tier-tile:hover { transform: none; background: var(--soft); }
+/* Backed by on phones: shorter sponsor tiles, four community logos a row, CTA cards side by side */
+@media (max-width: 640px) {
+  .tiers { row-gap: 22px; }
+  .tier-main .tier-tile, .tier-partner .tier-tile { height: 112px; padding: 14px; border-radius: 20px; }
+  .tier-main .tier-logo, .tier-partner .tier-logo, .tier .tier-logo[data-name="geniffy"], .tier .tier-logo[data-name="taku"] { max-height: 40px; max-width: 88%; }
+  .tier-community .tier-logos { gap: 6px; }
+  .tier-community .tier-tile, .tier-community .tier-main .tier-tile { width: calc((100% - 18px) / 4); height: 66px; padding: 7px; border-radius: 13px; }
+  .tier-community .tier-logo, .tier-community .tier-logo[data-name], .tier-community .tier-logo[data-name="react kolkata"], .tier-community .tier-logo[data-name="caltech circle"] { max-height: 40px; max-width: 94%; }
+  .tier-community .tier-logo[data-name="coding club jisce"] { max-height: 44px; }
+  .tier-community .tier-logo[data-name="gdg on campus rcciit"], .tier-community .tier-logo[data-name="c0de"] { max-height: 20px; }
+  .cta-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cta-card { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; }
+  .cta-vox { height: 30px; }
+  .cta-text strong { font-size: 14.5px; line-height: 1.25; }
+  .cta-text span { display: none; }
+  .cta-arrow { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; font-size: 14px; }
+}
+@media (max-width: 640px) {
+  .cta-card > .cta-arrow { position: absolute; top: 12px; right: 12px; }
+  .cta-text { padding-right: 34px; }
+  .tier .tier-name, .tier-main .tier-name { white-space: nowrap; }
+  .cp-all .tier-tile, .cp-all .tier-main .tier-tile { height: 132px; padding: 14px; }
+  .cp-all .tier-logo, .cp-all .tier-logo[data-name] { max-height: 78px; }
+  .cp-all .tier-logo[data-name="gdg on campus rcciit"], .cp-all .tier-logo[data-name="c0de"] { max-height: 38px; }
+}
+@media (max-width: 360px) { .tier .tier-name, .tier-main .tier-name { font-size: 12.5px; padding: 8px 14px 7px; } }
+
+/* Responsive pass: tighter rhythm on tablets and phones, hero art kept clear of the buttons */
+@media (max-width: 1024px) {
+  .section { padding-top: 64px; padding-bottom: 64px; }
+  .hero .f-gear { top: auto; bottom: 30%; left: -4%; width: 96px; }
+}
+@media (max-width: 900px) {
+  .hero .f-gear { display: none; }
+}
+@media (max-width: 640px) {
+  .section { padding-top: 48px; padding-bottom: 48px; }
+  .hero { padding-bottom: 96px; }
+  .hero .f-tv { width: 104px; bottom: -6px; left: -14px; }
+  .hero .f-picture { width: 96px; bottom: -6px; right: -14px; }
+  .final { padding-top: 40px; padding-bottom: 64px; }
+}
