@@ -130,10 +130,10 @@ export function Voxel({
       aria-hidden={title ? undefined : true}
     >
       {sideRuns.map((r, i) => (
-        <path key={`s${i}`} d={r.d} fill={r.fill} stroke={r.stroke} strokeWidth={0.6} />
+        <path key={`s${i}`} d={r.d} fill={r.fill} stroke={r.fill} strokeWidth={0.5} />
       ))}
       {[...fronts].map(([col, dd]) => (
-        <path key={col} d={dd} fill={col} stroke={shade(col, -0.14)} strokeWidth={0.8} />
+        <path key={col} d={dd} fill={col} stroke={shade(col, -0.1)} strokeWidth={0.45} strokeLinejoin="miter" />
       ))}
       {shine && <path d={shine} fill="#fff" opacity={0.14} />}
     </svg>

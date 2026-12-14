@@ -4071,3 +4071,17 @@ html.sd-lock { overflow: hidden; }
   .hero .ctas > .hero-submit { grid-column: 1 / -1; justify-self: center; width: calc((100% - 10px) / 2); min-width: 180px; }
 }
 @media (max-width: 560px) { .hero:not(.hero-sub) .floater.f-gear, .hero:not(.hero-sub) .floater.f-heart, .hero:not(.hero-sub) .floater.f-cursor { display: none; } }
+/* Phones: hero buttons sized to fit their labels; art gets its own band below the buttons */
+@media (max-width: 560px) {
+  .hero:not(.hero-sub) { padding-bottom: 132px; }
+  .hero .ctas > .btn { font-size: 14.5px; height: 48px; }
+  .hero .ctas > a.btn-dark.btn-icon > svg { display: none; }
+  .hero:not(.hero-sub) .f-trophy { bottom: 30px; width: 46px; left: calc(50% - 23px); }
+  .hero:not(.hero-sub) .f-tv { bottom: 20px; }
+  .hero:not(.hero-sub) .f-picture { bottom: 20px; }
+}
+@media (max-width: 380px) {
+  .hero:not(.hero-sub) { padding-left: 14px; padding-right: 14px; }
+  .hero .ctas { width: 100%; gap: 8px; }
+  .hero .ctas > .btn { font-size: 13.5px; padding-left: 6px; padding-right: 6px; }
+}
