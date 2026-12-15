@@ -3216,6 +3216,354 @@ function SubmissionsLive({ story = false }: { story?: boolean }) {
   );
 }
 
+
+/** Pink "competition" poster: magenta striped panel on the left, pink duotone Victoria Memorial on the right. */
+function PinkPoster({ theme = "green" }: { theme?: "green" | "red" }) {
+  const tx = theme === "red" ? "pkr" : "pkg";
+  return (
+    <div className={`so pk pk-${theme}`}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&family=Saira+Condensed:wght@600;700;800;900&family=Archivo:wght@400;500;600;700&display=swap');`}</style>
+      <div className="pk-photo pkg-photo" aria-hidden>
+        <img src={`/social/${tx}-photo.webp`} alt="" />
+      </div>
+      <div className="pk-panel pkg-panel" aria-hidden>
+        <div className="pk-glow" />
+      </div>
+      <img src={`/social/${tx}-pixels.png`} alt="" className="pkg-pixels" aria-hidden />
+      <span className="pk-edge" aria-hidden />
+
+      <h1 className="pk-title pkg-logo">
+        <img src="/social/buildathon-word.png" alt="Buildathon" />
+        <span className="pkx-by">
+          by <img src="/studio1-logo.svg" alt="Studio1" />
+        </span>
+      </h1>
+      <div className="pkx-sponsor">
+        <span>Powered by</span>
+        <span className="pkx-gen">
+          <img src="/social/geniffy-mark-white.png" alt="" />
+          <img src="/social/geniffy-wordmark-white.png" alt="Geniffy" />
+        </span>
+      </div>
+      <p className="pk-edition">
+        <b>2026</b> edition<i /> hybrid hackathon
+      </p>
+
+      <div className="pk-ribbon">
+        <span>Build it in one week. Ship it live in one day.</span>
+      </div>
+
+      <div className="pk-box">
+        <i className="pk-tick pk-tl" />
+        <i className="pk-tick pk-br" />
+        <p>
+          Teams of two pick a real problem statement, put Geniffy at the core and ship a working product. One week online, then the top teams build live in Kolkata.
+        </p>
+        <span className="pk-box-bar" aria-hidden>
+          <i />
+          <i />
+          <i />
+        </span>
+      </div>
+
+      <div className="pk-register">
+        <span>
+          Register now at : <b>buildathon.studio1hq.com</b>
+        </span>
+        <i aria-hidden />
+        <i aria-hidden />
+      </div>
+
+      <div className="pkr-dates">
+        <div className="pkr-chip">
+          <span className="pkr-chip-in">
+            <b>12 – 19 Dec</b>
+            <span>Round 1</span>
+            <em>Online build</em>
+          </span>
+        </div>
+        <div className="pkr-chip">
+          <span className="pkr-chip-in">
+            <b>19 Dec</b>
+            <span>Submissions</span>
+            <em>Final project deadline</em>
+          </span>
+        </div>
+        <div className="pkr-chip pkr-hot">
+          <span className="pkr-chip-in">
+            <b>26 Dec</b>
+            <span>Round 2</span>
+            <em>Buildathon day · RERF</em>
+          </span>
+        </div>
+      </div>
+      <div className="pkr-flare" aria-hidden />
+
+      <div className="pk-qr">
+        <PlainQr rows={SITE_QR} className="pk-qr-code" bare color="#ffffff" />
+        <span>
+          Scan to
+          <br />
+          register
+        </span>
+      </div>
+
+      <div className="pk-prize">
+        <span className="pk-prize-k">Prize pool</span>
+        <span className="pk-prize-v">₹20,000+</span>
+        <span className="pkx-incl">
+          <span className="pkx-it">
+            <svg viewBox="0 0 24 24" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm3 6.2c-.5-.9-1.6-1.4-3-1.4-1.7 0-3 .8-3 2.1 0 2.9 6 1.5 6 4.3 0 1.3-1.3 2.1-3 2.1-1.5 0-2.6-.6-3.1-1.6M12 6.2v1.6m0 8.6v1.6" /></svg>
+            Credits
+          </span>
+          <span className="pkx-it">
+            <svg viewBox="0 0 24 24" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" d="M4 11h16v10H4zM3 7h18v4H3zm9 0v14M12 7c-1.5-3-5-3.5-5.5-1.5S9 7 12 7zm0 0c1.5-3 5-3.5 5.5-1.5S15 7 12 7z" /></svg>
+            Goodies
+          </span>
+          <span className="pkx-it">
+            <svg viewBox="0 0 24 24" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" d="M8.5 3 4 5.5 2.5 10l3 1.2V21h13v-9.8l3-1.2L20 5.5 15.5 3c-.6 1.6-1.9 2.5-3.5 2.5S9.1 4.6 8.5 3z" /></svg>
+            Swag
+          </span>
+          <span className="pkx-it">
+            <svg viewBox="0 0 24 24" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3m-4 4h8m-6.5 0 .8-4h3.4l.8 4" /></svg>
+            Prizes
+          </span>
+        </span>
+        <span className="pkx-opp">
+          <svg viewBox="0 0 24 24" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" d="M3 8h18v12H3zM8 8V5h8v3M3 13h18M10 13v2h4v-2" /></svg>
+          Career opportunities at Studio1
+        </span>
+      </div>
+
+      <div className="pkx-foot">
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9zm-1.1 18h1.7L6.3 3.9H4.5z" /></svg>
+          @Studio1HQ
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6v5.4h-4v-4.8c0-1.1 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4z" /></svg>
+          /studio1hq
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z" /></svg>
+          @studio1_hq
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>
+          studio1hq.com
+        </span>
+      </div>
+
+      <span className="pk-bin" aria-hidden>
+        01 0110 1001
+        <br />
+        11 0010 0111
+        <br />
+        10 1101 0010
+      </span>
+    </div>
+  );
+}
+
+
+/** Buildathon day schedule in the pink poster style: wordmark + "Schedule", dotted itinerary, socials, silver Studio1 mark. */
+const PINK_SCHEDULE: [string, string][] = [
+  ["Registration and check-in", "10:00 – 10:30 AM"],
+  ["Inauguration", "10:30 – 11:00 AM"],
+  ["Hack time", "11:00 AM – 4:00 PM"],
+  ["First judging and feedback", "12:00 PM"],
+  ["Lunch break", "1:00 – 1:45 PM"],
+  ["Submissions close", "4:00 PM"],
+  ["Final judging", "4:00 – 5:00 PM"],
+  ["Closing ceremony", "5:00 PM onwards"],
+];
+function PinkSchedule() {
+  return (
+    <div className="so pk pks">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&family=Saira+Condensed:wght@600;700;800;900&family=Archivo:wght@400;500;600;700&display=swap');`}</style>
+      <div className="pks-bg" aria-hidden>
+        <div className="pk-stripes" />
+        <div className="pks-glow" />
+      </div>
+      <span className="pks-frame" aria-hidden />
+      <span className="pks-frame-l" aria-hidden />
+
+      <div className="pks-head">
+        <Wordmark size="giant" />
+        <span className="pks-sub">Schedule</span>
+      </div>
+      <p className="pks-meta">
+        <b>26 December 2026</b>
+        <i />
+        RERF, Barrackpore, Kolkata
+      </p>
+
+      <div className="pks-panel">
+        <ul>
+          {PINK_SCHEDULE.map(([t, time]) => (
+            <li key={t} className={t === "Lunch break" ? "pks-meal" : undefined}>
+              <span className="pks-t">{t}</span>
+              <span className="pks-dots" aria-hidden />
+              <span className="pks-time">{time}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="pks-social">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          STUDIO1HQ
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9Z" />
+          </svg>
+          BUILDATHON.STUDIO1HQ.COM
+        </span>
+      </div>
+      <div className="pks-mark" role="img" aria-label="Studio1">
+        <span className="pks-silver" />
+      </div>
+    </div>
+  );
+}
+
+/** Buildathon day schedule: navy itinerary style (grainy royal-blue card, dotted leaders, dashed frame). */
+function NavySchedule() {
+  return (
+    <div className="nvs">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Saira+Condensed:wght@900&display=swap');`}</style>
+      <span className="nvs-frame" aria-hidden />
+      <div className="nvs-head">
+        <span className="nvs-logo" role="img" aria-label="Buildathon" />
+        <span className="nvs-by">
+          by <span className="nvs-s1" role="img" aria-label="Studio1" />
+        </span>
+        <span className="nvs-sub">Schedule</span>
+      </div>
+      <p className="nvs-ed">
+        <b>2026</b>
+        <em>
+          {"EDITION".split("").map((c, i) => (
+            <span key={i}>{c}</span>
+          ))}
+        </em>
+      </p>
+      <div className="nvs-card">
+        <ul>
+          {PINK_SCHEDULE.map(([t, time]) => (
+            <li key={t}>
+              <span className="nvs-t">{t}</span>
+              <span className="nvs-dots" aria-hidden />
+              <span className="nvs-time">{time}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="nvs-social">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          STUDIO1_HQ
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9zm-1.1 18h1.7L6.3 3.9H4.5z" />
+          </svg>
+          STUDIO1HQ
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9Z" />
+          </svg>
+          BUILDATHON.STUDIO1HQ.COM
+        </span>
+      </div>
+      <span className="nvs-mark" role="img" aria-label="Studio1" />
+    </div>
+  );
+}
+
+/** "Find your duo" reel: eight still scenes (1080x1920), animated and cut together with ffmpeg. */
+function ReelScene({ n }: { n: number }) {
+  const cap = (t: string) => <p className="rl-cap">{t}</p>;
+  if (n === 8)
+    return (
+      <div className="rl rl-end">
+        <span className="rl-word" role="img" aria-label="Buildathon" />
+        <span className="rl-by">
+          by <span className="rl-s1" role="img" aria-label="Studio1" />
+        </span>
+        <p className="rl-kick">This December, find your duo.</p>
+        <PlainQr rows={SITE_QR} className="rl-qr" bare color="#0b0b0b" />
+        <p className="rl-reg">Register now</p>
+        <p className="rl-url">buildathon.studio1hq.com</p>
+        <p className="rl-dates">Teams of two · 12 – 26 December · Kolkata</p>
+      </div>
+    );
+  return (
+    <div className={`rl rl-${n}`}>
+      <div className="rl-grain" aria-hidden />
+      {n === 1 && (
+        <>
+          <img src="/social/victoria-cutout.png" alt="" className="rl-vm" />
+          <Voxel sprite={sprites.star} unit={7} className="rl-v rl-a" />
+          <Voxel sprite={sprites.star} unit={5} className="rl-v rl-b" />
+          {cap("This December…")}
+        </>
+      )}
+      {n === 2 && (
+        <>
+          <Voxel sprite={sprites.smiley} unit={30} className="rl-v rl-mid" />
+          {cap("Every Peter")}
+        </>
+      )}
+      {n === 3 && (
+        <>
+          <Voxel sprite={sprites.smiley} unit={20} className="rl-v rl-p1" />
+          <Voxel sprite={sprites.heart} unit={13} className="rl-v rl-p2" />
+          <Voxel sprite={sprites.smiley} unit={20} className="rl-v rl-p3" />
+          {cap("needs a Ned.")}
+        </>
+      )}
+      {n === 4 && (
+        <>
+          <Voxel sprite={sprites.team} unit={46} className="rl-v rl-mid" />
+          {cap("Find your duo.")}
+        </>
+      )}
+      {n === 5 && (
+        <>
+          <p className="rl-two">2</p>
+          {cap("Teams of two.")}
+        </>
+      )}
+      {n === 6 && (
+        <>
+          <Voxel sprite={sprites.tv} unit={24} className="rl-v rl-mid" />
+          {cap("One week online.")}
+        </>
+      )}
+      {n === 7 && (
+        <>
+          <img src="/venue/rerf-campus.webp" alt="" className="rl-photo" />
+          {cap("One day live.")}
+        </>
+      )}
+    </div>
+  );
+}
+
 export default async function Social({
   searchParams,
 }: {
@@ -3307,6 +3655,9 @@ export default async function Social({
   if (asset === "venue-reveal") return <VenueReveal />;
   if (asset === "swag-drop") return <SwagDrop />;
   if (asset === "event-feed") return <EventPoster />;
+  if (asset.startsWith("reel-")) return <ReelScene n={Number(asset.slice(5))} />;
+  if (asset === "pink-feed" || asset === "event-green") return <PinkPoster theme="green" />;
+  if (asset === "pink-schedule" || asset === "day-schedule") return <NavySchedule />;
   if (asset === "submissions-feed") return <SubmissionsLive />;
   if (asset === "submissions-story") return <SubmissionsLive story />;
   if (asset === "event-story") return <EventPoster story />;
