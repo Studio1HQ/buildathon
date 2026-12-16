@@ -1230,6 +1230,27 @@ const MEET: Record<
     size: 110,
     line: "as our community partner.",
   },
+  innovatex: {
+    tier: "Community Partner",
+    name: "InnovateX Engineers Community",
+    logo: "/sponsors/innovatex-engineers-community.webp",
+    size: 200,
+    line: "as our community partner.",
+  },
+  "gdg-iem": {
+    tier: "Community Partner",
+    name: "GDG on Campus IEM",
+    logo: "/sponsors/gdg-on-campus-iem.webp",
+    size: 130,
+    line: "as our community partner.",
+  },
+  commitx: {
+    tier: "Community Partner",
+    name: "CommitX",
+    logo: "/sponsors/commitx.webp",
+    size: 220,
+    line: "as our community partner.",
+  },
 };
 
 /** Where each post's content sits (measured from the rendered post), so the texture stops just short of it. */
