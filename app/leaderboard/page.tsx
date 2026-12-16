@@ -130,10 +130,7 @@ export default function Leaderboard() {
             Lea<span className="px-letter">d</span>erboard
           </h1>
           <p className="lb-intro">
-            <span className="lb-intro-tag">Buildathon 2026</span>
-            <span>
-              Top <b>25</b> teams, scored out of <b>100</b>
-            </span>
+            <mark className="lb-hl">Buildathon 2026 · Top 25 teams, scored out of 100</mark>
           </p>
         </header>
 

@@ -164,14 +164,6 @@ a.lb-visit:hover { background: var(--fg); border-color: var(--fg); color: #fff; 
 }
 .lb-updated time { white-space: nowrap; }
 
-/* Highlighted intro: a pill with the edition tag and the key numbers in bold */
-.lb-intro {
-  display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; padding: 6px 16px 6px 6px; border-radius: 999px;
-  background: #fff8db; border: 1px solid #f3e3a1; color: #5c4b12; font-size: 15px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
-}
-.lb-intro b { font-weight: 700; color: #1a1a1a; }
-.lb-intro-tag { padding: 4px 11px; border-radius: 999px; background: #f8c21a; color: #1a1a1a; font-family: var(--pixel); font-size: 12.5px; letter-spacing: 0.04em; }
-@media (max-width: 400px) {
-  .lb-intro { gap: 8px; padding: 5px 12px 5px 5px; font-size: 12.5px; }
-  .lb-intro-tag { padding: 3px 8px; font-size: 10.5px; }
-}
+
+/* Intro line highlighted like the About section's highlights (.welcome-body .wb-hl) */
+.lb-hl { padding: 2px 8px; border-radius: 5px; background: #fff1c7; color: var(--fg); font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
