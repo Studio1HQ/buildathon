@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Archivo, Galada } from "next/font/google";
 import { Wordmark } from "@/components/Logo";
 import { Icon } from "@/components/ui/compose-icons";
 import { SITE_QR } from "@/lib/qr-site";
@@ -8,8 +9,14 @@ import { CENSUS_QR } from "@/lib/qr-census";
 import { SUBMIT_QR } from "@/lib/qr-submit";
 import { LUMA_QR } from "@/lib/qr-luma";
 import { JUDGES_QR } from "@/lib/qr-judges";
-import { Voxel, sprites } from "@/components/Voxel";
+import { leaderboard } from "@/lib/leaderboard";
+import { ResultsCover, ResultsTeams, ResultsQr } from "./results/ResultsSet";
+import { Voxel, sprites, type Sprite } from "@/components/Voxel";
 import { site, sponsors, timeline } from "@/lib/content";
+
+// Bengali calligraphy for the Swiss poster's handwritten "Kolkata".
+const galada = Galada({ weight: "400", subsets: ["bengali", "latin"], display: "block" });
+const archivoWide = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "block" });
 
 /**
  * Social posters, 1080 x 1350 (4:5, Instagram and LinkedIn feed size).
@@ -18,6 +25,11 @@ import { site, sponsors, timeline } from "@/lib/content";
  *   /social?asset=register   Main Buildathon poster: register now
  *   /social?asset=sponsors   Call for sponsors
  *   /social?asset=partners   Call for community partners
+ *   /social?asset=swiss      Swiss poster: memorial cut-out, fact columns, prize pool, register
+ *   /social?asset=swiss-story  The same poster as a 9:16 story
+ *   /social?asset=collage    Collage poster: patterned tiles, halftone memorial, facts (collage-story for 9:16)
+ *   /social?asset=results-cover | results-teams | results-qr   Results carousel (app/social/results)
+ *   /social?asset=results    Results are out: grainy blue contours, headline, link, leaderboard on a phone
  *   /social?asset=c1 … c6    Carousel: cover, about, why, perks, timeline, register
  */
 export const metadata: Metadata = {
@@ -3135,6 +3147,215 @@ function SwagDrop() {
 }
 
 
+/** Swiss poster, 1080 x 1350 (story 1080 x 1920): cream paper, colour swatches, small fact columns, the Buildathon
+    lockup, the black-and-white memorial cut out over a flat sky / sun / lawn block, handwritten Bengali "Kolkata". */
+function SwissPoster({ story = false }: { story?: boolean }) {
+  const cols = [
+    { k: "Format", v: ["Hybrid hackathon", "Teams of two", "Free to enter"] },
+    { k: "Online round", v: ["12 – 19 Dec 2026", "Build anywhere"] },
+    { k: "Final day", v: ["26 Dec 2026", "RERF, Barrackpore", "Kolkata"] },
+    { k: "Prizes", v: ["Cash, credits", "Swag, goodies", "Careers"] },
+  ];
+  return (
+    <div className={story ? "sw sw-story" : "sw"}>
+      <div className="sw-swatches" aria-hidden>
+        <i style={{ background: "#45b649" }} />
+        <i style={{ background: "#7ab1d3" }} />
+        <i style={{ background: "#dfa548" }} />
+        <i style={{ background: "#c4c1b9" }} />
+        <i style={{ background: "#6a6a6a" }} />
+      </div>
+      <span className="sw-badge" lang="bn">২০২৬</span>
+      <div className="sw-cols">
+        {cols.map((c) => (
+          <div key={c.k}>
+            <p className="sw-k">{c.k}</p>
+            {c.v.map((v) => <p key={v}>{v}</p>)}
+          </div>
+        ))}
+      </div>
+      <div className="sw-title">
+        <Wordmark size="hero" />
+      </div>
+      <div className="sw-frame">
+        <div className="sw-sky" />
+        <div className="sw-sun" />
+        <div className="sw-lawn" />
+        <img src="/social/memorial-dome-bw.png" alt="Victoria Memorial, Kolkata" className="sw-pic" />
+      </div>
+      <p className={`sw-sign ${galada.className}`} lang="bn">কলকাতা</p>
+      <footer className="sw-foot">
+        <p className="sw-blurb">
+          Buildathon by Studio1 is a free, hybrid hackathon for teams of two. Build online for a week, then the top
+          teams build it live in Kolkata. <b>Register now</b> at <b>buildathon.studio1hq.com</b>, open until 19 December.
+        </p>
+        <div className="sw-prize">
+          <p className="sw-k">Prize pool</p>
+          <p className="sw-amt">/₹20,000+</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+/** Collage poster, 1080 x 1350 (story 1080 x 1920): a rounded frame of bright patterned tiles, the memorial as a
+    halftone cut-out in the middle, the Buildathon lockup and the key facts underneath, on grainy paper. */
+const COLLAGE_TILES: [number, number, number, number, string][] = [
+  // left, top, right, bottom (percent of the frame), pattern. Laid out after the reference's patchwork.
+  [0, 0, 14.2, 45.8, "cl-green"],
+  [14.2, 0, 37.7, 3.5, "cl-blue"],
+  [14.2, 3.5, 37.7, 10.4, "cl-hstripe"],
+  [14.2, 10.4, 37.7, 45.8, "cl-blue cl-wavy"],
+  [37.7, 0, 54.3, 42, "cl-tiger"],
+  [37.7, 42, 69, 60, "cl-coral"],
+  [54.3, 0, 77, 56, "cl-vstripe"],
+  [77, 0, 86, 16, "cl-pink cl-netted"],
+  [86, 0, 100, 15, "cl-navy"],
+  [90.8, 15, 100, 56, "cl-chevron"],
+  [64.7, 16, 100, 30.6, "cl-blue cl-wavy"],
+  [77, 30.6, 90.8, 56, "cl-pink cl-netted"],
+  [64.7, 56, 100, 58.3, "cl-blue"],
+  [0, 45.8, 23.6, 57.6, "cl-dots"],
+  [23.6, 45.8, 37.7, 57.6, "cl-mint"],
+  [0, 57.6, 12, 100, "cl-sun"],
+  [12, 57.6, 37.7, 100, "cl-pink cl-netted"],
+  [37.7, 60, 69, 100, "cl-blue cl-wavy"],
+  [69, 58.3, 74.9, 74.3, "cl-mint"],
+  [74.9, 58.3, 100, 74.3, "cl-tiger"],
+  [69, 74.3, 90.8, 100, "cl-blue cl-wavy"],
+  [90.8, 74.3, 100, 100, "cl-ystripe"],
+];
+
+function CollagePoster({ story = false }: { story?: boolean }) {
+  return (
+    <div className={story ? "cl cl-story" : "cl"}>
+      <div className="cl-frame">
+        {COLLAGE_TILES.map(([l, t, r, b, k], i) => (
+          <i key={i} className={`cl-tile ${k}`} style={{ left: `${l}%`, top: `${t}%`, width: `${r - l}%`, height: `${b - t}%` }} />
+        ))}
+        <img src="/social/cl-curves.svg" alt="" className="cl-lines" />
+        <i className="cl-orb cl-orb1" />
+        <i className="cl-orb cl-orb2" />
+        <i className="cl-orb cl-orb3" />
+        <i className="cl-orb cl-orb4" />
+        <span className="cl-ed">
+          <b>2026</b>
+          <em>Edition</em>
+        </span>
+        <img src="/social/memorial-halftone.png" alt="Victoria Memorial, Kolkata" className="cl-pic" />
+      </div>
+      <footer className="cl-foot">
+        <div className="cl-title">
+          <Wordmark size="hero" />
+        </div>
+        <dl className="cl-facts">
+          <div className="cl-facts-top">
+            <p><dt>Date:</dt> <dd>12 – 26 December 2026</dd></p>
+            <p><dt>Venue:</dt> <dd>RERF, Barrackpore</dd></p>
+            <p><dt>Prize pool:</dt> <dd>₹20,000+</dd></p>
+          </div>
+          <p><dt>Register at:</dt> <dd>buildathon.studio1hq.com</dd></p>
+        </dl>
+      </footer>
+      <i className="cl-grain" aria-hidden />
+    </div>
+  );
+}
+
+/** Voxel builders for the podium, in the site's pixel style (palette letters from components/Voxel). */
+const RS_AVATARS: Record<1 | 2 | 3, Sprite> = {
+  // first: green cap, orange shades, blue hoodie
+  1: [
+    "...GGGGGG...",
+    "..GGGGGGGG..",
+    "..GGGGGGGGGG",
+    "..tttttttt..",
+    "..OOOttOOO..",
+    ".tOOOttOOOt.",
+    "..tttttttt..",
+    "..tttkkttt..",
+    "...tttttt...",
+    "....tttt....",
+    "..BBBBBBBB..",
+    ".BBBBWWBBBB.",
+    "BBBBBBBBBBBB",
+  ],
+  // second: long hair, pink top
+  2: [
+    "...kkkkkk...",
+    "..kkkkkkkk..",
+    ".kkkkkkkkkk.",
+    ".kksssssskk.",
+    ".kssKssKssk.",
+    ".kssssssssk.",
+    ".ksssRRsssk.",
+    ".kksssssskk.",
+    ".kk.ssss.kk.",
+    ".kk.ssss.kk.",
+    "..PPPPPPPP..",
+    ".PPPPPPPPPP.",
+    "PPPPPPPPPPPP",
+  ],
+  // third: short hair, beard, violet top
+  3: [
+    "............",
+    "...KKKKKK...",
+    "..KKKKKKKK..",
+    "..uuuuuuuu..",
+    "..uuKuuKuu..",
+    ".uuuuuuuuuu.",
+    "..uuuuuuuu..",
+    "..KuuWWuuK..",
+    "..KKKKKKKK..",
+    "...KKKKKK...",
+    "..VVVVVVVV..",
+    ".VVVVVVVVVV.",
+    "VVVVVVVVVVVV",
+  ],
+};
+
+/**
+ * One line of poster type set at its natural width and stretched taller, like the extended display type in the reference.
+ * `em` is the line's natural width in ems for this font (measured), so the letters keep their shapes.
+ */
+function FillLine({ text, em, h, w = 1000, className }: { text: string; em: number; h: number; w?: number; className?: string }) {
+  const vw = em * 100;
+  return (
+    <svg viewBox={`0 0 ${vw} 72`} preserveAspectRatio="none" className={`rs-line ${className ?? ""}`} style={{ width: w, height: h }} aria-label={text} role="img">
+      <text x="0" y="72" fontSize="100" textLength={vw} lengthAdjust="spacingAndGlyphs">
+        {text}
+      </text>
+    </svg>
+  );
+}
+
+const RS_PLACES = ["1ST", "2ND", "3RD"] as const;
+
+/** "Results are out": tall extended type on a purple satin sheet, the top 3 builders, the leaderboard link. */
+function ResultsPoster() {
+  return (
+    <div className={`rs ${archivoWide.className}`}>
+      <FillLine text="RESULTS" em={6.059} h={292} />
+      <FillLine text="ARE OUT" em={5.921} h={292} />
+      <div className="rs-top3" aria-label="Top 3">
+        {([1, 2, 3] as const).map((r) => (
+          <figure key={r} className="rs-place">
+            <span className="rs-ava"><Voxel sprite={RS_AVATARS[r]} unit={9} depth={0.45} /></span>
+            <figcaption>{RS_PLACES[r - 1]}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="rs-mid">
+        <FillLine text="BUILDATHON" em={8.708} h={104} w={634} />
+        <span className="rs-star" aria-hidden>★</span>
+        <FillLine text="2026" em={3.244} h={104} w={236} />
+      </div>
+      <FillLine text="BUILDATHON.STUDIO1HQ.COM/LEADERBOARD" em={30.778} h={54} />
+      <i className="rs-satin" aria-hidden />
+    </div>
+  );
+}
+
 /** All-in-one event poster: brand blue, Victoria Memorial, one white fact sheet with the register QR. Feed (4:5) or story (9:16). */
 function EventPoster({ story = false }: { story?: boolean }) {
   const tracks = ["Healthcare", "Retail", "Education", "Agriculture", "Developer tools", "Open innovation"];
@@ -3654,6 +3875,14 @@ export default async function Social({
   if (asset === "venue-drop") return <VenueDrop />;
   if (asset === "venue-reveal") return <VenueReveal />;
   if (asset === "swag-drop") return <SwagDrop />;
+  if (asset === "collage") return <CollagePoster />;
+  if (asset === "collage-story") return <CollagePoster story />;
+  if (asset === "results") return <ResultsPoster />;
+  if (asset === "results-cover") return <ResultsCover />;
+  if (asset === "results-teams") return <ResultsTeams />;
+  if (asset === "results-qr") return <ResultsQr />;
+  if (asset === "swiss") return <SwissPoster />;
+  if (asset === "swiss-story") return <SwissPoster story />;
   if (asset === "event-feed") return <EventPoster />;
   if (asset.startsWith("reel-")) return <ReelScene n={Number(asset.slice(5))} />;
   if (asset === "pink-feed" || asset === "event-green") return <PinkPoster theme="green" />;
