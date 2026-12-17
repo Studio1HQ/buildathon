@@ -15,6 +15,7 @@ next-env.d.ts
 /public/cat.gif
 /public/*.mp4
 /assets/id-card/
+/assets/certificate/
 
 # Luma guest exports contain personal data; never commit them.
 *.csv

@@ -11,6 +11,7 @@ import { LUMA_QR } from "@/lib/qr-luma";
 import { JUDGES_QR } from "@/lib/qr-judges";
 import { leaderboard } from "@/lib/leaderboard";
 import { ResultsCover, ResultsTeams, ResultsQr } from "./results/ResultsSet";
+import { CertParticipantBadge, CertParticipantContour, CertParticipantContourSharp, CertTop25, CertWinner, CertParticipantMosaic, CertParticipantBand } from "./certificate/Certificates";
 import { Voxel, sprites, type Sprite } from "@/components/Voxel";
 import { site, sponsors, timeline } from "@/lib/content";
 
@@ -29,6 +30,7 @@ const archivoWide = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "bloc
  *   /social?asset=swiss-story  The same poster as a 9:16 story
  *   /social?asset=collage    Collage poster: patterned tiles, halftone memorial, facts (collage-story for 9:16)
  *   /social?asset=results-cover | results-teams | results-qr   Results carousel (app/social/results)
+ *   /social?asset=cert-participant-badge | -contour | -contour-sharp | -mosaic | cert-top25 | cert-winner-1..3 | -band   Certificates, A4 landscape (app/social/certificate)
  *   /social?asset=results    Results are out: grainy blue contours, headline, link, leaderboard on a phone
  *   /social?asset=c1 … c6    Carousel: cover, about, why, perks, timeline, register
  */
@@ -3899,6 +3901,15 @@ export default async function Social({
   if (asset === "collage") return <CollagePoster />;
   if (asset === "collage-story") return <CollagePoster story />;
   if (asset === "results") return <ResultsPoster />;
+  if (asset === "cert-participant-badge") return <CertParticipantBadge />;
+  if (asset === "cert-participant-contour") return <CertParticipantContour />;
+  if (asset === "cert-participant-contour-sharp") return <CertParticipantContourSharp />;
+  if (asset === "cert-top25") return <CertTop25 />;
+  if (asset === "cert-winner-1") return <CertWinner place={1} />;
+  if (asset === "cert-winner-2") return <CertWinner place={2} />;
+  if (asset === "cert-winner-3") return <CertWinner place={3} />;
+  if (asset === "cert-participant-mosaic") return <CertParticipantMosaic />;
+  if (asset === "cert-participant-band") return <CertParticipantBand />;
   if (asset === "results-cover") return <ResultsCover />;
   if (asset === "results-teams") return <ResultsTeams />;
   if (asset === "results-qr") return <ResultsQr />;
