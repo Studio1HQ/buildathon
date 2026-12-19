@@ -62,6 +62,7 @@ export function Voxel({
   className,
   style,
   title,
+  palette = PALETTE,
 }: {
   sprite: Sprite;
   unit?: number;
@@ -69,6 +70,8 @@ export function Voxel({
   className?: string;
   style?: CSSProperties;
   title?: string;
+  /** Colours for the sprite's characters; defaults to the shared PALETTE. */
+  palette?: Record<string, string>;
 }) {
   const h = sprite.length;
   const w = Math.max(...sprite.map((r) => r.length));
@@ -95,7 +98,7 @@ export function Voxel({
     for (let x = w - 1; x >= 0; x--) {
       const c = at(x, y);
       if (!c) continue;
-      const col = PALETTE[c] ?? "#999";
+      const col = palette[c] ?? "#999";
       const X = x * unit;
       const Y = y * unit + d;
       if (!at(x, y - 1)) addSide(shade(col, 0.28), shade(col, 0.1), [X, Y, X + unit, Y, X + unit + d, Y - d, X + d, Y - d]);
@@ -112,7 +115,7 @@ export function Voxel({
     for (let x = 0; x < w; x++) {
       const c = at(x, y);
       if (!c) continue;
-      const col = PALETTE[c] ?? "#999";
+      const col = palette[c] ?? "#999";
       const X = x * unit;
       const Y = y * unit + d;
       fronts.set(col, (fronts.get(col) ?? "") + `M${n(X)} ${n(Y)}h${unit}v${unit}h-${unit}Z`);

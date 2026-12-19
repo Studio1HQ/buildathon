@@ -13,7 +13,7 @@ import { PsBrief } from "./PsBrief";
 export const metadata: Metadata = {
   title: "Problem statements",
   description:
-    "Buildathon 2026 problem statements are live. Five real problems from Kolkata and Bengal: hospitals, neighbourhood shops, classrooms, farming and coding teams, plus open innovation. Build a working product with Geniffy and show real impact. Registrations open until 19 Dec 2026.",
+    "Buildathon 2026 problem statements are live. Five real problems from Kolkata and Bengal: hospitals, neighbourhood shops, classrooms, farming and coding teams, plus open innovation. Build a working product with Geniffy and show real impact. Submissions open until 20 Dec 2026, 11:59 PM IST.",
   alternates: { canonical: "/problem-statements" },
   openGraph: { url: "/problem-statements", title: "Problem statements | Buildathon 2026 by Studio1" },
 };
@@ -201,7 +201,7 @@ export default function ProblemStatements() {
             Pro<span className="px-letter">b</span>lem statements
           </h1>
           <p className="hero-intro">Five real problems from Kolkata and Bengal, and open innovation. Build a product that remembers, and show real impact.</p>
-          <p className="ps-meta">Online round 12 – 19 Dec · Submissions open till {site.registrationDeadline}</p>
+          <p className="ps-meta">Online round 12 – 20 Dec · Deadline extended to {site.registrationDeadline}, 11:59 PM IST</p>
           <div className="ctas">
             <ExternalLink href={site.registerUrl} className="btn btn-blue">
               Register your team

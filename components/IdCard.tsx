@@ -378,6 +378,13 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
 
 /* ---------- component ---------- */
 
+/* Studio1's handle on each platform, as linked from studio1hq.com: x.com/Studio1HQ,
+   linkedin.com/company/studio1hq (page name "Studio1"), instagram.com/studio1_hq. */
+const HANDLES = { x: "@Studio1HQ", linkedin: "@Studio1", instagram: "@studio1_hq", facebook: "@Studio1" } as const;
+type Platform = keyof typeof HANDLES;
+/** Swap whichever Studio1 handle the caption carries for the one the platform uses. */
+const withHandle = (text: string, where: Platform) => text.replace(/@(Studio1HQ|Studio1|studio1_hq)\b/g, HANDLES[where]);
+
 const TAGS = "#Buildathon2026 #Studio1 #Hackathon #BuildInPublic #OpenSource #Developers";
 
 const CAPTIONS = [
@@ -389,7 +396,7 @@ const CAPTIONS = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    text: `I'm pleased to share that I'm participating in Buildathon 2026, hosted by @Studio1HQ.\n\nThe format: one week of building an open-source project online, followed by one day to demo it live, ${site.dateDisplay}.\n\nLooking forward to learning from the community and shipping something real.\n\n${TAGS} #TechCommunity`,
+    text: `I'm pleased to share that I'm participating in Buildathon 2026, hosted by ${HANDLES.linkedin}.\n\nThe format: one week of building an open-source project online, followed by one day to demo it live, ${site.dateDisplay}.\n\nLooking forward to learning from the community and shipping something real.\n\n${TAGS} #TechCommunity`,
   },
   {
     id: "x",
@@ -404,7 +411,7 @@ const CAPTIONS = [
   {
     id: "instagram",
     label: "Instagram",
-    text: `Participating in Buildathon 2026 by @Studio1HQ.\n\nOne week online. One day live. ${site.dateDisplay}.\n\n${TAGS} #CodingLife #TechEvents`,
+    text: `Participating in Buildathon 2026 by ${HANDLES.instagram}.\n\nOne week online. One day live. ${site.dateDisplay}.\n\n${TAGS} #CodingLife #TechEvents`,
   },
 ];
 
@@ -561,12 +568,12 @@ export function IdCardMaker() {
       return;
     }
     if (where === "x") {
-      open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${link}`);
+      open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(withHandle(caption, "x"))}&url=${link}`);
       return;
     }
     // LinkedIn, Facebook and Instagram don't accept text or images from a link,
     // so copy the caption and download the badge, ready to paste and attach.
-    const copied = await copy();
+    const copied = await copy(withHandle(caption, where));
     await download();
     const target = where === "linkedin" ? "LinkedIn" : where === "facebook" ? "Facebook" : "Instagram";
     setNote(`${copied ? "Caption copied and badge" : "Badge"} downloaded. Paste it into your ${target} post and attach the image.`);

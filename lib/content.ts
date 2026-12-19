@@ -10,7 +10,7 @@ export const site = {
   dateDisplay: "December 12–26, 2026",
   provisional: "All dates, venue and prizes are provisional and may change.",
   // Shown in the top bar and llms.txt.
-  registrationDeadline: "19 Dec",
+  registrationDeadline: "20 Dec", // extended from 19 Dec; portals close 11:59 PM IST
   // Paste the real links here.
   registerUrl: "https://forms.gle/XpffuAsXmFkRS7FW7", // Google Form
   submitUrl: "https://forms.gle/zukiuRFkHS3NA7Ga9",
@@ -32,7 +32,7 @@ export const site = {
   // Change it to the real deployed URL (no trailing slash).
   siteUrl: "https://www.buildathon.studio1hq.com",
   description:
-    "Buildathon 2026 by Studio1 (Studio One): a free, hybrid hackathon in Kolkata, West Bengal, for teams of two. Hack online from 12 to 19 December 2026, then shortlisted teams build and demo live in Kolkata on 26 December 2026.",
+    "Buildathon 2026 by Studio1 (Studio One): a free, hybrid hackathon in Kolkata, West Bengal, for teams of two. Hack online from 12 to 20 December 2026, then shortlisted teams build and demo live in Kolkata on 26 December 2026.",
   keywords: [
     "Buildathon",
     "Buildathon 2026",
@@ -102,7 +102,7 @@ export const welcome = {
 
 // Homepage: the three format cards.
 export const rounds = [
-  { k: "Round 1", mode: "Online", title: "One-week online build", date: "12 – 19 Dec", body: "Every registered team builds from anywhere and submits by 19 December." },
+  { k: "Round 1", mode: "Online", title: "One-week online build", date: "12 – 20 Dec", body: "Every registered team builds from anywhere and submits by 20 December (extended)." },
   { k: "Round 2", mode: "Offline", title: "Buildathon day", date: "26 Dec", body: "The top teams build from 10 AM to 4 PM, then the closing ceremony at 5 PM." },
 ];
 
@@ -125,8 +125,8 @@ export const buildDay = {
 
 export const timeline = [
   { date: "10 Dec", title: "Registrations open", body: "Sign up your team of two.", icon: "rocket" },
-  { date: "12 – 19 Dec", title: "Online build round", body: "Build from anywhere, all week.", icon: "laptop" },
-  { date: "19 Dec", title: "Submissions close", body: "Submit your project by 19 December.", icon: "upload" },
+  { date: "12 – 20 Dec", title: "Online build round", body: "Build from anywhere, all week.", icon: "laptop" },
+  { date: "20 Dec", title: "Submissions close", body: "Extended: submit by 20 December, 11:59 PM IST.", icon: "upload" },
   { date: "20 – 22 Dec", title: "Project evaluation", body: "Judges review every submission.", icon: "star" },
   { date: "23 Dec", title: "Top teams announced", body: "Shortlisted teams hear from us.", icon: "check" },
   { date: "26 Dec", title: "Buildathon day", body: "Build and demo live at the venue.", icon: "trophy" },
@@ -135,12 +135,12 @@ export const timeline = [
 export const agenda = [
   {
     title: "Online round",
-    date: "12 – 19 December",
+    date: "12 – 20 December",
     icon: "cursor",
     items: [
       ["Mode", "Online, anywhere"],
       ["Build", "Open-source project"],
-      ["Due", "Submit by 19 Dec"],
+      ["Due", "Submit by 20 Dec (extended)"],
     ],
   },
   {
@@ -165,10 +165,32 @@ export const agenda = [
   },
 ];
 
-export type Person = { name: string; role: string };
+export type Person = { name: string; role: string; org?: string; photo?: string };
 
-// Placeholder names: replace with your real judges and mentors.
-export const judges: Person[] = Array.from({ length: 6 }, () => ({ name: "To be announced", role: "Judge" }));
+// Judges with a photo are shown; the rest are blurred "to be revealed" cards.
+export const judges: Person[] = [
+  {
+    name: "Supratim Dhara",
+    role: "CTO & Co-founder",
+    org: "BechoHub",
+    photo: "/judges/supratim-dhara.webp",
+  },
+  {
+    name: "Sagnik Pramanik",
+    role: "Forward Deployed Engineer",
+    org: "sync. labs (YC W24)",
+    photo: "/judges/sagnik-pramanik.webp",
+  },
+  {
+    name: "Srishti Majumder",
+    role: "Packaged App Development Analyst",
+    org: "Accenture",
+    photo: "/judges/srishti-majumder.webp",
+  },
+  { name: "To be revealed", role: "Judge" },
+  { name: "To be revealed", role: "Judge" },
+  { name: "To be revealed", role: "Judge" },
+];
 
 export const mentors: Person[] = [
   { name: "To be announced", role: "Mentor" },
@@ -207,6 +229,8 @@ export const sponsors: { name: string; href?: string; link?: string; logo?: stri
   { name: "IEEE SB AOT", logo: "/sponsors/ieee-sb-aot.webp", tier: "community" },
   { name: "GDG on Campus KGEC", logo: "/sponsors/gdg-on-campus-kgec.webp", tier: "community" },
   { name: "InnovateX Engineers Community", logo: "/sponsors/innovatex-engineers-community.webp", tier: "community" },
+  { name: "GDG on Campus IEM", logo: "/sponsors/gdg-on-campus-iem.webp", tier: "community" },
+  { name: "CommitX", logo: "/sponsors/commitx.webp", tier: "community" },
 ];
 export const tierLabel = { main: "Elite sponsor", partner: "Partner", community: "Community partner" } as const;
 
@@ -231,9 +255,9 @@ export const sponsorCta = {
 export const faq = [
   { q: "Who can take part?", a: "Students, professionals and hobbyists, in teams of two." },
   { q: "Is it free?", a: "Yes. Registration is free." },
-  { q: "How does the hybrid format work?", a: "The first round is online from 12 to 19 December. Shortlisted teams build live on 26 December." },
+  { q: "How does the hybrid format work?", a: "The first round is online from 12 to 20 December. Shortlisted teams build live on 26 December." },
   { q: "Where is the final day?", a: "At Regent Education and Research Foundation (RERF), Barrackpore, Kolkata, on 26 December, from 10 AM with the closing ceremony at 5 PM." },
-  { q: "How do I submit my project?", a: "Submissions are live. Submit your project through the form linked from the Submit your project button on the site, by 19 December." },
+  { q: "How do I submit my project?", a: "Submissions are live. Submit your project through the form linked from the Submit your project button on the site, by 20 December, 11:59 PM IST. The deadline has been extended from 19 December." },
   { q: "What are the problem statements?", a: "Six tracks: healthcare, retail, education, agriculture, developer tools and open innovation. Full briefs are on the problem statements page." },
   { q: "Is Studio1 hiring?", a: "Yes. Studio1 is hiring, and the Buildathon is a great way to show us what you can build." },
 ];

@@ -16,10 +16,10 @@ export function PixelTitle({ text }: { text: string }) {
   );
 }
 
-export function SectionHead({ tag, title, icon }: { tag: string; title: string; icon: SpriteName }) {
+export function SectionHead({ tag, title, icon }: { tag: string; title: string; icon?: SpriteName }) {
   return (
     <header className="head">
-      <Voxel sprite={sprites[icon]} className="head-vox" />
+      {icon && <Voxel sprite={sprites[icon]} className="head-vox" />}
       <span className="tag">{tag}</span>
       <h2>
         <PixelTitle text={title} />
@@ -60,7 +60,7 @@ export function Footer() {
     { label: "Rule book", href: site.rulebookUrl },
     { label: "Problem statements", href: "/problem-statements" },
     { label: "Partners", href: "/community-partners" },
-    { label: "Sponsor", href: sponsorCta.href },
+    { label: "Sponsors", href: sponsorCta.href },
     { label: "Discord", href: site.discordUrl, ext: true },
     { label: "Brand kit", href: "/brand-kit" },
     { label: "Contact", href: `mailto:${site.contact}` },
@@ -140,7 +140,7 @@ function StripBricks({ flip = false }: { flip?: boolean }) {
 
 export function TopBar() {
   return (
-    <a href="/problem-statements" className="topbar tb" aria-label={`Buildathon is live: problem statements out, registrations open till ${site.registrationDeadline}. View problems`}>
+    <a href="/problem-statements" className="topbar tb" aria-label={`Submission deadline extended to ${site.registrationDeadline}, 11:59 PM IST. View problems`}>
       {/* the Victoria Memorial, blended faintly into both ends */}
       <span className="tb-mem tb-mem-l" aria-hidden />
       <span className="tb-mem tb-mem-r" aria-hidden />
@@ -149,7 +149,7 @@ export function TopBar() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/topbar/buildathon-wordmark-white.png" alt="Buildathon" />
         <span className="tb-sep" aria-hidden>/</span>
-        <span className="tb-detail">Problem statements and submissions are live<span className="tb-more"> · Submissions open till {site.registrationDeadline}</span></span>
+        <span className="tb-detail">Submission deadline extended to {site.registrationDeadline}<span className="tb-more"> · Portals close 11:59 PM IST</span></span>
       </span>
       <span className="tb-cta">
         View problems
