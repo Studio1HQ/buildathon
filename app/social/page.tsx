@@ -2774,64 +2774,92 @@ function IdCardHm() {
   );
 }
 
-/** Judge announcement, 1080 x 1350: dark left half with the name, the judge in black and white on a pixel
- *  mosaic on the right (each photo pre-framed so faces share one size and centre), and a full-width white
- *  strip at the foot with Buildathon by Studio1. */
-const JUDGE_POST: Record<string, { pal: string[]; seed: number }> = {
-  "supratim-dhara": { pal: ["#2f8cff", "#79c3ff", "#5b4bdb"], seed: 11 },
-  "sagnik-pramanik": { pal: ["#ff8a1f", "#ffc72c", "#ff6fa8"], seed: 23 },
-  "srishti-majumder": { pal: ["#5b4bdb", "#958af2", "#ff6fa8"], seed: 37 },
+/** Judge announcement, 1080 x 1350, on white: Buildathon by Studio1 and 2026 EDITION at the top, then the
+ *  judge card from the website at poster size (pixel-stepped corners, brand colour, soft pixel blocks). */
+const JP_COLOR: Record<string, string> = {
+  "supratim-dhara": "#2f8cff",
+  "sagnik-pramanik": "#f26a1b",
+  "srishti-majumder": "#5b4bdb",
 };
-
-/** Soft pixel mosaic behind the portrait: 135px cells in two tones with a rare accent. */
-function JpMosaic({ pal, seed }: { pal: string[]; seed: number }) {
-  const cells: { x: number; y: number; c: string }[] = [];
-  for (let r = 0; r < 9; r++)
-    for (let q = 0; q < 4; q++) {
-      const v = rnd(seed + r * 13 + q * 7);
-      cells.push({ x: q * 135, y: r * 135, c: pal[v < 0.58 ? 0 : v < 0.9 ? 1 : 2] });
-    }
-  return (
-    <svg className="jp-mosaic" viewBox="0 0 540 1150" preserveAspectRatio="none" aria-hidden>
-      {cells.map((m, i) => (
-        <rect key={i} x={m.x} y={m.y} width={135.5} height={135.5} fill={m.c} />
-      ))}
-    </svg>
-  );
-}
+const JP_BLOCKS: [number, number, number, number][] = [
+  [0, 0, 110, 110], [110, 110, 62, 62], [0, 220, 62, 62], [598, 330, 62, 62], [536, 470, 62, 62], [440, 0, 62, 62],
+];
 
 function JudgePost({ slug }: { slug: string }) {
   const p = judges.find((j) => j.photo?.includes(slug));
-  const f = JUDGE_POST[slug];
-  if (!p || !f) return null;
-  const [first, ...rest] = p.name.split(" ");
+  if (!p) return null;
   return (
     <div className="sl jp">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');`}</style>
       <img src="/social/topo.svg" alt="" className="jp-topo" />
-      <div className="jp-left">
-        <p className="jp-kicker">Meet the judge</p>
-        <div>
-          <p className="jp-name">
-            {first}
-            <br />
-            {rest.join(" ")}
-          </p>
-          <p className="jp-role">
-            {p.role} <b>@ {p.org}</b>
-          </p>
-        </div>
-      </div>
-      <div className="jp-right">
-        <JpMosaic pal={f.pal} seed={f.seed} />
-        <span className="jp-noise" aria-hidden />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="jp-photo" src={`/social/judges/${slug}-post.webp`} alt={p.name} />
-        <span className="jp-stipple" aria-hidden />
-      </div>
-      <div className="jp-foot">
+      <div className="jp-top">
         <Wordmark size="small" />
-        <span className="jp-url">buildathon.studio1hq.com</span>
+        <span className="jp-ed">
+          <b>2026</b>
+          <em>Edition</em>
+        </span>
+      </div>
+      <div className="jp-photo" style={{ background: JP_COLOR[slug] }}>
+        {JP_BLOCKS.map(([x, y, w, h], i) => (
+          <span key={i} className="jp-px" style={{ left: x, top: y, width: w, height: h, opacity: i % 2 ? 0.12 : 0.2 }} />
+        ))}
+        <img src={`/judges/${slug}-cut.webp`} alt={p.name} />
+      </div>
+      <span className="jp-tag">#JUDGE</span>
+      <div className="jp-text">
+        {/* The name runs exactly the width of the photo card. */}
+        <svg className="jp-name" viewBox={`0 0 660 ${Math.round(660 / (p.name.length * 0.5) * 0.92)}`} width={660} aria-label={p.name}>
+          <text x="0" y="100%" textLength="660" lengthAdjust="spacingAndGlyphs" style={{ fontSize: Math.round(660 / (p.name.length * 0.5)) }}>
+            {p.name.toUpperCase()}
+          </text>
+        </svg>
+        <p className="jp-role">
+          {p.role}
+          <br />@ {p.org}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Judge ID card, 888 x 1238 (the badge size), in the judge-post design: lanyard slot, Buildathon by Studio1
+ *  and 2026 EDITION, the pixel photo card with #JUDGE, the name across the card width, then role and @ org. */
+const JID_BLOCKS: [number, number, number, number][] = [
+  [0, 0, 100, 100], [100, 100, 56, 56], [0, 200, 56, 56], [544, 300, 56, 56], [488, 428, 56, 56], [400, 0, 56, 56],
+];
+
+function JudgeId({ slug }: { slug: string }) {
+  const p = judges.find((j) => j.photo?.includes(slug));
+  if (!p) return null;
+  const fs = Math.round(600 / (p.name.length * 0.5));
+  return (
+    <div className="so jid">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap'); html, body, main, body > * { background: transparent !important; }`}</style>
+      <img src="/social/topo.svg" alt="" className="jid-topo" />
+      <div className="jid-top">
+        <Wordmark size="small" />
+        <span className="jp-ed jid-ed">
+          <b>2026</b>
+          <em>Edition</em>
+        </span>
+      </div>
+      <div className="jp-photo jid-photo" style={{ background: JP_COLOR[slug] }}>
+        {JID_BLOCKS.map(([x, y, w, h], i) => (
+          <span key={i} className="jp-px" style={{ left: x, top: y, width: w, height: h, opacity: i % 2 ? 0.12 : 0.2 }} />
+        ))}
+        <img src={`/judges/${slug}-cut.webp`} alt={p.name} />
+      </div>
+      <span className="jp-tag jid-tag">#JUDGE</span>
+      <div className="jid-text">
+        <svg className="jp-name jid-name" viewBox={`0 0 600 ${Math.round(fs * 0.92)}`} width={600} aria-label={p.name}>
+          <text x="0" y="100%" textLength="600" lengthAdjust="spacingAndGlyphs" style={{ fontSize: fs }}>
+            {p.name.toUpperCase()}
+          </text>
+        </svg>
+        <p className="jp-role jid-role">
+          {p.role}
+          <br />@ {p.org}
+        </p>
       </div>
     </div>
   );
@@ -3977,6 +4005,7 @@ export default async function Social({
   if (asset === "story-cat") return <StoryCat />;
   if (asset === "prize-tickets") return <PrizeTickets />;
   if (asset === "idv5-participant") return <IdCardHm />;
+  if (asset.startsWith("idv6-judge-")) return <JudgeId slug={asset.slice("idv6-judge-".length)} />;
   if (asset.startsWith("judge-post-")) return <JudgePost slug={asset.slice("judge-post-".length)} />;
   if (asset.startsWith("idv4-")) {
     const [, role, person] = asset.split("-");
