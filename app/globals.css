@@ -4816,23 +4816,23 @@ body:has(.so.pk) { background: #12030f; }
 /* Judge announcement post (jp), 1080 x 1350: black left half, white logo strip, grainy pixel mosaic with a
    black-and-white cut-out portrait on the right */
 .sl.jp { background: #0b0b0d; color: #fff; }
-.jp-left { position: absolute; left: 0; top: 0; width: 540px; height: 1150px; padding: 70px 56px 64px; z-index: 1; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
-.jp-kicker { margin: 0; font-size: 64px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.02; }
-.jp-name { margin: 0; font-weight: 600; letter-spacing: -0.055em; line-height: 1; }
-.jp-role { margin: 34px 0 0; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: rgba(255, 255, 255, 0.92); }
-.jp-role span { display: block; margin-top: 4px; font-weight: 400; color: rgba(255, 255, 255, 0.58); }
-.jp-right { position: absolute; right: 0; top: 0; width: 540px; height: 1350px; overflow: hidden; }
-.jp-mosaic { position: absolute; inset: -40px; width: 620px; height: 1430px; filter: blur(22px); }
-.jp-noise { position: absolute; inset: 0; opacity: 0.6 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 300px 300px; mix-blend-mode: overlay; opacity: 0.85; }
-.jp-photo { position: absolute; max-width: none; filter: grayscale(1) contrast(1.18) brightness(1.05); }
-.jp-stipple { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 2.4 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 260px 260px; mix-blend-mode: overlay; opacity: 0.7; pointer-events: none; }
-.jp-q { position: absolute; left: 50%; top: 44%; width: 220px; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.2)); }
-.jp-foot { position: absolute; left: 0; bottom: 0; width: 540px; height: 200px; padding: 0 56px; box-sizing: border-box; display: flex; align-items: center; background: #fff; color: #0f0f0f; }
+.jp-left { position: absolute; left: 0; top: 0; width: 540px; height: 1150px; padding: 76px 56px 68px; z-index: 1; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+.jp-kicker { margin: 0; align-self: flex-start; padding: 12px 22px; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 999px; font-size: 26px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
+.jp-name { margin: 0; font-size: 100px; font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; }
+.jp-role { margin: 34px 0 0; font-size: 30px; font-weight: 400; letter-spacing: -0.015em; line-height: 1.3; color: rgba(255, 255, 255, 0.7); }
+.jp-role b { font-weight: 600; color: #ffc72c; white-space: nowrap; }
+.jp-right { position: absolute; right: 0; top: 0; width: 540px; height: 1150px; overflow: hidden; }
+.jp-mosaic { position: absolute; inset: -40px; width: 620px; height: 1230px; filter: blur(22px); }
+.jp-noise { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 300px 300px; mix-blend-mode: overlay; opacity: 0.6; }
+.jp-photo { position: absolute; left: 0; top: 0; width: 540px; height: 1150px; max-width: none; filter: grayscale(1) contrast(1.15) brightness(1.04); }
+.jp-stipple { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 2.4 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 260px 260px; mix-blend-mode: overlay; opacity: 0.6; pointer-events: none; }
+.jp-foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 200px; padding: 0 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; background: #fff; color: #0f0f0f; }
 .jp-foot .wordmark { align-items: flex-start; }
-.jp-foot .wm-word { font-size: 92px !important; letter-spacing: -0.03em; }
-.jp-foot .wm-meta { margin-top: 12px !important; }
+.jp-foot .wm-word { font-size: 96px !important; letter-spacing: -0.03em; }
+.jp-foot .wm-meta { margin-top: 10px !important; }
 .jp-foot .wm-by { font-size: 30px !important; }
 .jp-foot .wm-by img { height: 36px !important; }
+.jp-url { font-size: 28px; font-weight: 500; letter-spacing: -0.01em; color: #0f0f0f; padding: 14px 24px; border: 2px solid #0f0f0f; border-radius: 999px; line-height: 1; }
 .jp-topo { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; opacity: 0.1; pointer-events: none; clip-path: inset(0 540px 200px 0); }
 /* Judges: pixel-stepped corners and soft pixel blocks behind each portrait (as before the rounded pass) */
 .jury-photo { border-radius: 0 !important; clip-path: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px)); }

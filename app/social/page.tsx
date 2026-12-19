@@ -2774,26 +2774,25 @@ function IdCardHm() {
   );
 }
 
-/** Judge announcement, 1080 x 1350: dark left half with the name, cut-out portrait in black and white on a
- *  brand colour with pixel blocks on the right, Buildathon by Studio1 in a white strip at the foot. */
-const JUDGE_POST: Record<string, { pal: string[]; w: number; h: number; x: number; y: number }> = {
-  "supratim-dhara": { pal: ["#2f8cff", "#79c3ff", "#5b4bdb"], w: 1000, h: 1778, x: -168, y: -259 },
-  "sagnik-pramanik": { pal: ["#ff8a1f", "#ffc72c", "#ff6fa8"], w: 1845, h: 1845, x: -679, y: -495 },
-  "srishti-majumder": { pal: ["#5b4bdb", "#958af2", "#ff6fa8"], w: 1440, h: 1080, x: -446, y: 270 },
+/** Judge announcement, 1080 x 1350: dark left half with the name, the judge in black and white on a pixel
+ *  mosaic on the right (each photo pre-framed so faces share one size and centre), and a full-width white
+ *  strip at the foot with Buildathon by Studio1. */
+const JUDGE_POST: Record<string, { pal: string[]; seed: number }> = {
+  "supratim-dhara": { pal: ["#2f8cff", "#79c3ff", "#5b4bdb"], seed: 11 },
+  "sagnik-pramanik": { pal: ["#ff8a1f", "#ffc72c", "#ff6fa8"], seed: 23 },
+  "srishti-majumder": { pal: ["#5b4bdb", "#958af2", "#ff6fa8"], seed: 37 },
 };
-const TBR_PAL = ["#ffc72c", "#ff8a1f", "#2fbf4a"];
-const JP_SEED: Record<string, number> = { "supratim-dhara": 11, "sagnik-pramanik": 23, "srishti-majumder": 37 };
 
 /** Soft pixel mosaic behind the portrait: 135px cells in two tones with a rare accent. */
 function JpMosaic({ pal, seed }: { pal: string[]; seed: number }) {
   const cells: { x: number; y: number; c: string }[] = [];
-  for (let r = 0; r < 10; r++)
+  for (let r = 0; r < 9; r++)
     for (let q = 0; q < 4; q++) {
       const v = rnd(seed + r * 13 + q * 7);
       cells.push({ x: q * 135, y: r * 135, c: pal[v < 0.58 ? 0 : v < 0.9 ? 1 : 2] });
     }
   return (
-    <svg className="jp-mosaic" viewBox="0 0 540 1350" preserveAspectRatio="none" aria-hidden>
+    <svg className="jp-mosaic" viewBox="0 0 540 1150" preserveAspectRatio="none" aria-hidden>
       {cells.map((m, i) => (
         <rect key={i} x={m.x} y={m.y} width={135.5} height={135.5} fill={m.c} />
       ))}
@@ -2804,57 +2803,35 @@ function JpMosaic({ pal, seed }: { pal: string[]; seed: number }) {
 function JudgePost({ slug }: { slug: string }) {
   const p = judges.find((j) => j.photo?.includes(slug));
   const f = JUDGE_POST[slug];
-  const tbr = !p || !f;
-  const [first, ...rest] = (p?.name ?? "To be revealed").split(" ");
-  // Long names step down a size so the longest word stays inside the dark half.
-  const longest = Math.max(...(p?.name ?? "To be").split(" ").map((w) => w.length));
+  if (!p || !f) return null;
+  const [first, ...rest] = p.name.split(" ");
   return (
     <div className="sl jp">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/social/topo.svg" alt="" className="jp-topo" />
       <div className="jp-left">
-        <p className="jp-kicker">
-          {tbr ? "One more" : "Meet the"}
-          <br />
-          {tbr ? "judge" : "judge"}
-        </p>
-        <div className="jp-name-wrap">
-          <p className="jp-name" style={{ fontSize: longest > 7 ? 104 : 128 }}>
-            {tbr ? (
-              <>
-                To be
-                <br />
-                revealed
-              </>
-            ) : (
-              <>
-                {first}
-                <br />
-                {rest.join(" ")}
-              </>
-            )}
+        <p className="jp-kicker">Meet the judge</p>
+        <div>
+          <p className="jp-name">
+            {first}
+            <br />
+            {rest.join(" ")}
           </p>
-          {!tbr && (
-            <p className="jp-role">
-              {p.role}
-              <span>{p.org}</span>
-            </p>
-          )}
+          <p className="jp-role">
+            {p.role} <b>@ {p.org}</b>
+          </p>
         </div>
       </div>
       <div className="jp-right">
-        <JpMosaic pal={f?.pal ?? TBR_PAL} seed={JP_SEED[slug] ?? 5} />
+        <JpMosaic pal={f.pal} seed={f.seed} />
         <span className="jp-noise" aria-hidden />
-        {tbr ? (
-          <Voxel sprite={sprites.question} className="jp-q" />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="jp-photo" src={`/social/judges/${slug}.webp`} alt={p.name} style={{ width: f.w, height: f.h, left: f.x, top: f.y }} />
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="jp-photo" src={`/social/judges/${slug}-post.webp`} alt={p.name} />
         <span className="jp-stipple" aria-hidden />
       </div>
       <div className="jp-foot">
         <Wordmark size="small" />
+        <span className="jp-url">buildathon.studio1hq.com</span>
       </div>
     </div>
   );

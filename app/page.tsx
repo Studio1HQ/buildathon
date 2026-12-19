@@ -13,7 +13,7 @@ import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
 import { Caveat } from "next/font/google";
 
 // Handwritten note under the hero's submit button.
-const hand = Caveat({ subsets: ["latin"], weight: ["500"], display: "swap" });
+const hand = Caveat({ subsets: ["latin"], weight: ["500"], display: "block", preload: true });
 
 const TONES = ["blue", "orange", "green", "purple", "pink"] as const;
 /** "13:45", "14:30" -> "1:45 – 2:30 PM"; AM/PM is written once unless the slot crosses noon. */
