@@ -10,6 +10,10 @@ import { SubmitDialog } from "@/components/SubmitDialog";
 import { Voxel, sprites } from "@/components/Voxel";
 import { faq, buildDay, judges, nav, rounds, site, sponsors, tierLabel, timeline, welcome, type Person } from "@/lib/content";
 import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
+import { Caveat } from "next/font/google";
+
+// Handwritten note under the hero's submit button.
+const hand = Caveat({ subsets: ["latin"], weight: ["500"], display: "swap" });
 
 const TONES = ["blue", "orange", "green", "purple", "pink"] as const;
 /** "13:45", "14:30" -> "1:45 – 2:30 PM"; AM/PM is written once unless the slot crosses noon. */
@@ -75,6 +79,7 @@ function People({ list }: { list: Person[] }) {
         p.photo ? (
           <div key={p.name} className="jury-card">
             <span className="jury-photo" style={{ background: JURY_BG[i % JURY_BG.length] }}>
+              <span className="jury-px" aria-hidden />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.photo.replace(".webp", "-cut.webp")} alt={p.name} draggable={false} />
             </span>
@@ -85,6 +90,7 @@ function People({ list }: { list: Person[] }) {
         ) : (
           <div key={i} className="jury-card jury-tbr">
             <span className="jury-photo" style={{ background: JURY_BG[i % JURY_BG.length] }}>
+              <span className="jury-px" aria-hidden />
               <Voxel sprite={sprites.question} className="jury-q" />
             </span>
             <p className="jury-name" aria-label="Judge to be revealed">
@@ -126,10 +132,19 @@ export default function Home() {
                 <Icon name="brief" size={18} strokeWidth={1.75} />
                 Problem statements
               </Link>
-              <SubmitDialog submitUrl={site.submitUrl} registerUrl={site.registerUrl} deadline="20 December" className="btn btn-green btn-icon hero-submit">
-                <Icon name="upload" size={18} strokeWidth={1.75} />
-                Submit your project
-              </SubmitDialog>
+              <span className="hero-submit-wrap">
+                <SubmitDialog submitUrl={site.submitUrl} registerUrl={site.registerUrl} deadline="20 December" className="btn btn-green btn-icon hero-submit">
+                  <Icon name="upload" size={18} strokeWidth={1.75} />
+                  Submit your project
+                </SubmitDialog>
+                <span className={`hero-note ${hand.className}`} aria-hidden>
+                  <svg viewBox="0 0 40 36" width="30" height="27" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M36 30C22 30 12 22 9 6" />
+                    <path d="M3 11l6-6 6 6" />
+                  </svg>
+                  extended till 20th Dec
+                </span>
+              </span>
             </div>
           </div>
         </section>
@@ -156,7 +171,7 @@ export default function Home() {
               <a href="https://www.studio1hq.com" target="_blank" rel="noopener noreferrer" className="wb-studio">
                 <img src="/studio1-logo.svg" alt="Studio1" />
               </a>
-              . This December, Buildathon runs in <mark className="wb-hl">two rounds</mark>. Every registered team takes on a <mark className="wb-hl">one-week online build</mark> between <mark className="wb-hl">12 and 19 December</mark>, and the top teams meet at{" "}
+              . This December, Buildathon runs in <mark className="wb-hl">two rounds</mark>. Every registered team takes on a <mark className="wb-hl">one-week online build</mark> between <mark className="wb-hl">12 and 20 December</mark>, and the top teams meet at{" "}
               <span className="venue-reveal">
                 <a href={site.venue.mapsUrl} target="_blank" rel="noopener noreferrer" className="venue-name">
                   {site.venue.short}

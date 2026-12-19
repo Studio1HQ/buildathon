@@ -2776,34 +2776,50 @@ function IdCardHm() {
 
 /** Judge announcement, 1080 x 1350: dark left half with the name, cut-out portrait in black and white on a
  *  brand colour with pixel blocks on the right, Buildathon by Studio1 in a white strip at the foot. */
-const JUDGE_POST: Record<string, { bg: string; w: number; h: number; x: number; y: number }> = {
-  "supratim-dhara": { bg: "#2f8cff", w: 1000, h: 1778, x: -168, y: -259 },
-  "sagnik-pramanik": { bg: "#f26a1b", w: 1845, h: 1845, x: -679, y: -495 },
-  "srishti-majumder": { bg: "#5b4bdb", w: 1440, h: 1080, x: -446, y: 270 },
+const JUDGE_POST: Record<string, { pal: string[]; w: number; h: number; x: number; y: number }> = {
+  "supratim-dhara": { pal: ["#2f8cff", "#79c3ff", "#5b4bdb"], w: 1000, h: 1778, x: -168, y: -259 },
+  "sagnik-pramanik": { pal: ["#ff8a1f", "#ffc72c", "#ff6fa8"], w: 1845, h: 1845, x: -679, y: -495 },
+  "srishti-majumder": { pal: ["#5b4bdb", "#958af2", "#ff6fa8"], w: 1440, h: 1080, x: -446, y: 270 },
 };
-// Pixel blocks on the colour half: [column, row, size in cells, tone]; one cell is 60px.
-const JP_BLOCKS: [number, number, number, "l" | "d"][] = [
-  [0, 0, 2, "l"], [2, 1, 1, "l"], [7, 0, 1, "d"], [6, 3, 1, "l"], [0, 7, 1, "d"], [1, 8, 2, "l"],
-  [7, 10, 2, "d"], [5, 12, 1, "l"], [0, 13, 1, "l"], [8, 6, 1, "l"],
-];
+const TBR_PAL = ["#ffc72c", "#ff8a1f", "#2fbf4a"];
+const JP_SEED: Record<string, number> = { "supratim-dhara": 11, "sagnik-pramanik": 23, "srishti-majumder": 37 };
+
+/** Soft pixel mosaic behind the portrait: 135px cells in two tones with a rare accent. */
+function JpMosaic({ pal, seed }: { pal: string[]; seed: number }) {
+  const cells: { x: number; y: number; c: string }[] = [];
+  for (let r = 0; r < 10; r++)
+    for (let q = 0; q < 4; q++) {
+      const v = rnd(seed + r * 13 + q * 7);
+      cells.push({ x: q * 135, y: r * 135, c: pal[v < 0.58 ? 0 : v < 0.9 ? 1 : 2] });
+    }
+  return (
+    <svg className="jp-mosaic" viewBox="0 0 540 1350" preserveAspectRatio="none" aria-hidden>
+      {cells.map((m, i) => (
+        <rect key={i} x={m.x} y={m.y} width={135.5} height={135.5} fill={m.c} />
+      ))}
+    </svg>
+  );
+}
 
 function JudgePost({ slug }: { slug: string }) {
   const p = judges.find((j) => j.photo?.includes(slug));
   const f = JUDGE_POST[slug];
   const tbr = !p || !f;
-  const bg = f?.bg ?? "#ffc72c";
   const [first, ...rest] = (p?.name ?? "To be revealed").split(" ");
   // Long names step down a size so the longest word stays inside the dark half.
   const longest = Math.max(...(p?.name ?? "To be").split(" ").map((w) => w.length));
   return (
     <div className="sl jp">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/social/topo.svg" alt="" className="jp-topo" />
       <div className="jp-left">
         <p className="jp-kicker">
-          <span className="jp-dot" aria-hidden />
-          {tbr ? "One more judge" : "Meet the jury"}
+          {tbr ? "One more" : "Meet the"}
+          <br />
+          {tbr ? "judge" : "judge"}
         </p>
         <div className="jp-name-wrap">
-          <p className="jp-name" style={{ fontSize: longest > 7 ? 96 : 118 }}>
+          <p className="jp-name" style={{ fontSize: longest > 7 ? 104 : 128 }}>
             {tbr ? (
               <>
                 To be
@@ -2818,25 +2834,27 @@ function JudgePost({ slug }: { slug: string }) {
               </>
             )}
           </p>
-          <p className="jp-role">{tbr ? "Judge · Buildathon 2026" : p.role}</p>
-          {!tbr && <p className="jp-org">{p.org}</p>}
+          {!tbr && (
+            <p className="jp-role">
+              {p.role}
+              <span>{p.org}</span>
+            </p>
+          )}
         </div>
       </div>
-      <div className="jp-right" style={{ background: bg }}>
-        {JP_BLOCKS.map(([c, r, n, t], i) => (
-          <span key={i} className={`jp-blk jp-blk-${t}`} style={{ left: c * 60, top: r * 60, width: n * 60, height: n * 60 }} />
-        ))}
+      <div className="jp-right">
+        <JpMosaic pal={f?.pal ?? TBR_PAL} seed={JP_SEED[slug] ?? 5} />
+        <span className="jp-noise" aria-hidden />
         {tbr ? (
           <Voxel sprite={sprites.question} className="jp-q" />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img className="jp-photo" src={`/social/judges/${slug}.webp`} alt={p.name} style={{ width: f.w, height: f.h, left: f.x, top: f.y }} />
         )}
-        <span className="jp-grain" aria-hidden />
+        <span className="jp-stipple" aria-hidden />
       </div>
       <div className="jp-foot">
         <Wordmark size="small" />
-        <span className="jp-foot-meta">Judge · Buildathon 2026</span>
       </div>
     </div>
   );

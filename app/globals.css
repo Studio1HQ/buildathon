@@ -4813,28 +4813,32 @@ body:has(.so.pk) { background: #12030f; }
 .idh-qr { right: 116px; top: 912px; width: 210px; height: 210px; z-index: 3; padding: 15px; box-sizing: border-box; border-radius: 24px; background: #fff6e8; }
 .idh-qr svg { display: block; width: 100%; height: 100%; }
 
-/* Judge announcement post (jp), 1080 x 1350 */
-.sl.jp { background: #0e0e12; color: #fff; }
-.jp-left { position: absolute; left: 0; top: 0; width: 540px; height: 1170px; padding: 84px 64px 70px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
-.jp-kicker { margin: 0; display: inline-flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 500; letter-spacing: -0.02em; }
-.jp-dot { width: 16px; height: 16px; background: #ffc72c; box-shadow: 16px 0 0 #2f8cff, 0 16px 0 #f26a1b, 16px 16px 0 #2fbf4a; margin-right: 18px; }
-.jp-name { margin: 0; font-size: 118px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.95; }
-.jp-role { margin: 30px 0 0; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: rgba(255, 255, 255, 0.92); }
-.jp-org { margin: 8px 0 0; font-size: 30px; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.6); }
+/* Judge announcement post (jp), 1080 x 1350: black left half, white logo strip, grainy pixel mosaic with a
+   black-and-white cut-out portrait on the right */
+.sl.jp { background: #0b0b0d; color: #fff; }
+.jp-left { position: absolute; left: 0; top: 0; width: 540px; height: 1150px; padding: 70px 56px 64px; z-index: 1; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+.jp-kicker { margin: 0; font-size: 64px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.02; }
+.jp-name { margin: 0; font-weight: 600; letter-spacing: -0.055em; line-height: 1; }
+.jp-role { margin: 34px 0 0; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: rgba(255, 255, 255, 0.92); }
+.jp-role span { display: block; margin-top: 4px; font-weight: 400; color: rgba(255, 255, 255, 0.58); }
 .jp-right { position: absolute; right: 0; top: 0; width: 540px; height: 1350px; overflow: hidden; }
-.jp-blk { position: absolute; }
-.jp-blk-l { background: rgba(255, 255, 255, 0.2); }
-.jp-blk-d { background: rgba(0, 0, 0, 0.12); }
-.jp-photo { position: absolute; max-width: none; filter: grayscale(1) contrast(1.12) brightness(1.04); }
-.jp-grain { position: absolute; inset: 0; background: url(/social/riso-grain.png) center / 540px auto; mix-blend-mode: soft-light; opacity: 0.55; pointer-events: none; }
+.jp-mosaic { position: absolute; inset: -40px; width: 620px; height: 1430px; filter: blur(22px); }
+.jp-noise { position: absolute; inset: 0; opacity: 0.6 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 300px 300px; mix-blend-mode: overlay; opacity: 0.85; }
+.jp-photo { position: absolute; max-width: none; filter: grayscale(1) contrast(1.18) brightness(1.05); }
+.jp-stipple { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 2.4 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 260px 260px; mix-blend-mode: overlay; opacity: 0.7; pointer-events: none; }
 .jp-q { position: absolute; left: 50%; top: 44%; width: 220px; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.2)); }
-.jp-foot { position: absolute; left: 0; bottom: 0; width: 540px; height: 180px; padding: 0 64px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 12px; background: #fff; color: #0f0f0f; }
+.jp-foot { position: absolute; left: 0; bottom: 0; width: 540px; height: 200px; padding: 0 56px; box-sizing: border-box; display: flex; align-items: center; background: #fff; color: #0f0f0f; }
 .jp-foot .wordmark { align-items: flex-start; }
-.jp-foot .wm-word { font-size: 58px !important; }
-.jp-foot .wm-meta { margin-top: 8px !important; }
-.jp-foot .wm-by { font-size: 22px !important; }
-.jp-foot .wm-by img { height: 26px !important; }
-.jp-foot-meta { display: none; }
-/* Judges: a fine film grain over each portrait, so every photo shares one texture and stays crisp when zoomed */
-.jury-photo::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 2.2 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px; mix-blend-mode: overlay; opacity: 0.55; }
-.jury-photo img { z-index: 1; }
+.jp-foot .wm-word { font-size: 92px !important; letter-spacing: -0.03em; }
+.jp-foot .wm-meta { margin-top: 12px !important; }
+.jp-foot .wm-by { font-size: 30px !important; }
+.jp-foot .wm-by img { height: 36px !important; }
+.jp-topo { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; opacity: 0.1; pointer-events: none; clip-path: inset(0 540px 200px 0); }
+/* Judges: pixel-stepped corners and soft pixel blocks behind each portrait (as before the rounded pass) */
+.jury-photo { border-radius: 0 !important; clip-path: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px)); }
+.jury-px { position: absolute; inset: 0; z-index: 0; background: linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) 0 0/22% 18% no-repeat, linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)) 22% 18%/11% 9% no-repeat, linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.08)) 100% 62%/18% 14% no-repeat, linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) 82% 48%/9% 7% no-repeat; }
+/* Hero: handwritten note under "Submit your project" */
+.hero-submit-wrap { position: relative; display: inline-flex; }
+.hero-note { position: absolute; top: calc(100% + 4px); left: 26px; display: flex; align-items: flex-end; gap: 4px; white-space: nowrap; font-size: 24px; line-height: 1; color: #3d3d42; transform: rotate(-2deg); pointer-events: none; }
+.hero-note svg { flex: none; margin-bottom: 6px; color: #8a8a90; }
+@media (max-width: 760px) { .hero-note { left: 50%; transform: translateX(-42%) rotate(-2deg); font-size: 22px; } }
