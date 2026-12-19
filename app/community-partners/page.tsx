@@ -8,16 +8,10 @@ import { nav, partnerPerks, site, sponsors } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Community partners",
   description:
-    "Partner your tech community with Buildathon 2026 by Studio1. Get featured on the site and socials, seats at the final day and credit at the closing ceremony. Apply in one short form.",
+    "The tech communities partnering with Buildathon 2026 by Studio1. Community partner applications are now closed.",
   alternates: { canonical: "/community-partners" },
-  openGraph: { url: "/community-partners", title: "Become a community partner | Buildathon 2026 by Studio1" },
+  openGraph: { url: "/community-partners", title: "Community partners | Buildathon 2026 by Studio1" },
 };
-
-// A Google Form can be embedded by adding ?embedded=true to its full docs.google.com URL.
-const embeddable = site.partnerFormUrl.includes("docs.google.com/forms");
-const embedUrl = embeddable
-  ? `${site.partnerFormUrl}${site.partnerFormUrl.includes("?") ? "&" : "?"}embedded=true`
-  : null;
 
 export default function CommunityPartners() {
   return (
@@ -39,15 +33,15 @@ export default function CommunityPartners() {
 
           <div className="hero-center">
             <span className="status">
-              <span className="dot" aria-hidden />
-              Applications open
+              <span className="dot dot-off" aria-hidden />
+              Applications closed
             </span>
             <h1 className="page-title">Communit<span className="px-letter">y</span> partners</h1>
             <p className="hero-intro">Bring your community to the Buildathon.</p>
             <div className="ctas">
-              <ExternalLink href={site.partnerFormUrl} className="btn btn-blue">
-                Apply now
-              </ExternalLink>
+              <Link href="#partners" className="btn btn-blue">
+                Meet our communities
+              </Link>
               <Link href="/" className="btn btn-soft">
                 Back to Buildathon
               </Link>
@@ -57,21 +51,14 @@ export default function CommunityPartners() {
 
         <section id="apply" className="section reveal">
           <SideVox name="cursor" side="right" top="130px" size={80} tilt={-14} />
-          <SectionHead tag="Apply" title="Partner wit[h] us" icon="heart" />
-          {embedUrl ? (
-            <iframe className="form-embed" src={embedUrl} title="Community partner application" loading="lazy" />
-          ) : (
-            <div className="banner">
-              <Voxel sprite={sprites.star} className="banner-vox" />
-              <div className="banner-text">
-                <h3>Apply on Luma</h3>
-                <p>Tell us about your community. We reply within a few days.</p>
-              </div>
-              <ExternalLink href={site.partnerFormUrl} className="btn btn-blue">
-                Apply on Luma
-              </ExternalLink>
+          <SectionHead tag="Applications" title="Applications closed" icon="heart" />
+          <div className="banner">
+            <Voxel sprite={sprites.star} className="banner-vox" />
+            <div className="banner-text">
+              <h3>Community partner applications are closed</h3>
+              <p>Thank you to every community that applied. We&apos;re no longer taking new partners for Buildathon 2026.</p>
             </div>
-          )}
+          </div>
         </section>
 
         <section className="section reveal">

@@ -258,7 +258,7 @@ export default function Rulebook() {
 
       <main className="rb">
         <header className="rb-hero">
-          <p className="rb-eyebrow">Submission deadline · 19 Dec 2026</p>
+          <p className="rb-eyebrow">Submission deadline · 20 Dec 2026 (extended)</p>
           <h1 className="page-title">
             Rule <span className="px-letter">b</span>ook
           </h1>
@@ -271,7 +271,7 @@ export default function Rulebook() {
 
         <div className="rb-golden">
           <span className="rb-rule-tag">The golden rule</span>
-          <p className="rb-golden-meta">Buildathon 2026 by Studio1 · Online hack 12–19 Dec 2026 · Live final 26 Dec 2026</p>
+          <p className="rb-golden-meta">Buildathon 2026 by Studio1 · Online hack 12–20 Dec 2026 · Live final 26 Dec 2026</p>
           <p>
             Every project must be <b>built with Geniffy</b> and <b>built on Geniffy</b>. Projects without a working Geniffy integration will not be selected, judged or awarded. No exceptions.
           </p>
@@ -396,8 +396,8 @@ export default function Rulebook() {
             rows={[
               ["10 Dec 2026", "Launch", "Buildathon announced; rule book, hacker guide and problem statements published"],
               ["12 Dec 2026", "Stage 1 begins: online hack", "Form your team, set up Geniffy (account, API key, MCP, SDK), pick a problem statement and start building your open-source project"],
-              ["12–19 Dec 2026", "Online build period", "Build in your public repo, commit regularly, and keep your coding agent connected to Geniffy over MCP"],
-              ["19 Dec 2026", "Final submission deadline", "Submit your repo, README, demo video and Geniffy proof. Late submissions are not accepted"],
+              ["12–20 Dec 2026", "Online build period", "Build in your public repo, commit regularly, and keep your coding agent connected to Geniffy over MCP"],
+              ["20 Dec 2026, 11:59 PM IST", "Final submission deadline (extended from 19 Dec)", "Submit your repo, README, demo video and Geniffy proof. Late submissions are not accepted"],
               ["20–22 Dec 2026", "Stage 2: evaluation and judging", "Geniffy eligibility check, then scoring of eligible projects"],
               ["23 Dec 2026", "Results", "Shortlisted teams announced for the final day"],
               ["26 Dec 2026", "Stage 3: live final day", "Shortlisted teams do a final build on site, then live demos, winners and closing"],
@@ -410,7 +410,7 @@ export default function Rulebook() {
           <h2>6. Build rules</h2>
           <ul className="rb-list">
             <li>
-              <b>Fresh work:</b> all project code must be written during the online hack (12–19 Dec), with final-day improvements on 26 Dec for shortlisted teams. Open-source libraries, frameworks, templates and boilerplates are allowed.
+              <b>Fresh work:</b> all project code must be written during the online hack (12–20 Dec), with final-day improvements on 26 Dec for shortlisted teams. Open-source libraries, frameworks, templates and boilerplates are allowed.
             </li>
             <li>
               <b>Pre-existing work:</b> if you build on something you made earlier, disclose it in your README; judges score only what was built during the event.

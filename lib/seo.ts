@@ -59,7 +59,7 @@ export function jsonLd() {
             "@type": "Event",
             name: "Round 1: online build and project submission",
             startDate: "2026-12-12",
-            endDate: "2026-12-19",
+            endDate: "2026-12-20",
             eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
             location: { "@type": "VirtualLocation", url: site.submitUrl },
           },

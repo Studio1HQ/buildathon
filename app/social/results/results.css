@@ -1,0 +1,31 @@
+/* Results carousel (/social?asset=results-cover | results-teams | results-qr): the series layout on soft indigo paper */
+.so.ms.rxv { background: #423b69 url("/social/results/indigo-paper.png") top left / 512px 512px repeat; }
+.so.ms.rxv::before { background: none !important; }
+.so.ms.rxv .lh-pill { background: rgba(22, 16, 52, 0.3); }
+.so.ms.rxv .ms-tier { top: 306px; font-size: 112px !important; text-shadow: none; color: #f6f0e8; }
+.so.ms.rxv .ms-meet { top: 250px; color: #f6f0e8; }
+.so.ms.rxv .ms-contour { opacity: 0.12; }
+.so.ms.rxv.igps .ms-contour { opacity: 0.2; }
+.so.ms.rxv .ms-line b { color: #f4bf9c; }
+.so.ms.rxv.igps .igps-live { background: rgba(22, 16, 52, 0.3); }
+.so.ms.rxv.igps .igps-live i { background: #f4bf9c; box-shadow: 0 0 0 4px rgba(244, 191, 156, 0.22); }
+
+/* 02 top 25 */
+.rxv-panel {
+  position: absolute !important; left: 80px; right: 80px; top: 470px; bottom: 150px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 0;
+  padding: 34px 0; border-radius: 32px; background: rgba(22, 16, 52, 0.26);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25), inset 0 -1.5px 0 rgba(255, 255, 255, 0.18), 0 1.5px 0 rgba(255, 255, 255, 0.12);
+}
+.rxv-col { list-style: none; margin: 0; padding: 0 44px; display: flex; flex-direction: column; justify-content: space-between; }
+.rxv-col + .rxv-col { border-left: 1.5px solid rgba(255, 255, 255, 0.16); }
+.rxv-col li { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; font-size: 28px; line-height: 1.3; letter-spacing: -0.01em; color: #fff; }
+.rxv-rank { font-family: var(--pixel); font-size: 22px; letter-spacing: 0.04em; color: #f4bf9c; }
+.rxv-team { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rxv-col li.is-top .rxv-team { font-weight: 700; }
+.rxv-col li.is-top .rxv-rank { color: #f7d2b6; }
+.rxv-foot { position: absolute !important; left: 80px; right: 80px; bottom: 72px; margin: 0; text-align: center; font-size: 26px; color: rgba(255, 255, 255, 0.85); }
+.rxv-foot b { color: #fff; font-weight: 700; }
+
+/* 03 QR */
+.rxv-qr { position: absolute !important; left: 50%; top: 480px; width: 640px; height: 640px; translate: -50% 0; border-radius: 30px; box-shadow: 0 30px 70px rgba(16, 10, 40, 0.45); }
+.rxv-qrs .rxv-foot { bottom: 84px; font-size: 28px; }

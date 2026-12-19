@@ -41,8 +41,8 @@ ${faq.map((f) => `- ${f.q} ${f.a}`).join("\n")}
 ## Links
 
 - [Home](${abs("/")}): about, format, key dates, judges and mentors, sponsors, FAQ
-- [Community partners](${abs("/community-partners")}): how communities can partner and apply
-- [Sponsors](${abs("/sponsors")}): what sponsors get and how to apply
+- [Community partners](${abs("/community-partners")}): our community partners (applications closed)
+- [Sponsors](${abs("/sponsors")}): our sponsors (applications closed)
 - [Register](${site.registerUrl}): registration form (Google Form)
 - [Submit your project](${site.submitUrl}): project submission form (Google Form)
 - [Problem statements](${abs("/problem-statements")}): the six tracks and their full briefs

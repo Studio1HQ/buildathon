@@ -15,8 +15,12 @@ next-env.d.ts
 /public/cat.gif
 /public/*.mp4
 /assets/id-card/
+/assets/certificate/
 
 # Luma guest exports contain personal data; never commit them.
 *.csv
 /.next-check2/
 video/
+
+# Roll-up banner exports are renders; regenerate them from /social?asset=banner-rollup*.
+/assets/banner/
