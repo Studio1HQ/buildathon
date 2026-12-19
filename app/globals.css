@@ -4905,3 +4905,57 @@ body:has(.so.pk) { background: #12030f; }
   .hero .ctas > .hero-submit-wrap > .btn { width: 100%; justify-content: center; white-space: nowrap; font-size: 15px; }
   .hero-note { position: static; margin-top: 12px; transform: rotate(-2deg); font-size: 21px; }
 }
+
+/* Judge Instagram post: blue contour background, curved photo frame, #JUDGE, white name card */
+.sl.jb { background: #0b4fd6; color: #0a1f5c; }
+.jb-topo { inset: 0; width: 1080px; height: 1350px; opacity: 0.2; pointer-events: none; }
+.jb-tab { top: 0; z-index: 3; height: 150px; padding: 0 40px; display: flex; align-items: center; background: #fff; box-sizing: border-box; }
+.jb-tl { left: 0; border-bottom-right-radius: 24px; }
+.jb-tr { right: 0; border-bottom-left-radius: 24px; }
+.jb-tl .wordmark { flex-direction: column; align-items: flex-start; gap: 0; }
+.jb-tl .wm-word { font-size: 50px !important; letter-spacing: -0.03em; line-height: 1; color: #0f0f0f; }
+.jb-tl .wm-meta { margin: 8px 0 0 !important; }
+.jb-tl .wm-by { font-size: 18px !important; gap: 7px; }
+.jb-tl .wm-by-label { color: rgba(15, 15, 15, 0.55); }
+.jb-tl .wm-by img { height: 22px !important; }
+.jb-tr .jp-ed b { font-size: 46px; color: #0a1f5c; }
+.jb-tr .jp-ed em { color: rgba(10, 31, 92, 0.6); }
+.jb-arc { top: 186px; width: 676px; height: 715px; border: 3px solid rgba(255, 255, 255, 0.95); border-right: 0; border-bottom: 0; border-top-left-radius: 380px; box-sizing: border-box; z-index: 1; }
+.jb-arc1 { left: 136px; }
+.jb-arc2 { left: 168px; }
+.jb-card { left: 136px; top: 378px; width: 808px; height: 830px; background: #fff; z-index: 1; }
+.jb-frame { left: 200px; top: 186px; width: 676px; height: 715px; background: #4f9bea; border-top-left-radius: 380px; border-bottom-right-radius: 300px; overflow: hidden; z-index: 2; }
+.jb-frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jb-tag { left: 136px; top: 838px; height: 64px; padding: 0 22px; display: flex; align-items: center; background: #0a1f5c; color: #fff; font-family: "Anton", sans-serif; font-size: 40px; letter-spacing: 0.02em; z-index: 3; }
+.jb-text { left: 176px; width: 726px; top: 934px; z-index: 3; }
+.jb-name { display: block; width: 726px; height: auto; overflow: visible; }
+.jb-name text { font-family: "Anton", sans-serif; fill: #0a1f5c; }
+.jb-role { margin-top: 22px !important; font-size: 44px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.18; color: #0a1f5c; }
+.jb-url { left: 0; right: 0; bottom: 48px; text-align: center; font-size: 36px; font-weight: 500; letter-spacing: -0.01em; color: #fff; }
+.jb-br { top: auto !important; bottom: 0; right: 0; height: 92px !important; padding: 0 36px !important; border-top-left-radius: 24px; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; color: #0a1f5c; }
+/* Judge post: glassy tabs, richer photo frame */
+.jb-tab { background: rgba(255, 255, 255, 0.14) !important; border: 1.5px solid rgba(255, 255, 255, 0.38); border-top: 0; -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 40px rgba(5, 20, 80, 0.25); color: #fff !important; }
+.jb-tl { border-left: 0; }
+.jb-tr { border-right: 0; }
+.jb-br { border: 1.5px solid rgba(255, 255, 255, 0.38); border-right: 0; border-bottom: 0; color: #fff !important; }
+.jb-tl .wm-word { color: #fff !important; }
+.jb-tl .wm-by-label { color: rgba(255, 255, 255, 0.75) !important; }
+.jb-tl .wm-by { color: #fff; }
+.jb-tl .wm-by img { content: url("/studio1-logo-on-dark.svg"); }
+.jb-tr .jp-ed b { color: #fff !important; }
+.jb-tr .jp-ed em { color: rgba(255, 255, 255, 0.75) !important; }
+.jb-frame { background: radial-gradient(ellipse 80% 70% at 55% 40%, #8cc4ff 0%, #4f9bea 55%, #2f74d8 100%) !important; }
+.jb-px { position: absolute; background: #fff; }
+.jb-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: overlay; opacity: 0.35; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 260px 260px; }
+.jb-frame img { z-index: 0; }
+/* Judge post v2: house pill and edition on one line, framed photo with the name card attached below */
+.jb .sl-pill { top: 64px; left: 72px; }
+.jb .sl-edition { top: 66px; right: 72px; }
+.jb-frame { left: 202px !important; top: 176px !important; width: 676px !important; height: 715px !important; border-radius: 340px 0 0 0 !important; }
+.jb-tag { left: 202px !important; top: 827px !important; }
+.jb-namecard { left: 202px; top: 891px; width: 676px; padding: 34px 36px 38px; box-sizing: border-box; background: #fff; border-radius: 0 0 28px 28px; box-shadow: 0 30px 60px rgba(5, 20, 80, 0.3); z-index: 3; }
+.jb-namecard .jb-name { width: 604px; display: block; height: auto; overflow: visible; }
+.jb-namecard .jb-role { margin-top: 20px !important; font-size: 38px; }
+.jb-link { top: auto !important; left: auto !important; right: 72px; bottom: 52px; padding: 14px 26px 15px !important; font-size: 24px; font-weight: 600; color: #fff; letter-spacing: -0.005em; transform: none !important; }
+.jb .sl-edition, .jb .sl-edition b, .jb .sl-edition em { color: #fff !important; }
+.jb .sl-edition em { opacity: 0.75; }
