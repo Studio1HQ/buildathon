@@ -4775,3 +4775,66 @@ body:has(.so.pk) { background: #12030f; }
 @keyframes block-lay { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes block-settle { from { transform: translateY(-3%); } 55% { transform: translateY(1.2%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pixel-word.in .pixel-letter, .pixel-word.in .pixel-letter.pop { animation: none; } }
+
+/* Judges: six in two rows of three (named first, then to be revealed). Cut-out portrait on a plain brand colour with
+   rounded corners, then name, role and company, left aligned. No hover movement. */
+#judges .people.jury { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; width: 100%; max-width: 900px; }
+#judges .people.jury > * { transform: none !important; }
+.jury-card { display: flex; flex-direction: column; text-align: left; }
+.jury-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; isolation: isolate; }
+.jury-photo img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; pointer-events: none; user-select: none; }
+.jury-name { margin: 18px 0 0; font-size: 21px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.jury-role { margin: 8px 0 0; font-size: 14px; font-weight: 500; line-height: 1.35; color: #2a2a2e; }
+.jury-org { margin: 3px 0 0; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.jury-tbr .jury-q { position: absolute; left: 50%; top: 50%; width: 34%; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.16)); }
+.jury-tbr .jury-name span { display: inline-block; filter: blur(6px); user-select: none; }
+@media (max-width: 900px) { #judges .people.jury { gap: 28px 16px; } }
+@media (max-width: 640px) { #judges .people.jury { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; } }
+@media (max-width: 560px) { #judges .people.jury { gap: 22px 12px; } .jury-photo { border-radius: 16px; } .jury-name { margin-top: 12px; font-size: 17px; } .jury-role, .jury-org { font-size: 12.5px; } }
+
+/* Participant ID card v2 (idh), in the v1 card's language */
+.so.idh { width: 888px; height: 1238px; padding: 0; background: transparent; overflow: hidden; color: #fff6e8; }
+.so.idh > * { position: absolute !important; }
+.idh-art { inset: 0; width: 888px; height: 1238px; z-index: 0; }
+.idh-event { top: 118px; left: 76px; z-index: 2; }
+.idh-event .wordmark { align-items: flex-start; }
+.idh-event .wm-word { font-size: 78px !important; color: #fff6e8; }
+.idh-event .wm-meta { margin-top: 12px !important; }
+.idh-event .wm-by { font-size: 23px !important; }
+.idh-event .wm-by-label { color: #fff6e8 !important; }
+.idh-event .wm-by img { height: 29px !important; filter: brightness(0) invert(1); }
+.idh-edition { top: 138px; right: 92px; z-index: 2; margin: 0; display: flex; flex-direction: column; align-items: flex-end; color: var(--rc, #5b4bdb); color: #5b4bdb; font-size: 64px; font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; }
+.idh-edition span { margin-top: 6px; font-size: 20px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+.idh-dome { top: 330px; left: 50%; width: 600px; margin-left: -300px; z-index: 1; mix-blend-mode: multiply; opacity: 0.55; filter: grayscale(1) contrast(0.9); -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 72%); mask-image: linear-gradient(180deg, #000 45%, transparent 72%); }
+.idh-panel { left: 76px; top: 790px; width: 736px; height: 372px; z-index: 2; padding: 48px 50px; box-sizing: border-box; border-radius: 34px; background: #5b4bdb; box-shadow: 0 30px 50px -34px rgba(40, 25, 140, 0.7); }
+.idh-role { margin: 0; font-size: 86px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+.idh-event-name { margin: 14px 0 0; font-size: 30px; font-weight: 500; letter-spacing: -0.02em; color: rgba(255, 246, 232, 0.78); }
+.idh-url { position: absolute; left: 50px; bottom: 44px; margin: 0; font-size: 22px; font-weight: 500; letter-spacing: 0.01em; color: rgba(255, 246, 232, 0.9); }
+.idh-qr { right: 116px; top: 912px; width: 210px; height: 210px; z-index: 3; padding: 15px; box-sizing: border-box; border-radius: 24px; background: #fff6e8; }
+.idh-qr svg { display: block; width: 100%; height: 100%; }
+
+/* Judge announcement post (jp), 1080 x 1350 */
+.sl.jp { background: #0e0e12; color: #fff; }
+.jp-left { position: absolute; left: 0; top: 0; width: 540px; height: 1170px; padding: 84px 64px 70px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+.jp-kicker { margin: 0; display: inline-flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 500; letter-spacing: -0.02em; }
+.jp-dot { width: 16px; height: 16px; background: #ffc72c; box-shadow: 16px 0 0 #2f8cff, 0 16px 0 #f26a1b, 16px 16px 0 #2fbf4a; margin-right: 18px; }
+.jp-name { margin: 0; font-size: 118px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.95; }
+.jp-role { margin: 30px 0 0; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: rgba(255, 255, 255, 0.92); }
+.jp-org { margin: 8px 0 0; font-size: 30px; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.6); }
+.jp-right { position: absolute; right: 0; top: 0; width: 540px; height: 1350px; overflow: hidden; }
+.jp-blk { position: absolute; }
+.jp-blk-l { background: rgba(255, 255, 255, 0.2); }
+.jp-blk-d { background: rgba(0, 0, 0, 0.12); }
+.jp-photo { position: absolute; max-width: none; filter: grayscale(1) contrast(1.12) brightness(1.04); }
+.jp-grain { position: absolute; inset: 0; background: url(/social/riso-grain.png) center / 540px auto; mix-blend-mode: soft-light; opacity: 0.55; pointer-events: none; }
+.jp-q { position: absolute; left: 50%; top: 44%; width: 220px; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.2)); }
+.jp-foot { position: absolute; left: 0; bottom: 0; width: 540px; height: 180px; padding: 0 64px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 12px; background: #fff; color: #0f0f0f; }
+.jp-foot .wordmark { align-items: flex-start; }
+.jp-foot .wm-word { font-size: 58px !important; }
+.jp-foot .wm-meta { margin-top: 8px !important; }
+.jp-foot .wm-by { font-size: 22px !important; }
+.jp-foot .wm-by img { height: 26px !important; }
+.jp-foot-meta { display: none; }
+/* Judges: a fine film grain over each portrait, so every photo shares one texture and stays crisp when zoomed */
+.jury-photo::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 2.2 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px; mix-blend-mode: overlay; opacity: 0.55; }
+.jury-photo img { z-index: 1; }

@@ -10,7 +10,7 @@ export const site = {
   dateDisplay: "December 12–26, 2026",
   provisional: "All dates, venue and prizes are provisional and may change.",
   // Shown in the top bar and llms.txt.
-  registrationDeadline: "19 Dec",
+  registrationDeadline: "20 Dec", // extended from 19 Dec; portals close 11:59 PM IST
   // Paste the real links here.
   registerUrl: "https://forms.gle/XpffuAsXmFkRS7FW7", // Google Form
   submitUrl: "https://forms.gle/zukiuRFkHS3NA7Ga9",
@@ -165,10 +165,32 @@ export const agenda = [
   },
 ];
 
-export type Person = { name: string; role: string };
+export type Person = { name: string; role: string; org?: string; photo?: string };
 
-// Placeholder names: replace with your real judges and mentors.
-export const judges: Person[] = Array.from({ length: 6 }, () => ({ name: "To be announced", role: "Judge" }));
+// Judges with a photo are shown; the rest are blurred "to be revealed" cards.
+export const judges: Person[] = [
+  {
+    name: "Supratim Dhara",
+    role: "CTO & Co-founder",
+    org: "BechoHub",
+    photo: "/judges/supratim-dhara.webp",
+  },
+  {
+    name: "Sagnik Pramanik",
+    role: "Forward Deployed Engineer",
+    org: "sync. labs (YC W24)",
+    photo: "/judges/sagnik-pramanik.webp",
+  },
+  {
+    name: "Srishti Majumder",
+    role: "Packaged App Development Analyst",
+    org: "Accenture",
+    photo: "/judges/srishti-majumder.webp",
+  },
+  { name: "To be revealed", role: "Judge" },
+  { name: "To be revealed", role: "Judge" },
+  { name: "To be revealed", role: "Judge" },
+];
 
 export const mentors: Person[] = [
   { name: "To be announced", role: "Mentor" },

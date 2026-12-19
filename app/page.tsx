@@ -8,7 +8,7 @@ import { DiscordLogo } from "@/components/DiscordLogo";
 import { CountUp } from "@/components/CountUp";
 import { SubmitDialog } from "@/components/SubmitDialog";
 import { Voxel, sprites } from "@/components/Voxel";
-import { faq, buildDay, judges, nav, rounds, site, sponsorCta, sponsors, tierLabel, timeline, welcome, type Person } from "@/lib/content";
+import { faq, buildDay, judges, nav, rounds, site, sponsors, tierLabel, timeline, welcome, type Person } from "@/lib/content";
 import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
 
 const TONES = ["blue", "orange", "green", "purple", "pink"] as const;
@@ -65,21 +65,36 @@ const floaters: [SpriteName, string][] = [
 /** Placeholder names: only their length shows, blurred. The real lineup is not in the page. */
 const HIDDEN_NAMES = ["Xxxxxx Xxxxxxxx", "Xxxxx Xxxxxx", "Xxxxxxx Xxxxx", "Xxxx Xxxxxxxxx", "Xxxxxxxx Xxxx", "Xxxxx Xxxxxxx"];
 
+// Each card sits on one of the brand colours: named judges first, then the ones still to be revealed.
+const JURY_BG = ["#2f8cff", "#f26a1b", "#5b4bdb", "#2fbf4a", "#ffc72c", "#ff6fa8"];
+
 function People({ list }: { list: Person[] }) {
   return (
-    <div className="people stagger">
-      {list.map((p, i) => (
-        <div key={i} className="person judge">
-          <span className="avatar judge-avatar">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/judges/judge-${(i % 6) + 1}.webp`} alt="" draggable={false} />
-          </span>
-          <p className="person-name judge-name" aria-label="Judge to be announced">
-            <span aria-hidden>{HIDDEN_NAMES[i % HIDDEN_NAMES.length]}</span>
-          </p>
-          <p className="person-role">{p.role}</p>
-        </div>
-      ))}
+    <div className="people jury stagger">
+      {list.map((p, i) =>
+        p.photo ? (
+          <div key={p.name} className="jury-card">
+            <span className="jury-photo" style={{ background: JURY_BG[i % JURY_BG.length] }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.photo.replace(".webp", "-cut.webp")} alt={p.name} draggable={false} />
+            </span>
+            <p className="jury-name">{p.name}</p>
+            <p className="jury-role">{p.role}</p>
+            <p className="jury-org">{p.org}</p>
+          </div>
+        ) : (
+          <div key={i} className="jury-card jury-tbr">
+            <span className="jury-photo" style={{ background: JURY_BG[i % JURY_BG.length] }}>
+              <Voxel sprite={sprites.question} className="jury-q" />
+            </span>
+            <p className="jury-name" aria-label="Judge to be revealed">
+              <span aria-hidden>{HIDDEN_NAMES[i % HIDDEN_NAMES.length]}</span>
+            </p>
+            <p className="jury-role">Judge</p>
+            <p className="jury-org">To be revealed</p>
+          </div>
+        ),
+      )}
     </div>
   );
 }
@@ -111,7 +126,7 @@ export default function Home() {
                 <Icon name="brief" size={18} strokeWidth={1.75} />
                 Problem statements
               </Link>
-              <SubmitDialog submitUrl={site.submitUrl} registerUrl={site.registerUrl} deadline="19 December" className="btn btn-green btn-icon hero-submit">
+              <SubmitDialog submitUrl={site.submitUrl} registerUrl={site.registerUrl} deadline="20 December" className="btn btn-green btn-icon hero-submit">
                 <Icon name="upload" size={18} strokeWidth={1.75} />
                 Submit your project
               </SubmitDialog>
@@ -329,7 +344,10 @@ export default function Home() {
         {/* JUDGES */}
         <section id="judges" className="section reveal">
           <SideVox name="bulb" side="left" top="90px" size={90} tilt={-8} />
-          <SectionHead tag="Jury" title="Meet the [j]udges" icon="question" />
+          <SideVox name="star" side="right" top="70px" size={84} tilt={12} />
+          <SideVox name="medal" side="left" top="420px" size={70} tilt={10} />
+          <SideVox name="trophy" side="right" top="400px" size={92} tilt={-10} />
+          <SectionHead tag="Jury" title="Meet the [j]udges" />
           <People list={judges} />
         </section>
 
@@ -363,24 +381,6 @@ export default function Home() {
                 </div>
               );
             })}
-          </div>
-          <div className="cta-cards stagger">
-            <Link href={sponsorCta.href} className="cta-card">
-              <Voxel sprite={sprites.heart} className="cta-vox" />
-              <span className="cta-text">
-                <strong>Become a sponsor</strong>
-                <span>Support open source builders</span>
-              </span>
-              <span className="cta-arrow" aria-hidden>→</span>
-            </Link>
-            <Link href="/community-partners" className="cta-card">
-              <Voxel sprite={sprites.star} className="cta-vox" />
-              <span className="cta-text">
-                <strong>Become a community partner</strong>
-                <span>Bring your community along</span>
-              </span>
-              <span className="cta-arrow" aria-hidden>→</span>
-            </Link>
           </div>
         </section>
 

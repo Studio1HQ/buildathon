@@ -121,12 +121,13 @@ function playSnap(c: AudioContext) {
  * low thud, with tiny variations so it feels physical, not mechanical.
  * `land(i)` is when letter i settles, in seconds from now.
  */
-export function buildSound(count: number, land: (i: number) => number, create = true) {
+/** Clicks at land(i) seconds for each brick, and a closing clack at `end` seconds. */
+export function buildSound(count: number, land: (i: number) => number, end: number, create = true) {
   // Safari starts a fresh context paused: wait for it (only after a real tap).
-  whenRunning((c) => playBuild(c, count, land), create);
+  whenRunning((c) => playBuild(c, count, land, end), create);
 }
 
-function playBuild(c: AudioContext, count: number, land: (i: number) => number) {
+function playBuild(c: AudioContext, count: number, land: (i: number) => number, endAt: number) {
   const t0 = c.currentTime + 0.02;
 
   // Warm, close signal chain: gentle top-end roll-off and a soft compressor.
@@ -183,7 +184,7 @@ function playBuild(c: AudioContext, count: number, land: (i: number) => number) 
   }
 
   // The last brick settles a touch fuller: one soft, rounded clack.
-  const end = t0 + land(count - 1) + 0.09;
+  const end = t0 + endAt;
   click(end, 1900, 4, 0.42, 0.03);
   click(end + 0.012, 2800, 5, 0.2, 0.02);
   thud(end, 140, 0.14);

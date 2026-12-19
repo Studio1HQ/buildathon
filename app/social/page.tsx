@@ -14,7 +14,7 @@ import { ResultsCover, ResultsTeams, ResultsQr } from "./results/ResultsSet";
 import { RollupBanner } from "./banner/Banner";
 import { CertParticipantBadge, CertParticipantContour, CertParticipantContourSharp, CertTop25, CertWinner, CertParticipantMosaic, CertParticipantBand } from "./certificate/Certificates";
 import { Voxel, sprites, type Sprite } from "@/components/Voxel";
-import { site, sponsors, timeline } from "@/lib/content";
+import { judges, site, sponsors, timeline } from "@/lib/content";
 
 // Bengali calligraphy for the Swiss poster's handwritten "Kolkata".
 const galada = Galada({ weight: "400", subsets: ["bengali", "latin"], display: "block" });
@@ -2687,7 +2687,10 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
           mask={`url(#${id}-win)`}
         />
         <rect x="430" y="96" width="480" height="214" rx="40" fill={r.color} />
-        <rect x="700" y="270" width="210" height="190" rx="40" fill={r.color} />
+        {/* The date tab is on the people's cards only; the blank participant card leaves it off. */}
+        {p && (
+          <rect x="700" y="270" width="210" height="190" rx="40" fill={r.color} />
+        )}
         {p && (
           <rect
             x="90"
@@ -2702,10 +2705,12 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
       <div className="idv-event">
         <Wordmark size="small" />
       </div>
-      <div className="idv-date">
-        <span>Dec</span>
-        <b>12–26</b>
-      </div>
+      {p && (
+        <div className="idv-date">
+          <span>Dec</span>
+          <b>12–26</b>
+        </div>
+      )}
       {p ? (
         <>
           <p className="idv-name">{p.name.toLowerCase()}</p>
@@ -2726,6 +2731,113 @@ function IdCardV2({ role, person }: { role: Role; person?: string }) {
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+/** Participant ID card, version 2 (888 x 1238), in the v1 card's language: purple frame and light
+ *  panel, Buildathon by Studio1 in the top tab, the memorial dome, a purple name panel with a QR to the site. */
+function IdCardHm() {
+  const c = ROLES.participant.color;
+  return (
+    <div className="so idh">
+      <svg className="idh-art" viewBox="0 0 888 1238" aria-hidden>
+        <defs>
+          <mask id="idh-win">
+            <rect width="888" height="1238" fill="#fff" />
+            <rect x="48" y="98" width="792" height="1092" rx="38" fill="#000" />
+          </mask>
+        </defs>
+        <rect x="48" y="98" width="792" height="1092" rx="38" fill="#e6e9ec" />
+        <rect x="48" y="98" width="792" height="1092" rx="38" fill={c} opacity="0.08" />
+        <rect width="888" height="1238" rx="64" fill={c} mask="url(#idh-win)" />
+        <rect x="30" y="80" width="520" height="220" rx="40" fill={c} />
+      </svg>
+      <div className="idh-event">
+        <Wordmark size="small" />
+      </div>
+      <p className="idh-edition">
+        2026
+        <span>Edition</span>
+      </p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="idh-dome" src="/social/memorial-dome-bw.png" alt="" />
+      <div className="idh-panel">
+        <p className="idh-role">Participant</p>
+        <p className="idh-event-name">Buildathon 2026 · Kolkata</p>
+        <p className="idh-url">buildathon.studio1hq.com</p>
+      </div>
+      <div className="idh-qr">
+        <PlainQr rows={SITE_QR} bare />
+      </div>
+    </div>
+  );
+}
+
+/** Judge announcement, 1080 x 1350: dark left half with the name, cut-out portrait in black and white on a
+ *  brand colour with pixel blocks on the right, Buildathon by Studio1 in a white strip at the foot. */
+const JUDGE_POST: Record<string, { bg: string; w: number; h: number; x: number; y: number }> = {
+  "supratim-dhara": { bg: "#2f8cff", w: 1000, h: 1778, x: -168, y: -259 },
+  "sagnik-pramanik": { bg: "#f26a1b", w: 1845, h: 1845, x: -679, y: -495 },
+  "srishti-majumder": { bg: "#5b4bdb", w: 1440, h: 1080, x: -446, y: 270 },
+};
+// Pixel blocks on the colour half: [column, row, size in cells, tone]; one cell is 60px.
+const JP_BLOCKS: [number, number, number, "l" | "d"][] = [
+  [0, 0, 2, "l"], [2, 1, 1, "l"], [7, 0, 1, "d"], [6, 3, 1, "l"], [0, 7, 1, "d"], [1, 8, 2, "l"],
+  [7, 10, 2, "d"], [5, 12, 1, "l"], [0, 13, 1, "l"], [8, 6, 1, "l"],
+];
+
+function JudgePost({ slug }: { slug: string }) {
+  const p = judges.find((j) => j.photo?.includes(slug));
+  const f = JUDGE_POST[slug];
+  const tbr = !p || !f;
+  const bg = f?.bg ?? "#ffc72c";
+  const [first, ...rest] = (p?.name ?? "To be revealed").split(" ");
+  // Long names step down a size so the longest word stays inside the dark half.
+  const longest = Math.max(...(p?.name ?? "To be").split(" ").map((w) => w.length));
+  return (
+    <div className="sl jp">
+      <div className="jp-left">
+        <p className="jp-kicker">
+          <span className="jp-dot" aria-hidden />
+          {tbr ? "One more judge" : "Meet the jury"}
+        </p>
+        <div className="jp-name-wrap">
+          <p className="jp-name" style={{ fontSize: longest > 7 ? 96 : 118 }}>
+            {tbr ? (
+              <>
+                To be
+                <br />
+                revealed
+              </>
+            ) : (
+              <>
+                {first}
+                <br />
+                {rest.join(" ")}
+              </>
+            )}
+          </p>
+          <p className="jp-role">{tbr ? "Judge · Buildathon 2026" : p.role}</p>
+          {!tbr && <p className="jp-org">{p.org}</p>}
+        </div>
+      </div>
+      <div className="jp-right" style={{ background: bg }}>
+        {JP_BLOCKS.map(([c, r, n, t], i) => (
+          <span key={i} className={`jp-blk jp-blk-${t}`} style={{ left: c * 60, top: r * 60, width: n * 60, height: n * 60 }} />
+        ))}
+        {tbr ? (
+          <Voxel sprite={sprites.question} className="jp-q" />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="jp-photo" src={`/social/judges/${slug}.webp`} alt={p.name} style={{ width: f.w, height: f.h, left: f.x, top: f.y }} />
+        )}
+        <span className="jp-grain" aria-hidden />
+      </div>
+      <div className="jp-foot">
+        <Wordmark size="small" />
+        <span className="jp-foot-meta">Judge · Buildathon 2026</span>
+      </div>
     </div>
   );
 }
@@ -3869,6 +3981,8 @@ export default async function Social({
   if (asset === "web-card") return <WebCard />;
   if (asset === "story-cat") return <StoryCat />;
   if (asset === "prize-tickets") return <PrizeTickets />;
+  if (asset === "idv5-participant") return <IdCardHm />;
+  if (asset.startsWith("judge-post-")) return <JudgePost slug={asset.slice("judge-post-".length)} />;
   if (asset.startsWith("idv4-")) {
     const [, role, person] = asset.split("-");
     if (role in ROLES) return <IdCardV4 role={role as Role} person={person} />;

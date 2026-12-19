@@ -1,23 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Nav, Reveal } from "@/components/Interactive";
-import { ExternalLink, Footer, SectionHead, SideVox } from "@/components/Site";
+import { Footer, SectionHead, SideVox } from "@/components/Site";
 import { Voxel, sprites } from "@/components/Voxel";
 import { nav, site, sponsorPerks } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Sponsors",
   description:
-    "Sponsor Buildathon 2026 by Studio1. Put your brand in front of developers shipping open source, meet the builders and see teams build on your tools. Apply in one short form.",
+    "The sponsors backing Buildathon 2026 by Studio1. Sponsor applications are now closed.",
   alternates: { canonical: "/sponsors" },
-  openGraph: { url: "/sponsors", title: "Become a sponsor | Buildathon 2026 by Studio1" },
+  openGraph: { url: "/sponsors", title: "Sponsors | Buildathon 2026 by Studio1" },
 };
-
-// A Google Form can be embedded by adding ?embedded=true to its full docs.google.com URL.
-const embeddable = site.sponsorFormUrl.includes("docs.google.com/forms");
-const embedUrl = embeddable
-  ? `${site.sponsorFormUrl}${site.sponsorFormUrl.includes("?") ? "&" : "?"}embedded=true`
-  : null;
 
 export default function Sponsors() {
   return (
@@ -39,15 +33,15 @@ export default function Sponsors() {
 
           <div className="hero-center">
             <span className="status">
-              <span className="dot" aria-hidden />
-              Applications open
+              <span className="dot dot-off" aria-hidden />
+              Applications closed
             </span>
             <h1 className="page-title">Spo<span className="px-letter">n</span>sors</h1>
             <p className="hero-intro">Back the people who build.</p>
             <div className="ctas">
-              <ExternalLink href={site.sponsorFormUrl} className="btn btn-blue">
-                Apply now
-              </ExternalLink>
+              <Link href="/#sponsors" className="btn btn-blue">
+                Meet our sponsors
+              </Link>
               <Link href="/" className="btn btn-soft">
                 Back to Buildathon
               </Link>
@@ -71,21 +65,14 @@ export default function Sponsors() {
 
         <section id="apply" className="section reveal">
           <SideVox name="cursor" side="right" top="130px" size={80} tilt={-14} />
-          <SectionHead tag="Apply" title="Sponsor t[h]e Buildathon" icon="heart" />
-          {embedUrl ? (
-            <iframe className="form-embed" src={embedUrl} title="Sponsor application" loading="lazy" />
-          ) : (
-            <div className="banner">
-              <Voxel sprite={sprites.star} className="banner-vox" />
-              <div className="banner-text">
-                <h3>Apply on Luma</h3>
-                <p>Tell us about your company and goals. We reply within a few days.</p>
-              </div>
-              <ExternalLink href={site.sponsorFormUrl} className="btn btn-blue">
-                Apply on Luma
-              </ExternalLink>
+          <SectionHead tag="Applications" title="Applications closed" icon="heart" />
+          <div className="banner">
+            <Voxel sprite={sprites.star} className="banner-vox" />
+            <div className="banner-text">
+              <h3>Sponsor applications are closed</h3>
+              <p>Thank you for the interest. We&apos;re no longer taking new sponsors for Buildathon 2026.</p>
             </div>
-          )}
+          </div>
         </section>
       </main>
 

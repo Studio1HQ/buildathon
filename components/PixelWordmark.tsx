@@ -15,9 +15,11 @@ const LG_START = startCol(BLOCK_LETTERS);
 const LG_TOTAL = BLOCK_LETTERS.reduce((n, l) => n + l[0].length, 0);
 const SM_START = startCol(BLOCK_LETTERS_SM);
 const SM_TOTAL = BLOCK_LETTERS_SM.reduce((n, l) => n + l[0].length, 0);
-const doneAt = (i: number, total: number) => ((LG_START[i] + BLOCK_LETTERS[i][0].length) / LG_TOTAL) * total;
-const land = (i: number) => doneAt(i, BUILD);
-const hop = (i: number) => doneAt(i, SHUFFLE);
+// Each click sounds as the sweep reaches a letter (its first blocks appear), so the sound runs with
+// the writing instead of trailing it; the closing clack lands as the last column goes down.
+const startsAt = (i: number, total: number) => (LG_START[i] / LG_TOTAL) * total;
+const land = (i: number) => startsAt(i, BUILD);
+const hop = (i: number) => startsAt(i, SHUFFLE);
 
 /**
  * "Buildathon" as building-block art, in the same style as the hero's pixel sprites:
@@ -150,7 +152,7 @@ export function PixelWordmark() {
           setShown(true);
           io.disconnect();
           // Only if the visitor has already allowed sound by clicking somewhere.
-          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) buildSound(WORD.length, land, false);
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) buildSound(WORD.length, land, BUILD, false);
         }
       },
       { threshold: 0.2 },
@@ -192,7 +194,7 @@ export function PixelWordmark() {
         onClick={() => {
           setSeed((s) => s + 1);
           // Start the clicks on the frame the new colours paint, so sound and bricks land together.
-          requestAnimationFrame(() => requestAnimationFrame(() => buildSound(WORD.length, hop)));
+          requestAnimationFrame(() => requestAnimationFrame(() => buildSound(WORD.length, hop, SHUFFLE)));
         }}
         aria-label="Shuffle colours"
       >
