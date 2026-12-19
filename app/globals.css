@@ -4756,3 +4756,22 @@ body:has(.so.pk) { background: #12030f; }
 .sl-ext .sl-head { text-shadow: 0 10px 40px rgba(70, 25, 10, 0.3); }
 .sl-ext .sl-pill { background: rgba(90, 30, 12, 0.24); }
 .sl-ext .sl-url b { font-weight: 700; color: #fff; }
+
+/* Footer wordmark, building blocks: the word is laid left to right, one column of blocks at a time (stepped,
+   like blocks going down), and each letter settles as the sweep finishes it. Shuffle relays it faster in its
+   new colours. Fine blocks on wide screens, chunkier ones on phones. clip-path applies only while animating,
+   so the drop shadow returns once a letter is done. --x0 and --w are the letter's first column and width,
+   --total the columns in the word. */
+.pixel-letters-sm { display: none; }
+@media (max-width: 720px) { .pixel-letters-lg { display: none; } .pixel-letters-sm { display: flex; } }
+.pixel-letters { gap: calc(var(--lh) * 0.05); }
+.pixel-word.in .pixel-letter {
+  --t: var(--build);
+  animation: block-lay calc(var(--w) / var(--total) * var(--t)) steps(var(--w), end) backwards,
+             block-settle 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(var(--x0) / var(--total) * var(--t)), calc((var(--x0) + var(--w)) / var(--total) * var(--t));
+}
+.pixel-word.in .pixel-letter.pop { --t: var(--shuffle); }
+@keyframes block-lay { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes block-settle { from { transform: translateY(-3%); } 55% { transform: translateY(1.2%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pixel-word.in .pixel-letter, .pixel-word.in .pixel-letter.pop { animation: none; } }
