@@ -11,6 +11,7 @@ import { LUMA_QR } from "@/lib/qr-luma";
 import { JUDGES_QR } from "@/lib/qr-judges";
 import { leaderboard } from "@/lib/leaderboard";
 import { ResultsCover, ResultsTeams, ResultsQr } from "./results/ResultsSet";
+import { RollupBanner } from "./banner/Banner";
 import { CertParticipantBadge, CertParticipantContour, CertParticipantContourSharp, CertTop25, CertWinner, CertParticipantMosaic, CertParticipantBand } from "./certificate/Certificates";
 import { Voxel, sprites, type Sprite } from "@/components/Voxel";
 import { site, sponsors, timeline } from "@/lib/content";
@@ -3428,10 +3429,12 @@ function EventPoster({ story = false }: { story?: boolean }) {
   );
 }
 
-/** Submissions live: Victoria Memorial at dusk, one headline, a glass panel with the deadline and QR. Feed (4:5) or story (9:16). */
-function SubmissionsLive({ story = false }: { story?: boolean }) {
+/** Submissions live: Victoria Memorial at dusk, one headline, a glass panel with the deadline and QR. Feed (4:5) or story (9:16).
+ *  extended: the same post for the deadline extension, on a deep pink dotted, contoured sky. */
+function SubmissionsLive({ story = false, extended = false }: { story?: boolean; extended?: boolean }) {
   return (
-    <div className={story ? "sl sl-story" : "sl"}>
+    <div className={["sl", story && "sl-story", extended && "sl-ext"].filter(Boolean).join(" ")}>
+      {extended && <div className="sl-dots" />}
       <div className="sl-sun" />
       <img src="/social/topo.svg" alt="" className="sl-topo" />
       <img src="/social/victoria-cutout.png" alt="Victoria Memorial, Kolkata" className="sl-pic" />
@@ -3443,13 +3446,13 @@ function SubmissionsLive({ story = false }: { story?: boolean }) {
         <b>2026</b>
         <em>EDITION</em>
       </span>
-      <p className="sl-kick">Round 1 · Online build</p>
-      <h1 className="sl-head">Submissions<br />are live.</h1>
+      <p className="sl-kick">{extended ? "Round 1 · Deadline extended" : "Round 1 · Online build"}</p>
+      <h1 className="sl-head">{extended ? <>Deadline<br />extended.</> : <>Submissions<br />are live.</>}</h1>
       <section className="sl-panel">
         <div>
-          <p className="sl-k">Submit your project by</p>
-          <p className="sl-date"><Icon name="calendar" size={64} strokeWidth={1.6} className="sl-cal" />19 December</p>
-          <p className="sl-url">buildathon.studio1hq.com</p>
+          <p className="sl-k">{extended ? "Submissions and registrations close" : "Submit your project by"}</p>
+          <p className="sl-date"><Icon name="calendar" size={64} strokeWidth={1.6} className="sl-cal" />{extended ? "20 December" : "19 December"}</p>
+          <p className="sl-url">{extended ? <>Portals close at <b>11:59 PM IST</b> · buildathon.studio1hq.com</> : "buildathon.studio1hq.com"}</p>
         </div>
         <div className="sl-qrbox">
           <PlainQr rows={SUBMIT_QR} className="sl-qr" bare color="#ffffff" />
@@ -3904,6 +3907,9 @@ export default async function Social({
   if (asset === "cert-participant-badge") return <CertParticipantBadge />;
   if (asset === "cert-participant-contour") return <CertParticipantContour />;
   if (asset === "cert-participant-contour-sharp") return <CertParticipantContourSharp />;
+  if (asset === "banner-rollup") return <RollupBanner />;
+  if (asset === "banner-rollup-a3") return <RollupBanner clean a3 />;
+  if (asset === "banner-rollup-v2") return <RollupBanner clean />;
   if (asset === "cert-top25") return <CertTop25 />;
   if (asset === "cert-winner-1") return <CertWinner place={1} />;
   if (asset === "cert-winner-2") return <CertWinner place={2} />;
@@ -3921,6 +3927,8 @@ export default async function Social({
   if (asset === "pink-schedule" || asset === "day-schedule") return <NavySchedule />;
   if (asset === "submissions-feed") return <SubmissionsLive />;
   if (asset === "submissions-story") return <SubmissionsLive story />;
+  if (asset === "submissions-extended-feed") return <SubmissionsLive extended />;
+  if (asset === "submissions-extended-story") return <SubmissionsLive story extended />;
   if (asset === "event-story") return <EventPoster story />;
   if (asset.startsWith("meet-")) {
     const contour = asset.endsWith("-contour");

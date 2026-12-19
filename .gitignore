@@ -21,3 +21,6 @@ next-env.d.ts
 *.csv
 /.next-check2/
 video/
+
+# Roll-up banner exports are renders; regenerate them from /social?asset=banner-rollup*.
+/assets/banner/

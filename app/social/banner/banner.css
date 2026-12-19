@@ -1,0 +1,151 @@
+@font-face { font-family: "Studio1 Sans"; src: url("/fonts/studio1-sans-regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Studio1 Sans"; src: url("/fonts/studio1-sans-medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
+/* Buildathon 2026 roll-up standee (3 ft x 6 ft), collage style. 1080 x 2160 CSS px, exported at 5x. */
+body:has(.stx) { margin: 0; background: #d9d9de; }
+.stx { position: relative; width: 1080px; height: 2160px; overflow: hidden; display: flex; flex-direction: column; background: #e6e3db; color: #151515; font-family: var(--sans); }
+.stx p { margin: 0; }
+
+/* Patterned frame with the memorial. */
+.stx-frame { position: relative; flex: none; margin: 44px 44px 0; height: 1000px; border-radius: 60px; overflow: hidden; background: #2b63ad; }
+.stx-frame > * { position: absolute; }
+/* The tiger SVG does not repeat seamlessly: scale it to cover each tile in one piece. */
+.stx-frame .cl-tiger { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.stx-lines { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+.stx-orb { display: block; border-radius: 50%; }
+.stx-orb2 { left: 640px; top: 262px; width: 110px; height: 110px; background: linear-gradient(90deg, #f5edd8 50%, #f29abb 50%); }
+.stx-orb4 { left: 190px; top: 680px; width: 80px; height: 80px; background: #f5edd8; }
+.stx-ed { right: 34px; top: 30px; display: flex; flex-direction: column; align-items: flex-end; color: #f5edd8; line-height: 1; }
+.stx-ed b { font-size: 60px; font-weight: 800; letter-spacing: -0.04em; }
+.stx-ed em { margin-top: 6px; font-style: normal; font-family: var(--pixel); font-size: 19px; letter-spacing: 0.26em; text-transform: uppercase; }
+.stx-pic { left: 50%; bottom: 0; width: 800px; height: auto; transform: translateX(-50%); }
+
+/* Sponsor notch: paper-coloured block over the frame's top-left corner, rounded at its outer
+   corner, with two concave fillets so the frame edge curves smoothly around it. */
+.stx { --notch-w: 790px; --notch-h: 246px; --fr: 34px; }
+.stx-hang {
+  position: absolute; top: 0; left: 0; z-index: 5; width: var(--notch-w); height: var(--notch-h);
+  display: flex; align-items: stretch; gap: 46px; padding: 76px 0 40px 80px;
+  border-radius: 0 0 var(--fr) 0; background: #e6e3db;
+}
+.stx-fillet { position: absolute; z-index: 5; width: var(--fr); height: var(--fr); background: radial-gradient(circle at 100% 100%, transparent calc(var(--fr) - 0.5px), #e6e3db var(--fr)); }
+.stx-fillet-r { top: 44px; left: var(--notch-w); }
+.stx-fillet-b { top: var(--notch-h); left: 44px; }
+.stx-hang > div { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.stx-hang .stx-k { font-family: var(--sans); font-size: 17px; font-weight: 800; letter-spacing: 0.18em; color: #1f2444; }
+.stx-hang > i { width: 1.5px; background: rgba(40, 32, 20, 0.18); }
+.stx-k { font-family: var(--pixel); font-size: 14px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; color: #6b675e; }
+.stx-geniffy { display: block; height: 48px; width: auto; margin: auto 0; }
+.stx-rerf { display: block; height: 92px; width: auto; mix-blend-mode: multiply; }
+
+/* Paper: lockup and date, prize card, scan row. */
+.stx-paper { position: relative; flex: 1; padding: 40px 60px 44px; display: flex; flex-direction: column; justify-content: space-between; }
+
+.stx-head { position: relative; }
+.stx-title .wordmark { align-items: flex-start; }
+.stx-title .wm-word { font-size: 196px; color: #121212; letter-spacing: -0.055em; line-height: 0.9; }
+.stx-title .wm-by { margin-top: 18px; margin-left: 8px; gap: 12px; font-size: 26px; color: #3c3c3c; }
+.stx-title .wm-by img { height: 34px; }
+.stx .wm-ch, .stx .wm-by { animation: none !important; opacity: 1 !important; transform: none !important; }
+.stx-date { position: absolute; right: 0; bottom: 2px; font-size: 33px; line-height: 1; font-weight: 700; letter-spacing: -0.01em; color: #151515; }
+
+/* Prize card: navy like the collage's night tile, cream type, orange slanted tab, two tones. */
+.stx-prize { position: relative; margin-top: 58px; padding: 48px 0 0; border-radius: 0 34px 34px 34px; background: #1f2444; color: #f5edd8; }
+.stx-prize-tab { position: absolute; left: 0; bottom: 100%; padding: 16px 64px 14px 32px; border-radius: 20px 0 0 0; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 100%, 0 100%); background: #ee8233; color: #1f2444; font-size: 30px; line-height: 1; font-weight: 900; letter-spacing: 0.01em; text-transform: uppercase; }
+.stx-prize-v { text-align: center; font-size: 170px; line-height: 0.85; font-weight: 800; letter-spacing: -0.04em; }
+.stx-prize-band { margin-top: 40px; padding: 26px 40px 30px; border-radius: 0 0 34px 34px; background: #2a3160; }
+.stx-prize-incl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.stx-prize-incl span, .stx-prize-opp { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 0; border-radius: 14px; background: rgba(245, 237, 216, 0.09); font-size: 21px; line-height: 1; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.stx-prize-opp { margin-top: 14px !important; padding: 16px 0; letter-spacing: 0; text-transform: none; font-size: 22px; font-weight: 600; }
+.stx-prize svg { width: 24px; height: 24px; fill: none; stroke: #ee8233; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Scan row. */
+.stx-scan {
+  display: flex; align-items: center; gap: 28px; padding: 26px 34px 26px 26px; border-radius: 28px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(255, 255, 255, 0.6) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 3px 8px rgba(40, 32, 20, 0.14), inset 0 -2px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(40, 32, 20, 0.05), 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.stx-scan .stx-k { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9); }
+.stx-cta { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; padding: 20px 28px; border-radius: 99px; background: #1f2444; color: #f5edd8; font-size: 22px; line-height: 1; font-weight: 700; white-space: nowrap; }
+.stx-cta svg { width: 24px; height: 24px; fill: none; stroke: #ee8233; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.stx-qr { display: block; width: 136px; height: 136px; flex: none; }
+.stx-scan-t { margin-top: 12px !important; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; color: #151515; }
+.stx-scan-url { margin-top: 8px !important; font-size: 24px; line-height: 1; font-weight: 600; color: #3a3a3a; }
+
+/* Footer band: navy, full width, every Studio1 profile in cream with orange marks. */
+.stx-foot { flex: none; height: 104px; padding: 0 44px; display: flex; align-items: center; background: #1f2444; }
+.stx-social { margin: 0; padding: 0; list-style: none; width: 100%; display: flex; justify-content: space-between; }
+.stx-social li { display: flex; align-items: center; gap: 9px; font-size: 19px; line-height: 1; font-weight: 600; color: #f5edd8; white-space: nowrap; }
+.stx-social svg { width: 20px; height: 20px; fill: #ee8233; flex: none; }
+
+.stx-grain { display: none; }
+
+/* v2 standee: taller frame, then the lockup, then one row with the QR left and the prize right. */
+.stx-clean .stx-frame { height: 1390px; }
+.stx-clean .stx-pic { width: 920px; }
+.stx-clean .stx-paper { padding: 44px 0 52px 60px; }
+.stx-clean .stx-head { margin-right: 60px; }
+.stx2-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.stx2-scan { display: flex; align-items: center; gap: 26px; padding-bottom: 4px; }
+.stx2-scan .stx-qr { width: 156px; height: 156px; }
+.stx-clean .stx-social li { font-family: "Studio1 Sans", var(--sans); font-weight: 500; }
+.stx2-scan > div { display: flex; align-items: center; }
+.stx2-scan .stx-k { font-family: "Studio1 Sans", var(--sans); font-size: 16px; font-weight: 500; letter-spacing: 0.22em; line-height: 1; color: #6b675e; }
+.stx2-scan-t { margin: 0 !important; font-family: "Studio1 Sans", var(--sans); white-space: nowrap; font-size: 40px; font-weight: 500; line-height: 1.08; letter-spacing: -0.025em; color: #151515; }
+.stx2-scan-url { margin: 0 !important; display: inline-flex; align-items: center; gap: 10px; font-family: "Studio1 Sans", var(--sans); font-size: 22px; font-weight: 500; line-height: 1; color: #ee8233; }
+.stx2-scan-url svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.stx2-prize { position: relative; display: block; filter: drop-shadow(0 18px 30px rgba(31, 36, 68, 0.28)); }
+/* Prize, after the event poster: Anton amount in a clipped card, a slanted Anton tab over its corner. */
+.stx2-prize-tab {
+  position: relative; z-index: 2; display: inline-block; margin-left: 26px; margin-bottom: -16px; padding: 11px 24px 12px;
+  background: #ee8233; color: #1f2444;
+  font-family: "Anton", sans-serif; font-size: 36px; letter-spacing: 0.04em; line-height: 1; text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.stx2-prize-v {
+  display: block; margin: 0; padding: 32px 60px 22px 36px; background: linear-gradient(180deg, #2a3160, #1f2444);
+  font-family: "Anton", sans-serif; font-size: 124px; line-height: 1; letter-spacing: 0.01em; color: #f4bd45; white-space: nowrap;
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px); box-shadow: inset 10px 0 0 #ee8233;
+}
+
+/* A3 print (297 x 420 mm, 1:1.414) of the poster: same design, shorter image, slightly tighter paper.
+   1080 x 1527 CSS px, exported at 300 dpi (3508 x 4961 px). */
+.stx.stx-a3 { height: 1527px; }
+/* Notch edge sits on the tile edge at 64.7% of the frame, so no tile peeks past its corner. */
+.stx-a3 { --notch-w: 686px; --notch-h: 200px; }
+.stx-a3 .stx-orb4 { display: none; }
+.stx-a3 .stx-hang { gap: 40px; padding: 64px 0 30px 74px; }
+.stx-a3 .stx-hang > div { gap: 16px; }
+.stx-a3 .stx-hang .stx-k { font-size: 15px; }
+.stx-a3 .stx-geniffy { height: 40px; }
+.stx-a3 .stx-rerf { height: 76px; }
+.stx-a3 .stx-frame { height: 688px; }
+.stx-a3 .stx-pic { width: 500px; }
+.stx-a3 .stx-ed { top: 16px; right: 26px; }
+.stx-a3 .stx-ed b { font-size: 44px; }
+.stx-a3 .stx-ed em { margin-top: 4px; font-size: 14px; }
+.stx-a3 .stx-paper { padding: 20px 60px 26px; justify-content: flex-start; }
+.stx-a3 .stx-title .wm-word { font-size: 138px; }
+.stx-a3 .stx-title .wm-by { margin-top: 10px; font-size: 23px; }
+.stx-a3 .stx-title .wm-by img { height: 30px; }
+.stx-a3 .stx-date { font-size: 29px; }
+.stx-a3 .stx-prize { margin-top: 58px; padding-top: 22px; }
+.stx-a3 .stx-prize-tab { padding: 13px 56px 12px 28px; font-size: 26px; }
+.stx-a3 .stx-prize-v { font-size: 100px; }
+.stx-a3 .stx-prize-band { margin-top: 18px; padding: 16px 32px 18px; }
+.stx-a3 .stx-prize-incl span, .stx-a3 .stx-prize-opp { padding: 9px 0; font-size: 18px; }
+.stx-a3 .stx-prize-opp { margin-top: 10px !important; }
+.stx-a3 .stx-prize svg { width: 21px; height: 21px; }
+.stx-a3 .stx-scan { margin-top: auto; flex: none; padding-top: 18px; padding-bottom: 18px; }
+.stx-a3 .stx-qr { width: 104px; height: 104px; }
+.stx-a3 .stx-scan-t { font-size: 30px; }
+.stx-a3 .stx-scan-url { font-size: 21px; }
+.stx-a3 .stx-cta { padding: 17px 24px; font-size: 20px; }
+.stx-a3 .stx-foot { height: 80px; }
+/* A3 of the v2 standee: v2's bottom is shorter, so the image keeps more of its height. */
+.stx-clean.stx-a3 .stx-frame { height: 880px; }
+.stx-clean.stx-a3 .stx-pic { width: 680px; }
+.stx-clean.stx-a3 .stx-paper { padding: 30px 0 34px 60px; justify-content: space-between; }
+.stx-clean.stx-a3 .stx-title .wm-word { font-size: 160px; }
+.stx-clean.stx-a3 .stx2-row { margin-top: 0; }
+.stx-clean.stx-a3 .stx2-scan .stx-qr { width: 140px; height: 140px; }
