@@ -23,11 +23,14 @@ export function Nav({ links, cta }: { links: Link[]; cta: Link }) {
         ))}
         <a
           href={cta.href}
-          className="nav-cta"
+          className="nav-cta when-open"
           {...(cta.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           {cta.label}
         </a>
+        <span className="nav-cta nav-cta-closed when-closed" aria-disabled="true">
+          Closed
+        </span>
       </div>
       <Link href="/badge" className="nav-id" aria-label="Get your Buildathon badge" data-tip="Get your badge">
         {/* Lucide "id-card" (ISC licence) */}

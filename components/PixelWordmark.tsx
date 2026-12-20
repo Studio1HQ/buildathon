@@ -9,7 +9,7 @@ import { BLOCK_LETTERS, BLOCK_LETTERS_SM } from "@/lib/blockWordmark";
 // The word is laid left to right, one column of blocks at a time: BUILD seconds for the whole word on
 // arrival, SHUFFLE seconds when rebuilding. A letter is finished when the sweep passes its last column.
 const BUILD = 1.5;
-const SHUFFLE = 0.8;
+const SHUFFLE = BUILD; // a shuffle replays the full build: same brick-by-brick lay, same clicks
 const startCol = (letters: string[][]) => letters.map((_l, i) => letters.slice(0, i).reduce((n, l) => n + l[0].length, 0));
 const LG_START = startCol(BLOCK_LETTERS);
 const LG_TOTAL = BLOCK_LETTERS.reduce((n, l) => n + l[0].length, 0);

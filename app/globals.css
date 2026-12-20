@@ -4959,3 +4959,59 @@ body:has(.so.pk) { background: #12030f; }
 .jb-link { top: auto !important; left: auto !important; right: 72px; bottom: 52px; padding: 14px 26px 15px !important; font-size: 24px; font-weight: 600; color: #fff; letter-spacing: -0.005em; transform: none !important; }
 .jb .sl-edition, .jb .sl-edition b, .jb .sl-edition em { color: #fff !important; }
 .jb .sl-edition em { opacity: 0.75; }
+/* Judge post: name card as an engraved panel, name and role pressed in */
+.jb-namecard {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04  0 0 0 0 0.12  0 0 0 0 0.36  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px,
+    linear-gradient(180deg, #e6ecf8 0%, #f1f4fb 55%, #e9eef9 100%) !important;
+  box-shadow:
+    inset 0 6px 14px rgba(10, 31, 92, 0.22),
+    inset 0 2px 3px rgba(10, 31, 92, 0.25),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.85),
+    0 30px 60px rgba(5, 20, 80, 0.3) !important;
+}
+.jb-namecard .jb-name text { fill: #0d2466; }
+.jb-namecard .jb-name { filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 -1.5px 0 rgba(10, 31, 92, 0.35)); }
+.jb-namecard .jb-role { color: #1b3270; text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.95), 0 -1px 0 rgba(10, 31, 92, 0.25); }
+/* Judge post: the photo frame pressed in like the name card */
+.jb-frame::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 10px 22px rgba(5, 20, 80, 0.45), inset 0 2px 4px rgba(5, 20, 80, 0.5), inset 10px 0 24px rgba(5, 20, 80, 0.25), inset -6px 0 18px rgba(5, 20, 80, 0.2); }
+.jb-frame { box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.25), 0 30px 60px rgba(5, 20, 80, 0.3); }
+/* Judge post: one column (202px to 878px) and even vertical rhythm */
+.jb .sl-pill { left: 202px !important; top: 62px !important; }
+.jb .sl-edition { right: 202px !important; top: 64px !important; }
+.jb-frame { top: 196px !important; }
+.jb-tag { top: 847px !important; }
+.jb-namecard { top: 911px !important; }
+.jb-link { right: 202px !important; bottom: 60px !important; }
+/* Judge post: pixel-stepped corners (as on the website's judge cards) instead of the one-sided curve */
+.jb-frame { border-radius: 0 !important;
+  clip-path: polygon(0 32px, 16px 32px, 16px 16px, 32px 16px, 32px 0, calc(100% - 32px) 0, calc(100% - 32px) 16px, calc(100% - 16px) 16px, calc(100% - 16px) 32px, 100% 32px, 100% 100%, 0 100%); }
+.jb-namecard { border-radius: 0 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), calc(100% - 16px) calc(100% - 32px), calc(100% - 16px) calc(100% - 16px), calc(100% - 32px) calc(100% - 16px), calc(100% - 32px) 100%, 32px 100%, 32px calc(100% - 16px), 16px calc(100% - 16px), 16px calc(100% - 32px), 0 calc(100% - 32px)); }
+/* Judge post: site address centred at the foot, plain text (no glass pill) */
+.jb-link { left: 0 !important; right: 0 !important; bottom: 62px !important; width: auto; text-align: center; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; font-size: 28px !important; font-weight: 600; color: #fff !important; }
+.jb-link::before, .jb-link::after { display: none !important; }
+/* Judge post v2: deep wine background, vertical headline, striped band from the bottom-left */
+/* After the deadline (html.reg-closed, set in app/layout.tsx): register and submit swap to a closed state */
+.when-closed { display: none !important; }
+.reg-closed .when-open { display: none !important; }
+.reg-closed .when-closed { display: inline-flex !important; }
+.btn-closed { background: #ececf0 !important; color: #6b6b74 !important; box-shadow: inset 0 0 0 1.5px #dcdce2 !important; cursor: not-allowed; transform: none !important; pointer-events: none; user-select: none; }
+.btn-closed svg { flex: none; }
+.nav-pill .nav-cta.nav-cta-closed, .nav-cta-closed { padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; margin-left: 4px; white-space: nowrap; background: #ececf0 !important; color: #6b6b74 !important; box-shadow: inset 0 0 0 1.5px #dcdce2 !important; text-decoration: none !important; cursor: not-allowed; pointer-events: none; }
+.reg-closed .tb-detail.tb-closed { display: inline !important; color: #fff; }
+@media (max-width: 560px) {
+  .reg-closed .hero .ctas > .when-closed.btn { width: 100%; justify-content: center; white-space: nowrap; }
+  .reg-closed .hero .ctas > .hero-submit-wrap.when-closed { grid-column: 1 / -1; flex-direction: column; align-items: center; width: 100%; }
+  .reg-closed .hero-submit-wrap.when-closed > .btn { width: 100%; justify-content: center; }
+}
+/* Judge post v2: "Meet the team" layout on the house blue */
+.sl.j2 { background: #0b4fd6; color: #fff; overflow: hidden; }
+.j2-vert { left: 40px; top: 56px; margin: 0; writing-mode: vertical-rl; font-size: 176px; font-weight: 500; letter-spacing: -0.035em; line-height: 1; color: #fff; white-space: nowrap; z-index: 3; }
+.j2-pill { left: auto !important; right: 60px; top: 60px; transform: none !important; z-index: 4; }
+.j2-photo { left: 610px; bottom: 0; width: auto; transform: translateX(-50%); filter: grayscale(1) contrast(1.1) brightness(1.03); z-index: 2; }
+.j2-bar { right: 0; bottom: 120px; box-sizing: border-box; padding: 26px 54px 30px 36px; display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 0 0 0 26px; box-shadow: 0 24px 60px rgba(4, 18, 60, 0.4); z-index: 5; }
+.j2-tab { position: absolute; left: 36px; bottom: 100%; height: 50px; padding: 0 18px; display: flex; align-items: center; background: #0a1f5c; color: #fff; font-family: "Anton", sans-serif; font-size: 29px; letter-spacing: 0.02em; border-radius: 10px 10px 0 0; }
+.j2-name { font-family: "Anton", sans-serif; font-size: 62px; line-height: 1; letter-spacing: 0.005em; color: #0a1f5c; text-transform: uppercase; white-space: nowrap; }
+.j2-role { font-size: 27px; font-weight: 500; line-height: 1.22; letter-spacing: -0.015em; color: #1b3270; white-space: nowrap; }

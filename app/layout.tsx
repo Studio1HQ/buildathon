@@ -95,6 +95,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${figtree.variable} ${GeistPixelSquare.variable}`} suppressHydrationWarning>
       <body>
+        {/* After the deadline, mark the page closed before it paints: register and submit buttons swap to their closed state. */}
+        <script
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var c=Date.parse(${JSON.stringify(site.closesAt)}),d=c-Date.now();function s(){document.documentElement.classList.add("reg-closed")}if(d<=0)s();else if(d<864e5)setTimeout(s,d)})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
