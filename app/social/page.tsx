@@ -2785,39 +2785,44 @@ const JP_BLOCKS: [number, number, number, number][] = [
   [0, 0, 110, 110], [110, 110, 62, 62], [0, 220, 62, 62], [598, 330, 62, 62], [536, 470, 62, 62], [440, 0, 62, 62],
 ];
 
+const JB_BLOCKS: [number, number, number, number][] = [
+  [496, 0, 90, 90], [586, 90, 90, 90], [430, 90, 66, 66], [586, 250, 90, 90], [0, 330, 66, 66], [520, 420, 66, 66],
+];
+
 function JudgePost({ slug }: { slug: string }) {
   const p = judges.find((j) => j.photo?.includes(slug));
   if (!p) return null;
+  const fs = Math.round(604 / (p.name.length * 0.5));
   return (
-    <div className="sl jp">
+    <div className="sl jb">
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');`}</style>
-      <img src="/social/topo.svg" alt="" className="jp-topo" />
-      <div className="jp-top">
+      <img src="/social/topo.svg" alt="" className="jb-topo" />
+      <span className="lh-pill ms-pill sl-pill">
         <Wordmark size="small" />
-        <span className="jp-ed">
-          <b>2026</b>
-          <em>Edition</em>
-        </span>
-      </div>
-      <div className="jp-photo" style={{ background: JP_COLOR[slug] }}>
-        {JP_BLOCKS.map(([x, y, w, h], i) => (
-          <span key={i} className="jp-px" style={{ left: x, top: y, width: w, height: h, opacity: i % 2 ? 0.12 : 0.2 }} />
+      </span>
+      <span className="ms-edition sl-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <div className="jb-frame">
+        {JB_BLOCKS.map(([x, y, w, h], i) => (
+          <span key={i} className="jb-px" style={{ left: x, top: y, width: w, height: h, opacity: i % 2 ? 0.1 : 0.18 }} />
         ))}
-        <img src={`/judges/${slug}-cut.webp`} alt={p.name} />
+        <img src={`/social/judges/${slug}-frame.webp`} alt={p.name} />
       </div>
-      <span className="jp-tag">#JUDGE</span>
-      <div className="jp-text">
-        {/* The name runs exactly the width of the photo card. */}
-        <svg className="jp-name" viewBox={`0 0 660 ${Math.round(660 / (p.name.length * 0.5) * 0.92)}`} width={660} aria-label={p.name}>
-          <text x="0" y="100%" textLength="660" lengthAdjust="spacingAndGlyphs" style={{ fontSize: Math.round(660 / (p.name.length * 0.5)) }}>
+      <span className="jb-tag">#JUDGE</span>
+      <div className="jb-namecard">
+        <svg className="jb-name" viewBox={`0 0 604 ${Math.round(fs * 0.92)}`} width={604} aria-label={p.name}>
+          <text x="0" y="100%" textLength="604" lengthAdjust="spacingAndGlyphs" style={{ fontSize: fs }}>
             {p.name.toUpperCase()}
           </text>
         </svg>
-        <p className="jp-role">
+        <p className="jb-role">
           {p.role}
           <br />@ {p.org}
         </p>
       </div>
+      <span className="lh-pill ms-pill jb-link">buildathon.studio1hq.com</span>
     </div>
   );
 }
