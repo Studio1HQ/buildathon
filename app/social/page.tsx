@@ -2833,7 +2833,9 @@ function JudgePost({ slug }: { slug: string }) {
 /** Per-judge nudge so every face sits in the same spot. */
 
 /** Photo height per judge (Srishti's source is a close-up, so hers is smaller to match head sizes). */
-const J2_H: Record<string, number> = { "srishti-majumder": 1020 };
+const J2_H: Record<string, number> = { "srishti-majumder": 1060 };
+/** Horizontal centre per judge (Srishti's face is right of centre in her photo). */
+const J2_X: Record<string, number> = { "srishti-majumder": 640, "sulagna-ghosh": 680 };
 
 /** Judge post v2: the "Meet the team" layout on the house blue. Title down the left, Buildathon pill top right,
  *  a large black-and-white photo to the bottom edge, the name in a prize-pool style badge, an arrow bottom right. */
@@ -2843,11 +2845,12 @@ function JudgePostV2({ slug }: { slug: string }) {
   return (
     <div className="sl j2">
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');`}</style>
+      <img src="/social/topo.svg" alt="" className="j2-topo" />
       <p className="j2-vert">Meet the judge</p>
       <span className="lh-pill ms-pill j2-pill">
         <Wordmark size="small" />
       </span>
-      <img className="j2-photo" style={{ height: J2_H[slug] ?? 1180 }} src={`/social/judges/${slug}-v2.webp`} alt={p.name} />
+      <img className="j2-photo" style={{ height: J2_H[slug] ?? 1180, left: J2_X[slug] ?? 610 }} src={`/social/judges/${slug}-v2.webp`} alt={p.name} />
       <div className="j2-bar">
         <span className="j2-tab">#JUDGE</span>
         <span className="j2-name">{p.name}</span>

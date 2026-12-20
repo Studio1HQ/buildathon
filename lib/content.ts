@@ -190,7 +190,12 @@ export const judges: Person[] = [
     org: "Accenture",
     photo: "/judges/srishti-majumder.webp",
   },
-  { name: "To be revealed", role: "Judge" },
+  {
+    name: "Sulagna Ghosh",
+    role: "Solution Engineer & PJM",
+    org: "CreoWis",
+    photo: "/judges/sulagna-ghosh.webp",
+  },
   { name: "To be revealed", role: "Judge" },
   { name: "To be revealed", role: "Judge" },
 ];
