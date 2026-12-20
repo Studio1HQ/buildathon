@@ -14,6 +14,9 @@ export const site = {
   // Paste the real links here.
   registerUrl: "https://forms.gle/XpffuAsXmFkRS7FW7", // Google Form
   submitUrl: "https://forms.gle/zukiuRFkHS3NA7Ga9",
+  // Registration and submission close here; after it the buttons show a closed state (see app/layout.tsx).
+  closesAt: "2026-12-20T23:59:59+05:30",
+  resultsDate: "23 Dec",
   venue: {
     short: "RERF, Barrackpore",
     name: "Regent Education and Research Foundation",
@@ -187,7 +190,12 @@ export const judges: Person[] = [
     org: "Accenture",
     photo: "/judges/srishti-majumder.webp",
   },
-  { name: "To be revealed", role: "Judge" },
+  {
+    name: "Sulagna Ghosh",
+    role: "Solution Engineer & PJM",
+    org: "CreoWis",
+    photo: "/judges/sulagna-ghosh.webp",
+  },
   { name: "To be revealed", role: "Judge" },
   { name: "To be revealed", role: "Judge" },
 ];

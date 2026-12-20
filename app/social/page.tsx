@@ -2827,6 +2827,42 @@ function JudgePost({ slug }: { slug: string }) {
   );
 }
 
+/** Judge post, version 2, 1080 x 1350: one deep background for every judge, "Meet the judge" running down the
+ *  left edge, the glass Buildathon by Studio1 pill at the top right, the judge large in black and white, and a
+ *  striped band rising from the bottom-left corner with #JUDGE, the name and role @ org. */
+/** Per-judge nudge so every face sits in the same spot. */
+
+/** Photo height per judge (Srishti's source is a close-up, so hers is smaller to match head sizes). */
+const J2_H: Record<string, number> = { "srishti-majumder": 1060 };
+/** Horizontal centre per judge (Srishti's face is right of centre in her photo). */
+const J2_X: Record<string, number> = { "srishti-majumder": 640, "sulagna-ghosh": 680 };
+
+/** Judge post v2: the "Meet the team" layout on the house blue. Title down the left, Buildathon pill top right,
+ *  a large black-and-white photo to the bottom edge, the name in a prize-pool style badge, an arrow bottom right. */
+function JudgePostV2({ slug }: { slug: string }) {
+  const p = judges.find((j) => j.photo?.includes(slug));
+  if (!p) return null;
+  return (
+    <div className="sl j2">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');`}</style>
+      <img src="/social/topo.svg" alt="" className="j2-topo" />
+      <p className="j2-vert">Meet the judge</p>
+      <span className="lh-pill ms-pill j2-pill">
+        <Wordmark size="small" />
+      </span>
+      <img className="j2-photo" style={{ height: J2_H[slug] ?? 1180, left: J2_X[slug] ?? 610 }} src={`/social/judges/${slug}-v2hd.webp`} alt={p.name} />
+      <div className="j2-bar">
+        <span className="j2-tab">#JUDGE</span>
+        <span className="j2-name">{p.name}</span>
+        <span className="j2-role">
+          {p.role}
+          <br />@ {p.org}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 /** Judge ID card, 888 x 1238 (the badge size), in the judge-post design: lanyard slot, Buildathon by Studio1
  *  and 2026 EDITION, the pixel photo card with #JUDGE, the name across the card width, then role and @ org. */
 const JID_BLOCKS: [number, number, number, number][] = [
@@ -4011,6 +4047,7 @@ export default async function Social({
   if (asset === "prize-tickets") return <PrizeTickets />;
   if (asset === "idv5-participant") return <IdCardHm />;
   if (asset.startsWith("idv6-judge-")) return <JudgeId slug={asset.slice("idv6-judge-".length)} />;
+  if (asset.startsWith("judge-v2-")) return <JudgePostV2 slug={asset.slice("judge-v2-".length)} />;
   if (asset.startsWith("judge-post-")) return <JudgePost slug={asset.slice("judge-post-".length)} />;
   if (asset.startsWith("idv4-")) {
     const [, role, person] = asset.split("-");
