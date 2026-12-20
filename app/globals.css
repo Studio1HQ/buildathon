@@ -5010,7 +5010,7 @@ body:has(.so.pk) { background: #12030f; }
 .sl.j2 { background: #0b4fd6; color: #fff; overflow: hidden; }
 .j2-vert { left: 40px; top: 56px; margin: 0; writing-mode: vertical-rl; font-size: 176px; font-weight: 500; letter-spacing: -0.035em; line-height: 1; color: #fff; white-space: nowrap; z-index: 3; }
 .j2-pill { left: auto !important; right: 60px; top: 60px; transform: none !important; z-index: 4; }
-.j2-photo { left: 610px; bottom: 0; width: auto; transform: translateX(-50%); filter: grayscale(1) contrast(1.1) brightness(1.03); z-index: 2; }
+.j2-photo { left: 610px; bottom: 0; width: auto; transform: translateX(-50%); z-index: 2; image-rendering: high-quality; }
 .j2-bar { right: 0; bottom: 120px; box-sizing: border-box; padding: 26px 54px 30px 36px; display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 0 0 0 26px; box-shadow: 0 24px 60px rgba(4, 18, 60, 0.4); z-index: 5; }
 .j2-tab { position: absolute; left: 36px; bottom: 100%; height: 50px; padding: 0 18px; display: flex; align-items: center; background: #0a1f5c; color: #fff; font-family: "Anton", sans-serif; font-size: 29px; letter-spacing: 0.02em; border-radius: 10px 10px 0 0; }
 .j2-name { font-family: "Anton", sans-serif; font-size: 62px; line-height: 1; letter-spacing: 0.005em; color: #0a1f5c; text-transform: uppercase; white-space: nowrap; }

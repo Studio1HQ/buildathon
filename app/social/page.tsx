@@ -2850,7 +2850,7 @@ function JudgePostV2({ slug }: { slug: string }) {
       <span className="lh-pill ms-pill j2-pill">
         <Wordmark size="small" />
       </span>
-      <img className="j2-photo" style={{ height: J2_H[slug] ?? 1180, left: J2_X[slug] ?? 610 }} src={`/social/judges/${slug}-v2.webp`} alt={p.name} />
+      <img className="j2-photo" style={{ height: J2_H[slug] ?? 1180, left: J2_X[slug] ?? 610 }} src={`/social/judges/${slug}-v2hd.webp`} alt={p.name} />
       <div className="j2-bar">
         <span className="j2-tab">#JUDGE</span>
         <span className="j2-name">{p.name}</span>
