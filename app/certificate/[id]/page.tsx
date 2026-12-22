@@ -6,7 +6,7 @@ import { Nav } from "@/components/Interactive";
 import { Footer } from "@/components/Site";
 import { nav, site } from "@/lib/content";
 import { CertParticipantContour } from "@/app/social/certificate/Certificates";
-import { KIND_LABEL, certUrl, certificates, findCert } from "@/lib/certificates";
+import { KIND_LABEL, certUrl, eventOf, certificates, findCert } from "@/lib/certificates";
 import { CertActions } from "../CertActions";
 
 // One page per issued certificate, built at deploy time. The QR on each certificate opens its page.
@@ -48,7 +48,7 @@ export default async function CertificatePage({ params }: { params: Promise<{ id
           </span>
           <h1 className="cv-name">{c.name}</h1>
           <p className="cv-kind">
-            {KIND_LABEL[c.kind]} · Buildathon 2026 by Studio1
+            {KIND_LABEL[c.kind]} · {eventOf(c).name} by {eventOf(c).by}
           </p>
           <dl className="cv-meta">
             <div>

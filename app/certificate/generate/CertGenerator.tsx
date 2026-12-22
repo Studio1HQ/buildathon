@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ChangeEvent } from "react";
-import { KIND_LABEL, certificates, emailKey, tidyName, type CertKind, type IssuedCert } from "@/lib/certificates";
+import { DEFAULT_EVENT, KIND_LABEL, KINDS, certificates, emailKey, tidyName, type CertKind, type IssuedCert } from "@/lib/certificates";
 
 /** RFC 4180 CSV: quoted fields, doubled quotes, commas and line breaks inside quotes. */
 function parseCsv(text: string): string[][] {
@@ -38,7 +38,6 @@ function stamp(s: string) {
   return Date.UTC(+y, +mo - 1, +d, +h, +mi, +(se ?? 0));
 }
 
-const KINDS: CertKind[] = ["participant", "top25", "winner-1", "winner-2", "winner-3"];
 const clean = (h: string) => h.replace(/\s+/g, " ").trim();
 
 type Result = { list: IssuedCert[]; added: IssuedCert[]; already: number; dupes: number; skipped: number; rows: number };
@@ -92,7 +91,7 @@ export function CertGenerator() {
     }
 
     const base = keep ? certificates : [];
-    const issuedKeys = new Set(base.filter((c) => c.kind === kind).map((c) => c.e));
+    const issuedKeys = new Set(base.filter((c) => c.kind === kind && (c.event ?? DEFAULT_EVENT) === DEFAULT_EVENT).map((c) => c.e));
     let next = base.reduce((m, c) => Math.max(m, +c.id.slice(-4)), 0);
     const added: IssuedCert[] = [];
     let already = 0;
@@ -101,7 +100,7 @@ export function CertGenerator() {
       if (issuedKeys.has(e)) { already++; continue; }
       issuedKeys.add(e);
       next++;
-      added.push({ id: `S1-2026-${String(next).padStart(4, "0")}`, name, kind, issued: issued.trim(), e });
+      added.push({ id: `S1-2026-${String(next).padStart(4, "0")}`, name, kind, issued: issued.trim(), e, event: DEFAULT_EVENT });
     }
     setResult({ list: [...base, ...added], added, already, dupes, skipped, rows: body.length });
     setBusy(false);
@@ -162,13 +161,14 @@ export function CertGenerator() {
         <li className="cg-step">
           <h2>3. Certificate</h2>
           <div className="cg-kinds" role="radiogroup" aria-label="Certificate type">
-            {KINDS.map((k) => (
+            {[...KINDS].reverse().map((k) => (
               <label key={k} className={kind === k ? "on" : ""}>
                 <input type="radio" name="kind" checked={kind === k} onChange={() => setKind(k)} />
                 {KIND_LABEL[k]}
               </label>
             ))}
           </div>
+          <p className="cg-soon">Run this once per type: everyone registered gets Participation; upload the Top 25 sheet for Top 25, and the winners for 1st, 2nd and 3rd. A person can hold several, and the find page asks which one to open.</p>
           <div className="cg-cols">
             <label>
               Date of issue

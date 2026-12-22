@@ -5,7 +5,21 @@
 import data from "./certificates.json";
 
 export type CertKind = "participant" | "top25" | "winner-1" | "winner-2" | "winner-3";
-export type IssuedCert = { id: string; name: string; kind: CertKind; issued: string; e: string };
+/** Studio1 events that give certificates. Add the next event here; older entries without `event`
+ *  belong to Buildathon 2026. */
+export const EVENTS = {
+  "buildathon-2026": { name: "Buildathon 2026", by: "Studio1", dates: "12–26 December 2026" },
+} as const;
+export type EventId = keyof typeof EVENTS;
+export const DEFAULT_EVENT: EventId = "buildathon-2026";
+
+export type IssuedCert = { id: string; name: string; kind: CertKind; issued: string; e: string; event?: EventId };
+export const eventOf = (c: IssuedCert) => EVENTS[c.event ?? DEFAULT_EVENT];
+
+/** Every certificate type, highest award first: the order used when one person holds several
+ *  (a participant who made the Top 25 and then placed 2nd has three). */
+export const KINDS: CertKind[] = ["winner-1", "winner-2", "winner-3", "top25", "participant"];
+export const byRank = (a: IssuedCert, b: IssuedCert) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind);
 
 export const certificates = data as IssuedCert[];
 
