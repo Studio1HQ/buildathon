@@ -17,6 +17,8 @@ export const site = {
   // Registration and submission close here; after it the buttons show a closed state (see app/layout.tsx).
   closesAt: "2026-12-20T23:59:59+05:30",
   resultsDate: "23 Dec",
+  // The leaderboard goes live (links appear, /leaderboard opens) at this moment.
+  resultsAt: "2026-12-23T09:00:00+05:30",
   venue: {
     short: "RERF, Barrackpore",
     name: "Regent Education and Research Foundation",
@@ -196,7 +198,12 @@ export const judges: Person[] = [
     org: "CreoWis",
     photo: "/judges/sulagna-ghosh.webp",
   },
-  { name: "To be revealed", role: "Judge" },
+  {
+    name: "Ankush Agarwala",
+    role: "Software Engineer",
+    org: "EY GDS",
+    photo: "/judges/ankush-agarwala.webp",
+  },
   { name: "To be revealed", role: "Judge" },
 ];
 

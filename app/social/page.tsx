@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Fragment } from "react";
 import { Archivo, Galada } from "next/font/google";
 import { Wordmark } from "@/components/Logo";
 import { Icon } from "@/components/ui/compose-icons";
@@ -2830,10 +2831,64 @@ function JudgePost({ slug }: { slug: string }) {
 /** Judge post, version 2, 1080 x 1350: one deep background for every judge, "Meet the judge" running down the
  *  left edge, the glass Buildathon by Studio1 pill at the top right, the judge large in black and white, and a
  *  striped band rising from the bottom-left corner with #JUDGE, the name and role @ org. */
+/** Submissions closed post, 1080 x 1350: a note clipped over the Victoria Memorial. "Submissions" circled,
+ *  CLOSED, results date, two short paragraphs and the leaderboard link at the foot. */
+function ClosedPost() {
+  return (
+    <div className="sl cp">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@900&family=Poppins:wght@400;600;700&display=swap');`}</style>
+      <img className="cp-photo" src="/social/victoria-photo.png" alt="Victoria Memorial, Kolkata" />
+      <span className="cp-shade" aria-hidden />
+      <img className="cp-topo" src="/social/topo.svg" alt="" />
+      <span className="lh-pill ms-pill cp-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition cp-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <div className="cp-note">
+        <span className="cp-curl" aria-hidden />
+        <p className="cp-were">
+          Submissions
+          <svg viewBox="0 0 300 90" aria-hidden preserveAspectRatio="none">
+            <path d="M60 20C130 6 262 8 288 40c22 30-90 46-158 46C60 86 8 72 10 46 12 22 70 12 150 10c40-1 80 2 110 8" fill="none" stroke="#2f8cff" strokeWidth="4" strokeLinecap="round" />
+          </svg>
+        </p>
+        <p className="cp-big">CLOSED</p>
+        <p className="cp-date">RESULTS ON<br />23/12/2026</p>
+        <p className="cp-body">
+          Thank you to every team that built with us. Our judges are now <b className="cp-hl">reviewing</b>,{" "}
+          <b className="cp-hl">scoring</b> and <b className="cp-hl">ranking</b> every project.
+        </p>
+        <p className="cp-body">
+          The <b>final leaderboard</b> goes live on <b>23 December</b>, along with the <b>top teams</b> who make it to the
+          live round.
+        </p>
+      </div>
+      <svg className="cp-clip" viewBox="0 0 64 200" aria-hidden>
+        <defs>
+          <linearGradient id="cpWire" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#7c848e" />
+            <stop offset="0.35" stopColor="#f5f7f9" />
+            <stop offset="0.55" stopColor="#b9c0c8" />
+            <stop offset="0.8" stopColor="#eef1f4" />
+            <stop offset="1" stopColor="#6f7782" />
+          </linearGradient>
+        </defs>
+        <path d="M24 150V44a10 10 0 0 1 20 0v118a18 18 0 0 1-36 0V32a24 24 0 0 1 48 0v112" fill="none" stroke="rgba(0,0,0,0.28)" strokeWidth="5.5" strokeLinecap="round" transform="translate(2.5 4)" />
+        <path d="M24 150V44a10 10 0 0 1 20 0v118a18 18 0 0 1-36 0V32a24 24 0 0 1 48 0v112" fill="none" stroke="url(#cpWire)" strokeWidth="5.5" strokeLinecap="round" />
+        <path d="M24 150V44a10 10 0 0 1 20 0v118a18 18 0 0 1-36 0V32a24 24 0 0 1 48 0v112" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" opacity="0.75" transform="translate(-1 -0.5)" />
+      </svg>
+      <p className="cp-link">buildathon.studio1hq.com/leaderboard</p>
+    </div>
+  );
+}
+
 /** Per-judge nudge so every face sits in the same spot. */
 
 /** Photo height per judge (Srishti's source is a close-up, so hers is smaller to match head sizes). */
-const J2_H: Record<string, number> = { "srishti-majumder": 1060 };
+const J2_H: Record<string, number> = { "srishti-majumder": 1060, "ankush-agarwala": 1080 };
 /** Horizontal centre per judge (Srishti's face is right of centre in her photo). */
 const J2_X: Record<string, number> = { "srishti-majumder": 640, "sulagna-ghosh": 680 };
 
@@ -2846,6 +2901,7 @@ function JudgePostV2({ slug }: { slug: string }) {
     <div className="sl j2">
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');`}</style>
       <img src="/social/topo.svg" alt="" className="j2-topo" />
+      <span className="j2-paper" aria-hidden />
       <p className="j2-vert">Meet the judge</p>
       <span className="lh-pill ms-pill j2-pill">
         <Wordmark size="small" />
@@ -2858,6 +2914,162 @@ function JudgePostV2({ slug }: { slug: string }) {
           {p.role}
           <br />@ {p.org}
         </span>
+      </div>
+    </div>
+  );
+}
+
+/** v9 card photo fits where a judge's hands reach the sides of their photo, so the whole gesture stays in the card. */
+const J9_FIT: Record<string, React.CSSProperties> = {
+  // Ankush's photo is chest up: same size as the other judges, centred in the card.
+  "ankush-agarwala": { height: 1010, left: 480 },
+  "sulagna-ghosh": { height: 1038, left: 505 },
+};
+
+/** Judge ID card v9, 888 x 1238: the judge post v2 as a badge. House blue with contour lines, "Judge" down
+ *  the left, the Buildathon pill, the HD black-and-white photo grounded at the foot, and the white name bar. */
+function JudgeIdV9({ slug }: { slug: string }) {
+  const p = judges.find((j) => j.photo?.includes(slug));
+  if (!p) return null;
+  return (
+    <div className="so j9">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap'); html, body, main, body > * { background: transparent !important; }`}</style>
+      <img src="/social/topo.svg" alt="" className="j9-topo" />
+      <p className="j9-vert">Judge</p>
+      <span className="lh-pill ms-pill j9-pill">
+        <Wordmark size="small" />
+      </span>
+      <img
+        className="j9-photo"
+        style={J9_FIT[slug] ?? { height: Math.round((J2_H[slug] ?? 1180) * 0.88), left: Math.round((J2_X[slug] ?? 610) * 0.84) }}
+        src={`/social/judges/${slug}-v2hd.webp`}
+        alt={p.name}
+      />
+      <div className="j9-bar">
+        <span className="j9-name">{p.name}</span>
+        <span className="j9-role">
+          {p.role}
+          <br />@ {p.org}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Organiser ID card v9: the judge v9 badge in the organiser orange, "Organiser" down the left. */
+const ORG_V9: Record<string, { name: string; photo: string; role?: string; h?: number; b?: number; x?: number; pixels?: boolean }> = {
+  arindam: { name: "Arindam Majumder", photo: "/social/team/arindam-majumder-orig-bw.webp", role: "Co-founder", h: 1060, x: 13 },
+  souradeep: { name: "Souradeep Pradhan", photo: "/social/team/souradeep-pradhan-orig-bw.webp", role: "Designer", h: 1000 },
+  indrajit: { name: "Indrajit Ari", photo: "/social/team/indrajit-ari-orig-bw.webp", role: "Community Lead", h: 1350, b: -440, x: 80, pixels: true },
+  amitesh: { name: "Amitesh Anand", photo: "/social/team/amitesh-anand-orig-bw.webp", h: 1000, x: 16 },
+};
+
+/** Black lanyard strap, 25 mm x 900 mm (10800 x 300 at about 300 dpi): the Studio1 icon repeating
+ *  between two stacked type blocks, with the edition in orange. */
+function LanyardStrip() {
+  const icon = <img className="lny-icon" src="/social/studio1-icon-orange-white.svg" alt="" />;
+  const unit = (k: number) => (
+    <Fragment key={k}>
+      <div className="lny-cell lny-cell-icon">{icon}</div>
+      <div className="lny-cell lny-cell-text"><p className="lny-stack">Buildathon<br />2026 Edition<br />By Studio1</p></div>
+      <div className="lny-cell lny-cell-icon">{icon}</div>
+      <div className="lny-cell lny-cell-text">
+        <div className="lny-event">
+          <span className="lny-mark"><Wordmark size="small" /></span>
+          <span className="lny-ed"><b>2026</b> Edition</span>
+        </div>
+      </div>
+    </Fragment>
+  );
+  return (
+    <div className="lny">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&display=swap'); html, body, main { background: #000 !important; }`}</style>
+      <div className="lny-row">{[0, 1, 2, 3, 4].map(unit)}</div>
+    </div>
+  );
+}
+
+/** Participant ID card v3: the organiser card's layout on light green, the hero's pixel objects in place of
+ *  a photo, and two blank white bars (name, team) to write on. */
+const PART_V9: Record<string, { name: string; team: string; photo: string; h: number; b?: number; x?: number; fade?: boolean }> = {
+  souradeep: { name: "Souradeep Pradhan", team: "Fantastic 4", photo: "/social/team/souradeep-pradhan-orig-bw.webp", h: 1000 },
+  sampurna: { name: "Sampurna Chandra", team: "Fantastic 4", photo: "/social/team/sampurna-chandra-bw.webp", h: 1000, x: -12 },
+};
+
+function ParticipantIdV9({ slug }: { slug: string }) {
+  const p = PART_V9[slug];
+  if (!p) return null;
+  return (
+    <div className="so j9 j9-org j9-part">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap'); html, body, main, body > * { background: transparent !important; }`}</style>
+      <img src="/social/topo.svg" alt="" className="j9-topo" />
+      <p className="j9-vert">Participant</p>
+      <span className="lh-pill ms-pill j9-pill">
+        <Wordmark size="small" />
+      </span>
+      <img className={`j9-photo j9-photo-org${p.fade ? " j9p-fade" : ""}`} style={{ height: p.h, bottom: p.b ?? 0, left: `calc(50% + ${p.x ?? 0}px)` }} src={p.photo} alt={p.name} />
+      <div className="j9-bar j9p-bar j9p-bar-1"><span className="j9p-label">Name</span><span className="j9p-val">{p.name}</span></div>
+      <div className="j9-bar j9p-bar j9p-bar-2"><span className="j9p-label">Team</span><span className="j9p-val">{p.team}</span></div>
+    </div>
+  );
+}
+
+function OrgIdV9({ slug }: { slug: string }) {
+  const p = ORG_V9[slug];
+  if (!p) return null;
+  return (
+    <div className={`so j9 j9-org j9-org-${slug}`}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap'); html, body, main, body > * { background: transparent !important; }`}</style>
+      <img src="/social/topo.svg" alt="" className="j9-topo" />
+      {p.pixels && (
+        <>
+          <span className="j9-vox j9-vox-rainbow"><Voxel sprite={sprites.rainbow} /></span>
+          <span className="j9-vox j9-vox-heart"><Voxel sprite={sprites.heart} /></span>
+          <span className="j9-vox j9-vox-smiley"><Voxel sprite={sprites.smiley} /></span>
+          <span className="j9-vox j9-vox-gear"><Voxel sprite={sprites.gear} /></span>
+        </>
+      )}
+      <p className="j9-vert">Organiser</p>
+      <span className="lh-pill ms-pill j9-pill">
+        <Wordmark size="small" />
+      </span>
+      <img className="j9-photo j9-photo-org" style={{ height: p.h, bottom: p.b ?? 0, left: `calc(50% + ${p.x ?? 0}px)` }} src={p.photo} alt={p.name} />
+      <div className="j9-bar">
+        <span className="j9-name">{p.name}</span>
+        <span className="j9-role j9-role-org">{p.role ? `${p.role} ` : ""}@ <img src="/studio1-logo.svg" alt="Studio1" /></span>
+      </div>
+    </div>
+  );
+}
+
+/** Per-judge photo framing on the v7 card (Sulagna's photo is a wider stage shot, so hers is larger and higher). */
+const JV_PHOTO: Record<string, React.CSSProperties> = { "sulagna-ghosh": { left: -150, top: 150, width: 1120, height: 1400 } };
+
+/** Judge ID card v7, 888 x 1238: the event card's blue frame (thinner, so the photo is bigger), a large
+ *  Buildathon by Studio1 tab, and a name bar with #JUDGE, the name, role @ org and the QR. */
+function JudgeIdV7({ slug }: { slug: string }) {
+  const p = judges.find((j) => j.photo?.includes(slug));
+  if (!p || !p.photo) return null;
+  return (
+    <div className="so jv">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap'); html, body, main, body > * { background: transparent !important; }`}</style>
+      <div className="jv-win">
+        <img className="jv-topo" src="/social/topo.svg" alt="" />
+        <img className="jv-photo" style={JV_PHOTO[slug]} src={p.photo.replace(".webp", "-cut.webp")} alt={p.name} />
+      </div>
+      <div className="jv-tab">
+        <Wordmark size="small" />
+      </div>
+      <div className="jv-bar">
+        <span className="jv-tag">#JUDGE</span>
+        <svg className="jv-name" viewBox="0 0 530 74" aria-label={p.name}>
+          <text x="0" y="70" textLength="530" lengthAdjust="spacingAndGlyphs">{p.name.toUpperCase()}</text>
+        </svg>
+        <p className="jv-role">
+          {p.role}
+          <br />@ {p.org}
+        </p>
+        <PlainQr rows={JUDGES_QR} className="jv-qr" light />
       </div>
     </div>
   );
@@ -3789,6 +4001,91 @@ function PinkPoster({ theme = "green" }: { theme?: "green" | "red" }) {
 }
 
 
+/** Buildathon day schedule, rundown style, 1080 x 1350: dark paper card, "by Studio1" at the top, a coloured time
+ *  block beside each cream row (hack time in yellow), the judges' faces on the judging rows, and the Buildathon
+ *  wordmark at the foot. */
+const RUNDOWN: { time: string; title: string; color: string; judges?: boolean; hl?: boolean }[] = [
+  { time: "10:00", title: "Registration & check-in", color: "#f26a1b" },
+  { time: "10:30", title: "Inauguration", color: "#2f8cff" },
+  { time: "11:00", title: "Hack time begins", color: "#2fbf4a", hl: true },
+  { time: "12:00", title: "First judging & feedback", color: "#5b4bdb", judges: true },
+  { time: "01:00", title: "Lunch break", color: "#ff6fa8" },
+  { time: "04:00", title: "Submissions close", color: "#f26a1b" },
+  { time: "04:00", title: "Final judging", color: "#2f8cff", judges: true },
+  { time: "05:00", title: "Closing ceremony & prizes", color: "#2fbf4a" },
+];
+const RD_FACES = ["#2f8cff", "#f26a1b", "#5b4bdb", "#2fbf4a", "#ffc72c"];
+
+function RundownSchedule() {
+  const faces = judges.filter((j) => j.photo);
+  return (
+    <div className="sl rd">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');`}</style>
+      <img src="/social/topo.svg" alt="" className="rd-topo" />
+      <span className="rd-paper" aria-hidden />
+      <div className="rd-top">
+        <span className="rd-brand">
+          <span className="rd-word" role="img" aria-label="Buildathon" />
+          <span className="rd-by">
+            by <img className="rd-s1" src="/studio1-logo-on-dark.svg" alt="Studio1" />
+          </span>
+        </span>
+        <span className="rd-ed">
+          <b>2026</b>
+          <em>Edition</em>
+        </span>
+      </div>
+      <h1 className="rd-title">
+        <span className="rd-head">
+          <span className="rd-brace" aria-hidden>{"{"}</span>
+          Agenda
+          <span className="rd-brace" aria-hidden>{"}"}</span>
+        </span>
+      </h1>
+      <ul className="rd-list">
+        {RUNDOWN.map((r) => (
+          <li key={r.title} className="rd-row">
+            <span className="rd-time" style={{ background: r.color }}>{r.time}</span>
+            <span className={r.hl ? "rd-label rd-hl" : "rd-label"}>
+              {r.title}
+              {r.judges && (
+                <span className="rd-faces" aria-hidden>
+                  {faces.map((j, i) => (
+                    <img key={j.name} src={j.photo!.replace(".webp", "-cut.webp")} alt="" style={{ background: RD_FACES[i % RD_FACES.length] }} />
+                  ))}
+                </span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="rd-foot">
+        <span className="rd-loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M12 21.5s-7-6.1-7-11.8a7 7 0 0 1 14 0c0 5.7-7 11.8-7 11.8Z" />
+            <circle cx="12" cy="9.7" r="2.6" />
+          </svg>
+          RERF, Barrackpore, Kolkata
+        </span>
+        <span className="rd-loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+            <path d="M3.5 10h17M8 3v4M16 3v4" />
+          </svg>
+          26 December 2026
+        </span>
+        <span className="rd-loc rd-site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9Z" />
+          </svg>
+          buildathon.studio1hq.com
+        </span>
+      </div>
+    </div>
+  );
+}
+
 /** Buildathon day schedule in the pink poster style: wordmark + "Schedule", dotted itinerary, socials, silver Studio1 mark. */
 const PINK_SCHEDULE: [string, string][] = [
   ["Registration and check-in", "10:00 – 10:30 AM"],
@@ -4047,6 +4344,13 @@ export default async function Social({
   if (asset === "prize-tickets") return <PrizeTickets />;
   if (asset === "idv5-participant") return <IdCardHm />;
   if (asset.startsWith("idv6-judge-")) return <JudgeId slug={asset.slice("idv6-judge-".length)} />;
+  if (asset.startsWith("idv7-judge-")) return <JudgeIdV7 slug={asset.slice("idv7-judge-".length)} />;
+  if (asset.startsWith("idv9-judge-")) return <JudgeIdV9 slug={asset.slice("idv9-judge-".length)} />;
+  if (asset === "idv9-participant") return <ParticipantIdV9 slug="souradeep" />;
+  if (asset.startsWith("idv9-participant-")) return <ParticipantIdV9 slug={asset.slice(17)} />;
+  if (asset === "lanyard-strip") return <LanyardStrip />;
+  if (asset.startsWith("idv9-org-")) return <OrgIdV9 slug={asset.slice("idv9-org-".length)} />;
+  if (asset === "submissions-closed") return <ClosedPost />;
   if (asset.startsWith("judge-v2-")) return <JudgePostV2 slug={asset.slice("judge-v2-".length)} />;
   if (asset.startsWith("judge-post-")) return <JudgePost slug={asset.slice("judge-post-".length)} />;
   if (asset.startsWith("idv4-")) {
@@ -4105,6 +4409,7 @@ export default async function Social({
   if (asset.startsWith("reel-")) return <ReelScene n={Number(asset.slice(5))} />;
   if (asset === "pink-feed" || asset === "event-green") return <PinkPoster theme="green" />;
   if (asset === "pink-schedule" || asset === "day-schedule") return <NavySchedule />;
+  if (asset === "rundown" || asset === "schedule-rundown") return <RundownSchedule />;
   if (asset === "submissions-feed") return <SubmissionsLive />;
   if (asset === "submissions-story") return <SubmissionsLive story />;
   if (asset === "submissions-extended-feed") return <SubmissionsLive extended />;

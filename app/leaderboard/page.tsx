@@ -121,6 +121,11 @@ export default function Leaderboard() {
 
   return (
     <>
+      {/* Until results go live, send visitors back to the homepage. */}
+      <script
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: `if(Date.now()<Date.parse(${JSON.stringify(site.resultsAt)}))location.replace("/");` }}
+      />
       <Reveal />
       <Nav links={nav} cta={site.primaryCta} />
 

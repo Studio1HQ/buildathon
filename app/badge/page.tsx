@@ -8,7 +8,7 @@ import { nav, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Get your badge",
-  description: "Participating in Buildathon 2026 by Studio1? Upload your photo, generate your badge and share it on LinkedIn, X, Facebook and Instagram.",
+  description: "Shortlisted in the Top 25 at Buildathon 2026 by Studio1? Upload your photo, generate your Top 25 badge and share it on LinkedIn, X, Facebook and Instagram.",
   alternates: { canonical: "/badge" },
 };
 
@@ -26,10 +26,10 @@ export default function BadgePage() {
           </div>
           <div className="hero-center">
             <h1 className="page-title badge-title">
-              You&apos;re in, <span className="badge-title-em"><PixelTitle text="make it off[i]cial." /></span>
+              Top 25, <span className="badge-title-em"><PixelTitle text="make it off[i]cial." /></span>
             </h1>
             <p className="hero-intro">
-              Upload your photo and generate your Buildathon 2026 badge. Tell your network you&apos;re building, {site.dateDisplay}.
+              Shortlisted for the live round? Upload your photo and generate your Top 25 badge. Tell your network you made the cut.
             </p>
           </div>
         </section>
