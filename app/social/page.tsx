@@ -12,6 +12,7 @@ import { LUMA_QR } from "@/lib/qr-luma";
 import { JUDGES_QR } from "@/lib/qr-judges";
 import { leaderboard } from "@/lib/leaderboard";
 import { ResultsCover, ResultsTeams, ResultsQr } from "./results/ResultsSet";
+import { ResultsNotice, ResultsTop30 } from "./results/ResultsTop30";
 import { RollupBanner } from "./banner/Banner";
 import { CertParticipantBadge, CertParticipantContour, CertParticipantContourSharp, CertTop25, CertWinner, CertParticipantMosaic, CertParticipantBand } from "./certificate/Certificates";
 import { Voxel, sprites, type Sprite } from "@/components/Voxel";
@@ -4016,6 +4017,171 @@ const RUNDOWN: { time: string; title: string; color: string; judges?: boolean; h
 ];
 const RD_FACES = ["#2f8cff", "#f26a1b", "#5b4bdb", "#2fbf4a", "#ffc72c"];
 
+/** Top community partners by registrations brought in, 1080 x 1350, in the agenda poster's style.
+ *  Ranks only: the sign-up counts are left off on purpose. */
+const TOP_COMMUNITIES: { name: string; logo: string; color: string; width: number }[] = [
+  { name: "IEI Students' Chapter ECE", logo: "/sponsors/iei-students-chapter-ece.webp", color: "#ffc72c", width: 990 },
+  { name: "ACM Student Chapter FIEM", logo: "/sponsors/fiem-acm-student-chapter.webp", color: "#f4ecdc", width: 940 },
+  { name: "Titanium Robotics Community", logo: "/sponsors/titanium-robotics-community.webp", color: "#9ff0dc", width: 890 },
+];
+/** Instagram post, 1080 x 1350: the top community partners, in the same system as the 200+ post
+ *  (wordmark pill, edition, pixel kicker, big headline, contour lines), on a petrol ground. Ranks only. */
+function TopCommunities() {
+  return (
+    <div className="so ms tcm">
+      <svg className="ms-contour" viewBox="0 0 1080 1350" aria-hidden>
+        <defs>
+          <filter id="tcm-soft">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+          <mask id="tcm-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+            <rect width="1080" height="1350" fill="#fff" />
+            <g fill="#4a4a4a" filter="url(#tcm-soft)">
+              {[[64, 48, 547, 123], [877, 54, 139, 118], [68, 236, 740, 70], [56, 300, 540, 250], [64, 560, 520, 110], [0, 690, 1010, 480], [64, 1200, 960, 110]].map(([x, y, w, h], i) => (
+                <rect key={i} x={x} y={y} width={w} height={h} rx={18} />
+              ))}
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#tcm-gaps)">
+          <image href="/social/topo.svg" x="0" y="0" width="1080" height="1350" />
+        </g>
+      </svg>
+      <span className="lh-pill ms-pill">
+        <Wordmark size="small" />
+      </span>
+      <span className="ms-edition">
+        <b>2026</b>
+        <em>EDITION</em>
+      </span>
+      <p className="ms-meet">
+        Community partners <i aria-hidden />
+      </p>
+      <h1 className="tcm-head">
+        Top <span>3</span>
+      </h1>
+      <p className="tcm-word">communities</p>
+      <ol className="tcm-list">
+        {TOP_COMMUNITIES.map((c, i) => (
+          <li key={c.name} className="tcm-row" style={{ width: c.width, background: c.color }}>
+            <span className="tcm-logo">
+              <img src={c.logo} alt="" />
+            </span>
+            <span className="tcm-name">{c.name}</span>
+            <span className="tcm-rank" style={{ boxShadow: `0 0 0 9px ${c.color}` }}>
+              {i + 1}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="ms-foot tcm-foot">
+        <span>
+          <b>Thank you for bringing your builders.</b>
+        </span>
+        <span className="tcm-site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+          </svg>
+          buildathon.studio1hq.com
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Printable A4 sticker sheet on a grey-black ground: die-cut stickers of the site's own artwork, none overlapping. */
+type Stk = { x: number; y: number; w?: number; r?: number } & ({ kind: "vox"; sprite: keyof typeof sprites } | { kind: "img"; src: string } | { kind: "pill" });
+const STICKERS: Stk[] = [
+  { kind: "img", src: "/social/buildathon-voxel-word.png", w: 620, x: 87, y: 120, r: -3 },
+  { kind: "img", src: "/studio1-logo.svg", w: 320, x: 96, y: 396, r: -4 },
+  { kind: "vox", sprite: "trophy", w: 190, x: 500, y: 330, r: 6 },
+  { kind: "pill", x: 100, y: 548, r: -3 },
+  { kind: "vox", sprite: "rainbow", w: 250, x: 96, y: 846, r: 5 },
+  { kind: "vox", sprite: "smiley", w: 184, x: 506, y: 820, r: -7 },
+];
+
+/** Die-cut: grow the artwork's silhouette, round it off and fill it white, under the artwork itself. */
+function DieCut({ id, r, bridge = 0 }: { id: string; r: number; bridge?: number }) {
+  return (
+    <filter id={id} x="-25%" y="-40%" width="150%" height="180%" colorInterpolationFilters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius={r + bridge} result="wide" />
+      {/* grow past small gaps, then shrink back: one even border that closes gaps without getting wider */}
+      <feMorphology in="wide" operator="erode" radius={bridge} result="grow" />
+      {/* soften, then threshold: the white edge traces each shape's own curves */}
+      <feGaussianBlur in="grow" stdDeviation={r / 2.5} result="soft" />
+      <feComponentTransfer in="soft" result="cut">
+        <feFuncA type="discrete" tableValues="0 1" />
+      </feComponentTransfer>
+      {/* a hairline grey edge round the white, like a printed kiss-cut */}
+      <feMorphology in="cut" operator="dilate" radius="1.2" result="edgeShape" />
+      <feFlood floodColor="#cfcfd6" />
+      <feComposite in2="edgeShape" operator="in" result="edge" />
+      <feFlood floodColor="#ffffff" />
+      <feComposite in2="cut" operator="in" result="paper" />
+      <feMerge>
+        <feMergeNode in="edge" />
+        <feMergeNode in="paper" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  );
+}
+
+/** "Buildathon by Studio1" as a die-cut sticker: the white edge is carved round the letters and the
+ *  Studio1 logo (true colours), one connected piece. Rendered on transparency for a PNG export. */
+function LockupSticker({ scale = 1 }: { scale?: number }) {
+  const id = `lk-cut-${String(scale).replace(".", "-")}`;
+  return (
+    <span className="lks" style={{ fontSize: 100 * scale }}>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+        <defs>
+          <DieCut id={id} r={14 * scale} bridge={10 * scale} />
+        </defs>
+      </svg>
+      <span className="lks-in" style={{ filter: `url(#${id})` }}>
+        <span className="lks-word" aria-label="Buildathon">
+          Bui<span className="px-letter">l</span>dat<span className="px-letter">h</span>on
+        </span>
+        <span className="lks-by">
+          by <img src="/studio1-logo.svg" alt="Studio1" />
+        </span>
+      </span>
+    </span>
+  );
+}
+
+function StickerSheet() {
+  return (
+    <div className="stk-sheet">
+      <style>{`@page { size: 210mm 297mm; margin: 0 } html, body { margin: 0 !important; background: #1d1d20 !important; }`}</style>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+        <defs>
+          <DieCut id="stk-cut" r={10} bridge={8} />
+          <DieCut id="stk-cut-s1" r={11} bridge={6} />
+        </defs>
+      </svg>
+      {STICKERS.map((s, i) => {
+        const style = { left: s.x, top: s.y, width: s.w, transform: `rotate(${s.r ?? 0}deg)` };
+        if (s.kind === "pill")
+          return (
+            <span key={i} className="stk stk-lift" style={style}>
+              <LockupSticker scale={0.8} />
+            </span>
+          );
+        const s1 = s.kind === "img" && s.src.includes("studio1");
+        return (
+          <span key={i} className="stk stk-lift" style={style}>
+            <span className="stk-in" style={{ filter: `url(#${s1 ? "stk-cut-s1" : "stk-cut"})` }}>
+              {s.kind === "vox" ? <Voxel sprite={sprites[s.sprite] as Sprite} /> : <img src={s.src} alt="" />}
+            </span>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 function RundownSchedule() {
   const faces = judges.filter((j) => j.photo);
   return (
@@ -4401,6 +4567,8 @@ export default async function Social({
   if (asset === "cert-participant-mosaic") return <CertParticipantMosaic />;
   if (asset === "cert-participant-band") return <CertParticipantBand />;
   if (asset === "results-cover") return <ResultsCover />;
+  if (asset === "results-notice") return <ResultsNotice />;
+  if (asset === "results-top30") return <ResultsTop30 />;
   if (asset === "results-teams") return <ResultsTeams />;
   if (asset === "results-qr") return <ResultsQr />;
   if (asset === "swiss") return <SwissPoster />;
@@ -4410,6 +4578,9 @@ export default async function Social({
   if (asset === "pink-feed" || asset === "event-green") return <PinkPoster theme="green" />;
   if (asset === "pink-schedule" || asset === "day-schedule") return <NavySchedule />;
   if (asset === "rundown" || asset === "schedule-rundown") return <RundownSchedule />;
+  if (asset === "top-communities") return <TopCommunities />;
+  if (asset === "stickers") return <StickerSheet />;
+  if (asset === "sticker-lockup") return <div className="lks-page"><LockupSticker scale={2} /></div>;
   if (asset === "submissions-feed") return <SubmissionsLive />;
   if (asset === "submissions-story") return <SubmissionsLive story />;
   if (asset === "submissions-extended-feed") return <SubmissionsLive extended />;

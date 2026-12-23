@@ -10,10 +10,10 @@ import { leaderboard } from "@/lib/leaderboard";
 import { LEADERBOARD_QR } from "@/lib/qr-leaderboard";
 import "./results.css";
 
-const LINK = "buildathon.studio1hq.com/leaderboard";
+export const LINK = "buildathon.studio1hq.com/leaderboard";
 
 /** The header every slide shares: contour lines, glass wordmark pill, 2026 edition. */
-function Frame({ className, children }: { className?: string; children: React.ReactNode }) {
+export function Frame({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
     <div className={`so ms rxv ${className ?? ""}`}>
       <img src="/social/topo.svg" alt="" className="ms-contour" />
@@ -52,7 +52,7 @@ export function ResultsCover() {
         Results are out
       </h1>
       <p className="ms-line igps-sub">
-        Congratulations to the <b>top 25 teams</b>.
+        Congratulations to the <b>top 30 teams</b>.
       </p>
       <div className="ms-foot">
         <span>
