@@ -9,8 +9,8 @@ import { applause, audio, popperSound, prepareCelebration, unlockAudio } from "@
  * and beads fly out and drift down the page while a crowd claps in the background.
  *  - Runs on every visit to the page.
  *  - Browsers (Safari most strictly) block sound until the visitor taps, clicks or
- *    presses a key. If the opening burst had to be silent, the poppers wait a few
- *    seconds and the first tap fires them again, with the pop and the applause.
+ *    presses a key, and again after every reload. If the opening burst had to be
+ *    silent, the first tap, however late, fires them again with pop and applause.
  *  - Skipped for visitors who prefer reduced motion. Never blocks clicks.
  */
 // Red, orange, yellow, green, blue, deep blue, violet, pink
@@ -251,7 +251,8 @@ export function PartyPoppers() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let W = 0, H = 0, raf = 0, last = 0, t = 0;
-    let started = false, silent = false, again = false, leaveAt = Infinity;
+    let started = false, silent = false, again = false, heard = false, over = false;
+    let enterAt = 0, leaveAt = Infinity;
     const papers: Paper[] = [];
     const ribbons: Ribbon[] = [];
     const puffs: Puff[] = [];
@@ -477,7 +478,7 @@ export function PartyPoppers() {
 
       for (const side of [0, 1] as const) {
         const p = pose(side);
-        const inK = Math.min(1, t / ENTER);
+        const inK = Math.min(1, (t - enterAt) / ENTER);
         const back = 1 + 2.2 * Math.pow(inK - 1, 3) + 1.2 * Math.pow(inK - 1, 2); // overshoot, settle
         const outK = Math.max(0, Math.min(1, (t - leaveAt) / 0.5));
         const hide = (1 - back + outK * outK) * p.s * 1.7;
@@ -516,7 +517,10 @@ export function PartyPoppers() {
         const c = audio(false);
         if (c?.state === "running") {
           popperSound(c, q.side ? 1 : -1);
-          if (!q.side) hush = applause(c, 0.25);
+          if (!q.side) {
+            hush = applause(c, 0.25);
+            heard = true;
+          }
         }
         else silent = true;
         burst(q.side, q.power);
@@ -531,20 +535,33 @@ export function PartyPoppers() {
       raf = requestAnimationFrame(frame);
     };
 
-    // The opening burst was silent: the first tap or key fires both again, with sound.
-    const events = ["touchend", "click", "keydown"] as const;
+    // The opening burst was silent: fire both again as soon as sound is allowed.
+    const replay = () => {
+      if (heard || again || !silent || queue.some((q) => !q.side)) return;
+      again = true;
+      silent = false;
+      if (over) return setVisit((v) => v + 1); // the poppers have gone: bring them back
+      let wait = 0.12;
+      if (t > leaveAt) {
+        // On their way out: slide in again first
+        enterAt = t;
+        firedAt.fill(-1);
+        wait = ENTER + 0.2;
+      }
+      leaveAt = Infinity;
+      queue.length = 0;
+      queue.push({ side: 0, at: t + wait, power: 0.7 }, { side: 1, at: t + wait + GAP, power: 0.7 });
+    };
+    const events = ["mousedown", "touchend", "click", "keydown"] as const;
     const onGesture = () => {
+      if (heard) return;
       unlockAudio();
-      const c = audio();
-      const go = () => {
-        if (again || !silent || queue.length || t > leaveAt) return;
-        again = true;
-        silent = false;
-        leaveAt = Infinity;
-        queue.push({ side: 0, at: t + 0.12, power: 0.7 }, { side: 1, at: t + 0.12 + GAP, power: 0.7 });
-      };
-      if (c?.state === "running") go();
-      else c?.resume().then(go).catch(() => {});
+      if (audio()?.state === "running") replay();
+    };
+    // The browser may also start the sound a moment late, by itself or after a tap
+    let sound: AudioContext | null = null;
+    const onSound = () => {
+      if (sound?.state === "running") replay();
     };
 
     const start = () => {
@@ -553,7 +570,8 @@ export function PartyPoppers() {
       document.removeEventListener("visibilitychange", start);
       cv.style.display = "block";
       resize();
-      const c = audio(); // starts straight away where the browser already allows sound
+      const c = (sound = audio()); // starts straight away where the browser already allows sound
+      c?.addEventListener("statechange", onSound);
       if (c) prepareCelebration(c);
       window.addEventListener("resize", resize);
       events.forEach((e) => document.addEventListener(e, onGesture, true));
@@ -561,10 +579,10 @@ export function PartyPoppers() {
       raf = requestAnimationFrame(frame);
     };
     const finish = () => {
+      over = true;
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", start);
-      events.forEach((e) => document.removeEventListener(e, onGesture, true));
       cv.style.display = "none";
       cv.width = cv.height = 0;
     };
@@ -580,6 +598,8 @@ export function PartyPoppers() {
     return () => {
       clearTimeout(timer);
       window.removeEventListener("pageshow", onShow);
+      events.forEach((e) => document.removeEventListener(e, onGesture, true));
+      sound?.removeEventListener("statechange", onSound);
       hush?.();
       finish();
     };
