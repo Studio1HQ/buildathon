@@ -31,7 +31,7 @@ const outline = (o: Outline) =>
     return `${i ? "L" : "M"}${toward(o[(i + o.length - 1) % o.length])}Q${x} ${y} ${toward(o[(i + 1) % o.length])}`;
   }).join("") + "Z";
 
-/** A word `size` high centred on x = 100 with its top at `y`; with `bend`, set along a circle of that radius, sagging. */
+/** A word `size` high centred on x = 125 with its top at `y`; with `bend`, set along a circle of that radius, sagging. */
 function Word({ text, size, y, gap, bend }: { text: string; size: number; y: number; gap: number; bend?: number }) {
   const k = size / 100;
   const total = [...text].reduce((w, c) => w + LETTERS[c][0] + gap, -gap) * k;
@@ -42,8 +42,8 @@ function Word({ text, size, y, gap, bend }: { text: string; size: number; y: num
     x += (w + gap) * k;
     const turn = bend ? mid / bend : 0;
     const place = bend
-      ? `translate(100 ${n(y - bend)}) rotate(${n((-turn * 180) / Math.PI)}) translate(${n((-w * k) / 2)} ${bend})`
-      : `translate(${n(100 + mid - (w * k) / 2)} ${y})`;
+      ? `translate(125 ${n(y - bend)}) rotate(${n((-turn * 180) / Math.PI)}) translate(${n((-w * k) / 2)} ${bend})`
+      : `translate(${n(125 + mid - (w * k) / 2)} ${y})`;
     return <path key={i} transform={`${place} scale(${n(k * 1000) / 1000})`} d={shapes.map(outline).join("")} fillRule="evenodd" />;
   });
 }
@@ -52,9 +52,9 @@ function Word({ text, size, y, gap, bend }: { text: string; size: number; y: num
  *  a shorter ribbon with the mark and the year, since the wording would be too small to read. */
 export function SeasonBanner() {
   return (
-    <svg className="nyh-banner" viewBox="0 0 200 318" role="img" aria-label="Studio1 Hackathon 2027 Edition">
+    <svg className="nyh-banner" viewBox="0 0 250 352" role="img" aria-label="Studio1 Hackathon 2027 Edition">
       <defs>
-        <mask id="nyh-b-word"><image href="/studio1-logo-on-dark.svg" x="32" y="36" width="136" height="32.5" /></mask>
+        <mask id="nyh-b-word"><image href="/studio1-logo-on-dark.svg" x="32" y="30" width="186" height="44.5" /></mask>
         {/* engraved: the upper edge throws a shadow into the letters, the lower edge outside them catches the light */}
         <filter id="nyh-b-cut" x="-5%" y="-15%" width="110%" height="130%" colorInterpolationFilters="sRGB">
           <feOffset in="SourceAlpha" dx="0.2" dy="0.9" result="low" />
@@ -70,25 +70,25 @@ export function SeasonBanner() {
         </filter>
       </defs>
       <g fill="#0d0a0b">
-        <path className="nyh-banner-long" d="M14 0H186V316L100 290L14 316Z" />
-        <path className="nyh-banner-short" d="M14 0H186V240L100 212L14 240Z" />
-        <path d="M14 82L2 89V158L14 168H186L198 158V89L186 82Z" />
+        <path className="nyh-banner-long" d="M16 0H234V350L125 320L16 350Z" />
+        <path className="nyh-banner-short" d="M16 0H234V258L125 226L16 258Z" />
+        <path d="M16 88L2 96V170L16 181H234L248 170V96L234 88Z" />
       </g>
-      <path d="M8 95Q100 121 192 95V143Q100 169 8 143Z" fill="#f3e9dc" />
+      <path d="M9 102Q125 130 241 102V154Q125 182 9 154Z" fill="#f3e9dc" />
       <g className="nyh-banner-long">
         <g fill="#f3e9dc">
           <g filter="url(#nyh-b-cut)" fill="#f3e9dc">
-            <path d={MARK} transform="translate(32 36) scale(0.2032)" fillRule="evenodd" />
-            <path d="M68 34H170V72H68Z" mask="url(#nyh-b-word)" />
+            <path d={MARK} transform="translate(32 30) scale(0.278)" fillRule="evenodd" />
+            <path d="M81 28H220V78H81Z" mask="url(#nyh-b-word)" />
           </g>
-          <Word text="2027" size={39.3} y={190} gap={14} />
-          <Word text="EDITION" size={23.5} y={242} gap={21} />
+          <Word text="2027" size={50} y={200} gap={22.7} />
+          <Word text="EDITION" size={30} y={264} gap={28} />
         </g>
-        <g fill="#0d0a0b"><Word text="HACKATHON" size={18.6} y={122.7} gap={15} bend={325} /></g>
+        <g fill="#0d0a0b"><Word text="HACKATHON" size={24} y={130} gap={15} bend={487} /></g>
       </g>
       <g className="nyh-banner-short">
-        <path d={MARK} transform="translate(66 12) scale(0.425)" fill="#f3e9dc" fillRule="evenodd" />
-        <g fill="#0d0a0b"><Word text="2027" size={33} y={115.5} gap={16} bend={325} /></g>
+        <path d={MARK} transform="translate(87 8) scale(0.475)" fill="#f3e9dc" fillRule="evenodd" />
+        <g fill="#0d0a0b"><Word text="2027" size={39} y={122.5} gap={18} bend={487} /></g>
       </g>
     </svg>
   );
