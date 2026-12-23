@@ -72,9 +72,9 @@ body:has(.inv) { overflow: hidden; }
 
 /* --cw, --ch: the card. --k: how small it is inside the envelope. --ew, --eh: the envelope. --t: the card's own top. */
 .env {
-  /* --side: the share panel and its gap; the card moves over by half of it as it settles */
-  --side: 288px; --bar: 0px;
-  --u: min(calc((100vw - 80px - var(--side)) / 1800), calc((100svh - 64px - 2 * var(--bar)) / 1138));
+  /* the card keeps to the middle of the screen; --side is room for the share panel, kept clear on both sides */
+  --side: 212px; --bar: 0px;
+  --u: min(calc((100vw - 2 * var(--side)) / 1800), calc((100svh - 64px - 2 * var(--bar)) / 1138));
   --cw: calc(1800 * var(--u)); --ch: calc(1138 * var(--u)); --k: 0.56;
   --ew: calc(var(--cw) * 0.6); --eh: calc(var(--ew) * 0.65);
   --t: calc((100svh - var(--ch)) / 2);
@@ -87,11 +87,10 @@ body:has(.inv) { overflow: hidden; }
 /* only as much of the card as the envelope can hold */
 .env-closed .env-card, .env-opening .env-card {
   will-change: transform;
-  transform: translateX(calc(var(--side) / -2 * var(--grow))) translateY(calc((var(--in) + var(--eh) * (var(--sink) - var(--rise))) * (1 - var(--grow)))) scale(calc(var(--k) + (1 - var(--k)) * var(--grow))) rotate(var(--tilt));
+  transform: translateY(calc((var(--in) + var(--eh) * (var(--sink) - var(--rise))) * (1 - var(--grow)))) scale(calc(var(--k) + (1 - var(--k)) * var(--grow))) rotate(var(--tilt));
   clip-path: inset(0 0 calc(max(0px, 100% - var(--eh) * 0.9 / var(--k)) * (1 - var(--grow))) 0);
 }
 .env-closed .env-card { visibility: hidden; }
-.env-open .env-card { transform: translateX(calc(var(--side) / -2)); }
 
 .env-shell { position: absolute; z-index: auto; left: 50%; top: calc(50svh - var(--eh) / 2); width: var(--ew); height: var(--eh); margin-left: calc(var(--ew) / -2); }
 .env-shell > *, .env-front > *, .env-flap > * { position: absolute; }
@@ -142,11 +141,9 @@ body:has(.inv) { overflow: hidden; }
 @keyframes env-press { 40% { transform: translate(-50%, -62%) translateZ(1px) scale(0.93); } 100% { transform: translate(-50%, -62%) translateZ(1px); } }
 
 /* sharing: a panel to the right of the card, level with its middle */
-.shr { --u: min(calc((100vw - 368px) / 1800), calc((100svh - 64px) / 1138)); position: fixed; z-index: 4; top: 50%; left: calc(50vw + 900 * var(--u) - 116px); width: 260px; box-sizing: border-box; transform: translateY(-50%); color: #f3e9dc; font-family: var(--font-figtree), system-ui, sans-serif; animation: shr-in 0.45s ease-out both; }
+.shr { --u: min(calc((100vw - 424px) / 1800), calc((100svh - 64px) / 1138)); position: fixed; z-index: 4; top: 50%; left: calc(50vw + 900 * var(--u) + 24px); width: 164px; box-sizing: border-box; transform: translateY(-50%); color: #f3e9dc; font-family: var(--font-figtree), system-ui, sans-serif; animation: shr-in 0.45s ease-out both; }
 @keyframes shr-in { from { opacity: 0; } }
 .shr h2 { margin: 0 0 14px; font-size: 20px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: inherit; }
-.shr textarea { display: block; box-sizing: border-box; width: 100%; margin: 0 0 12px; padding: 12px; resize: none; border: 0; border-radius: 0; background: #2a2122; color: inherit; font: 400 14px/1.45 var(--font-figtree), system-ui, sans-serif; }
-.shr textarea:focus { outline: none; background: #372c2d; }
 .shr-row { display: grid; gap: 6px; }
 .shr-row > * { display: flex; align-items: center; gap: 12px; box-sizing: border-box; height: 42px; padding: 0 14px; border: 0; border-radius: 0; background: #2a2122; color: inherit; font: 500 15px/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; text-align: left; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
 .shr-row > :hover, .shr-row > .shr-main { background: #f3e9dc; color: #0d0a0b; }
@@ -155,16 +152,17 @@ body:has(.inv) { overflow: hidden; }
 .shr-row > :disabled { opacity: 0.5; cursor: default; }
 .shr-row i { font-style: normal; }
 .shr svg { flex: none; width: 19px; height: 19px; }
-.shr p { min-height: 2.8em; margin: 10px 0 0; font-size: 14px; line-height: 1.4; }
-/* less room: a bar along the foot of the screen; the caption goes with the post */
-@media (max-width: 1180px), (max-height: 600px) {
-  .env { --side: 0px; --bar: 52px; }
+.shr p { min-height: 5.6em; margin: 12px 0 0; font-size: 13px; line-height: 1.4; }
+/* less room: a bar along the foot of the screen; just the buttons */
+@media (max-width: 1279px), (max-height: 600px) {
+  .env { --side: 40px; --bar: 72px; }
   .shr { top: auto; bottom: 0; left: 0; width: 100%; padding: 8px max(8px, calc((100vw - 560px) / 2)) max(8px, env(safe-area-inset-bottom)); transform: none; background: #120d0e; }
-  .shr h2, .shr textarea, .shr-row i { display: none; }
+  .shr h2, .shr-row i { display: none; }
   .shr-row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
   .shr-row > * { flex-direction: column; justify-content: center; gap: 5px; height: 52px; padding: 0; font-size: min(12px, 3.2vw); letter-spacing: 0; }
-  .shr p { min-height: 0; margin: 0; text-align: center; }
-  .shr p:not(:empty) { padding: 6px 0 2px; }
+  .shr-only .shr-row > * { flex-direction: row; gap: 10px; height: 48px; font-size: 16px; }
+  .shr p { min-height: 0; margin: 0; text-align: center; font-size: 13px; }
+  .shr p:not(:empty) { padding: 7px 0 1px; }
 }
 
 /* upright screens: words above, the summit below them */
@@ -181,8 +179,8 @@ body:has(.inv) { overflow: hidden; }
 }
 /* phones, tablets upright, and phones on their side: the stacked card, scrolling once it is open */
 @media (max-width: 900px), (max-height: 560px) {
-  .env { --u: calc(min(100vw - 24px, 640px) / 900); --cw: calc(900 * var(--u)); --ch: calc(2270 * var(--u)); --k: 0.88; --ew: calc(var(--cw) * 0.95); --t: 64px; }
-  .env-open { padding-bottom: 96px; }
+  .env { --u: calc(min(100vw - 24px, 640px) / 900); --cw: calc(900 * var(--u)); --ch: calc(2390 * var(--u)); --k: 0.88; --ew: calc(var(--cw) * 0.95); --t: 64px; }
+  .env-open { padding-bottom: 120px; }
   /* near the top, clear of the phone keyboard */
   .ask { place-items: start center; padding-top: max(68px, 12svh); }
 }

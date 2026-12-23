@@ -109,7 +109,7 @@ export function Invitation({ register }: { register: string }) {
             <div className="env-card" inert={phase !== "open"}><NyhPostcard register={register} to={name} toSize={nameSize(name)} /></div>
           </div>
           )}
-          {phase === "open" && <ShareCard name={name} register={register} />}
+          {phase === "open" && <ShareCard name={name} />}
           <button type="button" className="inv-close" onClick={putAway} aria-label="Close invitation">
             <svg viewBox="0 0 20 20" aria-hidden><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="1.8" /></svg>
           </button>

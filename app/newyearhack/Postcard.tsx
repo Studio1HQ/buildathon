@@ -58,12 +58,13 @@ export function LumaWordmark() {
 }
 
 /** New Year's Hack invitation postcard, 1800 x 1138: the mountain photograph and invitation on the left, stamp and details on
- *  the right. With `register` it is the website's card, made out to `to`, with a Luma button; without, the print card
+ *  the right. With `register` it is the website's card, made out to `to`, with a Luma button; with `visit`, the picture
+ *  people share, which gives the website instead; without either, the print card
  *  with the guest's line left blank. */
-export function NyhPostcard({ register, to, toSize = 38 }: { register?: string; to?: string; toSize?: number }) {
+export function NyhPostcard({ register, to, toSize = 72, visit }: { register?: string; to?: string; toSize?: number; visit?: string }) {
   const lines: [string, string?][] = [["To", to], ["From", "Studio1"]];
   return (
-    <article className={register ? "npc npc-web" : "npc"}>
+    <article className={register || visit ? "npc npc-web" : "npc"}>
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
         {/* letterpress: slightly soft edges and thin spots in the ink */}
         <filter id="npc-ink" x="0" y="0" width="100%" height="100%">
@@ -85,7 +86,7 @@ export function NyhPostcard({ register, to, toSize = 38 }: { register?: string; 
         <p className="npc-msg">
           Studio1 invites you to start the year building. Bring an idea, find a team, and turn it into something that works.
         </p>
-        <p className="npc-label npc-cta">{register ? "studio1hq.com" : "Dates and registration on Luma"}</p>
+        <p className="npc-label npc-cta">{register || visit ? "studio1hq.com" : "Dates and registration on Luma"}</p>
 
         <i className="npc-rule npc-rule-a" />
         <span className="npc-label npc-mid">New Year&rsquo;s Hack by Studio1</span>
@@ -95,9 +96,10 @@ export function NyhPostcard({ register, to, toSize = 38 }: { register?: string; 
         {lines.map(([f, v], i) => (
           <div key={f} className={`npc-field npc-field-${i + 1}`}><span className="npc-label">{f}</span>{v && <b style={i === 0 ? { fontSize: `calc(${toSize} * var(--fs, 1) * var(--u))` } : undefined}>{v}</b>}</div>
         ))}
-        {!register && <p className="npc-label npc-cta npc-foot">studio1hq.com</p>}
+        {!register && !visit && <p className="npc-label npc-cta npc-foot">studio1hq.com</p>}
       </div>
 
+      {visit && <p className="npc-btn">Visit {visit}</p>}
       {register && (
         <a className="npc-btn" href={register} target="_blank" rel="noopener noreferrer" aria-label="Register on Luma">
           <span aria-hidden>Register on</span>

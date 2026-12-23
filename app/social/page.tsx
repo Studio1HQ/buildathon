@@ -4587,7 +4587,7 @@ export default async function Social({
   if (asset === "top-communities") return <TopCommunities />;
   if (asset === "nyh-postcard") return <NyhPostcard />;
   // the website's card: blank for the share picture, addressed for the link preview
-  if (asset === "nyh-card" || asset === "nyh-card-og") return <div style={{ "--u": "1px" } as React.CSSProperties}><NyhPostcard register="#" to={asset === "nyh-card" ? "" : "Everyone who builds"} /></div>;
+  if (asset === "nyh-card" || asset === "nyh-card-og") return <div style={{ "--u": "1px" } as React.CSSProperties}><NyhPostcard visit="buildathon.studio1hq.com" to={asset === "nyh-card" ? "" : "Everyone who builds"} /></div>;
   if (asset === "stickers") return <StickerSheet />;
   if (asset === "sticker-lockup") return <div className="lks-page"><LockupSticker scale={2} /></div>;
   if (asset === "submissions-feed") return <SubmissionsLive />;
