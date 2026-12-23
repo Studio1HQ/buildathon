@@ -6,7 +6,7 @@
 @property --grow { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --tilt { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 
-/* New Year's Hack landing page: the mountain stands at the foot of the screen against a grainy red sky. */
+/* New Year's Hack landing page: the mountain stands at the foot of the screen on one flat, grainy red. */
 body:has(.nyh) .topbar { display: none; }
 body:has(.nyh) { background: #861a2b; }
 body:has(.inv) { overflow: hidden; }
@@ -14,7 +14,7 @@ body:has(.inv) { overflow: hidden; }
 .nyh {
   --w: 120vw; --px: 62vw; --tall: 70svh;
   position: relative; isolation: isolate; height: 100svh; min-height: 440px; overflow: hidden; color: #f3e9dc;
-  background: linear-gradient(180deg, #5f0c1b 0%, #8a1a2c 42%, #b8324a 88%); font-family: var(--font-figtree), system-ui, sans-serif;
+  background: #861a2b; font-family: var(--font-figtree), system-ui, sans-serif;
 }
 .nyh-mountain {
   position: absolute; z-index: -2; max-width: none; width: var(--w); height: auto; aspect-ratio: 1672 / 602;
@@ -23,12 +23,12 @@ body:has(.inv) { overflow: hidden; }
 /* film grain over sky and mountain alike */
 .nyh::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/newyearhack/film.webp") 0 0 / 256px 256px; opacity: 0.55; pointer-events: none; }
 .nyh-intro { position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 13svh, 150px); }
-.nyh-intro > h1 { margin: 0 0 0 -0.07em; font-size: min(7.4vw, 15svh); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; white-space: nowrap; }
-.nyh-intro > p { margin: 1.3em 0 0; max-width: 25em; font-size: clamp(17px, 1.35vw, 24px); line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
+.nyh-intro > h1 { margin: 0 0 0 -0.07em; font-size: min(5.4vw, 12svh); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; white-space: nowrap; }
+.nyh-intro > p { margin: 1.3em 0 0; max-width: 25em; font-size: clamp(15px, 1.15vw, 21px); line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
 .nyh-actions { display: flex; gap: 12px; margin-top: clamp(20px, 3.6svh, 36px); }
 .nyh-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; box-sizing: border-box; height: 54px; padding: 0 26px; border: 1.5px solid #f3e9dc; border-radius: 0;
-  font: 500 18px/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; box-sizing: border-box; height: 48px; padding: 0 22px; border: 1.5px solid #f3e9dc; border-radius: 0;
+  font: 500 16px/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
 }
 .nyh-get { background: #f3e9dc; color: #7a1526; }
 .nyh-get:hover { background: #fff; }
@@ -115,18 +115,19 @@ body:has(.inv) { overflow: hidden; }
 @media (max-aspect-ratio: 1/1) {
   .nyh { --w: max(130vw, 136svh); --px: 54vw; --tall: 50svh; }
   .nyh-intro { right: 24px; top: clamp(36px, 9svh, 120px); }
-  .nyh-intro > h1 { font-size: min(14.6vw, 10.5svh); }
-  .nyh-intro > p { font-size: clamp(17px, 2.6vw, 24px); }
+  .nyh-intro > h1 { font-size: min(11.6vw, 8svh); }
+  .nyh-intro > p { font-size: clamp(15px, 2.1vw, 20px); }
 }
 @media (max-width: 480px) {
   .nyh-actions { gap: 10px; }
-  .nyh-btn { flex: 1; padding: 0 8px; font-size: 17px; }
+  .nyh-btn { padding: 0 18px; }
 }
 @media (max-height: 560px) {
   .nyh { --tall: 64svh; --px: 70vw; --w: 140vw; }
   .nyh-intro { top: 9svh; }
-  .nyh-intro > p { max-width: 21em; margin-top: 0.8em; font-size: 16px; }
+  .nyh-intro > p { max-width: 21em; margin-top: 0.8em; font-size: 15px; }
 }
+@media (max-width: 350px) { .nyh-btn { padding: 0 11px; font-size: 15px; } }
 /* phones, tablets upright, and phones on their side: the stacked card, scrolling once it is open */
 @media (max-width: 900px), (max-height: 560px) {
   .env { --u: calc(min(100vw - 24px, 640px) / 900); --cw: calc(900 * var(--u)); --ch: calc(2390 * var(--u)); --k: 0.88; --ew: calc(var(--cw) * 0.95); --t: 64px; }
