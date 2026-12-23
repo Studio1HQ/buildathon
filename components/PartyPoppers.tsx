@@ -13,8 +13,9 @@ import { applause, audio, popperSound, prepareCelebration, unlockAudio } from "@
  *    seconds and the first tap fires them again, with the pop and the applause.
  *  - Skipped for visitors who prefer reduced motion. Never blocks clicks.
  */
-const COLORS = ["#e0189a", "#7a22c9", "#0f9d7a", "#1e6fe0", "#ffd21f", "#ff7a2f", "#19b8d8"];
-const SATIN = ["#1565d8", "#0b8f6c", "#7417b8", "#d9148f", "#ff6a2b", "#12a5c9"];
+// Red, orange, yellow, green, blue, deep blue, violet, pink
+const COLORS = ["#ff1f2d", "#ff7a00", "#ffd500", "#00c853", "#1e9bff", "#1236ff", "#8f1dff", "#ff2fa0"];
+const SATIN = COLORS;
 const THEMES = [
   { body: "#e61e9c", mark: "#ffffff", dots: false, inside: "#7a35e8", rim: "#ffd84a", fringe: ["#ffb81f", "#ffdf5c"], band: "#ffd84a" },
   { body: "#1f74ea", mark: "#ffe04a", dots: true, inside: "#12b5a0", rim: "#ff6fb5", fringe: ["#e61e9c", "#ff86c4"], band: "#ff6fb5" },
@@ -223,12 +224,12 @@ function drawBead(g: CanvasRenderingContext2D, r: number, color: string) {
 /** A sheet of glossy paper with a slight curl and a sheen that moves as it turns. */
 function drawSheet(g: CanvasRenderingContext2D, q: Paper, c: number) {
   const x = q.w / 2, y = q.h / 2, b = q.bend * q.w;
-  const base = c > 0 ? c * 0.14 : -0.2 + c * 0.14; // the back is in shade
+  const base = c > 0 ? c * 0.05 : -0.05 + c * 0.06; // the back is a touch darker, never dull
   const at = 0.5 + 0.45 * Math.sin(q.flip * 0.9 + q.rot);
   const l = g.createLinearGradient(-x, -y, x, y);
-  l.addColorStop(0, shade(q.color, base - 0.12));
-  l.addColorStop(at, shade(q.color, Math.min(0.75, base + 0.36)));
-  l.addColorStop(1, shade(q.color, base - 0.06));
+  l.addColorStop(0, shade(q.color, base - 0.04));
+  l.addColorStop(at, shade(q.color, base + 0.24));
+  l.addColorStop(1, shade(q.color, base));
   g.fillStyle = l;
   g.beginPath();
   g.moveTo(-x, -y);
@@ -440,7 +441,7 @@ export function PartyPoppers() {
           const x1 = x + nx * half, y1 = y + ny * half, x2 = x - nx * half, y2 = y - ny * half;
           if (i) {
             const sheen = Math.pow(Math.abs(Math.cos(th - 0.7)), 10) * 0.55;
-            g.fillStyle = g.strokeStyle = shade(r.color, Math.max(-0.45, Math.min(0.7, sheen + (face > 0 ? face * 0.1 : -0.3) - 0.05)));
+            g.fillStyle = g.strokeStyle = shade(r.color, Math.max(-0.25, Math.min(0.6, sheen + (face > 0 ? face * 0.05 : -0.18))));
             g.lineWidth = 0.7;
             g.beginPath();
             g.moveTo(lx, ly);

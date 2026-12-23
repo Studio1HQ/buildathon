@@ -150,7 +150,7 @@ export function TopBar() {
         <img src="/topbar/buildathon-wordmark-white.png" alt="Buildathon" />
         <span className="tb-sep" aria-hidden>/</span>
         {live ? (
-          <span className="tb-detail tb-closed when-closed"><span className="tb-live" aria-hidden />Top 30 announced</span>
+          <span className="tb-detail tb-closed when-closed" style={{ overflow: "visible" }}><span className="tb-live" aria-hidden />Top 30 announced</span>
         ) : (
           <span className="tb-detail tb-closed when-closed"><span className="tb-long">Submissions closed · </span>Results on {site.resultsDate}</span>
         )}
