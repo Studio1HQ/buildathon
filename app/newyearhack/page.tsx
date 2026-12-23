@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Px } from "@/components/Logo";
-import { LumaWordmark } from "./Postcard";
+import { LumaLabel } from "./Postcard";
 import { Invitation } from "./Invitation";
 import "./nyh.css";
 
@@ -30,8 +30,7 @@ export default function NewYearsHack() {
         <div className="nyh-actions">
           <Invitation register={LUMA_URL} />
           <a className="nyh-btn nyh-rsvp" href={LUMA_URL} target="_blank" rel="noopener noreferrer" aria-label="RSVP on Luma">
-            <span aria-hidden>RSVP on</span>
-            <LumaWordmark />
+            <LumaLabel words="RSVP on" w={385} />
           </a>
         </div>
       </div>

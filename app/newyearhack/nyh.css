@@ -8,13 +8,13 @@
 
 /* New Year's Hack landing page: the mountain stands at the foot of the screen on one flat, grainy red. */
 body:has(.nyh) .topbar { display: none; }
-body:has(.nyh) { background: #861a2b; }
+body:has(.nyh) { background: #7d2c35; }
 body:has(.inv) { overflow: hidden; }
 /* --w: picture width. --px: where the summit stands (51.2% across the picture). --tall: the most of it that may show. */
 .nyh {
   --w: 120vw; --px: 62vw; --tall: 70svh;
   position: relative; isolation: isolate; height: 100svh; min-height: 440px; overflow: hidden; color: #f3e9dc;
-  background: #861a2b; font-family: var(--font-figtree), system-ui, sans-serif;
+  background: #7d2c35; font-family: var(--font-figtree), system-ui, sans-serif;
 }
 .nyh-mountain {
   position: absolute; z-index: -2; max-width: none; width: var(--w); height: auto; aspect-ratio: 1672 / 602;
@@ -36,10 +36,10 @@ body:has(.inv) { overflow: hidden; }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; box-sizing: border-box; height: clamp(40px, calc(0.54 * var(--h)), 52px); padding: 0; border: 1.5px solid #f3e9dc; border-radius: 0;
   font: 500 clamp(13.5px, calc(0.19 * var(--h)), 18px)/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
 }
-.nyh-get { background: #f3e9dc; color: #7a1526; }
+.nyh-get { background: #f3e9dc; color: #72282f; }
 .nyh-get:hover { background: #fff; }
 .nyh-rsvp { background: none; color: #f3e9dc; }
-.nyh-rsvp:hover { background: #f3e9dc; color: #7a1526; }
+.nyh-rsvp:hover { background: #f3e9dc; color: #72282f; }
 .nyh-btn:focus-visible, .inv-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* the invitation, over the page */
@@ -48,7 +48,7 @@ body:has(.inv) { overflow: hidden; }
 .inv::before { content: ""; position: fixed; z-index: -1; inset: 0; background: rgba(6, 5, 5, 0.78); -webkit-backdrop-filter: blur(16px) saturate(0.25); backdrop-filter: blur(16px) saturate(0.25); animation: inv-in 0.45s ease-out both; }
 @keyframes inv-in { from { opacity: 0; } }
 .inv-close { position: fixed; z-index: 5; top: 10px; right: 10px; width: 44px; height: 44px; padding: 12px; box-sizing: border-box; border: 0; background: #1c1516; color: #fff; cursor: pointer; }
-.inv-close:hover { background: #7a1526; }
+.inv-close:hover { background: #72282f; }
 
 /* first, whose invitation it is */
 .ask { min-height: 100svh; box-sizing: border-box; padding: 64px 20px; display: grid; place-items: center; }
