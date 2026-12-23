@@ -90,7 +90,7 @@ export function NyhPostcard({ register }: { register?: string }) {
         <p className="npc-label npc-cta">{register ? "studio1hq.com" : "Dates and registration on Luma"}</p>
 
         <i className="npc-rule npc-rule-a" />
-        <span className="npc-label npc-mid">A hackathon by Studio1</span>
+        <span className="npc-label npc-mid">New Year&rsquo;s Hack by Studio1</span>
         <i className="npc-rule npc-rule-b" />
 
         <p className="npc-head">In<Px>v</Px>itat<Px>i</Px>on</p>

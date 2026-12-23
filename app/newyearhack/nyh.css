@@ -23,8 +23,11 @@ body:has(.inv) { overflow: hidden; }
 /* film grain over sky and mountain alike */
 .nyh::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/newyearhack/film.webp") 0 0 / 256px 256px; opacity: 0.55; pointer-events: none; }
 .nyh-intro { position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 13svh, 150px); }
-.nyh-intro > h1 { margin: 0 0 0 -0.07em; font-size: min(5.4vw, 12svh); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; white-space: nowrap; }
-.nyh-intro > p { margin: 1.3em 0 0; max-width: 25em; font-size: clamp(15px, 1.15vw, 21px); line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
+.nyh-intro > h1 { margin: 0 0 0 -0.07em; font-size: min(5.4vw, 13svh); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; white-space: nowrap; }
+.nyh-intro > p { margin: 1.5em 0 0; white-space: nowrap; font-size: clamp(16px, 1.4vw, 26px); line-height: 1.4; letter-spacing: -0.01em; }
+/* "by" and the Studio1 logo in the page's one light colour */
+.nyh-by { display: flex; align-items: center; gap: 0.5em; margin-top: 0.9em; font-size: clamp(16px, 1.4vw, 26px); font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
+.nyh-by span { height: 1.35em; aspect-ratio: 669 / 160; background: currentColor; mask: url("/studio1-logo.svg") center / contain no-repeat; }
 .nyh-actions { display: flex; gap: 12px; margin-top: clamp(20px, 3.6svh, 36px); }
 .nyh-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; box-sizing: border-box; height: 48px; padding: 0 22px; border: 1.5px solid #f3e9dc; border-radius: 0;
@@ -115,8 +118,9 @@ body:has(.inv) { overflow: hidden; }
 @media (max-aspect-ratio: 1/1) {
   .nyh { --w: max(130vw, 136svh); --px: 54vw; --tall: 50svh; }
   .nyh-intro { right: 24px; top: clamp(36px, 9svh, 120px); }
-  .nyh-intro > h1 { font-size: min(11.6vw, 8svh); }
-  .nyh-intro > p { font-size: clamp(15px, 2.1vw, 20px); }
+  .nyh-intro > h1 { font-size: min(8.4vw, 72px); }
+  .nyh-intro > p { font-size: clamp(12px, 4vw, 22px); }
+  .nyh-by { font-size: clamp(14px, 3vw, 24px); }
 }
 @media (max-width: 480px) {
   .nyh-actions { gap: 10px; }
@@ -125,7 +129,8 @@ body:has(.inv) { overflow: hidden; }
 @media (max-height: 560px) {
   .nyh { --tall: 64svh; --px: 70vw; --w: 140vw; }
   .nyh-intro { top: 9svh; }
-  .nyh-intro > p { max-width: 21em; margin-top: 0.8em; font-size: 15px; }
+  .nyh-by { margin-top: 0.7em; }
+  .nyh-intro > p { margin-top: 0.9em; font-size: 16px; }
 }
 @media (max-width: 350px) { .nyh-btn { padding: 0 11px; font-size: 15px; } }
 /* phones, tablets upright, and phones on their side: the stacked card, scrolling once it is open */

@@ -18,7 +18,7 @@ body .npc { box-sizing: border-box; }
 .npc-rule { left: calc(898 * var(--u)); width: calc(3 * var(--u)); height: calc(205 * var(--u)); background: var(--ink); }
 .npc-rule-a { top: calc(84 * var(--u)); }
 .npc-rule-b { bottom: calc(84 * var(--u)); }
-.npc-mid { left: calc(888 * var(--u)); top: calc(289 * var(--u)); height: calc(560 * var(--u)); width: calc(23 * var(--u)); display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; letter-spacing: 0.24em; }
+.npc-mid { left: calc(888 * var(--u)); top: calc(289 * var(--u)); height: calc(560 * var(--u)); width: calc(23 * var(--u)); display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; text-orientation: sideways; letter-spacing: 0.19em; }
 
 /* right: heading, stamp, guest details */
 .npc-head { left: calc(974 * var(--u)); top: calc(76 * var(--u)); font-size: calc(108 * var(--u)); font-weight: 500; line-height: 1; letter-spacing: -0.035em; }
@@ -69,7 +69,8 @@ body .npc { box-sizing: border-box; }
   .npc-web .npc-rule { top: calc(1308 * var(--u)); bottom: auto; width: calc(120 * var(--u)); height: calc(3 * var(--u)); }
   .npc-web .npc-rule-a { left: calc(60 * var(--u)); }
   .npc-web .npc-rule-b { left: auto; right: calc(60 * var(--u)); }
-  .npc-web .npc-mid { left: calc(180 * var(--u)); top: calc(1295 * var(--u)); width: calc(540 * var(--u)); height: calc(29 * var(--u)); writing-mode: horizontal-tb; letter-spacing: 0.1em; }
+  .npc-web .npc-mid { left: calc(180 * var(--u)); top: calc(1295 * var(--u)); width: calc(540 * var(--u)); height: calc(29 * var(--u)); writing-mode: horizontal-tb; }
+  .npc-web .npc-mid.npc-label { font-size: calc(27 * var(--u)); letter-spacing: 0.05em; }
   .npc-web .npc-head { left: calc(54 * var(--u)); top: calc(1346 * var(--u)); font-size: calc(104 * var(--u)); }
   .npc-web .npc-stamp { right: calc(60 * var(--u)); top: calc(1356 * var(--u)); }
   .npc-web .npc-field { left: calc(60 * var(--u)); right: calc(60 * var(--u)); }

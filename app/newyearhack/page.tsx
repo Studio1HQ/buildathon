@@ -21,9 +21,10 @@ export default function NewYearsHack() {
       <img className="nyh-mountain" src="/newyearhack/mountain-white.webp" alt="" width={3840} height={1383} fetchPriority="high" />
       <div className="nyh-intro">
         <h1>
-          Ne<Px>w</Px> <Px>Y</Px>ear&rsquo;s <br />Ha<Px>c</Px>k 2027
+          Ne<Px>w</Px> <Px>Y</Px>ear&rsquo;s Ha<Px>c</Px>k 2027
         </h1>
-        <p>A hackathon by Studio1. Bring an idea, find a team, and start the year building.</p>
+        <div className="nyh-by">by <span role="img" aria-label="Studio1" /></div>
+        <p>Build a resolution that won&rsquo;t quit by February.</p>
         <div className="nyh-actions">
           <Invitation>
             <NyhPostcard register={LUMA_URL} />
