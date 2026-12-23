@@ -23,8 +23,7 @@ body:has(.inv) { overflow: hidden; }
 /* film grain over sky and mountain alike */
 .nyh::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/newyearhack/film.webp") 0 0 / 256px 256px; opacity: 0.3; pointer-events: none; }
 /* the season banner, hanging from the top edge */
-.nyh-banner { position: absolute; top: 0; right: clamp(24px, 5vw, 96px); width: clamp(140px, min(12.8vw, 22svh), 270px); height: auto; display: block; filter: drop-shadow(0 8px 12px rgba(38, 4, 12, 0.4)); }
-.nyh-banner-short { display: none; }
+.nyh-banner { position: absolute; top: 0; right: clamp(24px, 5vw, 96px); width: clamp(112px, min(10.6vw, 18.5svh), 226px); height: auto; display: block; filter: drop-shadow(0 8px 12px rgba(38, 4, 12, 0.4)); }
 /* One block, one width: --h is the title size; the line and the buttons are set to the title's own width (4.45 of it). */
 .nyh-intro { --h: max(56px, min(4.9vw, 10.6svh)); position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 12svh, 140px); width: calc(4.45 * var(--h)); }
 .nyh-intro > h1 { margin: 0 0 0 -0.075em; font-size: var(--h); font-weight: 500; line-height: 0.94; letter-spacing: -0.045em; white-space: nowrap; }
@@ -188,8 +187,10 @@ body:has(.inv) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .inv::before, .ask form, .shr, .env, .env *, .env *::before { animation: none !important; transition: none !important; } }
 /* the shortest upright phones: keep the summit clear of the buttons */
 @media (max-aspect-ratio: 1/1) and (max-height: 640px) { .nyh { --tall: 45svh; } }
-@media (max-width: 700px), (max-height: 560px) {
-  .nyh-banner { width: clamp(42px, 13.4vw, 84px); right: max(10px, 4vw); }
-  .nyh-banner-long { display: none; }
-  .nyh-banner-short { display: inline; }
+/* upright phones: the whole banner, with the words starting below it */
+@media (max-width: 700px) and (max-aspect-ratio: 1/1) {
+  .nyh { --bw: clamp(76px, 21vw, 120px); --tall: 46svh; }
+  .nyh-banner { width: var(--bw); right: max(12px, 4vw); }
+  .nyh-intro { top: max(8svh, calc(1.408 * var(--bw) + 12px)); }
 }
+@media (max-width: 700px) and (max-aspect-ratio: 1/1) and (max-height: 640px) { .nyh { --tall: 36svh; } }

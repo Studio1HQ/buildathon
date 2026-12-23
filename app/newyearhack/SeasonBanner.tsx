@@ -16,6 +16,8 @@ const LETTERS: Record<string, [number, ...Outline[]]> = {
   H: [85, [[0, 0, 2], [26, 0, 2], [26, 38, 1], [59, 38, 1], [59, 0, 2], [85, 0, 2], [85, 100, 2], [59, 100, 2], [59, 62, 1], [26, 62, 1], [26, 100, 2], [0, 100, 2]]],
   C: [77, [[0, 0, 17], [77, 0, 2], [77, 24, 2], [25, 24, 1], [25, 76, 1], [77, 76, 2], [77, 100, 2], [0, 100, 17]]],
   K: [86, [[0, 0, 2], [26, 0, 2], [26, 37, 0], [52, 0, 3], [83, 0, 3], [50, 48, 0], [86, 100, 3], [55, 100, 3], [26, 59, 0], [26, 100, 2], [0, 100, 2]]],
+  U: [84, [[0, 0, 2], [25, 0, 2], [25, 76, 2], [59, 76, 2], [59, 0, 2], [84, 0, 2], [84, 100, 17], [0, 100, 17]]],
+  1: [38, [[0, 0, 3], [38, 0, 3], [38, 100, 3], [13, 100, 3], [13, 24, 1], [0, 24, 3]]],
   2: [76, [[3, 0, 3], [76, 0, 17], [76, 61, 3], [23, 61, 3], [23, 77, 3], [76, 77, 3], [76, 100, 3], [0, 100, 3], [0, 40, 17], [53, 40, 3], [53, 24, 3], [3, 24, 3]]],
   0: [76, box(0, 0, 76, 100, 17), box(24.5, 24.5, 51.5, 76)],
   7: [76, [[0, 0, 3], [76, 0, 3], [76, 24, 5], [36, 100, 3], [8, 100, 3], [47, 24, 0], [0, 24, 3]]],
@@ -31,8 +33,8 @@ const outline = (o: Outline) =>
     return `${i ? "L" : "M"}${toward(o[(i + o.length - 1) % o.length])}Q${x} ${y} ${toward(o[(i + 1) % o.length])}`;
   }).join("") + "Z";
 
-/** A word `size` high centred on x = 125 with its top at `y`; with `bend`, set along a circle of that radius, sagging. */
-function Word({ text, size, y, gap, bend }: { text: string; size: number; y: number; gap: number; bend?: number }) {
+/** A word `size` high centred on `x` with its top at `y`; with `bend`, set along a circle of that radius, sagging. */
+function Word({ text, size, x: middle = 125, y, gap, bend }: { text: string; size: number; x?: number; y: number; gap: number; bend?: number }) {
   const k = size / 100;
   const total = [...text].reduce((w, c) => w + LETTERS[c][0] + gap, -gap) * k;
   let x = -total / 2;
@@ -42,19 +44,17 @@ function Word({ text, size, y, gap, bend }: { text: string; size: number; y: num
     x += (w + gap) * k;
     const turn = bend ? mid / bend : 0;
     const place = bend
-      ? `translate(125 ${n(y - bend)}) rotate(${n((-turn * 180) / Math.PI)}) translate(${n((-w * k) / 2)} ${bend})`
-      : `translate(${n(125 + mid - (w * k) / 2)} ${y})`;
+      ? `translate(${middle} ${n(y - bend)}) rotate(${n((-turn * 180) / Math.PI)}) translate(${n((-w * k) / 2)} ${bend})`
+      : `translate(${n(middle + mid - (w * k) / 2)} ${y})`;
     return <path key={i} transform={`${place} scale(${n(k * 1000) / 1000})`} d={shapes.map(outline).join("")} fillRule="evenodd" />;
   });
 }
 
-/** The Studio1 season banner: a black ribbon hanging still from the top right, a curved cream band across it. Small screens get
- *  a shorter ribbon with the mark and the year, since the wording would be too small to read. */
+/** The Studio1 season banner: a black ribbon hanging still from the top right, a curved cream band across it. */
 export function SeasonBanner() {
   return (
     <svg className="nyh-banner" viewBox="0 0 250 352" role="img" aria-label="Studio1 Hackathon 2027 Edition">
       <defs>
-        <mask id="nyh-b-word"><image href="/studio1-logo-on-dark.svg" x="32" y="30" width="186" height="44.5" /></mask>
         {/* engraved: the upper edge throws a shadow into the letters, the lower edge outside them catches the light */}
         <filter id="nyh-b-cut" x="-5%" y="-15%" width="110%" height="130%" colorInterpolationFilters="sRGB">
           <feOffset in="SourceAlpha" dx="0.2" dy="0.9" result="low" />
@@ -70,25 +70,20 @@ export function SeasonBanner() {
         </filter>
       </defs>
       <g fill="#0d0a0b">
-        <path className="nyh-banner-long" d="M16 0H234V350L125 320L16 350Z" />
-        <path className="nyh-banner-short" d="M16 0H234V258L125 226L16 258Z" />
+        <path d="M16 0H234V350L125 320L16 350Z" />
         <path d="M16 88L2 96V170L16 181H234L248 170V96L234 88Z" />
       </g>
       <path d="M9 102Q125 130 241 102V154Q125 182 9 154Z" fill="#f3e9dc" />
-      <g className="nyh-banner-long">
+      <g>
         <g fill="#f3e9dc">
           <g filter="url(#nyh-b-cut)" fill="#f3e9dc">
-            <path d={MARK} transform="translate(32 30) scale(0.278)" fillRule="evenodd" />
-            <path d="M81 28H220V78H81Z" mask="url(#nyh-b-word)" />
+            <path d={MARK} transform="translate(32 33) scale(0.225)" fillRule="evenodd" />
+            <Word text="STUDIO1" size={24} x={147.8} y={39} gap={20} />
           </g>
           <Word text="2027" size={50} y={200} gap={22.7} />
           <Word text="EDITION" size={30} y={264} gap={28} />
         </g>
         <g fill="#0d0a0b"><Word text="HACKATHON" size={24} y={130} gap={15} bend={487} /></g>
-      </g>
-      <g className="nyh-banner-short">
-        <path d={MARK} transform="translate(87 8) scale(0.475)" fill="#f3e9dc" fillRule="evenodd" />
-        <g fill="#0d0a0b"><Word text="2027" size={39} y={122.5} gap={18} bend={487} /></g>
       </g>
     </svg>
   );
