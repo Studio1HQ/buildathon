@@ -23,9 +23,9 @@ body:has(.inv) { overflow: hidden; }
 /* film grain over sky and mountain alike */
 .nyh::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/newyearhack/film.webp") 0 0 / 256px 256px; opacity: 0.3; pointer-events: none; }
 /* the season banner, hanging from the top edge */
-.nyh-banner { position: absolute; top: 0; right: clamp(24px, 5vw, 96px); width: clamp(104px, min(9.4vw, 17svh), 200px); height: auto; display: block; }
-.nyh-banner-band { fill: #0d0a0b; font: 600 24px/1 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; }
-.nyh-banner-year { fill: #f3e9dc; font: 500 60px/1 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.035em; }
+.nyh-banner { position: absolute; top: 0; right: clamp(24px, 5vw, 96px); width: clamp(104px, min(9.4vw, 17svh), 200px); height: auto; display: block; filter: drop-shadow(0 8px 12px rgba(38, 4, 12, 0.4)); }
+.nyh-banner-band { fill: #0d0a0b; font: 600 20.8px/1 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; }
+.nyh-banner-year { fill: #f3e9dc; font: 500 64px/1 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.035em; }
 .nyh-banner-short { display: none; }
 /* One block, one width: --h is the title size; the line and the buttons are set to the title's own width (4.45 of it). */
 .nyh-intro { --h: max(56px, min(4.9vw, 10.6svh)); position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 12svh, 140px); width: calc(4.45 * var(--h)); }
