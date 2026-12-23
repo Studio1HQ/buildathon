@@ -1,0 +1,97 @@
+/* the moving parts of the opening, animated on .env and read by the envelope and the card */
+@property --flap { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --sink { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --drop { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --rise { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --grow { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --tilt { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+/* New Year's Hack landing page: a sealed envelope on black; a click opens it and the invitation slides out. */
+body:has(.nyh) .topbar { display: none; }
+body:has(.nyh) { background: #000; }
+.nyh { position: relative; background: radial-gradient(70% 60% at 50% 45%, #1a1a1b 0%, #0b0b0c 55%, #000 100%) fixed; }
+.nyh::before { content: ""; position: absolute; inset: 0; background: url("/newyearhack/grain.png") 0 0 / 160px 160px; mix-blend-mode: soft-light; opacity: 0.2; pointer-events: none; }
+
+/* --cw, --ch: the card. --k: how small it is inside the envelope. --ew, --eh: the envelope. --t: the card's own top. */
+.env {
+  --u: min(calc((100vw - 64px) / 1800), calc((100svh - 64px) / 1138));
+  --cw: calc(1800 * var(--u)); --ch: calc(1138 * var(--u)); --k: 0.56;
+  --ew: calc(var(--cw) * 0.6); --eh: calc(var(--ew) * 0.65);
+  --t: calc((100svh - var(--ch)) / 2);
+  --in: calc(50svh - var(--eh) / 2 - var(--t) + var(--eh) * 0.05);
+  --y: calc(var(--eh) * var(--sink) + 115svh * var(--drop));
+  position: relative; min-height: 100svh; box-sizing: border-box; padding: var(--t) 0; display: flex; justify-content: center; align-items: flex-start;
+}
+.env:not(.env-open) { height: 100svh; overflow: hidden; }
+.env-card { position: relative; z-index: 2; transform-origin: 50% 0; outline: none; }
+/* only as much of the card as the envelope can hold */
+.env-closed .env-card, .env-opening .env-card {
+  will-change: transform;
+  transform: translateY(calc((var(--in) + var(--eh) * (var(--sink) - var(--rise))) * (1 - var(--grow)))) scale(calc(var(--k) + (1 - var(--k)) * var(--grow))) rotate(var(--tilt));
+  clip-path: inset(0 0 calc(max(0px, 100% - var(--eh) * 0.9 / var(--k)) * (1 - var(--grow))) 0);
+}
+.env-closed .env-card { visibility: hidden; }
+
+.env-shell { position: absolute; z-index: auto; left: 50%; top: calc(50svh - var(--eh) / 2); width: var(--ew); height: var(--eh); margin-left: calc(var(--ew) / -2); padding: 0; border: 0; background: none; cursor: pointer; }
+.env-shell > *, .env-front > *, .env-flap > * { position: absolute; }
+.env-shell:focus-visible { outline: 2px solid #f1e8d5; outline-offset: 14px; }
+.env-back, .env-fold, .env-flap-out { background: #dccfb4 url("/newyearhack/paper.webp") center / cover; background-blend-mode: multiply; }
+.env-back { inset: 0; z-index: 0; transform: translateY(var(--y)); border-radius: 3px; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), 0 40px 70px -18px rgba(0, 0, 0, 0.75); }
+.env-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40, 22, 8, 0.55), rgba(40, 22, 8, 0.25)); }
+.env-front { inset: 0; z-index: 3; transform: translateY(var(--y)); filter: drop-shadow(0 -1px 1.5px rgba(50, 28, 10, 0.4)); }
+.env-fold { inset: 0; border-radius: 3px; }
+.env-l { clip-path: polygon(0 0, 51% 54%, 0 100%); background-color: #d3c5a8; }
+.env-r { clip-path: polygon(100% 0, 49% 54%, 100% 100%); background-color: #cfc1a3; }
+.env-b { clip-path: polygon(0 100%, 47% 49.5%, 50% 47.5%, 53% 49.5%, 100% 100%); background-color: #dfd3ba; }
+.env-flap { inset: 0 0 auto; height: 62%; z-index: 4; transform-origin: 50% 0; transform-style: preserve-3d; transform: translateY(var(--y)) perspective(1500px) rotateX(var(--flap)); }
+.env-flap-in, .env-flap-out { inset: 0; clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%); backface-visibility: hidden; }
+.env-flap-out { background-color: #e6dbc4; }
+.env-flap-out::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 250, 235, 0.25), rgba(70, 42, 16, 0.22)); }
+/* light falling off the flap as it turns, then across its inside */
+.env-flap-out::before, .env-flap-in::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #1c0f04; opacity: 0; }
+/* the plain inside of the paper */
+.env-flap-in { background: #cdbf9f url("/newyearhack/paper.webp") center / cover; background-blend-mode: multiply; transform: rotateX(180deg); clip-path: polygon(0 100%, 100% 100%, 53% 4%, 50% 0, 47% 4%); }
+.env-seal { left: 50%; top: 100%; width: 19%; height: auto; transform: translate(-50%, -62%) translateZ(1px); backface-visibility: hidden; filter: drop-shadow(0 3px 4px rgba(40, 10, 8, 0.5)); transition: transform 0.25s ease; }
+/* ready to open: the flap stirs under the pointer */
+.env-closed { transition: --flap 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); animation: env-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.env-closed:has(.env-shell:hover) { --flap: 9deg; }
+@keyframes env-in { from { opacity: 0; --sink: 0.06; } }
+
+.env-hint { position: absolute; left: 0; right: 0; top: calc(50svh + var(--eh) / 2 + 34px); margin: 0; text-align: center; color: #e9dfcc; font-family: var(--font-figtree), system-ui, sans-serif; font-size: 18px; letter-spacing: -0.005em; transition: opacity 0.3s; }
+.env-opening .env-hint { opacity: 0; }
+
+/* 3.5 s: seal gives, flap swings over, card slides up while the envelope falls away, card settles full size */
+.env-opening {
+  animation:
+    env-flap 1.15s 0.22s both,
+    env-sink 1s 0.2s cubic-bezier(0.45, 0, 0.2, 1) both,
+    env-rise 1.25s 1.2s cubic-bezier(0.3, 0.05, 0.15, 1) both,
+    env-drop 1s 1.6s cubic-bezier(0.6, 0, 0.75, 0.35) both,
+    env-grow 1.15s 2.3s cubic-bezier(0.25, 0.75, 0.15, 1) both,
+    env-tilt 2.2s 1.2s ease-in-out both;
+}
+.env-opening .env-flap { animation: env-under 1.15s 0.22s step-end both; }
+.env-opening .env-flap-out::before { animation: env-dim 0.7s 0.22s ease-in both; }
+.env-opening .env-flap-in::before { animation: env-lit 0.75s 0.7s ease-out both; }
+.env-opening .env-seal { animation: env-press 0.3s ease-out both; }
+@keyframes env-flap { 0% { --flap: 0deg; animation-timing-function: ease-out; } 14% { --flap: 7deg; animation-timing-function: cubic-bezier(0.5, 0, 0.45, 1); } 80% { --flap: 184deg; animation-timing-function: ease-in-out; } 100% { --flap: 180deg; } }
+@keyframes env-under { 0% { z-index: 4; } 48% { z-index: 1; } 100% { z-index: 1; } }
+@keyframes env-sink { to { --sink: 0.2; } }
+@keyframes env-rise { to { --rise: 0.62; } }
+@keyframes env-drop { to { --drop: 1; } }
+@keyframes env-grow { to { --grow: 1; } }
+@keyframes env-tilt { 30% { --tilt: -0.9deg; } 65% { --tilt: 0.5deg; } 100% { --tilt: 0deg; } }
+@keyframes env-dim { to { opacity: 0.5; } }
+@keyframes env-lit { from { opacity: 0.6; } to { opacity: 0.08; } }
+@keyframes env-press { 40% { transform: translate(-50%, -62%) translateZ(1px) scale(0.93); } 100% { transform: translate(-50%, -62%) translateZ(1px); } }
+
+/* phones, tablets upright, and phones on their side: the stacked card, scrolling once it is open */
+@media (max-width: 900px), (max-height: 560px) {
+  .env { --u: calc(min(100vw - 24px, 640px) / 900); --cw: calc(900 * var(--u)); --ch: calc(2390 * var(--u)); --k: 0.88; --ew: calc(var(--cw) * 0.95); --t: 12px; }
+  .env-hint { font-size: 17px; }
+}
+@media (max-height: 560px) {
+  .env { --u: calc(min(100vw - 24px, 560px) / 900); --k: 0.55; --ew: calc(var(--cw) * 0.6); }
+  .env-hint { top: calc(50svh + var(--eh) / 2 + 14px); font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .env, .env *, .env *::before { animation: none !important; transition: none !important; } }
