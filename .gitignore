@@ -24,3 +24,16 @@ video/
 
 # Roll-up banner exports are renders; regenerate them from /social?asset=banner-rollup*.
 /assets/banner/
+
+# Source photos, form responses and judging results contain personal data; they stay on this machine.
+/private/
+/results/
+
+# Working files and crash logs
+/.scratch/
+hs_err_pid*.log
+replay_pid*.log
+
+# Large print renders
+/assets/memento/
+/assets/pdf/
