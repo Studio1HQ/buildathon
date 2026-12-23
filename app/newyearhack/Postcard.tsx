@@ -58,12 +58,10 @@ export function LumaWordmark() {
 }
 
 /** New Year's Hack invitation postcard, 1800 x 1138: the mountain photograph and invitation on the left, stamp and details on
- *  the right. With `register` it is the website's card (who, from, when and a Luma button); without, the print card
- *  with blank guest lines. */
-export function NyhPostcard({ register }: { register?: string }) {
-  const lines: [string, string?][] = register
-    ? [["To", "Everyone who builds"], ["From", "Studio1"], ["When", "Announced on Luma"]]
-    : [["Name"], ["Team"], ["City"]];
+ *  the right. With `register` it is the website's card, made out to `to`, with a Luma button; without, the print card
+ *  with the guest's line left blank. */
+export function NyhPostcard({ register, to, toSize = 38 }: { register?: string; to?: string; toSize?: number }) {
+  const lines: [string, string?][] = [["To", to], ["From", "Studio1"]];
   return (
     <article className={register ? "npc npc-web" : "npc"}>
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
@@ -95,7 +93,7 @@ export function NyhPostcard({ register }: { register?: string }) {
 
         <p className="npc-head">In<Px>v</Px>itat<Px>i</Px>on</p>
         {lines.map(([f, v], i) => (
-          <div key={f} className={`npc-field npc-field-${i + 1}`}><span className="npc-label">{f}</span>{v && <b>{v}</b>}</div>
+          <div key={f} className={`npc-field npc-field-${i + 1}`}><span className="npc-label">{f}</span>{v && <b style={i === 0 ? { fontSize: `calc(${toSize} * var(--fs, 1) * var(--u))` } : undefined}>{v}</b>}</div>
         ))}
         {!register && <p className="npc-label npc-cta npc-foot">studio1hq.com</p>}
       </div>
