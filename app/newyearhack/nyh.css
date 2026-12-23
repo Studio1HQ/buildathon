@@ -21,21 +21,24 @@ body:has(.inv) { overflow: hidden; }
   left: min(0px, var(--px) - var(--w) * 0.512); bottom: min(0px, var(--tall) - var(--w) * 0.36);
 }
 /* film grain over sky and mountain alike */
-.nyh::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/newyearhack/film.webp") 0 0 / 256px 256px; opacity: 0.55; pointer-events: none; }
-.nyh-intro { position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 13svh, 150px); }
-.nyh-intro > h1 { margin: 0 0 0 -0.07em; font-size: min(5.6vw, 12svh); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; white-space: nowrap; }
-.nyh-intro > p { margin: 1.5em 0 0; white-space: nowrap; font-size: clamp(16px, 1.4vw, 26px); line-height: 1.4; letter-spacing: -0.01em; }
+.nyh::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/newyearhack/film.webp") 0 0 / 256px 256px; opacity: 0.3; pointer-events: none; }
+/* One block, one width: --h is the title size; the line and the buttons are set to the title's own width (4.45 of it). */
+.nyh-intro { --h: max(60px, min(6vw, 13svh)); position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 12svh, 140px); width: calc(4.45 * var(--h)); }
+.nyh-intro > h1 { margin: 0 0 0 -0.075em; font-size: var(--h); font-weight: 500; line-height: 0.94; letter-spacing: -0.045em; white-space: nowrap; }
+/* the pixel Y is drawn taller than the capitals beside it */
+.nyh-intro > h1 .px-letter:nth-of-type(2) { font-size: 0.95em; margin-left: -0.05em; }
 /* "by" and the Studio1 logo in the page's one light colour */
-.nyh-by { display: flex; align-items: center; gap: 0.5em; margin-top: 0.9em; font-size: clamp(16px, 1.4vw, 26px); font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
-.nyh-by span { height: 1.35em; aspect-ratio: 669 / 160; background: currentColor; mask: url("/studio1-logo.svg") center / contain no-repeat; }
-.nyh-actions { display: flex; gap: 12px; margin-top: clamp(20px, 3.6svh, 36px); }
+.nyh-by { display: flex; align-items: center; gap: 0.45em; margin-top: calc(0.24 * var(--h)); font-size: calc(0.23 * var(--h)); font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
+.nyh-by span { height: 1.3em; aspect-ratio: 669 / 160; background: currentColor; mask: url("/studio1-logo.svg") center / contain no-repeat; }
+.nyh-intro > p { margin: calc(0.62 * var(--h)) 0 0; white-space: nowrap; font-size: calc(0.2255 * var(--h)); line-height: 1.2; letter-spacing: -0.01em; }
+.nyh-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: calc(0.26 * var(--h)); }
 .nyh-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; box-sizing: border-box; height: 48px; padding: 0 22px; border: 1.5px solid #f3e9dc; border-radius: 0;
-  font: 500 16px/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; box-sizing: border-box; height: clamp(44px, calc(0.6 * var(--h)), 60px); padding: 0; border: 1.5px solid #f3e9dc; border-radius: 0;
+  font: 500 clamp(14px, calc(0.2 * var(--h)), 20px)/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
 }
 .nyh-get { background: #f3e9dc; color: #7a1526; }
 .nyh-get:hover { background: #fff; }
-.nyh-rsvp { background: rgba(95, 12, 27, 0.6); color: #f3e9dc; }
+.nyh-rsvp { background: none; color: #f3e9dc; }
 .nyh-rsvp:hover { background: #f3e9dc; color: #7a1526; }
 .nyh-btn:focus-visible, .inv-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
@@ -117,22 +120,15 @@ body:has(.inv) { overflow: hidden; }
 /* upright screens: words above, the summit below them */
 @media (max-aspect-ratio: 1/1) {
   .nyh { --w: max(130vw, 136svh); --px: 54vw; --tall: 50svh; }
-  .nyh-intro { right: 24px; top: clamp(36px, 9svh, 120px); }
-  .nyh-intro > h1 { font-size: min(12vw, 8.5svh); }
-  .nyh-intro > p { font-size: clamp(12px, 4vw, 22px); }
-  .nyh-by { font-size: clamp(14px, 3vw, 24px); }
-}
-@media (max-width: 480px) {
-  .nyh-actions { gap: 10px; }
-  .nyh-btn { padding: 0 18px; }
+  .nyh-intro { --h: min(calc((100vw - 48px) / 4.45), 9.2svh); top: clamp(32px, 8svh, 120px); }
 }
 @media (max-height: 560px) {
   .nyh { --tall: 64svh; --px: 70vw; --w: 140vw; }
-  .nyh-intro { top: 9svh; }
-  .nyh-by { margin-top: 0.7em; }
-  .nyh-intro > p { margin-top: 0.9em; font-size: 16px; }
 }
-@media (max-width: 350px) { .nyh-btn { padding: 0 11px; font-size: 15px; } }
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .nyh-intro { --h: max(52px, 15.5svh); top: 9svh; }
+  .nyh-intro > p { margin-top: calc(0.42 * var(--h)); }
+}
 /* phones, tablets upright, and phones on their side: the stacked card, scrolling once it is open */
 @media (max-width: 900px), (max-height: 560px) {
   .env { --u: calc(min(100vw - 24px, 640px) / 900); --cw: calc(900 * var(--u)); --ch: calc(2390 * var(--u)); --k: 0.88; --ew: calc(var(--cw) * 0.95); --t: 64px; }
