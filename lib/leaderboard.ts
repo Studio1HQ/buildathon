@@ -17,7 +17,7 @@ export type LeaderboardTeam = {
 export const leaderboard: { published: boolean; announced: string; updated: string; teams: LeaderboardTeam[] } = {
   published: true,
   announced: "23 December",
-  updated: "23 Dec 2026, 1:41 PM IST", // when the scores below were last changed
+  updated: "23 Dec 2026, 2:17 PM IST", // when the scores below were last changed
   teams: [
     { team: "Virtual Valley", project: "Security Valley", track: "Open innovation", score: 91, url: "https://security-valley.vercel.app", repo: "https://github.com/raunaksahahere/security-valley" },
     { team: "ZenCoders", project: "MindTrack AI", track: "Education", score: 91, url: "https://mindtrackai.cc.cd", repo: "https://github.com/srijeetcoder/mindtrack.ai" },
@@ -41,8 +41,8 @@ export const leaderboard: { published: boolean; announced: string; updated: stri
     { team: "Hell Code", project: "Oryo", track: "Dev tools", score: 78, url: "https://oryo.kumarayush.tech/", repo: "https://github.com/ayushkumar2601/oryo" },
     { team: "AloneX", project: "MistakeMate", track: "Education", score: 78, url: "https://mistakemate.streamlit.app/", repo: "https://github.com/arijit20077/mistakemate" },
     { team: "Nobody", project: "Smriti", track: "Education", score: 78, url: "https://smriti.smrititutor.workers.dev/", repo: "https://github.com/darkyyy-xd/smriti" },
+    { team: "Twilight", project: "TeamBrain", track: "Dev tools", score: 78, url: "https://teambrain-phi.vercel.app/", repo: "https://github.com/purkaitstuti/teambrain" },
     { team: "AI avengers", project: "Krishakbandhu AI", track: "Agriculture", score: 77, url: "https://krishakbandhu-ai.vercel.app/", repo: "https://github.com/anucodes-19/krishakbandhu-ai" },
-    { team: "Apu's inventory", project: "Dawa diary", track: "Healthcare", score: 76, url: "https://buildathon-promlem-set-1.onrender.com/", repo: "https://github.com/aparajita3107/buildathon-promlem-set-1" },
     { team: "Nexa", project: "Food Bridge", track: "Open innovation", score: 75, url: "https://buildathon-2026-ashy.vercel.app/", repo: "https://github.com/abirmitra1304/buildathon-2026" },
     { team: "Outcasts", project: "MEMcode", track: "Dev tools", score: 75, url: "https://memcode-omega.vercel.app", repo: "https://github.com/subhomoy-byte/memcode" },
     { team: "Fantastic 2", project: "LabTrace", track: "Open innovation", score: 71, url: "https://labtrace-eight.vercel.app", repo: "https://github.com/24f2006234/labtrace" },
