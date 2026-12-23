@@ -16,8 +16,6 @@ const LETTERS: Record<string, [number, ...Outline[]]> = {
   H: [85, [[0, 0, 2], [26, 0, 2], [26, 38, 1], [59, 38, 1], [59, 0, 2], [85, 0, 2], [85, 100, 2], [59, 100, 2], [59, 62, 1], [26, 62, 1], [26, 100, 2], [0, 100, 2]]],
   C: [77, [[0, 0, 17], [77, 0, 2], [77, 24, 2], [25, 24, 1], [25, 76, 1], [77, 76, 2], [77, 100, 2], [0, 100, 17]]],
   K: [86, [[0, 0, 2], [26, 0, 2], [26, 37, 0], [52, 0, 3], [83, 0, 3], [50, 48, 0], [86, 100, 3], [55, 100, 3], [26, 59, 0], [26, 100, 2], [0, 100, 2]]],
-  U: [84, [[0, 0, 2], [25, 0, 2], [25, 76, 2], [59, 76, 2], [59, 0, 2], [84, 0, 2], [84, 100, 17], [0, 100, 17]]],
-  1: [38, [[0, 0, 3], [38, 0, 3], [38, 100, 3], [13, 100, 3], [13, 24, 1], [0, 24, 3]]],
   2: [76, [[3, 0, 3], [76, 0, 17], [76, 61, 3], [23, 61, 3], [23, 77, 3], [76, 77, 3], [76, 100, 3], [0, 100, 3], [0, 40, 17], [53, 40, 3], [53, 24, 3], [3, 24, 3]]],
   0: [76, box(0, 0, 76, 100, 17), box(24.5, 24.5, 51.5, 76)],
   7: [76, [[0, 0, 3], [76, 0, 3], [76, 24, 5], [36, 100, 3], [8, 100, 3], [47, 24, 0], [0, 24, 3]]],
@@ -33,8 +31,8 @@ const outline = (o: Outline) =>
     return `${i ? "L" : "M"}${toward(o[(i + o.length - 1) % o.length])}Q${x} ${y} ${toward(o[(i + 1) % o.length])}`;
   }).join("") + "Z";
 
-/** A word `size` high centred on `x` with its top at `y`; with `bend`, set along a circle of that radius, sagging. */
-function Word({ text, size, x: middle = 100, y, gap, bend }: { text: string; size: number; x?: number; y: number; gap: number; bend?: number }) {
+/** A word `size` high centred on x = 100 with its top at `y`; with `bend`, set along a circle of that radius, sagging. */
+function Word({ text, size, y, gap, bend }: { text: string; size: number; y: number; gap: number; bend?: number }) {
   const k = size / 100;
   const total = [...text].reduce((w, c) => w + LETTERS[c][0] + gap, -gap) * k;
   let x = -total / 2;
@@ -44,8 +42,8 @@ function Word({ text, size, x: middle = 100, y, gap, bend }: { text: string; siz
     x += (w + gap) * k;
     const turn = bend ? mid / bend : 0;
     const place = bend
-      ? `translate(${middle} ${n(y - bend)}) rotate(${n((-turn * 180) / Math.PI)}) translate(${n((-w * k) / 2)} ${bend})`
-      : `translate(${n(middle + mid - (w * k) / 2)} ${y})`;
+      ? `translate(100 ${n(y - bend)}) rotate(${n((-turn * 180) / Math.PI)}) translate(${n((-w * k) / 2)} ${bend})`
+      : `translate(${n(100 + mid - (w * k) / 2)} ${y})`;
     return <path key={i} transform={`${place} scale(${n(k * 1000) / 1000})`} d={shapes.map(outline).join("")} fillRule="evenodd" />;
   });
 }
@@ -56,6 +54,7 @@ export function SeasonBanner() {
   return (
     <svg className="nyh-banner" viewBox="0 0 200 318" role="img" aria-label="Studio1 Hackathon 2027 Edition">
       <defs>
+        <mask id="nyh-b-word"><image href="/studio1-logo-on-dark.svg" x="32" y="36" width="136" height="32.5" /></mask>
         {/* engraved: the upper edge throws a shadow into the letters, the lower edge outside them catches the light */}
         <filter id="nyh-b-cut" x="-5%" y="-15%" width="110%" height="130%" colorInterpolationFilters="sRGB">
           <feOffset in="SourceAlpha" dx="0.2" dy="0.9" result="low" />
@@ -79,8 +78,8 @@ export function SeasonBanner() {
       <g className="nyh-banner-long">
         <g fill="#f3e9dc">
           <g filter="url(#nyh-b-cut)" fill="#f3e9dc">
-            <path d={MARK} transform="translate(32 37) scale(0.175)" fillRule="evenodd" />
-            <Word text="STUDIO1" size={17.1} x={118} y={42.4} gap={20} />
+            <path d={MARK} transform="translate(32 36) scale(0.2032)" fillRule="evenodd" />
+            <path d="M68 34H170V72H68Z" mask="url(#nyh-b-word)" />
           </g>
           <Word text="2027" size={39.3} y={190} gap={14} />
           <Word text="EDITION" size={23.5} y={242} gap={21} />
