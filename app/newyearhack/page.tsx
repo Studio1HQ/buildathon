@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Px } from "@/components/Logo";
 import { LumaWordmark, NyhPostcard } from "./Postcard";
+import { SeasonBanner } from "./SeasonBanner";
 import { Invitation } from "./Invitation";
 import "./nyh.css";
 
@@ -19,6 +20,7 @@ export default function NewYearsHack() {
     <main className="nyh">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="nyh-mountain" src="/newyearhack/mountain-white.webp" alt="" width={3840} height={1383} fetchPriority="high" />
+      <SeasonBanner />
       <div className="nyh-intro">
         <h1>
           Ne<Px>w</Px> <Px>Y</Px>ear&rsquo;s <br />Ha<Px>c</Px>k 2027

@@ -22,6 +22,11 @@ body:has(.inv) { overflow: hidden; }
 }
 /* film grain over sky and mountain alike */
 .nyh::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/newyearhack/film.webp") 0 0 / 256px 256px; opacity: 0.3; pointer-events: none; }
+/* the season banner, hanging from the top edge */
+.nyh-banner { position: absolute; top: 0; right: clamp(24px, 5vw, 96px); width: clamp(104px, min(8.8vw, 15.5svh), 190px); height: auto; display: block; }
+.nyh-banner-band { fill: #0d0a0b; font: 700 24px/1 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; }
+.nyh-banner-year { fill: #f3e9dc; font: 500 66px/1 var(--pixel); letter-spacing: -0.03em; }
+.nyh-banner-short { display: none; }
 /* One block, one width: --h is the title size; the line and the buttons are set to the title's own width (4.45 of it). */
 .nyh-intro { --h: max(56px, min(4.9vw, 10.6svh)); position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 12svh, 140px); width: calc(4.45 * var(--h)); }
 .nyh-intro > h1 { margin: 0 0 0 -0.075em; font-size: var(--h); font-weight: 500; line-height: 0.94; letter-spacing: -0.045em; white-space: nowrap; }
@@ -120,7 +125,7 @@ body:has(.inv) { overflow: hidden; }
 /* upright screens: words above, the summit below them */
 @media (max-aspect-ratio: 1/1) {
   .nyh { --w: max(130vw, 136svh); --px: 54vw; --tall: 50svh; }
-  .nyh-intro { --h: min(calc((100vw - 48px) / 4.45), max(56px, 7.6svh)); top: clamp(32px, 8svh, 120px); }
+  .nyh-intro { --h: min(calc((100vw - 84px) / 4.45), max(56px, 7.6svh)); top: clamp(32px, 8svh, 120px); }
 }
 @media (max-height: 560px) {
   .nyh { --tall: 64svh; --px: 70vw; --w: 140vw; }
@@ -140,3 +145,9 @@ body:has(.inv) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .inv, .env, .env *, .env *::before { animation: none !important; transition: none !important; } }
 /* the shortest upright phones: keep the summit clear of the buttons */
 @media (max-aspect-ratio: 1/1) and (max-height: 640px) { .nyh { --tall: 45svh; } }
+@media (max-width: 700px), (max-height: 560px) {
+  .nyh-banner { width: clamp(38px, 11.6vw, 72px); right: max(10px, 4vw); }
+  .nyh-banner-long { display: none; }
+  .nyh-banner-short { display: inline; }
+  .nyh-banner-short .nyh-banner-band { font-size: 50px; }
+}
