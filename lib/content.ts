@@ -204,7 +204,12 @@ export const judges: Person[] = [
     org: "EY GDS",
     photo: "/judges/ankush-agarwala.webp",
   },
-  { name: "To be revealed", role: "Judge" },
+  {
+    name: "Dr. Kumaresh Halder",
+    role: "Assistant Professor & IIC Convener",
+    org: "Regent Education and Research Foundation",
+    photo: "/judges/kumaresh-halder.webp",
+  },
 ];
 
 export const mentors: Person[] = [

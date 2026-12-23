@@ -2889,7 +2889,8 @@ function ClosedPost() {
 /** Per-judge nudge so every face sits in the same spot. */
 
 /** Photo height per judge (Srishti's source is a close-up, so hers is smaller to match head sizes). */
-const J2_H: Record<string, number> = { "srishti-majumder": 1060, "ankush-agarwala": 1080 };
+// Kumaresh's source is a passport photo: his torso is lengthened in the cut-out, and the photo sits smaller to match head sizes.
+const J2_H: Record<string, number> = { "srishti-majumder": 1060, "ankush-agarwala": 1080, "kumaresh-halder": 1100 };
 /** Horizontal centre per judge (Srishti's face is right of centre in her photo). */
 const J2_X: Record<string, number> = { "srishti-majumder": 640, "sulagna-ghosh": 680 };
 
@@ -2925,6 +2926,8 @@ const J9_FIT: Record<string, React.CSSProperties> = {
   // Ankush's photo is chest up: same size as the other judges, centred in the card.
   "ankush-agarwala": { height: 1010, left: 480 },
   "sulagna-ghosh": { height: 1038, left: 505 },
+  // Passport photo, torso lengthened: smaller so his head matches the others.
+  "kumaresh-halder": { height: 1000, left: 500 },
 };
 
 /** Judge ID card v9, 888 x 1238: the judge post v2 as a badge. House blue with contour lines, "Judge" down

@@ -29,7 +29,7 @@ export function Nav({ links, cta }: { links: Link[]; cta: Link }) {
           {cta.label}
         </a>
       </div>
-      <Link href="/badge" className="nav-id" aria-label="Get your Buildathon badge" data-tip="Get your Top 25 badge">
+      <Link href="/badge" className="nav-id" aria-label="Get your Buildathon badge" data-tip="Get your Top 30 badge">
         {/* Lucide "id-card" (ISC licence) */}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M13 19a4 4 0 0 0-8 0" />

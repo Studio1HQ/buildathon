@@ -17,7 +17,7 @@ export type IssuedCert = { id: string; name: string; kind: CertKind; issued: str
 export const eventOf = (c: IssuedCert) => EVENTS[c.event ?? DEFAULT_EVENT];
 
 /** Every certificate type, highest award first: the order used when one person holds several
- *  (a participant who made the Top 25 and then placed 2nd has three). */
+ *  (a participant who made the Top 30 and then placed 2nd has three). */
 export const KINDS: CertKind[] = ["winner-1", "winner-2", "winner-3", "top25", "participant"];
 export const byRank = (a: IssuedCert, b: IssuedCert) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind);
 
@@ -28,7 +28,7 @@ export const certUrl = (id: string) => `${CERT_BASE}/${id}`;
 
 export const KIND_LABEL: Record<CertKind, string> = {
   participant: "Certificate of Participation",
-  top25: "Certificate of Achievement · Top 25",
+  top25: "Certificate of Achievement · Top 30",
   "winner-1": "Certificate of Excellence · 1st place",
   "winner-2": "Certificate of Excellence · 2nd place",
   "winner-3": "Certificate of Excellence · 3rd place",
