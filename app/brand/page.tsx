@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Wordmark } from "@/components/Logo";
 import { Voxel, sprites } from "@/components/Voxel";
 import { site } from "@/lib/content";
+import { IdFormBanner } from "./IdFormBanner";
 
 /**
  * Brand asset sheet. Each asset renders at its exact pixel size and is
  * exported to PNG with a headless browser into /assets (see assets/README.md).
  *   /brand?asset=form   Google Forms header, 1600 x 400
+ *   /brand?asset=idform Participant ID card photo form header, 1600 x 400
  *   /brand?asset=og     Social preview, 1200 x 630
  *   /brand?asset=notion Notion page cover, 1500 x 600 (key content in the middle band)
  *   /brand?asset=logo   Logo lockup, 1200 x 600, transparent
@@ -43,6 +45,8 @@ export default async function Brand({ searchParams }: { searchParams: Promise<{ 
       </div>
     );
   }
+
+  if (asset === "idform") return <IdFormBanner />;
 
   if (asset === "logo") {
     // Logo only: "Buildathon by Studio1", transparent background

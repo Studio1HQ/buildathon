@@ -150,7 +150,7 @@ export function TopBar() {
         <img src="/topbar/buildathon-wordmark-white.png" alt="Buildathon" />
         <span className="tb-sep" aria-hidden>/</span>
         {live ? (
-          <span className="tb-detail tb-closed when-closed"><span className="tb-live" aria-hidden />Results live<span className="tb-long"> · Top 25 announced</span></span>
+          <span className="tb-detail tb-closed when-closed"><span className="tb-live" aria-hidden />Top 30 announced</span>
         ) : (
           <span className="tb-detail tb-closed when-closed"><span className="tb-long">Submissions closed · </span>Results on {site.resultsDate}</span>
         )}
@@ -158,7 +158,7 @@ export function TopBar() {
       </span>
       {live && (
         <span className="tb-cta">
-          View leaderboard
+          View results
           <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
       )}
@@ -169,7 +169,7 @@ export function TopBar() {
   return (
     <>
       <div className="topbar tb when-pre-results">{inner(false)}</div>
-      <a href="/leaderboard" className="topbar tb when-results" aria-label="Results live. View leaderboard">
+      <a href="/leaderboard" className="topbar tb when-results" aria-label="Top 30 announced. View results">
         {inner(true)}
       </a>
     </>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PartyPoppers } from "@/components/PartyPoppers";
 import "./leaderboard.css";
 import { Nav, Reveal } from "@/components/Interactive";
 import { Footer } from "@/components/Site";
@@ -8,7 +9,7 @@ import { leaderboard, type LeaderboardTeam } from "@/lib/leaderboard";
 
 export const metadata: Metadata = {
   title: "Leaderboard",
-  description: "Buildathon 2026 by Studio1 leaderboard: the top 25 teams of the online round, scored out of 100.",
+  description: "Buildathon 2026 by Studio1 leaderboard: the top 30 teams of the online round, scored out of 100.",
   alternates: { canonical: "/leaderboard" },
   openGraph: { url: "/leaderboard", title: "Leaderboard | Buildathon 2026 by Studio1" },
   // Kept out of search results until the real results are in.
@@ -66,11 +67,12 @@ const ARROW = (
   </svg>
 );
 
-/** "Visit website": a real link once the team's URL is filled in, a muted placeholder until then. */
-function Visit({ url }: { url?: string }) {
-  return url ? (
-    <a className="lb-visit" href={url} target="_blank" rel="noopener noreferrer">
-      <span className="lb-visit-txt">Visit website</span> {ARROW}
+/** "Visit website", or "View repo" when the team has no live site; a muted placeholder when it has neither. */
+function Visit({ url, repo }: { url?: string; repo?: string }) {
+  const href = url ?? repo;
+  return href ? (
+    <a className="lb-visit" href={href} target="_blank" rel="noopener noreferrer">
+      <span className="lb-visit-txt">{url ? "Visit website" : "View repo"}</span> {ARROW}
     </a>
   ) : (
     <span className="lb-visit is-off" aria-label="Website coming soon">
@@ -82,8 +84,8 @@ function Visit({ url }: { url?: string }) {
 function Points({ value }: { value: number | null }) {
   return (
     <span className="lb-pts">
-      {value === null ? <b className="lb-tba">TBA</b> : <b>{value}</b>}
-      <small>/100</small>
+      {value === null ? <b className={leaderboard.published ? "lb-ns" : "lb-tba"}>{leaderboard.published ? "Not scored" : "TBA"}</b> : <b>{value}</b>}
+      {(value !== null || !leaderboard.published) && <small>/100</small>}
     </span>
   );
 }
@@ -99,7 +101,7 @@ function Step({ t, rank }: { t: LeaderboardTeam; rank: 1 | 2 | 3 }) {
         <h3 className="lb-name">{t.team}</h3>
         <p className="lb-proj">{t.project}</p>
         <Points value={t.score} />
-        <Visit url={t.url} />
+        <Visit url={t.url} repo={t.repo} />
       </div>
       <div className="lb-block">
         <span className="lb-stars" aria-hidden>
@@ -117,7 +119,7 @@ function Step({ t, rank }: { t: LeaderboardTeam; rank: 1 | 2 | 3 }) {
 export default function Leaderboard() {
   const { teams, published, announced, updated } = leaderboard;
   const [first, second, third] = teams;
-  const rest = teams.slice(3, 25);
+  const rest = teams.slice(3, 30);
 
   return (
     <>
@@ -135,7 +137,7 @@ export default function Leaderboard() {
             Lea<span className="px-letter">d</span>erboard
           </h1>
           <p className="lb-intro">
-            <mark className="lb-hl">Buildathon 2026 · Top 25 teams, scored out of 100</mark>
+            <mark className="lb-hl">Buildathon 2026 · Top 30 teams, scored out of 100</mark>
           </p>
         </header>
 
@@ -155,7 +157,7 @@ export default function Leaderboard() {
           </span>
         </p>
 
-        <ol className="lb-list" start={4} aria-label="Ranks 4 to 25">
+        <ol className="lb-list" start={4} aria-label="Ranks 4 to 30">
           {rest.map((t, i) => (
             <li key={i} className="lb-row">
               <span className="lb-rank">
@@ -171,11 +173,18 @@ export default function Leaderboard() {
                 <b>{t.team}</b>
                 <small>{t.project}</small>
               </span>
-              <Visit url={t.url} />
+              <Visit url={t.url} repo={t.repo} />
               <Points value={t.score} />
             </li>
           ))}
         </ol>
+
+        {published && (
+          <p className="lb-rsvp">
+            <b>Shortlisted teams: please check your email and confirm your RSVP.</b>
+            If a team does not confirm, its place will be given to another team.
+          </p>
+        )}
 
         {!published && (
           <p className="lb-note">
@@ -185,6 +194,7 @@ export default function Leaderboard() {
       </main>
 
       <Footer />
+      <PartyPoppers />
     </>
   );
 }
