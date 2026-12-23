@@ -23,7 +23,7 @@ body:has(.inv) { overflow: hidden; }
 /* film grain over sky and mountain alike */
 .nyh::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/newyearhack/film.webp") 0 0 / 256px 256px; opacity: 0.3; pointer-events: none; }
 /* One block, one width: --h is the title size; the line and the buttons are set to the title's own width (4.45 of it). */
-.nyh-intro { --h: max(60px, min(6vw, 13svh)); position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 12svh, 140px); width: calc(4.45 * var(--h)); }
+.nyh-intro { --h: max(56px, min(4.9vw, 10.6svh)); position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 12svh, 140px); width: calc(4.45 * var(--h)); }
 .nyh-intro > h1 { margin: 0 0 0 -0.075em; font-size: var(--h); font-weight: 500; line-height: 0.94; letter-spacing: -0.045em; white-space: nowrap; }
 /* the pixel Y is drawn taller than the capitals beside it */
 .nyh-intro > h1 .px-letter:nth-of-type(2) { font-size: 0.95em; margin-left: -0.05em; }
@@ -33,8 +33,8 @@ body:has(.inv) { overflow: hidden; }
 .nyh-intro > p { margin: calc(0.62 * var(--h)) 0 0; white-space: nowrap; font-size: calc(0.2255 * var(--h)); line-height: 1.2; letter-spacing: -0.01em; }
 .nyh-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: calc(0.26 * var(--h)); }
 .nyh-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; box-sizing: border-box; height: clamp(44px, calc(0.6 * var(--h)), 60px); padding: 0; border: 1.5px solid #f3e9dc; border-radius: 0;
-  font: 500 clamp(14px, calc(0.2 * var(--h)), 20px)/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; box-sizing: border-box; height: clamp(40px, calc(0.54 * var(--h)), 52px); padding: 0; border: 1.5px solid #f3e9dc; border-radius: 0;
+  font: 500 clamp(13.5px, calc(0.19 * var(--h)), 18px)/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
 }
 .nyh-get { background: #f3e9dc; color: #7a1526; }
 .nyh-get:hover { background: #fff; }
@@ -120,13 +120,13 @@ body:has(.inv) { overflow: hidden; }
 /* upright screens: words above, the summit below them */
 @media (max-aspect-ratio: 1/1) {
   .nyh { --w: max(130vw, 136svh); --px: 54vw; --tall: 50svh; }
-  .nyh-intro { --h: min(calc((100vw - 48px) / 4.45), 9.2svh); top: clamp(32px, 8svh, 120px); }
+  .nyh-intro { --h: min(calc((100vw - 48px) / 4.45), max(56px, 7.6svh)); top: clamp(32px, 8svh, 120px); }
 }
 @media (max-height: 560px) {
   .nyh { --tall: 64svh; --px: 70vw; --w: 140vw; }
 }
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
-  .nyh-intro { --h: max(52px, 15.5svh); top: 9svh; }
+  .nyh-intro { --h: max(54px, 13.4svh); top: 9svh; }
   .nyh-intro > p { margin-top: calc(0.42 * var(--h)); }
 }
 /* phones, tablets upright, and phones on their side: the stacked card, scrolling once it is open */
@@ -138,3 +138,5 @@ body:has(.inv) { overflow: hidden; }
   .env { --u: calc(min(100vw - 24px, 560px) / 900); --k: 0.55; --ew: calc(var(--cw) * 0.6); }
 }
 @media (prefers-reduced-motion: reduce) { .inv, .env, .env *, .env *::before { animation: none !important; transition: none !important; } }
+/* the shortest upright phones: keep the summit clear of the buttons */
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) { .nyh { --tall: 45svh; } }

@@ -37,3 +37,6 @@ replay_pid*.log
 # Large print renders
 /assets/memento/
 /assets/pdf/
+
+# mockup on a photo of the plate, local only
+/assets/winner-plate/preview-on-plate.jpg
