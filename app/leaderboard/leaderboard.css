@@ -174,8 +174,10 @@ a.lb-visit:hover { background: var(--fg); border-color: var(--fg); color: #fff; 
 .lb-step-2 .lb-ava { background: linear-gradient(180deg, #dbe2ff, #b3c2ff); border-color: #9fb1fa; color: #1f2d6b; }
 .lb-step-3 .lb-ava { background: linear-gradient(180deg, #ffd3c4, #ffa88c); border-color: #f79475; color: #6b2310; }
 
-/* RSVP notice under the list */
-.lb-rsvp { margin: 28px 0 0; padding: 18px 22px; border-radius: 18px; background: #fff1c7; color: var(--fg); font-size: 15px; line-height: 1.55; text-align: center; text-wrap: balance; }
+/* Update line and RSVP notice, both under the list */
+.lb-list { margin-top: 22px; }
+.lb-updated { margin: 24px 0 0; }
+.lb-rsvp { margin: 16px 0 0; padding: 18px 22px; border-radius: 18px; background: #fff1c7; color: var(--fg); font-size: 15px; line-height: 1.55; text-align: center; text-wrap: balance; }
 .lb-rsvp b { display: block; margin-bottom: 2px; font-size: 16px; font-weight: 600; }
 @media (max-width: 640px) { .lb-rsvp { padding: 16px; font-size: 14px; } }
 

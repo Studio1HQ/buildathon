@@ -147,16 +147,6 @@ export default function Leaderboard() {
           {third && <Step t={third} rank={3} />}
         </section>
 
-        <p className="lb-updated">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5" />
-          </svg>
-          <span>
-            Leaderboard updated <time>{updated}</time>
-            {!published && <span className="lb-when"><i className="lb-sep"> · </i>Results on {announced}</span>}
-          </span>
-        </p>
-
         <ol className="lb-list" start={4} aria-label="Ranks 4 to 30">
           {rest.map((t, i) => (
             <li key={i} className="lb-row">
@@ -178,6 +168,16 @@ export default function Leaderboard() {
             </li>
           ))}
         </ol>
+
+        <p className="lb-updated">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5" />
+          </svg>
+          <span>
+            Leaderboard updated <time>{updated}</time>
+            {!published && <span className="lb-when"><i className="lb-sep"> · </i>Results on {announced}</span>}
+          </span>
+        </p>
 
         {published && (
           <p className="lb-rsvp">
