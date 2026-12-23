@@ -46,7 +46,7 @@ function RubberStamp() {
 }
 
 /** Luma's wordmark ("luma" and its sparkle), as on luma.com. */
-function LumaWordmark() {
+export function LumaWordmark() {
   return (
     <svg className="npc-luma" viewBox="0 0 724 264" aria-hidden>
       <path

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { NyhPostcard } from "./Postcard";
-import { Envelope } from "./Envelope";
+import { Px } from "@/components/Logo";
+import { LumaWordmark, NyhPostcard } from "./Postcard";
+import { Invitation } from "./Invitation";
 import "./nyh.css";
 
-// New Year's Hack by Studio1: a sealed envelope that opens into the invitation postcard, a one-page site that collects interest on Luma.
-// Replace LUMA_URL with the event page once it exists.
-const LUMA_URL = "https://luma.com/studio1"; // TODO: New Year's Hack Luma event link
+// New Year's Hack by Studio1: one screen, the mountain against a red sky. "Get invitation" opens the envelope; RSVP is on Luma.
+const LUMA_URL = "https://luma.com/9xqa1ewd";
 
 export const metadata: Metadata = {
   title: { absolute: "New Year's Hack 2027 by Studio1" },
@@ -17,9 +17,23 @@ export const metadata: Metadata = {
 export default function NewYearsHack() {
   return (
     <main className="nyh">
-      <Envelope>
-        <NyhPostcard register={LUMA_URL} />
-      </Envelope>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="nyh-mountain" src="/newyearhack/mountain-cut.webp" alt="" width={3344} height={1204} fetchPriority="high" />
+      <div className="nyh-intro">
+        <h1>
+          Ne<Px>w</Px> <Px>Y</Px>ear&rsquo;s <br />Ha<Px>c</Px>k 2027
+        </h1>
+        <p>A hackathon by Studio1. Bring an idea, find a team, and start the year building.</p>
+        <div className="nyh-actions">
+          <Invitation>
+            <NyhPostcard register={LUMA_URL} />
+          </Invitation>
+          <a className="nyh-btn nyh-rsvp" href={LUMA_URL} target="_blank" rel="noopener noreferrer" aria-label="RSVP on Luma">
+            <span aria-hidden>RSVP on</span>
+            <LumaWordmark />
+          </a>
+        </div>
+      </div>
     </main>
   );
 }
