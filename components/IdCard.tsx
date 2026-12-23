@@ -296,11 +296,11 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
   const L = PHOTO.x;
   const R = PHOTO.x + PHOTO.w;
 
-  // "I'M IN THE TOP 25 at"
+  // "I'M IN THE TOP 30 at"
   ctx.textAlign = "left";
   ctx.fillStyle = fg;
   ctx.font = `700 24px ${a.sans}`;
-  const lead = "I'M IN THE TOP 25";
+  const lead = "I'M IN THE TOP 30";
   ctx.fillText(lead, L, 252);
   const lw = ctx.measureText(lead).width;
   ctx.fillStyle = muted;
@@ -336,11 +336,11 @@ function draw(ctx: CanvasRenderingContext2D, a: Assets, c: Card) {
   }
   ctx.restore();
 
-  // Name, then "TOP 25 FINALIST" with the optional team name.
+  // Name, then "TOP 30 FINALIST" with the optional team name.
   ctx.fillStyle = fg;
   ctx.textAlign = "center";
   ctx.fillText(fitText(ctx, c.name.trim() || "Your Name", PHOTO.w, 700, 46, 26, a.sans), 540, 1108);
-  const tag = ["TOP 25 FINALIST", c.handle.trim().toUpperCase()].filter(Boolean).join("  ·  ");
+  const tag = ["TOP 30 FINALIST", c.handle.trim().toUpperCase()].filter(Boolean).join("  ·  ");
   let ts = 21;
   const tagWidth = (sz: number) => {
     ctx.font = `500 ${sz}px ${a.pixel}`;
@@ -391,27 +391,27 @@ const CAPTIONS = [
   {
     id: "shortlisted",
     label: "Shortlisted",
-    text: `We made it to the Top 25 at Buildathon 2026 by @Studio1HQ.\n\nAfter a week of building online, our project has been shortlisted for the live round on 26 December. See you there.\n\n${TAGS}`,
+    text: `We made it to the Top 30 at Buildathon 2026 by @Studio1HQ.\n\nAfter a week of building online, our project has been shortlisted for the live round on 26 December. See you there.\n\n${TAGS}`,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    text: `I'm pleased to share that my team has been shortlisted in the Top 25 at Buildathon 2026, hosted by ${HANDLES.linkedin}.\n\nAfter a week of building an open-source project online, we move on to the live round on 26 December, where we'll build and demo in person.\n\nGrateful to the judges and the community, and looking forward to the final day.\n\n${TAGS} #TechCommunity`,
+    text: `I'm pleased to share that my team has been shortlisted in the Top 30 at Buildathon 2026, hosted by ${HANDLES.linkedin}.\n\nAfter a week of building an open-source project online, we move on to the live round on 26 December, where we'll build and demo in person.\n\nGrateful to the judges and the community, and looking forward to the final day.\n\n${TAGS} #TechCommunity`,
   },
   {
     id: "x",
     label: "Short (X)",
-    text: `Top 25 at Buildathon 2026 by @Studio1HQ. On to the live round, 26 Dec.\n\n#Buildathon2026 #BuildInPublic`,
+    text: `Top 30 at Buildathon 2026 by @Studio1HQ. On to the live round, 26 Dec.\n\n#Buildathon2026 #BuildInPublic`,
   },
   {
     id: "team",
     label: "Team",
-    text: `My teammate and I are in the Top 25 at Buildathon 2026 by @Studio1HQ.\n\nOne week of building online, and now one day to ship it live on 26 December.\n\n${TAGS} #TeamWork`,
+    text: `My teammate and I are in the Top 30 at Buildathon 2026 by @Studio1HQ.\n\nOne week of building online, and now one day to ship it live on 26 December.\n\n${TAGS} #TeamWork`,
   },
   {
     id: "instagram",
     label: "Instagram",
-    text: `Top 25 at Buildathon 2026 by ${HANDLES.instagram}.\n\nShortlisted for the live round, 26 December.\n\n${TAGS} #CodingLife #TechEvents`,
+    text: `Top 30 at Buildathon 2026 by ${HANDLES.instagram}.\n\nShortlisted for the live round, 26 December.\n\n${TAGS} #CodingLife #TechEvents`,
   },
 ];
 
@@ -516,7 +516,7 @@ export function IdCardMaker() {
 
   const fileName = () => {
     const slug = card.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return `buildathon-2026-top25-badge${slug ? `-${slug}` : ""}.png`;
+    return `buildathon-2026-top30-badge${slug ? `-${slug}` : ""}.png`;
   };
   const toBlob = () => new Promise<Blob | null>((resolve) => canvasRef.current?.toBlob((b) => resolve(b), "image/png"));
 
@@ -676,7 +676,7 @@ export function IdCardMaker() {
           height={H * SCALE}
           className="badge-canvas"
           role="img"
-          aria-label={`Buildathon 2026 Top 25 badge for ${card.name}`}
+          aria-label={`Buildathon 2026 Top 30 badge for ${card.name}`}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}

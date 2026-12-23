@@ -168,7 +168,7 @@ export function CertGenerator() {
               </label>
             ))}
           </div>
-          <p className="cg-soon">Run this once per type: everyone registered gets Participation; upload the Top 25 sheet for Top 25, and the winners for 1st, 2nd and 3rd. A person can hold several, and the find page asks which one to open.</p>
+          <p className="cg-soon">Run this once per type: everyone registered gets Participation; upload the Top 30 sheet for Top 30, and the winners for 1st, 2nd and 3rd. A person can hold several, and the find page asks which one to open.</p>
           <div className="cg-cols">
             <label>
               Date of issue
