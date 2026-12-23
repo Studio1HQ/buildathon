@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** Length of the opening in nyh.css; the sound is cut to the same timeline. */
+/** Length of the opening in nyh.css; the sound (Kenney.nl recordings, CC0) is mixed to the same timeline. */
 const OPENING_MS = 3500;
 
 /** The sealed envelope. A click breaks the seal, the flap swings open, the card slides out as the envelope drops away,
