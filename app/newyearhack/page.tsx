@@ -4,7 +4,7 @@ import { LumaWordmark, NyhPostcard } from "./Postcard";
 import { Invitation } from "./Invitation";
 import "./nyh.css";
 
-// New Year's Hack by Studio1: one screen, the mountain against a red sky. "Get invitation" opens the envelope; RSVP is on Luma.
+// New Year's Hack by Studio1: one screen, the mountain in white dots against a red sky. "Get invitation" opens the envelope; RSVP is on Luma.
 const LUMA_URL = "https://luma.com/9xqa1ewd";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default function NewYearsHack() {
   return (
     <main className="nyh">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="nyh-mountain" src="/newyearhack/mountain-cut.webp" alt="" width={3344} height={1204} fetchPriority="high" />
+      <img className="nyh-mountain" src="/newyearhack/mountain-white.webp" alt="" width={3840} height={1383} fetchPriority="high" />
       <div className="nyh-intro">
         <h1>
           Ne<Px>w</Px> <Px>Y</Px>ear&rsquo;s <br />Ha<Px>c</Px>k 2027
