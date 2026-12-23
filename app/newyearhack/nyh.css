@@ -23,7 +23,7 @@ body:has(.inv) { overflow: hidden; }
 /* film grain over sky and mountain alike */
 .nyh::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/newyearhack/film.webp") 0 0 / 256px 256px; opacity: 0.55; pointer-events: none; }
 .nyh-intro { position: absolute; left: clamp(24px, 5vw, 96px); top: clamp(32px, 13svh, 150px); }
-.nyh-intro > h1 { margin: 0 0 0 -0.07em; font-size: min(5.4vw, 13svh); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; white-space: nowrap; }
+.nyh-intro > h1 { margin: 0 0 0 -0.07em; font-size: min(5.6vw, 12svh); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; white-space: nowrap; }
 .nyh-intro > p { margin: 1.5em 0 0; white-space: nowrap; font-size: clamp(16px, 1.4vw, 26px); line-height: 1.4; letter-spacing: -0.01em; }
 /* "by" and the Studio1 logo in the page's one light colour */
 .nyh-by { display: flex; align-items: center; gap: 0.5em; margin-top: 0.9em; font-size: clamp(16px, 1.4vw, 26px); font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
@@ -118,7 +118,7 @@ body:has(.inv) { overflow: hidden; }
 @media (max-aspect-ratio: 1/1) {
   .nyh { --w: max(130vw, 136svh); --px: 54vw; --tall: 50svh; }
   .nyh-intro { right: 24px; top: clamp(36px, 9svh, 120px); }
-  .nyh-intro > h1 { font-size: min(8.4vw, 72px); }
+  .nyh-intro > h1 { font-size: min(12vw, 8.5svh); }
   .nyh-intro > p { font-size: clamp(12px, 4vw, 22px); }
   .nyh-by { font-size: clamp(14px, 3vw, 24px); }
 }
