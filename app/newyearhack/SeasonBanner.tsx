@@ -13,6 +13,9 @@ const LETTERS: Record<string, [number, ...Outline[]]> = {
   D: [83, [[0, 0, 2], [83, 0, 20], [83, 100, 20], [0, 100, 2]], box(25, 24, 58, 76)],
   I: [25, box(0, 0, 25, 100, 2)],
   T: [75, [[0, 0, 2], [75, 0, 2], [75, 24, 2], [50, 24, 1], [50, 100, 2], [25, 100, 2], [25, 24, 1], [0, 24, 2]]],
+  H: [85, [[0, 0, 2], [26, 0, 2], [26, 38, 1], [59, 38, 1], [59, 0, 2], [85, 0, 2], [85, 100, 2], [59, 100, 2], [59, 62, 1], [26, 62, 1], [26, 100, 2], [0, 100, 2]]],
+  C: [77, [[0, 0, 17], [77, 0, 2], [77, 24, 2], [25, 24, 1], [25, 76, 1], [77, 76, 2], [77, 100, 2], [0, 100, 17]]],
+  K: [86, [[0, 0, 2], [26, 0, 2], [26, 37, 0], [52, 0, 3], [83, 0, 3], [50, 48, 0], [86, 100, 3], [55, 100, 3], [26, 59, 0], [26, 100, 2], [0, 100, 2]]],
   U: [84, [[0, 0, 2], [25, 0, 2], [25, 76, 2], [59, 76, 2], [59, 0, 2], [84, 0, 2], [84, 100, 17], [0, 100, 17]]],
   1: [38, [[0, 0, 3], [38, 0, 3], [38, 100, 3], [13, 100, 3], [13, 24, 1], [0, 24, 3]]],
   2: [76, [[3, 0, 3], [76, 0, 17], [76, 61, 3], [23, 61, 3], [23, 77, 3], [76, 77, 3], [76, 100, 3], [0, 100, 3], [0, 40, 17], [53, 40, 3], [53, 24, 3], [3, 24, 3]]],
@@ -51,7 +54,7 @@ function Word({ text, size, x: middle = 100, y, gap, bend }: { text: string; siz
  *  a shorter ribbon with the mark and the year, since the wording would be too small to read. */
 export function SeasonBanner() {
   return (
-    <svg className="nyh-banner" viewBox="0 0 200 318" role="img" aria-label="Studio1 Season 2027 Edition">
+    <svg className="nyh-banner" viewBox="0 0 200 318" role="img" aria-label="Studio1 Hackathon 2027 Edition">
       <g fill="#0d0a0b">
         <path className="nyh-banner-long" d="M14 0H186V316L100 290L14 316Z" />
         <path className="nyh-banner-short" d="M14 0H186V240L100 212L14 240Z" />
@@ -65,7 +68,7 @@ export function SeasonBanner() {
           <Word text="2027" size={39.3} y={190} gap={14} />
           <Word text="EDITION" size={23.5} y={242} gap={21} />
         </g>
-        <g fill="#0d0a0b"><Word text="SEASON" size={27} y={118.5} gap={21} bend={325} /></g>
+        <g fill="#0d0a0b"><Word text="HACKATHON" size={18.6} y={122.7} gap={15} bend={325} /></g>
       </g>
       <g className="nyh-banner-short">
         <path d={MARK} transform="translate(66 12) scale(0.425)" fill="#f3e9dc" fillRule="evenodd" />
