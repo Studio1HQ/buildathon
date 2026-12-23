@@ -4,6 +4,8 @@
 |---|---|---|
 | google-form-header.png | 1600 x 400 | Google Forms header image (Customise theme > Header > Upload) |
 | google-form-header@2x.png | 3200 x 800 | Same, sharper on high-resolution screens |
+| id-card-form-header.png | 1600 x 400 | Google Forms header for the participant ID card photo form |
+| id-card-form-header@2x.png | 3200 x 800 | Same, sharper on high-resolution screens |
 | social-preview.png | 1200 x 630 | Link previews on WhatsApp, LinkedIn, X, Discord (also served as /og.png) |
 | buildathon-logo.png | 2400 x 1200, transparent | Logo lockup for posts, slides and partner decks |
 | favicon-512.png | 512 x 512, transparent | Favicon / profile picture source |
@@ -11,7 +13,7 @@
 | notion-cover.png | 3000 x 1200 | Notion page cover (Add cover > Upload). Art stays in the middle band Notion shows |
 
 To regenerate after a design change, run the site and capture
-`/brand?asset=form|og|logo|icon|apple|notion` at the sizes above.
+`/brand?asset=form|idform|og|logo|icon|apple|notion` at the sizes above.
 
 ## Presentation template
 

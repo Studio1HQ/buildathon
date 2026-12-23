@@ -29,3 +29,8 @@
 /* 03 QR */
 .rxv-qr { position: absolute !important; left: 50%; top: 480px; width: 640px; height: 640px; translate: -50% 0; border-radius: 30px; box-shadow: 0 30px 70px rgba(16, 10, 40, 0.45); }
 .rxv-qrs .rxv-foot { bottom: 84px; font-size: 28px; }
+
+/* 02 notice: the "Submissions closed" note on the indigo frame, same sizes and positions */
+.rxv-notice .cp-note { font-family: "Poppins", sans-serif; }
+.so.ms.rxv-notice > .cp-note, .so.ms.rxv-notice > .cp-clip, .so.ms.rxv-notice > .cp-link { position: absolute; }
+.rxv-notice .cp-link { font-family: "Poppins", sans-serif; }

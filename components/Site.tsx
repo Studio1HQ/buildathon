@@ -139,8 +139,8 @@ function StripBricks({ flip = false }: { flip?: boolean }) {
 }
 
 export function TopBar() {
-  return (
-    <a href="/problem-statements" className="topbar tb" aria-label={`Submission deadline extended to ${site.registrationDeadline}, 11:59 PM IST. View problems`}>
+  const inner = (live: boolean) => (
+    <>
       {/* the Victoria Memorial, blended faintly into both ends */}
       <span className="tb-mem tb-mem-l" aria-hidden />
       <span className="tb-mem tb-mem-r" aria-hidden />
@@ -149,14 +149,29 @@ export function TopBar() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/topbar/buildathon-wordmark-white.png" alt="Buildathon" />
         <span className="tb-sep" aria-hidden>/</span>
-        <span className="tb-detail tb-closed when-closed"><span className="tb-long">Submissions closed · </span>Results on {site.resultsDate}</span>
+        {live ? (
+          <span className="tb-detail tb-closed when-closed" style={{ overflow: "visible" }}><span className="tb-live" aria-hidden />Top 30 announced</span>
+        ) : (
+          <span className="tb-detail tb-closed when-closed"><span className="tb-long">Submissions closed · </span>Results on {site.resultsDate}</span>
+        )}
         <span className="tb-detail when-open"><span className="tb-long">Submission d</span><span className="tb-short">D</span>eadline extended to {site.registrationDeadline}<span className="tb-more"> · Portals close 11:59 PM IST</span></span>
       </span>
-      <span className="tb-cta">
-        View problems
-        <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </span>
+      {live && (
+        <span className="tb-cta">
+          View results
+          <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </span>
+      )}
       <StripBricks flip />
-    </a>
+    </>
+  );
+  // Until site.resultsAt the bar is plain text; from then on it links to the leaderboard (layout.tsx adds html.results-live).
+  return (
+    <>
+      <div className="topbar tb when-pre-results">{inner(false)}</div>
+      <a href="/leaderboard" className="topbar tb when-results" aria-label="Top 30 announced. View results">
+        {inner(true)}
+      </a>
+    </>
   );
 }

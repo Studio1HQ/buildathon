@@ -10,12 +10,14 @@ import { Wordmark } from "@/components/Logo";
 import { PALETTE } from "@/components/Voxel";
 import { LOGO_OUTER } from "./brand-paths";
 import { CERT_QR } from "./qr-sample";
+import qrcode from "qrcode-generator";
 import "./certificate.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const script = Cedarville_Cursive({ subsets: ["latin"], weight: "400", variable: "--font-script" });
 
-export type CertData = { name: string; id: string; issued: string };
+/** `url` is what the QR opens: the certificate's verification page. Without it the sample QR is drawn. */
+export type CertData = { name: string; id: string; issued: string; url?: string };
 
 const SAMPLE: CertData = { name: "Souradeep Pradhan", id: "S1-2026-0007", issued: "26 December 2026" };
 
@@ -211,10 +213,22 @@ function WaxSeal({ id, text = "STUDIO1 CERTIFIED · BUILDATHON 2026 · ", tone =
 }
 
 /** The verification QR, straight on the paper like the certificate site. */
-function Qr({ ink = "#111111" }: { ink?: string }) {
+/** QR modules for a URL, as one SVG path in module units. */
+function qrPath(value: string) {
+  const q = qrcode(0, "M");
+  q.addData(value);
+  q.make();
+  const size = q.getModuleCount();
+  let path = "";
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (q.isDark(y, x)) path += `M${x} ${y}h1v1h-1z`;
+  return { size, path };
+}
+
+function Qr({ ink = "#111111", value }: { ink?: string; value?: string }) {
+  const qr = value ? qrPath(value) : CERT_QR;
   return (
-    <svg className="bc-qr" viewBox={`0 0 ${CERT_QR.size} ${CERT_QR.size}`} shapeRendering="crispEdges" role="img" aria-label="Verification QR code">
-      <path d={CERT_QR.path} fill={ink} />
+    <svg className="bc-qr" viewBox={`0 0 ${qr.size} ${qr.size}`} shapeRendering="crispEdges" role="img" aria-label="Verification QR code">
+      <path d={qr.path} fill={ink} />
     </svg>
   );
 }
@@ -420,7 +434,7 @@ export function CertParticipantContour({ cert = SAMPLE, sharp = false, kind = "p
           </div>
           <aside className="sp-verify">
             <WaxSeal id={`sp-wax-${kind}`} text={k.seal} tone={k.tone} />
-            <Qr ink="#1a120c" />
+            <Qr ink="#1a120c" value={cert.url} />
           </aside>
         </div>
       </div>

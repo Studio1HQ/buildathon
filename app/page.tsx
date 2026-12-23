@@ -128,14 +128,10 @@ export default function Home() {
               <ExternalLink href={site.registerUrl} className="btn btn-blue when-open">
                 Register now
               </ExternalLink>
-              <span className="btn btn-icon btn-closed when-closed" aria-disabled="true">
+              <span className="btn btn-icon btn-closed btn-closed-dark when-closed" aria-disabled="true">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
                 Registrations closed
               </span>
-              <Link href="/problem-statements" className="btn btn-dark btn-icon hero-ps">
-                <Icon name="brief" size={18} strokeWidth={1.75} />
-                Problem statements
-              </Link>
               <span className="hero-submit-wrap when-open">
                 <SubmitDialog submitUrl={site.submitUrl} registerUrl={site.registerUrl} deadline="20 December" className="btn btn-green btn-icon hero-submit">
                   <Icon name="upload" size={18} strokeWidth={1.75} />
@@ -150,16 +146,21 @@ export default function Home() {
                 </span>
               </span>
               <span className="hero-submit-wrap when-closed">
-                <span className="btn btn-icon btn-closed hero-submit" aria-disabled="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-                  Submissions closed
+                <Link href="/leaderboard" className="btn btn-violet btn-icon hero-submit when-results">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 20h16" /><rect x="5" y="11" width="4" height="9" rx="1" /><rect x="10" y="6" width="4" height="14" rx="1" /><rect x="15" y="14" width="4" height="6" rx="1" /></svg>
+                  See leaderboard
+                </Link>
+                <span className="btn btn-violet btn-icon hero-submit btn-soon when-pre-results" aria-disabled="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 20h16" /><rect x="5" y="11" width="4" height="9" rx="1" /><rect x="10" y="6" width="4" height="14" rx="1" /><rect x="15" y="14" width="4" height="6" rx="1" /></svg>
+                  Leaderboard on {site.resultsDate}
                 </span>
                 <span className={`hero-note ${hand.className}`} aria-hidden>
                   <svg viewBox="0 0 40 36" width="30" height="27" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M36 30C22 30 12 22 9 6" />
                     <path d="M3 11l6-6 6 6" />
                   </svg>
-                  results on {site.resultsDate}
+                  <span className="when-pre-results">results on {site.resultsDate}</span>
+                  <span className="when-results">results are live</span>
                 </span>
               </span>
             </div>

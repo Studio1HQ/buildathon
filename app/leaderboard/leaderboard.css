@@ -33,6 +33,7 @@
 .lb-pts b { font-size: 16px; font-weight: 600; color: var(--fg); }
 .lb-pts .lb-tba { font-family: var(--pixel); font-weight: 400; font-size: 14px; letter-spacing: 0.06em; color: var(--muted); }
 .lb-pts small { font-size: 12px; }
+.lb-row .lb-pts .lb-ns { font-size: 13px; font-weight: 500; color: var(--muted); }
 
 .lb-block {
   position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; padding-top: 26px; color: #fff; border-radius: 4px 4px 0 0;
@@ -167,3 +168,18 @@ a.lb-visit:hover { background: var(--fg); border-color: var(--fg); color: #fff; 
 
 /* Intro line highlighted like the About section's highlights (.welcome-body .wb-hl) */
 .lb-hl { padding: 2px 8px; border-radius: 5px; background: #fff1c7; color: var(--fg); font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Top three: each team tile takes a shade of its podium colour */
+.lb-step-1 .lb-ava { background: linear-gradient(180deg, #ffe48a, #fbcb3a); border-color: #efb91a; color: #4a3500; }
+.lb-step-2 .lb-ava { background: linear-gradient(180deg, #dbe2ff, #b3c2ff); border-color: #9fb1fa; color: #1f2d6b; }
+.lb-step-3 .lb-ava { background: linear-gradient(180deg, #ffd3c4, #ffa88c); border-color: #f79475; color: #6b2310; }
+
+/* Update line and RSVP notice, both under the list */
+.lb-list { margin-top: 22px; }
+.lb-updated { margin: 24px 0 0; }
+.lb-rsvp { margin: 16px 0 0; padding: 18px 22px; border-radius: 18px; background: #fff1c7; color: var(--fg); font-size: 15px; line-height: 1.55; text-align: center; text-wrap: balance; }
+.lb-rsvp b { display: block; margin-bottom: 2px; font-size: 16px; font-weight: 600; }
+@media (max-width: 640px) { .lb-rsvp { padding: 16px; font-size: 14px; } }
+
+/* Ranks 4 to 30: one blue shade for every team tile */
+.lb-ava-sm { background: linear-gradient(180deg, #e6f1ff, #c3dcff); border-color: #a9cbfa; color: #1b4a8f; }

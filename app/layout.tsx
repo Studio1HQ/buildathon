@@ -99,7 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{
-            __html: `(function(){var c=Date.parse(${JSON.stringify(site.closesAt)}),d=c-Date.now();function s(){document.documentElement.classList.add("reg-closed")}if(d<=0)s();else if(d<864e5)setTimeout(s,d)})();`,
+            __html: `(function(){var c=Date.parse(${JSON.stringify(site.closesAt)}),d=c-Date.now();function s(){document.documentElement.classList.add("reg-closed")}if(d<=0)s();else if(d<864e5)setTimeout(s,d)})();(function(){var r=Date.parse(${JSON.stringify(site.resultsAt)})-Date.now();function l(){document.documentElement.classList.add("results-live")}if(r<=0)l();else if(r<864e5)setTimeout(l,r)})();`,
           }}
         />
         <script
