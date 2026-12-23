@@ -78,7 +78,7 @@ export function SeasonBanner() {
         <g fill="#f3e9dc">
           <g filter="url(#nyh-b-cut)" fill="#f3e9dc">
             <path d={MARK} transform="translate(32 33) scale(0.225)" fillRule="evenodd" />
-            <Word text="STUDIO1" size={24} x={147.8} y={39} gap={20} />
+            <Word text="STUDIO1" size={21.6} x={152.3} y={40.2} gap={24} />
           </g>
           <Word text="2027" size={50} y={200} gap={22.7} />
           <Word text="EDITION" size={30} y={264} gap={28} />
