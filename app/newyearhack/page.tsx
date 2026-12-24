@@ -44,7 +44,7 @@ export default function NewYearsHack() {
         </div>
         <div className="ny-head">
           <h1><span>new year’s</span> <span>hack 2027</span></h1>
-          <p className="ny-host">by <img src="/studio1-logo.svg" alt="Studio1" width={669} height={160} /></p>
+          <p className="ny-host">by <a href="https://www.studio1hq.com" target="_blank" rel="noreferrer"><img src="/studio1-logo.svg" alt="Studio1" width={669} height={160} /></a></p>
           <p className="ny-line">what will you finally ship this year?</p>
           <div className="nyh-actions"><Invitation register={LUMA_URL} /><Rsvp /></div>
         </div>
