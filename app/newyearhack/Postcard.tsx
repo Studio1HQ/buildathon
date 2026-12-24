@@ -60,7 +60,7 @@ export function LumaLabel({ words, w }: { words: string; w: number }) {
   );
 }
 
-/** New Year's Hack invitation postcard, 1800 x 1138: the mountain photograph and invitation on the left, stamp and details on
+/** New Year's Hack invitation postcard, 1800 x 1138: the pixel laptop in the sky and the invitation on the left, stamp and details on
  *  the right. With `register` it is the website's card, made out to `to`, with a Luma button; with `visit`, the picture
  *  people share, which gives the website instead; without either, the print card
  *  with the guest's line left blank. */
@@ -78,7 +78,7 @@ export function NyhPostcard({ register, to, toSize = 72, visit }: { register?: s
         </filter>
       </svg>
 
-      <div className="npc-art"><img src="/newyearhack/mountain.webp" alt="A snow-covered peak under a deep blue sky" width={1672} height={941} /></div>
+      <div className="npc-art"><img src="/newyearhack/art.webp" alt="A pixel laptop in a bright sky with little icons flying out of it" width={1672} height={941} /></div>
       <img className="npc-stamp" src="/newyearhack/stamp.webp" alt="" width={1000} height={1112} />
       <RubberStamp />
 
