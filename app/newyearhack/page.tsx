@@ -8,7 +8,7 @@ import "./nyh.css";
 // New Year's Hack by Studio1: one blue screen with a printed mountain. "Get invitation" asks for a name and opens the envelope; RSVP is on Luma.
 const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--ny-sans" });
 const LUMA_URL = "https://luma.com/9xqa1ewd";
-const PREVIEW = { url: "/newyearhack/og.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1, a hackathon to start the year building" };
+const PREVIEW = { url: "/newyearhack/og-mountain.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1, a hackathon to start the year building" };
 
 export const metadata: Metadata = {
   title: { absolute: "New Year's Hack 2027 by Studio1" },

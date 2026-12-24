@@ -23,7 +23,7 @@ body:has(.inv) { overflow: hidden; }
 .ny-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--paper); pointer-events: none; }
 .ny-hero:has(.inv) { z-index: 10; } .ny-hero:has(.inv) :is(.ny-by, .ny-host) { visibility: hidden; }
 /* partner logos, top right: busbar-white.svg is the official Busbar logo in one colour */
-.ny-by { position: absolute; z-index: 3; right: var(--edge); top: calc(var(--edge) - 8px); display: grid; grid-template-columns: auto auto; align-items: center; row-gap: 0.86em; font-size: clamp(14px, 0.75vw, 24px); color: #fff; }
+.ny-by { position: absolute; z-index: 3; left: var(--split); right: 0; justify-content: center; top: calc(var(--edge) - 8px); display: grid; grid-template-columns: auto auto; align-items: center; row-gap: 0.86em; font-size: clamp(14px, 0.75vw, 24px); color: #fff; }
 /* the label between two small laurel branches */
 .ny-by span { grid-area: 1 / 1 / 2 / 3; display: flex; align-items: center; justify-content: center; gap: 0.5em; white-space: nowrap; font-weight: 400; line-height: 1; letter-spacing: -0.01em; opacity: 0.85; }
 .ny-by span svg { width: auto; height: 2.3em; flex: none; } .ny-by span svg:last-child { transform: scaleX(-1); }

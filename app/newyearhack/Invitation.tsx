@@ -24,7 +24,7 @@ export function Invitation({ register }: { register: string }) {
 
   // the envelope is only drawn after the click, so have its pictures ready
   useEffect(() => {
-    for (const f of ["paper.webp", "seal.webp", "stamp.webp", "art.webp"]) new Image().src = `/newyearhack/${f}`;
+    for (const f of ["paper.webp", "seal.webp", "stamp.webp", "art-mountain.webp"]) new Image().src = `/newyearhack/${f}`;
   }, []);
 
   useEffect(() => {

@@ -20,10 +20,10 @@ const ICONS: Record<string, ReactNode> = {
 };
 const Icon = ({ name }: { name: string }) => <svg viewBox="0 0 24 24" aria-hidden>{ICONS[name]}</svg>;
 
-/** The guest's name written on the blank card (public/newyearhack/card.jpg, 1800 x 1138), in the same place as on screen. */
+/** The guest's name written on the blank card (public/newyearhack/card-mountain.jpg, 1800 x 1138), in the same place as on screen. */
 async function drawCard(name: string, font: string): Promise<{ jpg: File; png: Blob }> {
   const pic = new Image();
-  pic.src = "/newyearhack/card.jpg";
+  pic.src = "/newyearhack/card-mountain.jpg";
   await Promise.all([pic.decode(), document.fonts.load(`400 72px ${font}`, name)]);
   const canvas = document.createElement("canvas");
   canvas.width = 1800;

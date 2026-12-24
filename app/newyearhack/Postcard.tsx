@@ -78,7 +78,7 @@ export function NyhPostcard({ register, to, toSize = 72, visit }: { register?: s
         </filter>
       </svg>
 
-      <div className="npc-art"><img src="/newyearhack/art.webp" alt="A pixel laptop in a bright sky with little icons flying out of it" width={1672} height={941} /></div>
+      <div className="npc-art"><img src="/newyearhack/art-mountain.webp" alt="A white printed mountain under a deep blue sky" width={1472} height={1000} /></div>
       <img className="npc-stamp" src="/newyearhack/stamp.webp" alt="" width={1000} height={1112} />
       <RubberStamp />
 
