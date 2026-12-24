@@ -74,7 +74,6 @@ export function Invitation({ register }: { register: string }) {
   return (
     <>
       <button ref={button} type="button" className="nyh-btn nyh-get" onClick={() => setPhase("name")}>
-        <svg viewBox="0 0 24 24" aria-hidden><path fill="#e5484d" d="M2.5 5h19A1.5 1.5 0 0 1 23 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 1 17.5v-11A1.5 1.5 0 0 1 2.5 5Z" /><path fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="m4.5 8.5 7.5 5.5 7.5-5.5" /></svg>
         Get invitation
       </button>
       <audio ref={sound} src="/newyearhack/open.mp3" preload="auto" />
