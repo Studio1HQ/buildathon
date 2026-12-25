@@ -34,6 +34,14 @@ const Laurel = () => (
   </svg>
 );
 
+/** X and LinkedIn as two overlapping badges, beside "five best videos". */
+const Socials = () => (
+  <span className="ny-soc" role="img" aria-label="on X and LinkedIn">
+    <svg viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+    <svg viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" /></svg>
+  </span>
+);
+
 /** A prize that is not public yet: a blurred dummy. The real value must never be written in this repo or the page until it is announced. */
 const Hush = () => <span className="ny-hush" role="img" aria-label="to be revealed" title="To be revealed"><span aria-hidden>₹XX,XXX</span></span>;
 
@@ -95,13 +103,18 @@ const hack = (
   <section className="ny-hero">
     <img className="ny-mountain" src="/newyearhack/mountain-lines.webp" alt="" width={2160} height={1330} fetchPriority="high" />
     <div className="ny-by">
-      <span><Laurel />in partnership with<Laurel /></span>
-      <a href="https://getbusbar.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/busbar-white.svg" alt="Busbar" width={86} height={27} /></a>
-      <a href="https://www.cybedefend.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/cybedefend.svg" alt="CybeDefend" width={117} height={20} /></a>
-      <a href="https://anchorbrowser.io" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/anchor-white.svg" alt="Anchor Browser" width={114} height={20} /></a>
+      <div>
+        <span><Laurel />in partnership with<Laurel /></span>
+        <a href="https://getbusbar.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/busbar-white.svg" alt="Busbar" width={86} height={27} /></a>
+        <a href="https://www.cybedefend.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/cybedefend.svg" alt="CybeDefend" width={117} height={20} /></a>
+      </div>
+      <div>
+        <span><Laurel />supported by<Laurel /></span>
+        <a href="https://anchorbrowser.io" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/anchor-white.svg" alt="Anchor Browser" width={114} height={20} /></a>
+      </div>
     </div>
     <div className="ny-head">
-      <p className="ny-pool">prize pool of <b><Hush /></b></p>
+      <p className="ny-pool"><a href="#prizes"><img src="/newyearhack/trophy.webp" alt="" width={630} height={751} />win exciting prizes</a></p>
       <h1><span>new year’s</span> <span>hack 2027</span></h1>
       <p className="ny-host">by <a href="https://www.studio1hq.com" target="_blank" rel="noreferrer"><img src="/studio1-logo.svg" alt="Studio1" width={669} height={160} /></a></p>
       <p className="ny-line">what will you finally ship this year?</p>
@@ -130,7 +143,7 @@ const prizes = (
   <section className="ny-sheet ny-win">
     <div className="ny-cup"><h2>prizes</h2><p>Four ways to win. <mark>Any resolution counts.</mark></p><div className="ny-pile"><div>{["art/shirt", "art/star", "trophy", "art/cheque", "art/medal"].map((a) => <Art key={a} of={a} />)}</div></div></div>
     <ul className="ny-prizes">{PRIZES.map((z, i) => (
-      <li key={z.go}><h3>{i === 0 ? <span className="ny-first"><Laurel />{z.who}<Laurel /></span> : z.who}{z.by && <Logo of={z.by} />}</h3><p className="ny-what"><Hush /></p><p>{z.why}</p>{z.href[0] === "#" ? <a className="ny-go" href={z.href}>{z.go}</a> : <Out className="ny-go" href={z.href}>{z.go}</Out>}</li>
+      <li key={z.go}><h3>{i === 0 ? <span className="ny-first"><Laurel />{z.who}<Laurel /></span> : z.who}{z.by ? <Logo of={z.by} /> : i > 0 && <Socials />}</h3><p className="ny-what"><Hush /></p><p>{z.why}</p>{z.href[0] === "#" ? <a className="ny-go" href={z.href}>{z.go}</a> : <Out className="ny-go" href={z.href}>{z.go}</Out>}</li>
     ))}</ul>
   </section>
 );
