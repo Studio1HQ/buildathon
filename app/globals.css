@@ -5205,6 +5205,8 @@ body:has(.so.pk) { background: #12030f; }
 /* Results go live at site.resultsAt (layout.tsx adds html.results-live) */
 html:not(.results-live) .when-results { display: none !important; }
 html.results-live .when-pre-results { display: none !important; }
+/* Grand Finale submissions open at site.finaleSubmitAt (layout.tsx adds html.finale-live) */
+html:not(.finale-live) .when-finale, html.finale-live .when-pre-finale { display: none !important; }
 .btn-soon { cursor: default; pointer-events: none; opacity: 0.92; }
 
 /* Top community partners post: the 200+ post's system on a petrol ground, ranked list with dividers */
