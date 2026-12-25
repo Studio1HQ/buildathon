@@ -46,6 +46,7 @@ ${faq.map((f) => `- ${f.q} ${f.a}`).join("\n")}
 - [Register](${site.registerUrl}): registration form (Google Form)
 - [Submit your project](${site.submitUrl}): project submission form (Google Form)
 - [Problem statements](${abs("/problem-statements")}): the six tracks and their full briefs
+- [Grand Finale hacker guide](${abs("/guide")}): how to reach the venue on 26 December, agenda, what to bring, rules, judging and contacts
 - [Rule book](${abs("/rulebook")}): the challenge and its two paths (Geniffy inside a product, or Geniffy across coding agents), quickstart, agent prompts, what to demonstrate and submit, judging and troubleshooting
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
