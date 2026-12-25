@@ -34,6 +34,9 @@ const Laurel = () => (
   </svg>
 );
 
+/** A prize that is not public yet: a blurred dummy. The real value must never be written in this repo or the page until it is announced. */
+const Hush = () => <span className="ny-hush" role="img" aria-label="to be revealed" title="To be revealed"><span aria-hidden>₹XX,XXX</span></span>;
+
 const Out = ({ href, className, children }: { href: string; className?: string; children: ReactNode }) => <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
 const BUSBAR = "https://getbusbar.com", CYBEDEFEND = "https://www.cybedefend.com";
 
@@ -47,10 +50,10 @@ const TESTS = [
   { name: "break in", art: "lock", what: "Find a security hole in your own app, fix it, and show before and after.", fits: "For any app, with or without AI.", by: "CybeDefend", href: CYBEDEFEND },
 ];
 const PRIZES = [
-  { who: "overall winner", what: "₹14,000", why: "The best project, from any resolution.", go: "RSVP on Luma", href: LUMA_URL },
-  { who: "best use of", by: "Busbar", what: "₹7,000", why: "The app that keeps going when its AI model is switched off.", go: "Visit Busbar", href: BUSBAR },
-  { who: "best use of", by: "CybeDefend", what: "₹7,000", why: "The app that finds its own security hole and fixes it.", go: "Visit CybeDefend", href: CYBEDEFEND },
-  { who: "five best videos", what: "event T‑shirts", why: "One each, for videos on X or LinkedIn that show a project pass its test.", go: "See what you hand in", href: "#details" },
+  { who: "overall winner", why: "The best project, from any resolution.", go: "RSVP on Luma", href: LUMA_URL },
+  { who: "best use of", by: "Busbar", why: "The app that keeps going when its AI model is switched off.", go: "Visit Busbar", href: BUSBAR },
+  { who: "best use of", by: "CybeDefend", why: "The app that finds its own security hole and fixes it.", go: "Visit CybeDefend", href: CYBEDEFEND },
+  { who: "five best videos", why: "One each, for videos on X or LinkedIn that show a project pass its test.", go: "See what you hand in", href: "#details" },
 ];
 /** Dates stay out of this file until they are announced: the repo is public. */
 const STEPS = [
@@ -95,9 +98,10 @@ const hack = (
       <span><Laurel />in partnership with<Laurel /></span>
       <a href="https://getbusbar.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/busbar-white.svg" alt="Busbar" width={86} height={27} /></a>
       <a href="https://www.cybedefend.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/cybedefend.svg" alt="CybeDefend" width={117} height={20} /></a>
+      <a href="https://anchorbrowser.io" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/anchor-white.svg" alt="Anchor Browser" width={114} height={20} /></a>
     </div>
     <div className="ny-head">
-      <p className="ny-pool">prize pool of <b>₹30K+</b></p>
+      <p className="ny-pool">prize pool of <b><Hush /></b></p>
       <h1><span>new year’s</span> <span>hack 2027</span></h1>
       <p className="ny-host">by <a href="https://www.studio1hq.com" target="_blank" rel="noreferrer"><img src="/studio1-logo.svg" alt="Studio1" width={669} height={160} /></a></p>
       <p className="ny-line">what will you finally ship this year?</p>
@@ -126,7 +130,7 @@ const prizes = (
   <section className="ny-sheet ny-win">
     <div className="ny-cup"><h2>prizes</h2><p>Four ways to win. <mark>Any resolution counts.</mark></p><div className="ny-pile"><div>{["art/shirt", "art/star", "trophy", "art/cheque", "art/medal"].map((a) => <Art key={a} of={a} />)}</div></div></div>
     <ul className="ny-prizes">{PRIZES.map((z, i) => (
-      <li key={z.go}><h3>{i === 0 ? <span className="ny-first"><Laurel />{z.who}<Laurel /></span> : z.who}{z.by && <Logo of={z.by} />}</h3><p className="ny-what">{z.what}</p><p>{z.why}</p>{z.href[0] === "#" ? <a className="ny-go" href={z.href}>{z.go}</a> : <Out className="ny-go" href={z.href}>{z.go}</Out>}</li>
+      <li key={z.go}><h3>{i === 0 ? <span className="ny-first"><Laurel />{z.who}<Laurel /></span> : z.who}{z.by && <Logo of={z.by} />}</h3><p className="ny-what"><Hush /></p><p>{z.why}</p>{z.href[0] === "#" ? <a className="ny-go" href={z.href}>{z.go}</a> : <Out className="ny-go" href={z.href}>{z.go}</Out>}</li>
     ))}</ul>
   </section>
 );
