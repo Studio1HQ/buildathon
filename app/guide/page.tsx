@@ -81,6 +81,17 @@ const GROUPS: RbGroup[] = [
 ];
 const TOC = GROUPS.flatMap((g) => g.items);
 
+/** The Google Maps pin in its own colours. */
+const MapsLogo = () => (
+  <svg className="gd-gmaps" viewBox="0 0 92.3 132.3" aria-hidden>
+    <path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z" />
+    <path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z" />
+    <path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3" />
+    <path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3" />
+    <path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2" />
+  </svg>
+);
+
 const Sec = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
   <section id={id} className="rb-sec">
     <h2>{title}</h2>
@@ -127,6 +138,12 @@ const People = () => (
   <div className="gd-people">
     {PEOPLE.map((p) => (
       <a key={p.tel} href={`tel:${p.tel}`}>
+        {/* Lucide "phone" (ISC licence) */}
+        <i aria-hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </i>
         <span>Call {p.name}</span>
         <b>{p.shown}</b>
       </a>
@@ -139,7 +156,7 @@ export default function Guide() {
     <>
       <Nav links={nav} cta={site.primaryCta} />
 
-      <main className="rb">
+      <main className="rb gd">
         <header className="rb-hero">
           <p className="rb-eyebrow">Grand Finale · Sat 26 Dec 2026 · 10 AM</p>
           <h1 className="page-title">
@@ -153,7 +170,8 @@ export default function Guide() {
             <a href="#agenda" className="btn btn-blue">
               See the agenda
             </a>
-            <ExternalLink href={site.venue.mapsUrl} className="btn btn-dark">
+            <ExternalLink href={site.venue.mapsUrl} className="btn btn-dark btn-icon">
+              <MapsLogo />
               Open in Google Maps
             </ExternalLink>
           </div>
@@ -161,7 +179,7 @@ export default function Guide() {
 
         <div className="rb-body">
           <RbSideNav groups={GROUPS} label="Hacker guide sections" />
-          <div className="rb-main">
+          <div className="rb-main gd-main">
             <nav className="rb-toc" aria-label="On this page">
               <span className="rb-toc-title">On this page</span>
               <ol>
