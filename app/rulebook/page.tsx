@@ -309,6 +309,7 @@ export default function Rulebook() {
             rows={[
               [<a key="r" href="#golden-rule" className="rb-link">This rule book</a>, "Rules, eligibility, submission and judging"],
               [<a key="h" href="#what" className="rb-link">Hacker guide: build with Geniffy</a>, "Geniffy setup: account, API key, MCP, SDK, the core pattern and copy-paste prompts (further down this page)"],
+              [<Link key="g" href="/guide" className="rb-link">Grand Finale hacker guide</Link>, "26 December: how to reach the venue, agenda, what to bring, rules for the day and contacts"],
               [<Link key="p" href="/problem-statements" className="rb-link">Problem statements</Link>, "Five problem statements and the Open Innovation track"],
             ]}
           />

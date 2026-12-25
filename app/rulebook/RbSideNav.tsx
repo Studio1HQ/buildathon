@@ -7,7 +7,7 @@ export type RbGroup = { title: string; items: [string, string][] };
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
 /* Desktop rule book navigation: grouped sections on the left, reading progress on the right */
-export function RbSideNav({ groups }: { groups: RbGroup[] }) {
+export function RbSideNav({ groups, label = "Rule book sections" }: { groups: RbGroup[]; label?: string }) {
   const [active, setActive] = useState(groups[0].items[0][0]);
   const [progress, setProgress] = useState(0);
 
@@ -40,7 +40,7 @@ export function RbSideNav({ groups }: { groups: RbGroup[] }) {
 
   return (
     <>
-      <nav className="rb-side" aria-label="Rule book sections">
+      <nav className="rb-side" aria-label={label}>
         <ol>
           {groups.map((g, gi) => {
             const open = g.items.some(([id]) => id === active);

@@ -128,10 +128,10 @@ export default function Home() {
               <ExternalLink href={site.registerUrl} className="btn btn-blue when-open">
                 Register now
               </ExternalLink>
-              <span className="btn btn-icon btn-closed btn-closed-dark when-closed" aria-disabled="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-                Registrations closed
-              </span>
+              <Link href="/guide" className="btn btn-dark btn-icon when-closed">
+                <span style={{ display: "contents" }}><Icon name="book" size={18} strokeWidth={1.75} /></span>
+                Hacker guide
+              </Link>
               <span className="hero-submit-wrap when-open">
                 <SubmitDialog submitUrl={site.submitUrl} registerUrl={site.registerUrl} deadline="20 December" className="btn btn-green btn-icon hero-submit">
                   <Icon name="upload" size={18} strokeWidth={1.75} />
@@ -321,6 +321,12 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <div className="ctas">
+            <Link href="/guide" className="btn btn-blue btn-icon">
+              <Icon name="book" size={18} strokeWidth={1.75} />
+              Open the hacker guide
+            </Link>
+          </div>
           <p className="provisional">{buildDay.note}</p>
         </section>
 
