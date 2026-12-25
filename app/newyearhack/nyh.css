@@ -1,0 +1,200 @@
+/* the moving parts of the opening, animated on .env and read by the envelope and the card */
+@property --flap { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --sink { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --drop { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --rise { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --grow { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --tilt { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+/* New Year's Hack landing page: one blue screen with a printed mountain. */
+body:has(.nyh) .topbar { display: none; }
+body:has(.nyh) { background: #174a9c; }
+body:has(.inv) { overflow: hidden; }
+.nyh {
+  --blue: #1226b0; --yellow: #ffe25c; --navy: #0a0f3c; --ink: #0c0c0e; --soft: #66676c;
+  --pad: clamp(20px, 5vw, 88px); overflow-x: clip; color: var(--ink); font-family: var(--ny-sans), system-ui, sans-serif;
+}
+
+/* white page on the left for the words, blue page on the right with the printed mountain.
+   --t: title size; --l: size of the line under it; --edge: side margin; --split: where white ends, never inside the words. */
+.ny-hero { --t: max(56px, min(5.4vw, 11.4svh)); --edge: clamp(24px, 5vw, 96px); --l: clamp(18px, 1.45vw, 36px); --split: max(42vw, var(--edge) + max(252px, var(--l) * 15.2) + 24px); --w: max(102vw - var(--split), 60svh * 1.624); position: relative; isolation: isolate; box-sizing: border-box; min-height: max(100svh, 310px); padding: clamp(32px, 12svh, 140px) var(--edge) 24px; overflow: hidden; --paper: linear-gradient(90deg, #fff var(--split), transparent var(--split)); background: url("/newyearhack/grain.webp") 0 0 / 120px, linear-gradient(#123f8c, #1d56b0 62%, #174a9c); color: #123f8c; }
+.ny-mountain { position: absolute; z-index: -2; max-width: none; width: var(--w); height: auto; left: calc(var(--split) - 1vw); bottom: min(0px, 62svh - var(--w) * 0.616); }
+/* the white page lies over the blue one and its mountain with one clean edge */
+.ny-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--paper); pointer-events: none; }
+.ny-hero:has(.inv) { z-index: 10; } .ny-hero:has(.inv) :is(.ny-by, .ny-host) { visibility: hidden; }
+/* partner logos, top right: busbar-white.svg is the official Busbar logo in one colour */
+.ny-by { position: absolute; z-index: 3; left: var(--split); right: 0; justify-content: center; top: calc(var(--edge) - 8px); display: grid; grid-template-columns: auto auto; align-items: center; row-gap: 0.86em; font-size: clamp(14px, 0.75vw, 24px); color: #fff; }
+/* the label between two small laurel branches */
+.ny-by span { grid-area: 1 / 1 / 2 / 3; display: flex; align-items: center; justify-content: center; gap: 0.5em; white-space: nowrap; font-weight: 400; line-height: 1; letter-spacing: -0.01em; opacity: 0.85; }
+.ny-by span svg { width: auto; height: 2.3em; flex: none; } .ny-by span svg:last-child { transform: scaleX(-1); }
+.ny-by a { display: flex; align-items: center; height: 2em; }
+.ny-by img { display: block; width: auto; height: 2em; } .ny-by a + a img { height: 1.5em; }
+/* the divider, halfway between the two logos */
+.ny-by a + a::before { content: ""; width: 1px; height: 1.6em; margin: 0 1.43em; background: currentColor; opacity: 0.4; }
+.ny-head { z-index: 2; }
+.ny-head > h1 { margin: 0 0 0 -0.035em; font-family: inherit; font-size: var(--t); font-weight: 600; line-height: 0.86; letter-spacing: -0.062em; }
+.ny-head > h1 > span { display: block; }
+.ny-line { margin: clamp(20px, 3.6svh, 40px) 0 0; font-size: var(--l); font-weight: 600; line-height: 1.2; letter-spacing: -0.04em; white-space: nowrap; }
+.ny-host { position: absolute; left: var(--edge); bottom: clamp(24px, 6svh, 64px); display: flex; align-items: center; gap: 0.36em; margin: 0; font-size: clamp(18px, 1.3vw, 34px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; }
+.ny-host a { display: block; } .ny-host a:hover { opacity: 0.75; } .ny-host a:focus-visible { outline: 3px solid #74b4ff; outline-offset: 4px; } .ny-host img { display: block; width: auto; height: 1.12em; }
+/* two flat buttons, together as wide as the title */
+.nyh-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: max(252px, calc(var(--t) * 4.17)); margin-top: clamp(18px, 3svh, 32px); }
+.nyh-btn {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: clamp(42px, calc(var(--t) * 0.52), 72px); padding: 0; border: 1.5px solid #123f8c; border-radius: 0;
+  font: 500 clamp(14.5px, calc(var(--t) * 0.18), 25px)/1.2 var(--ny-sans), system-ui, sans-serif; letter-spacing: -0.02em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+}
+.nyh-get { background: #123f8c; color: #fff; }
+.nyh-get:hover { background: #0c2f6c; }
+.nyh-rsvp { background: none; color: #123f8c; }
+.nyh-rsvp:hover { background: #123f8c; color: #fff; }
+
+.nyh-btn:focus-visible, .inv-close:focus-visible, .ny-end a:focus-visible { outline: 3px solid var(--navy, #74b4ff); outline-offset: 3px; }
+.inv-close:focus-visible, .ny-end a:focus-visible { outline-color: #fff; }
+
+
+/* upright screens: paper above, everything centred and as tall as the words need; the mountain fills whatever is left */
+@media (max-aspect-ratio: 1/1) {
+  .ny-hero { --t: min(14vw, max(44px, 6.4svh)); --l: clamp(14px, 4.2vw, 26px); display: flex; flex-direction: column; padding: 0; }
+  .ny-hero::after { display: none; }
+  .ny-head { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 47svh; padding: clamp(94px, 13svh, 170px) var(--edge) clamp(26px, 4.5svh, 60px); background: #fff; text-align: center; }
+  .ny-head > h1 { margin-left: 0; }
+  .ny-mountain { position: static; order: 2; flex: 1 1 0; width: 100%; min-height: 190px; padding-top: clamp(20px, 5svh, 70px); box-sizing: border-box; object-fit: cover; object-position: 49.6% 0; }
+  .ny-host { position: static; justify-content: center; margin-top: calc(var(--t) * 0.3); }
+  .ny-by { top: 16px; left: 0; right: 0; justify-content: center; font-size: clamp(11.5px, 3.2vw, 12.5px); color: #0a0d18; } .ny-by img { filter: brightness(0); opacity: 0.8; }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) { .ny-by { top: 28px; font-size: 15px; } }
+/* short, wide screens: a phone on its side */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { .ny-hero { --t: clamp(44px, 14.3svh, 64px); --l: 16px; padding-top: 9svh; } .ny-by { top: 7svh; font-size: 13px; } }
+@media (max-width: 860px) {
+}
+
+/* the invitation, over the page */
+.inv { color: var(--blue); text-shadow: none; position: fixed; inset: 0; z-index: 50; overflow: hidden auto; overscroll-behavior: contain; outline: none; }
+/* the page behind goes black and out of focus (on its own layer: a blur on .inv would unpin the fixed close button) */
+.inv::before { content: ""; position: fixed; z-index: -1; inset: 0; background: rgba(8, 14, 66, 0.82); -webkit-backdrop-filter: blur(16px) saturate(0.7); backdrop-filter: blur(16px) saturate(0.7); animation: inv-in 0.45s ease-out both; }
+@keyframes inv-in { from { opacity: 0; } }
+.inv-close { position: fixed; z-index: 5; top: 10px; right: 10px; width: 44px; height: 44px; padding: 12px; box-sizing: border-box; border: 0; background: #0a0f3c; color: #fff; cursor: pointer; }
+.inv-close:hover { background: #1226b0; }
+
+/* first, whose invitation it is */
+.ask { min-height: 100svh; box-sizing: border-box; padding: 64px 20px; display: grid; place-items: center; }
+.ask form { --ink: #1f4da6; box-sizing: border-box; width: min(100%, 440px); padding: 36px; background: #eee9d9 url("/newyearhack/paper.webp") center / cover; color: var(--ink); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.8); animation: ask-in 0.5s 0.1s cubic-bezier(0.2, 0.75, 0.2, 1) both; }
+@keyframes ask-in { from { opacity: 0; transform: translateY(24px); } }
+.ask-logo { display: block; height: 26px; aspect-ratio: 669 / 160; background: currentColor; mask: url("/studio1-logo.svg") left / contain no-repeat; }
+.ask h2 { margin: 40px 0 28px; font-size: clamp(25px, 7vw, 30px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; color: inherit; text-wrap: balance; }
+.ask label { display: block; font-size: 14px; font-weight: 500; line-height: 1.2; }
+.ask input { box-sizing: border-box; width: 100%; height: 48px; padding: 0; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; color: inherit; font: 400 22px/1.3 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.015em; outline: none; }
+.ask input::placeholder { color: var(--ink); opacity: 0.62; }
+.ask input:focus { border-bottom-width: 3px; }
+.ask button { width: 100%; height: 50px; margin-top: 28px; padding: 0; border: 0; border-radius: 0; background: var(--ink); color: #fbf6ea; font: 500 17px/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; cursor: pointer; transition: background 0.15s ease; }
+.ask button:hover { background: #173b82; }
+.ask button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.inv-close svg { display: block; width: 100%; height: 100%; fill: none; }
+
+/* --cw, --ch: the card. --k: how small it is inside the envelope. --ew, --eh: the envelope. --t: the card's own top. */
+.env {
+  /* the card keeps to the middle of the screen; --side is room for the share panel, kept clear on both sides */
+  --side: 212px; --bar: 0px;
+  --u: min(calc((100vw - 2 * var(--side)) / 1800), calc((100svh - 64px - 2 * var(--bar)) / 1138));
+  --cw: calc(1800 * var(--u)); --ch: calc(1138 * var(--u)); --k: 0.56;
+  --ew: calc(var(--cw) * 0.6); --eh: calc(var(--ew) * 0.65);
+  --t: calc((100svh - var(--ch)) / 2);
+  --in: calc(50svh - var(--eh) / 2 - var(--t) + var(--eh) * 0.05);
+  --y: calc(var(--eh) * var(--sink) + 115svh * var(--drop));
+  position: relative; min-height: 100svh; box-sizing: border-box; padding: var(--t) 0; display: flex; justify-content: center; align-items: flex-start;
+}
+.env:not(.env-open) { height: 100svh; overflow: hidden; }
+.env-card { position: relative; z-index: 2; transform-origin: 50% 0; outline: none; }
+/* only as much of the card as the envelope can hold */
+.env-closed .env-card, .env-opening .env-card {
+  will-change: transform;
+  transform: translateY(calc((var(--in) + var(--eh) * (var(--sink) - var(--rise))) * (1 - var(--grow)))) scale(calc(var(--k) + (1 - var(--k)) * var(--grow))) rotate(var(--tilt));
+  clip-path: inset(0 0 calc(max(0px, 100% - var(--eh) * 0.9 / var(--k)) * (1 - var(--grow))) 0);
+}
+.env-closed .env-card { visibility: hidden; }
+
+.env-shell { position: absolute; z-index: auto; left: 50%; top: calc(50svh - var(--eh) / 2); width: var(--ew); height: var(--eh); margin-left: calc(var(--ew) / -2); }
+.env-shell > *, .env-front > *, .env-flap > * { position: absolute; }
+.env-back, .env-fold, .env-flap-out { background: #dccfb4 url("/newyearhack/paper.webp") center / cover; background-blend-mode: multiply; }
+.env-back { inset: 0; z-index: 0; transform: translateY(var(--y)); border-radius: 3px; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), 0 40px 70px -18px rgba(0, 0, 0, 0.75); }
+.env-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40, 22, 8, 0.55), rgba(40, 22, 8, 0.25)); }
+.env-front { inset: 0; z-index: 3; transform: translateY(var(--y)); filter: drop-shadow(0 -1px 1.5px rgba(50, 28, 10, 0.4)); }
+.env-fold { inset: 0; border-radius: 3px; }
+.env-l { clip-path: polygon(0 0, 51% 54%, 0 100%); background-color: #d3c5a8; }
+.env-r { clip-path: polygon(100% 0, 49% 54%, 100% 100%); background-color: #cfc1a3; }
+.env-b { clip-path: polygon(0 100%, 47% 49.5%, 50% 47.5%, 53% 49.5%, 100% 100%); background-color: #dfd3ba; }
+.env-flap { inset: 0 0 auto; height: 62%; z-index: 4; transform-origin: 50% 0; transform-style: preserve-3d; transform: translateY(var(--y)) perspective(1500px) rotateX(var(--flap)); }
+.env-flap-in, .env-flap-out { inset: 0; clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%); backface-visibility: hidden; }
+.env-flap-out { background-color: #e6dbc4; }
+.env-flap-out::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 250, 235, 0.25), rgba(70, 42, 16, 0.22)); }
+/* light falling off the flap as it turns, then across its inside */
+.env-flap-out::before, .env-flap-in::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #1c0f04; opacity: 0; }
+/* the plain inside of the paper */
+.env-flap-in { background: #cdbf9f url("/newyearhack/paper.webp") center / cover; background-blend-mode: multiply; transform: rotateX(180deg); clip-path: polygon(0 100%, 100% 100%, 53% 4%, 50% 0, 47% 4%); }
+.env-seal { left: 50%; top: 100%; width: 19%; height: auto; transform: translate(-50%, -62%) translateZ(1px); backface-visibility: hidden; filter: drop-shadow(0 3px 4px rgba(40, 10, 8, 0.5)); }
+/* the sealed envelope comes up from below and rests a moment */
+.env-closed { animation: env-in 0.75s cubic-bezier(0.2, 0.75, 0.2, 1) both; }
+@keyframes env-in { from { --drop: 0.75; } }
+
+/* 3.5 s: seal gives, flap swings over, card slides up while the envelope falls away, card settles full size */
+.env-opening {
+  animation:
+    env-flap 1.15s 0.22s both,
+    env-sink 1s 0.2s cubic-bezier(0.45, 0, 0.2, 1) both,
+    env-rise 1.25s 1.2s cubic-bezier(0.3, 0.05, 0.15, 1) both,
+    env-drop 1s 1.6s cubic-bezier(0.6, 0, 0.75, 0.35) both,
+    env-grow 1.15s 2.3s cubic-bezier(0.25, 0.75, 0.15, 1) both,
+    env-tilt 2.2s 1.2s ease-in-out both;
+}
+.env-opening .env-flap { animation: env-under 1.15s 0.22s step-end both; }
+.env-opening .env-flap-out::before { animation: env-dim 0.7s 0.22s ease-in both; }
+.env-opening .env-flap-in::before { animation: env-lit 0.75s 0.7s ease-out both; }
+.env-opening .env-seal { animation: env-press 0.3s ease-out both; }
+@keyframes env-flap { 0% { --flap: 0deg; animation-timing-function: ease-out; } 14% { --flap: 7deg; animation-timing-function: cubic-bezier(0.5, 0, 0.45, 1); } 80% { --flap: 184deg; animation-timing-function: ease-in-out; } 100% { --flap: 180deg; } }
+@keyframes env-under { 0% { z-index: 4; } 48% { z-index: 1; } 100% { z-index: 1; } }
+@keyframes env-sink { to { --sink: 0.2; } }
+@keyframes env-rise { to { --rise: 0.62; } }
+@keyframes env-drop { to { --drop: 1; } }
+@keyframes env-grow { to { --grow: 1; } }
+@keyframes env-tilt { 30% { --tilt: -0.9deg; } 65% { --tilt: 0.5deg; } 100% { --tilt: 0deg; } }
+@keyframes env-dim { to { opacity: 0.5; } }
+@keyframes env-lit { from { opacity: 0.6; } to { opacity: 0.08; } }
+@keyframes env-press { 40% { transform: translate(-50%, -62%) translateZ(1px) scale(0.93); } 100% { transform: translate(-50%, -62%) translateZ(1px); } }
+
+/* sharing: a panel to the right of the card, level with its middle */
+.shr { --u: min(calc((100vw - 424px) / 1800), calc((100svh - 64px) / 1138)); position: fixed; z-index: 4; top: 50%; left: calc(50vw + 900 * var(--u) + 24px); width: 164px; box-sizing: border-box; transform: translateY(-50%); color: #fff; font-family: var(--font-figtree), system-ui, sans-serif; animation: shr-in 0.45s ease-out both; }
+@keyframes shr-in { from { opacity: 0; } }
+.shr h2 { margin: 0 0 14px; font-size: 20px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: inherit; }
+.shr-row { display: grid; gap: 6px; }
+.shr-row > * { display: flex; align-items: center; gap: 12px; box-sizing: border-box; height: 42px; padding: 0 14px; border: 0; border-radius: 0; background: #1a2a8c; color: inherit; font: 500 15px/1.2 var(--font-figtree), system-ui, sans-serif; letter-spacing: -0.01em; text-align: left; text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+.shr-row > :hover, .shr-row > .shr-main { background: #fff; color: #1226b0; }
+.shr-row > .shr-main:hover { background: #fff; }
+.shr-row > :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.shr-row > :disabled { opacity: 0.5; cursor: default; }
+.shr-row i { font-style: normal; }
+.shr svg { flex: none; width: 19px; height: 19px; }
+.shr p { min-height: 5.6em; margin: 12px 0 0; font-size: 13px; line-height: 1.4; }
+/* less room: a bar along the foot of the screen; just the buttons */
+@media (max-width: 1279px), (max-height: 600px) {
+  .env { --side: 40px; --bar: 72px; }
+  .shr { top: auto; bottom: 0; left: 0; width: 100%; padding: 8px max(8px, calc((100vw - 560px) / 2)) max(8px, env(safe-area-inset-bottom)); transform: none; background: #0a0f3c; }
+  .shr h2, .shr-row i { display: none; }
+  .shr-row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+  .shr-row > * { flex-direction: column; justify-content: center; gap: 5px; height: 52px; padding: 0; font-size: min(12px, 3.2vw); letter-spacing: 0; }
+  .shr-only .shr-row > * { flex-direction: row; gap: 10px; height: 48px; font-size: 16px; }
+  .shr p { min-height: 0; margin: 0; text-align: center; font-size: 13px; }
+  .shr p:not(:empty) { padding: 7px 0 1px; }
+}
+
+/* phones, tablets upright, and phones on their side: the stacked card, scrolling once it is open */
+@media (max-width: 900px), (max-height: 560px) {
+  .env { --u: calc(min(100vw - 24px, 640px) / 900); --cw: calc(900 * var(--u)); --ch: calc(2390 * var(--u)); --k: 0.88; --ew: calc(var(--cw) * 0.95); --t: 64px; }
+  .env-open { padding-bottom: 120px; }
+  /* near the top, clear of the phone keyboard */
+  .ask { place-items: start center; padding-top: max(68px, 12svh); }
+}
+@media (max-height: 560px) {
+  .env { --u: calc(min(100vw - 24px, 560px) / 900); --k: 0.55; --ew: calc(var(--cw) * 0.6); }
+}
+@media (prefers-reduced-motion: reduce) { .inv::before, .ask form, .shr, .env, .env *, .env *::before { animation: none !important; transition: none !important; } }
+

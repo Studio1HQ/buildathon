@@ -1,4 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
+import { CoreTeamId } from "./CoreTeamId";
+import { NyhPostcard } from "../newyearhack/Postcard";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Fragment } from "react";
@@ -2926,8 +2928,8 @@ const J9_FIT: Record<string, React.CSSProperties> = {
   // Ankush's photo is chest up: same size as the other judges, centred in the card.
   "ankush-agarwala": { height: 1010, left: 480 },
   "sulagna-ghosh": { height: 1038, left: 505 },
-  // Passport photo, torso lengthened: smaller so his head matches the others.
-  "kumaresh-halder": { height: 1000, left: 500 },
+  // Passport photo, torso lengthened: zoomed in and lowered so his head matches the others and clears the pill.
+  "kumaresh-halder": { height: 1260, left: 500, bottom: -200 },
 };
 
 /** Judge ID card v9, 888 x 1238: the judge post v2 as a badge. House blue with contour lines, "Judge" down
@@ -2964,7 +2966,7 @@ function JudgeIdV9({ slug }: { slug: string }) {
 const ORG_V9: Record<string, { name: string; photo: string; role?: string; h?: number; b?: number; x?: number; pixels?: boolean }> = {
   arindam: { name: "Arindam Majumder", photo: "/social/team/arindam-majumder-orig-bw.webp", role: "Co-founder", h: 1060, x: 13 },
   souradeep: { name: "Souradeep Pradhan", photo: "/social/team/souradeep-pradhan-orig-bw.webp", role: "Designer", h: 1000 },
-  indrajit: { name: "Indrajit Ari", photo: "/social/team/indrajit-ari-orig-bw.webp", role: "Community Lead", h: 1350, b: -440, x: 80, pixels: true },
+  indrajit: { name: "Indrajit Ari", photo: "/social/team/indrajit-ari-orig-bw.webp", role: "Community Lead", h: 1350, b: -440, x: 80 },
   amitesh: { name: "Amitesh Anand", photo: "/social/team/amitesh-anand-orig-bw.webp", h: 1000, x: 16 },
 };
 
@@ -4518,6 +4520,7 @@ export default async function Social({
   if (asset === "idv9-participant") return <ParticipantIdV9 slug="souradeep" />;
   if (asset.startsWith("idv9-participant-")) return <ParticipantIdV9 slug={asset.slice(17)} />;
   if (asset === "lanyard-strip") return <LanyardStrip />;
+  if (asset.startsWith("idv9-core-")) return <CoreTeamId slug={asset.slice("idv9-core-".length)} />;
   if (asset.startsWith("idv9-org-")) return <OrgIdV9 slug={asset.slice("idv9-org-".length)} />;
   if (asset === "submissions-closed") return <ClosedPost />;
   if (asset.startsWith("judge-v2-")) return <JudgePostV2 slug={asset.slice("judge-v2-".length)} />;
@@ -4582,6 +4585,9 @@ export default async function Social({
   if (asset === "pink-schedule" || asset === "day-schedule") return <NavySchedule />;
   if (asset === "rundown" || asset === "schedule-rundown") return <RundownSchedule />;
   if (asset === "top-communities") return <TopCommunities />;
+  if (asset === "nyh-postcard") return <NyhPostcard />;
+  // the website's card: blank for the share picture, addressed for the link preview
+  if (asset === "nyh-card" || asset === "nyh-card-og") return <div style={{ "--u": "1px" } as React.CSSProperties}><NyhPostcard visit="buildathon.studio1hq.com" to={asset === "nyh-card" ? "" : "Everyone who builds"} /></div>;
   if (asset === "stickers") return <StickerSheet />;
   if (asset === "sticker-lockup") return <div className="lks-page"><LockupSticker scale={2} /></div>;
   if (asset === "submissions-feed") return <SubmissionsLive />;

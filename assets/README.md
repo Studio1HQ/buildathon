@@ -11,6 +11,7 @@
 | favicon-512.png | 512 x 512, transparent | Favicon / profile picture source |
 | apple-icon.png | 180 x 180 | iPhone home-screen icon (also served as /apple-icon.png) |
 | notion-cover.png | 3000 x 1200 | Notion page cover (Add cover > Upload). Art stays in the middle band Notion shows |
+| winner-plate/*.pdf | 75 mm circle + 2 mm bleed, 3 pages | Round inserts for the winners' plates: Winner, First and Second Runner-up. The final design is `white`; `black-disc` and `clear-black-print` are earlier versions. Also as PNGs |
 
 To regenerate after a design change, run the site and capture
 `/brand?asset=form|idform|og|logo|icon|apple|notion` at the sizes above.
