@@ -37,13 +37,13 @@ body:has(.inv) { overflow: hidden; }
 
 /* white page on the left for the words, blue page on the right with the printed mountain.
    --t: title size; --l: size of the line under it; --edge: side margin; --split: where white ends, never inside the words. */
-.ny-hero { --t: max(52px, min(7.3vw, 15.8svh)); --edge: clamp(24px, 5vw, 96px); --l: clamp(17px, 1.75vw, 44px); --split: max(42vw, 4.17 * var(--t) + 56px); --w: max(119vw - 1.19 * var(--split), 68svh * 1.624); position: relative; isolation: isolate; box-sizing: border-box; min-height: max(100svh - var(--bar), 310px); padding: clamp(32px, 12svh, 140px) var(--edge) 24px; overflow: hidden; --paper: linear-gradient(90deg, #fff var(--split), transparent var(--split)); background: url("/newyearhack/grain.webp") 0 0 / 120px, linear-gradient(#123f8c, #1d56b0 62%, #174a9c); color: #123f8c; }
-.ny-mountain { position: absolute; z-index: -2; max-width: none; width: var(--w); height: auto; left: calc((100vw + var(--split) - var(--w)) / 2); bottom: min(0px, 67svh - var(--w) * 0.616); }
+.ny-hero { --peak: 64svh; --t: max(52px, min(7.3vw, 15.8svh)); --edge: clamp(24px, 5vw, 96px); --l: clamp(17px, 1.75vw, 44px); --split: max(42vw, 4.17 * var(--t) + 56px); --w: max(119vw - 1.19 * var(--split), 68svh * 1.624); position: relative; isolation: isolate; box-sizing: border-box; min-height: max(100svh - var(--bar), 310px); padding: clamp(32px, 12svh, 140px) var(--edge) 24px; overflow: hidden; --paper: linear-gradient(90deg, #fff var(--split), transparent var(--split)); background: url("/newyearhack/grain.webp") 0 0 / 120px, linear-gradient(#123f8c, #1d56b0 62%, #174a9c); color: #123f8c; }
+.ny-mountain { position: absolute; z-index: -2; max-width: none; width: var(--w); height: auto; left: calc((100vw + var(--split) - var(--w)) / 2); bottom: min(0px, var(--peak) - var(--w) * 0.616); }
 /* the white page lies over the blue one and its mountain with one clean edge */
 .ny-hero::after { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--paper); pointer-events: none; }
 .ny-hero:has(.inv) { z-index: 10; } .ny-hero:has(.inv) :is(.ny-by, .ny-host, .ny-pool) { visibility: hidden; }
 /* partner logos, top right: busbar-white.svg is the official Busbar logo in one colour */
-.ny-by { position: absolute; z-index: 3; left: var(--split); right: 0; justify-content: center; top: calc(var(--edge) - 8px); display: grid; grid-template-columns: auto auto; align-items: center; row-gap: 0.86em; font-size: clamp(14px, 0.75vw, 24px); color: #fff; }
+.ny-by { position: absolute; z-index: 3; left: var(--split); right: 0; justify-content: center; align-content: center; top: 0; height: calc(100svh - var(--bar) - var(--peak)); display: grid; grid-template-columns: auto auto; align-items: center; row-gap: 0.86em; font-size: clamp(14px, 0.75vw, 24px); color: #fff; }
 /* the label between two small laurel branches */
 .ny-by span { grid-area: 1 / 1 / 2 / 3; display: flex; align-items: center; justify-content: center; gap: 0.5em; white-space: nowrap; font-weight: 400; line-height: 1; letter-spacing: -0.01em; opacity: 0.85; }
 .ny-by span svg { width: auto; height: 2.3em; flex: none; } .ny-by span svg:last-child { transform: scaleX(-1); }
@@ -83,11 +83,11 @@ body:has(.inv) { overflow: hidden; }
   .ny-head { position: relative; width: auto; min-height: 47svh; padding: clamp(94px, 13svh, 170px) var(--edge) clamp(26px, 4.5svh, 60px); background: #fff; text-align: center; }
   .ny-mountain { position: relative; left: 0; bottom: 0; order: 2; flex: 1 1 0; align-self: center; width: 116%; min-height: 190px; padding-top: clamp(20px, 5svh, 70px); box-sizing: border-box; object-fit: cover; object-position: 49.6% 0; }
   .ny-host { position: static; justify-content: center; margin-top: calc(var(--t) * 0.3); }
-  .ny-by { top: 16px; left: 0; right: 0; justify-content: center; font-size: clamp(11.5px, 3.2vw, 12.5px); color: #0a0d18; } .ny-by img { filter: brightness(0); opacity: 0.8; }
+  .ny-by { top: 16px; left: 0; height: auto; right: 0; justify-content: center; font-size: clamp(11.5px, 3.2vw, 12.5px); color: #0a0d18; } .ny-by img { filter: brightness(0); opacity: 0.8; }
 }
 @media (max-aspect-ratio: 1/1) and (min-width: 700px) { .ny-by { top: 28px; font-size: 15px; } }
 /* short, wide screens: a phone on its side */
-@media (max-height: 560px) and (min-aspect-ratio: 1/1) { .ny-hero { --t: clamp(44px, 16svh, 68px); --l: 16px; } .ny-mountain { bottom: min(0px, 53svh - var(--w) * 0.616); } .ny-by { top: 7svh; font-size: 13px; } }
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { .ny-hero { --peak: 53svh; --t: clamp(44px, 16svh, 68px); --l: 16px; } .ny-by { font-size: 13px; } }
 
 /* the white pages: each one fills the screen under the tabs. --u follows the smaller of width and height, so nothing needs scrolling */
 html:has(.nyh) { scroll-padding-top: 120px; }
