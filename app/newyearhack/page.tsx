@@ -46,7 +46,7 @@ const Socials = () => (
 const Hush = () => <span className="ny-hush" role="img" aria-label="to be revealed" title="To be revealed"><span aria-hidden>₹XX,XXX</span></span>;
 
 const Out = ({ href, className, children }: { href: string; className?: string; children: ReactNode }) => <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
-const BUSBAR = "https://getbusbar.com", CYBEDEFEND = "https://www.cybedefend.com";
+const BUSBAR = "https://git.new/busbar", CYBEDEFEND = "https://dub.sh/cybed";
 
 const TRACKS = [
   ["finally finish it", "tick", "Bring back the project you abandoned: an old college project, a half‑built app, last year’s hackathon idea."],
@@ -105,12 +105,12 @@ const hack = (
     <div className="ny-by">
       <div>
         <span><Laurel />in partnership with<Laurel /></span>
-        <a href="https://getbusbar.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/busbar-white.svg" alt="Busbar" width={86} height={27} /></a>
-        <a href="https://www.cybedefend.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/cybedefend.svg" alt="CybeDefend" width={117} height={20} /></a>
+        <a href="https://git.new/busbar" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/busbar-white.svg" alt="Busbar" width={86} height={27} /></a>
+        <a href="https://dub.sh/cybed" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/cybedefend.svg" alt="CybeDefend" width={117} height={20} /></a>
       </div>
       <div>
         <span><Laurel />supported by<Laurel /></span>
-        <a href="https://anchorbrowser.io" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/anchor-white.svg" alt="Anchor Browser" width={114} height={20} /></a>
+        <a href="https://dub.sh/anchor" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/anchor-white.svg" alt="Anchor Browser" width={114} height={20} /></a>
       </div>
     </div>
     <div className="ny-head">
