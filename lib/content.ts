@@ -19,6 +19,9 @@ export const site = {
   resultsDate: "23 Dec",
   // The leaderboard goes live (links appear, /leaderboard opens) at this moment.
   resultsAt: "2026-12-23T09:00:00+05:30",
+  // Grand Finale: at this moment the hero's leaderboard button becomes "Submit your project" and opens this form.
+  finaleSubmitAt: "2026-12-26T11:00:00+05:30",
+  finaleSubmitUrl: "https://forms.studio1hq.com/f/GpWitHjv9Tg",
   venue: {
     short: "RERF, Barrackpore",
     name: "Regent Education and Research Foundation",
