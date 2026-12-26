@@ -168,6 +168,10 @@ export default function Home() {
                   <span className="when-finale">closes at 4 PM, 26 Dec</span>
                 </span>
               </span>
+              <Link href="/hall-of-fame" className="btn btn-violet btn-icon hero-fame when-finale">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 5.5H4V7a3.5 3.5 0 0 0 3.4 3.5M17 5.5h3V7a3.5 3.5 0 0 1-3.4 3.5" /><path d="M12 14v3.5M8.5 20.5h7M9.5 20.5a2.5 3 0 0 1 5 0" /></svg>
+                Hall of fame
+              </Link>
             </div>
           </div>
         </section>
