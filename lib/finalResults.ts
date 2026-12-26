@@ -7,7 +7,7 @@ import { leaderboard } from "./leaderboard";
 // Once all three prizes have a team, the home page button and the top bar switch to "Final results" by themselves.
 
 export type Person = { name: string; photo: string };
-export type Winner = { team: string; project?: string; url?: string; people?: Person[] };
+export type Winner = { team: string; project?: string; url?: string; people?: Person[]; names?: string[] };
 
 const p = (name: string, file: string): Person => ({ name, photo: `/winners/${file}.webp` });
 
@@ -20,8 +20,8 @@ export const finalResults: { prizes: [Winner, Winner, Winner]; tracks: (Winner &
   tracks: [
     { track: "Innovation", team: "Outcasts", people: [p("Subhomoy Mukhopadhyay", "subhomoy-mukhopadhyay"), p("Arpan Roy", "arpan-roy")] },
     { track: "Impact", team: "Dr. Doom", people: [p("Aniruddha Paul", "aniruddha-paul")] },
-    { track: "Execution", team: "Demolition Boyz", project: "CareBridge", url: "https://carevault-patient.vercel.app/", people: [p("Demolition Boyz", "demolition-boyz")] },
-    { track: "AI tutor", team: "PARALLAX", people: [p("Niladri Seal", "niladri-seal-2"), p("Nikita Naha", "nikita-naha")] },
+    { track: "Execution", team: "Demolition Boyz", project: "CareBridge", url: "https://carevault-patient.vercel.app/", names: ["Soyuz Paul", "Srijit Paul"], people: [p("Demolition Boyz", "demolition-boyz")] },
+    { track: "AI tutor", team: "PARALLAX", people: [p("Niladri Seal", "niladri-seal-2"), p("Nikita Naha", "nikita-naha-2")] },
   ],
   feedback: { name: "Raunak Saha", photo: "/winners/raunak-saha.webp" },
 };
@@ -30,3 +30,12 @@ export const finalsOut = finalResults.prizes.every((p) => p.team);
 
 /** The winner's entry in the online round: project, links and track. */
 export const teamEntry = (name: string) => leaderboard.teams.find((t) => name && t.team.toLowerCase() === name.toLowerCase());
+
+/** Every winner with the text of its shared post. The images are public/winners/share/<slug>.png (1200 x 630). */
+export const awards = [
+  ...finalResults.prizes.map((w, i) => ({ w, slug: ["1st-prize", "2nd-prize", "3rd-prize"][i], place: ["1st prize", "2nd prize", "3rd prize"][i], won: `won ${["1st", "2nd", "3rd"][i]} prize` })),
+  ...finalResults.tracks.map((w) => ({ w, slug: w.track.toLowerCase().replace(/ /g, "-"), place: `Best ${w.track}`, won: `won the ${w.track} prize` })),
+].map(({ w, slug, place, won }) => {
+  const project = w.project ?? teamEntry(w.team)?.project;
+  return { slug, place, who: w.team, text: `${w.team} ${won} at Buildathon 2026 by Studio1${project ? ` with ${project}` : ""}!` };
+}).concat({ slug: "best-feedback", place: "Best feedback", who: finalResults.feedback.name, text: `${finalResults.feedback.name} gave the best feedback on Geniffy at Buildathon 2026 by Studio1!` });

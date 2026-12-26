@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Anton } from "next/font/google";
 import { PartyPoppers } from "@/components/PartyPoppers";
 import "./leaderboard.css";
 import { Nav, Reveal } from "@/components/Interactive";
@@ -7,8 +8,11 @@ import { nav, site } from "@/lib/content";
 import { Leaves } from "@/components/Leaves";
 import { Px } from "@/components/Logo";
 import { ShareButton } from "./ShareButton";
-import { finalResults, teamEntry, type Person, type Winner } from "@/lib/finalResults";
+import { awards, finalResults, teamEntry, type Person, type Winner } from "@/lib/finalResults";
 import { leaderboard } from "@/lib/leaderboard";
+
+// The ID card's lettering for names and teams.
+const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Final results",
@@ -115,19 +119,50 @@ function Photo({ people = [] }: { people?: Person[] }) {
   );
 }
 
-const Team = ({ name }: { name: string }) => <h3 className={`fr-name${name ? "" : " is-tba"}`}>{name || "To be announced"}</h3>;
+/** A winner's share button, with the post text and page of that award. */
+function Share({ slug }: { slug: string }) {
+  const a = awards.find((x) => x.slug === slug);
+  return a?.who ? <ShareButton slug={slug} what={`${a.who}, ${a.place}`} text={a.text} url={`${site.siteUrl}/leaderboard/${slug}`} /> : null;
+}
+
+/** The winner's details, set like the ID card: a small label over the value in bold capitals. */
+function Info({ w }: { w: Winner }) {
+  if (!w.team) return <h3 className="fr-name is-tba">To be announced</h3>;
+  const names = w.names ?? w.people?.map((m) => m.name) ?? [];
+  const project = w.project ?? teamEntry(w.team)?.project;
+  return (
+    <div className="fr-info">
+      <div>
+        <span className="fr-label">Team</span>
+        <h3 className="fr-val">{w.team}</h3>
+      </div>
+      {names.length > 0 && (
+        <div>
+          <span className="fr-label">{names.length > 1 ? "Names" : "Name"}</span>
+          {names.map((n) => (
+            <p key={n} className="fr-val is-small">{n}</p>
+          ))}
+        </div>
+      )}
+      {project && (
+        <div>
+          <span className="fr-label">Project</span>
+          <p className="fr-val is-small">{project}</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Prize({ w, rank }: { w: Winner; rank: 1 | 2 | 3 }) {
   const t = teamEntry(w.team);
-  const place = `${["1st", "2nd", "3rd"][rank - 1]} prize`;
   return (
     <li className={`fr-prize fr-prize-${rank}`} id={`prize-${rank}`}>
       <div className="fr-card">
-        <ShareButton hash={`prize-${rank}`} what={place} text={w.team ? `${w.team} won the ${place} at Buildathon 2026 by Studio1` : undefined} />
+        <Share slug={`${["1st", "2nd", "3rd"][rank - 1]}-prize`} />
         <Photo people={w.people} />
         <span className="fr-place">{["1st", "2nd", "3rd"][rank - 1]} prize</span>
-        <Team name={w.team} />
-        {(w.project ?? t?.project) && <p className="fr-proj">{w.project ?? t?.project}</p>}
+        <Info w={w} />
         {(w.url || t) && <Visit url={w.url ?? t?.url} repo={t?.repo} />}
       </div>
       <div className="lb-block" aria-hidden>
@@ -152,7 +187,7 @@ export default function Leaderboard() {
       <Reveal />
       <Nav links={nav} cta={site.primaryCta} />
 
-      <main className="lb-page">
+      <main className={`lb-page ${anton.variable}`}>
         <header className="lb-header">
           <h1 className="page-title fr-title">
             <Leaves />
@@ -177,11 +212,10 @@ export default function Leaderboard() {
               const t = teamEntry(w.team);
               return (
                 <li key={i} className="fr-card" id={`track-${i + 1}`}>
-                  <ShareButton hash={`track-${i + 1}`} what={w.track || `track ${i + 1}`} text={w.team ? `${w.team} won the ${w.track} prize at Buildathon 2026 by Studio1` : undefined} />
+                  <Share slug={w.track.toLowerCase().replace(/ /g, "-")} />
                   <Photo people={w.people} />
                   <span className="fr-place">{w.track || `Track ${i + 1}`}</span>
-                  <Team name={w.team} />
-                  {(w.project ?? t?.project) && <p className="fr-proj">{w.project ?? t?.project}</p>}
+                  <Info w={w} />
                   {(w.url || t) && <Visit url={w.url ?? t?.url} repo={t?.repo} />}
                 </li>
               );
@@ -192,11 +226,11 @@ export default function Leaderboard() {
         <section className="fr-part" aria-labelledby="fr-feedback">
           <h2 id="fr-feedback">Developer <span className="px-letter">c</span>ensus</h2>
           <div className="fr-card fr-feedback fr-census" id="developer-census">
-            <ShareButton hash="developer-census" what="best feedback" text={`${feedback.name} gave the best feedback at Buildathon 2026 by Studio1`} />
+            <Share slug="best-feedback" />
             <Photo people={feedback.photo ? [{ name: feedback.name, photo: feedback.photo }] : []} />
             <div>
               <span className="fr-place">Best feedback</span>
-              <Team name={feedback.name} />
+              <div className="fr-info"><div><span className="fr-label">Name</span><h3 className="fr-val">{feedback.name}</h3></div></div>
               <p className="fr-proj">For the most useful feedback on Geniffy</p>
             </div>
           </div>
