@@ -3,6 +3,7 @@ import { Px } from "./Logo";
 import { Voxel, sprites } from "./Voxel";
 import { PixelWordmark } from "./PixelWordmark";
 import { site, sponsorCta } from "@/lib/content";
+import { finalsOut } from "@/lib/finalResults";
 
 export type SpriteName = keyof typeof sprites;
 
@@ -150,7 +151,7 @@ export function TopBar() {
         <img src="/topbar/buildathon-wordmark-white.png" alt="Buildathon" />
         <span className="tb-sep" aria-hidden>/</span>
         {live ? (
-          <span className="tb-detail tb-closed when-closed" style={{ overflow: "visible" }}><span className="tb-live" aria-hidden />Top 30 announced</span>
+          <span className="tb-detail tb-closed when-closed" style={{ overflow: "visible" }}><span className="tb-live" aria-hidden />{finalsOut ? "Final results are out" : "Top 30 announced"}</span>
         ) : (
           <span className="tb-detail tb-closed when-closed"><span className="tb-long">Submissions closed · </span>Results on {site.resultsDate}</span>
         )}
@@ -169,7 +170,7 @@ export function TopBar() {
   return (
     <>
       <div className="topbar tb when-pre-results">{inner(false)}</div>
-      <a href="/leaderboard" className="topbar tb when-results" aria-label="Top 30 announced. View results">
+      <a href="/leaderboard" className="topbar tb when-results" aria-label={finalsOut ? "Final results are out. View results" : "Top 30 announced. View results"}>
         {inner(true)}
       </a>
     </>
