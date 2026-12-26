@@ -9,6 +9,7 @@ import { CountUp } from "@/components/CountUp";
 import { SubmitDialog } from "@/components/SubmitDialog";
 import { Voxel, sprites } from "@/components/Voxel";
 import { faq, buildDay, judges, nav, rounds, site, sponsors, tierLabel, timeline, welcome, type Person } from "@/lib/content";
+import { finalsOut } from "@/lib/finalResults";
 import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
 import { Caveat } from "next/font/google";
 
@@ -146,10 +147,17 @@ export default function Home() {
                 </span>
               </span>
               <span className="hero-submit-wrap when-closed">
-                <ExternalLink href={site.finaleSubmitUrl} className="btn btn-green btn-icon hero-submit when-finale">
-                  <Icon name="upload" size={18} strokeWidth={1.75} />
-                  Submit your project
-                </ExternalLink>
+                {finalsOut ? (
+                  <Link href="/leaderboard" className="btn btn-green btn-icon hero-submit when-finale">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 20h16" /><rect x="5" y="11" width="4" height="9" rx="1" /><rect x="10" y="6" width="4" height="14" rx="1" /><rect x="15" y="14" width="4" height="6" rx="1" /></svg>
+                    Final results are here
+                  </Link>
+                ) : (
+                  <ExternalLink href={site.finaleSubmitUrl} className="btn btn-green btn-icon hero-submit when-finale">
+                    <Icon name="upload" size={18} strokeWidth={1.75} />
+                    Submit your project
+                  </ExternalLink>
+                )}
                 <Link href="/leaderboard" className="btn btn-violet btn-icon hero-submit when-results when-pre-finale">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 20h16" /><rect x="5" y="11" width="4" height="9" rx="1" /><rect x="10" y="6" width="4" height="14" rx="1" /><rect x="15" y="14" width="4" height="6" rx="1" /></svg>
                   See leaderboard
@@ -165,7 +173,7 @@ export default function Home() {
                   </svg>
                   <span className="when-pre-results">results on {site.resultsDate}</span>
                   <span className="when-results when-pre-finale">results are live</span>
-                  <span className="when-finale">closes at 4 PM, 26 Dec</span>
+                  <span className="when-finale">{finalsOut ? "meet the winners" : "closes at 4 PM, 26 Dec"}</span>
                 </span>
               </span>
               <Link href="/hall-of-fame" className="btn btn-violet btn-icon hero-fame when-finale">
