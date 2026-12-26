@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./hall-of-fame.css";
 import { Nav, Reveal } from "@/components/Interactive";
 import { Footer } from "@/components/Site";
+import { Leaves } from "@/components/Leaves";
 import { nav, site } from "@/lib/content";
 import { famePosts } from "@/lib/hallOfFame";
 import { PostMenu } from "./PostMenu";
@@ -13,30 +14,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/hall-of-fame" },
   openGraph: { url: "/hall-of-fame", title: "Hall of fame | Buildathon 2026 by Studio1" },
 };
-
-/** One pixel laurel branch; the right-hand one is mirrored. */
-const LEAVES = [
-  "......XX.",
-  ".XX..XX..",
-  ".XXX.X...",
-  "..XXX.XX.",
-  "XX..XXX..",
-  "XXX.X....",
-  ".XXXX.XX.",
-  "XX..XXX..",
-  "XXX.XX...",
-  ".XXXX.XXX",
-  "...XXXXX.",
-  "..XXXXX..",
-  ".....XXXX",
-];
-function Leaves({ flip }: { flip?: boolean }) {
-  return (
-    <svg className={`hf-leaves${flip ? " is-right" : ""}`} viewBox={`0 0 ${LEAVES[0].length} ${LEAVES.length}`} shapeRendering="crispEdges" fill="currentColor" aria-hidden>
-      {LEAVES.flatMap((row, y) => [...row].map((c, x) => c === "X" && <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} />))}
-    </svg>
-  );
-}
 
 export default function HallOfFame() {
   return (

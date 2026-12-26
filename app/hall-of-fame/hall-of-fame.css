@@ -2,8 +2,8 @@
 .hf-page { width: min(1180px, 100% - 40px); margin: 0 auto; padding: 150px 0 96px; }
 .hf-header { position: relative; z-index: 2; text-align: center; margin-bottom: 44px; }
 .hf-title { display: flex; align-items: center; justify-content: center; gap: 0.24em; white-space: nowrap; }
-.hf-leaves { flex: none; height: 0.92em; width: auto; color: #eda411; }
-.hf-leaves.is-right { transform: scaleX(-1); }
+.hf-title .leaves { flex: none; height: 0.92em; width: auto; color: #eda411; }
+.hf-title .leaves.is-right { transform: scaleX(-1); }
 .hf-intro { margin: 14px auto 0; max-width: 46ch; font-size: 18px; line-height: 1.5; color: #5c5c66; }
 .hf-tag { margin: 18px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: #d9480f; }
 .hf-share { position: relative; display: inline-block; margin-top: 22px; }
@@ -58,7 +58,7 @@
   .hf-page { width: calc(100% - 32px); padding: 130px 0 72px; }
   .hf-header { margin-bottom: 30px; }
   .hf-title { gap: 0.16em; }
-  .hf-leaves { height: 0.72em; }
+  .hf-title .leaves { height: 0.72em; }
   .hf-intro { font-size: 16.5px; }
   .hf-tag { font-size: 23px; }
   .hf-cols { flex-direction: column; gap: 16px; }

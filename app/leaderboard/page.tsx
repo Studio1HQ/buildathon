@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PartyPoppers } from "@/components/PartyPoppers";
 import "./leaderboard.css";
 import { Nav, Reveal } from "@/components/Interactive";
 import { Footer } from "@/components/Site";
 import { nav, site } from "@/lib/content";
-import { leaderboard, type LeaderboardTeam } from "@/lib/leaderboard";
+import { Leaves } from "@/components/Leaves";
+import { Px } from "@/components/Logo";
+import { ShareButton } from "./ShareButton";
+import { finalResults, teamEntry, type Person, type Winner } from "@/lib/finalResults";
+import { leaderboard } from "@/lib/leaderboard";
 
 export const metadata: Metadata = {
-  title: "Leaderboard",
-  description: "Buildathon 2026 by Studio1 leaderboard: the top 30 teams of the online round, scored out of 100.",
+  title: "Final results",
+  description: "Final results of Buildathon 2026 by Studio1: the winning teams, best tracks, best feedback and the top 30 of the online round.",
   alternates: { canonical: "/leaderboard" },
-  openGraph: { url: "/leaderboard", title: "Leaderboard | Buildathon 2026 by Studio1" },
+  openGraph: { url: "/leaderboard", title: "Final results | Buildathon 2026 by Studio1" },
   // Kept out of search results until the real results are in.
   robots: leaderboard.published ? undefined : { index: false, follow: true },
 };
@@ -90,36 +93,54 @@ function Points({ value }: { value: number | null }) {
   );
 }
 
-function Step({ t, rank }: { t: LeaderboardTeam; rank: 1 | 2 | 3 }) {
+/** The winners' photos, one per member, or a quiet placeholder until there are any. */
+function Photo({ people = [] }: { people?: Person[] }) {
   return (
-    <div className={`lb-step lb-step-${rank}`}>
-      <div className="lb-person">
-        <span className="lb-ava">
-          <i className="lb-ava-dot" aria-hidden />
-          {initials(t.team)}
+    <span className={`fr-photo${people.length ? "" : " is-empty"}${people.length > 1 ? " is-duo" : ""}`}>
+      {/* Behind the picture: contour lines and the Buildathon by Studio1 logo */}
+      <span className="fr-photo-lines" aria-hidden />
+      <span className="fr-photo-logo" aria-hidden>
+        <b>Bui<Px>l</Px>dat<Px>h</Px>on</b>
+        <span>
+          by
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/studio1-logo.svg" alt="" />
         </span>
-        <h3 className="lb-name">{t.team}</h3>
-        <p className="lb-proj">{t.project}</p>
-        <Points value={t.score} />
-        <Visit url={t.url} repo={t.repo} />
+      </span>
+      {(people.length ? people : [{ name: "", photo: "/winners/placeholder.webp" }]).map((m) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={m.photo} className="fr-pic" src={m.photo} alt={m.name} />
+      ))}
+    </span>
+  );
+}
+
+const Team = ({ name }: { name: string }) => <h3 className={`fr-name${name ? "" : " is-tba"}`}>{name || "To be announced"}</h3>;
+
+function Prize({ w, rank }: { w: Winner; rank: 1 | 2 | 3 }) {
+  const t = teamEntry(w.team);
+  const place = `${["1st", "2nd", "3rd"][rank - 1]} prize`;
+  return (
+    <li className={`fr-prize fr-prize-${rank}`} id={`prize-${rank}`}>
+      <div className="fr-card">
+        <ShareButton hash={`prize-${rank}`} what={place} text={w.team ? `${w.team} won the ${place} at Buildathon 2026 by Studio1` : undefined} />
+        <Photo people={w.people} />
+        <span className="fr-place">{["1st", "2nd", "3rd"][rank - 1]} prize</span>
+        <Team name={w.team} />
+        {(w.project ?? t?.project) && <p className="fr-proj">{w.project ?? t?.project}</p>}
+        {(w.url || t) && <Visit url={w.url ?? t?.url} repo={t?.repo} />}
       </div>
-      <div className="lb-block">
-        <span className="lb-stars" aria-hidden>
-          <i>★</i>
-          <i>★</i>
-          <i>★</i>
-        </span>
+      <div className="lb-block" aria-hidden>
         <span className="lb-num">{rank}</span>
         <Laurel />
       </div>
-    </div>
+    </li>
   );
 }
 
 export default function Leaderboard() {
-  const { teams, published, announced, updated } = leaderboard;
-  const [first, second, third] = teams;
-  const rest = teams.slice(3, 30);
+  const { teams, published, updated } = leaderboard;
+  const { prizes, tracks, feedback } = finalResults;
 
   return (
     <>
@@ -133,28 +154,65 @@ export default function Leaderboard() {
 
       <main className="lb-page">
         <header className="lb-header">
-          <h1 className="page-title">
-            Lea<span className="px-letter">d</span>erboard
+          <h1 className="page-title fr-title">
+            <Leaves />
+            <span>
+              Final <span className="px-letter">r</span>esults
+            </span>
+            <Leaves flip />
           </h1>
           <p className="lb-intro">
-            <mark className="lb-hl">Buildathon 2026 · Top 30 teams, scored out of 100</mark>
+            <mark className="lb-hl">Buildathon 2026 · Grand Finale winners</mark>
           </p>
         </header>
 
-        <section className="lb-stage" aria-label="Top 3">
-          {second && <Step t={second} rank={2} />}
-          {first && <Step t={first} rank={1} />}
-          {third && <Step t={third} rank={3} />}
+        <ol className="fr-top" aria-label="Prize winners">
+          {prizes.map((w, i) => <Prize key={i} w={w} rank={(i + 1) as 1 | 2 | 3} />)}
+        </ol>
+
+        <section className="fr-part" aria-labelledby="fr-tracks">
+          <h2 id="fr-tracks" className="fr-leafy"><Leaves /><span>Best <span className="px-letter">t</span>racks</span><Leaves flip /></h2>
+          <ul className="fr-tracks">
+            {tracks.map((w, i) => {
+              const t = teamEntry(w.team);
+              return (
+                <li key={i} className="fr-card" id={`track-${i + 1}`}>
+                  <ShareButton hash={`track-${i + 1}`} what={w.track || `track ${i + 1}`} text={w.team ? `${w.team} won the ${w.track} prize at Buildathon 2026 by Studio1` : undefined} />
+                  <Photo people={w.people} />
+                  <span className="fr-place">{w.track || `Track ${i + 1}`}</span>
+                  <Team name={w.team} />
+                  {(w.project ?? t?.project) && <p className="fr-proj">{w.project ?? t?.project}</p>}
+                  {(w.url || t) && <Visit url={w.url ?? t?.url} repo={t?.repo} />}
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
-        <ol className="lb-list" start={4} aria-label="Ranks 4 to 30">
-          {rest.map((t, i) => (
+        <section className="fr-part" aria-labelledby="fr-feedback">
+          <h2 id="fr-feedback">Developer <span className="px-letter">c</span>ensus</h2>
+          <div className="fr-card fr-feedback fr-census" id="developer-census">
+            <ShareButton hash="developer-census" what="best feedback" text={`${feedback.name} gave the best feedback at Buildathon 2026 by Studio1`} />
+            <Photo people={feedback.photo ? [{ name: feedback.name, photo: feedback.photo }] : []} />
+            <div>
+              <span className="fr-place">Best feedback</span>
+              <Team name={feedback.name} />
+              <p className="fr-proj">For the most useful feedback on Geniffy</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="fr-part fr-online" aria-labelledby="fr-online">
+          <h2 id="fr-online">Online <span className="px-letter">r</span>ound</h2>
+          <p className="fr-sub">The top 30 teams that reached the finale, scored out of 100.</p>
+        <ol className="lb-list" aria-label="Online round, ranks 1 to 30">
+          {teams.slice(0, 30).map((t, i) => (
             <li key={i} className="lb-row">
               <span className="lb-rank">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                   <path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm-1 4v1a2 2 0 0 0 1.4 1.9A7 7 0 0 1 7 8V7H6Zm12 0v1a7 7 0 0 1-.4 1.9A2 2 0 0 0 19 8V7h-1Z" />
                 </svg>
-                {i + 4}
+                {i + 1}
               </span>
               <span className="lb-ava lb-ava-sm" aria-hidden>
                 {initials(t.team)}
@@ -169,28 +227,12 @@ export default function Leaderboard() {
           ))}
         </ol>
 
-        <p className="lb-updated">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5" />
-          </svg>
-          <span>
-            Leaderboard updated <time>{updated}</time>
-            {!published && <span className="lb-when"><i className="lb-sep"> · </i>Results on {announced}</span>}
-          </span>
-        </p>
-
-        {published && (
-          <p className="lb-rsvp">
-            <b>Shortlisted teams: please check your email and confirm your RSVP.</b>
-            If a team does not confirm, its place will be given to another team.
+        {updated && (
+          <p className="lb-updated">
+            <span>Online round scores from <time>{updated}</time></span>
           </p>
         )}
-
-        {!published && (
-          <p className="lb-note">
-            Placeholder rankings until judging ends. <Link href="/rulebook#judging">How judging works</Link>
-          </p>
-        )}
+        </section>
       </main>
 
       <Footer />
