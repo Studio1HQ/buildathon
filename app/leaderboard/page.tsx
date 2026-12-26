@@ -6,6 +6,7 @@ import { Footer } from "@/components/Site";
 import { nav, site } from "@/lib/content";
 import { Leaves } from "@/components/Leaves";
 import { Px } from "@/components/Logo";
+import { AwardIcon } from "./AwardIcon";
 import { ShareButton } from "./ShareButton";
 import { awards, finalResults, teamEntry, type Person, type Winner } from "@/lib/finalResults";
 import { leaderboard } from "@/lib/leaderboard";
@@ -121,14 +122,15 @@ function Share({ slug }: { slug: string }) {
   return a?.who ? <ShareButton slug={slug} what={`${a.who}, ${a.place}`} text={a.text} url={`${site.siteUrl}/leaderboard/${slug}`} /> : null;
 }
 
-/** The winner's details, laid out like the ID card: a small label over each value. */
+/** The winner's details, laid out like the ID card: a small label over each value, then the website. */
 function Info({ w }: { w: Winner }) {
+  const t = teamEntry(w.team);
   if (!w.team) return <h3 className="fr-name is-tba">To be announced</h3>;
-  const names = w.names ?? w.people?.map((m) => m.name) ?? [];
-  const project = w.project ?? teamEntry(w.team)?.project;
+  const names = w.people?.map((m) => m.name) ?? [];
+  const project = w.project ?? t?.project;
   return (
     <div className="fr-info">
-      <div>
+      <div className="fr-team">
         <span className="fr-label">Team</span>
         <h3 className="fr-val">{w.team}</h3>
       </div>
@@ -141,25 +143,27 @@ function Info({ w }: { w: Winner }) {
         </div>
       )}
       {project && (
-        <div>
+        <div className="fr-project">
           <span className="fr-label">Project</span>
           <p className="fr-val is-small">{project}</p>
         </div>
       )}
+      <div className="fr-foot">
+        {(w.url || t) && <Visit url={w.url ?? t?.url} repo={t?.repo} />}
+      </div>
     </div>
   );
 }
 
 function Prize({ w, rank }: { w: Winner; rank: 1 | 2 | 3 }) {
-  const t = teamEntry(w.team);
+  const slug = `${["1st", "2nd", "3rd"][rank - 1]}-prize`;
   return (
     <li className={`fr-prize fr-prize-${rank}`} id={`prize-${rank}`}>
       <div className="fr-card">
-        <Share slug={`${["1st", "2nd", "3rd"][rank - 1]}-prize`} />
+        <Share slug={slug} />
         <Photo people={w.people} />
-        <span className="fr-place">{["1st", "2nd", "3rd"][rank - 1]} prize</span>
+        <span className="fr-place"><AwardIcon />{["1st", "2nd", "3rd"][rank - 1]} prize</span>
         <Info w={w} />
-        {(w.url || t) && <Visit url={w.url ?? t?.url} repo={t?.repo} />}
       </div>
       <div className="lb-block" aria-hidden>
         <span className="lb-num">{rank}</span>
@@ -205,14 +209,13 @@ export default function Leaderboard() {
           <h2 id="fr-tracks" className="fr-leafy"><Leaves /><span>Best <span className="px-letter">t</span>racks</span><Leaves flip /></h2>
           <ul className="fr-tracks">
             {tracks.map((w, i) => {
-              const t = teamEntry(w.team);
+              const slug = w.track.toLowerCase().replace(/ /g, "-");
               return (
                 <li key={i} className="fr-card" id={`track-${i + 1}`}>
-                  <Share slug={w.track.toLowerCase().replace(/ /g, "-")} />
+                  <Share slug={slug} />
                   <Photo people={w.people} />
-                  <span className="fr-place">{w.track || `Track ${i + 1}`}</span>
+                  <span className="fr-place"><AwardIcon track={w.track} />{w.track || `Track ${i + 1}`}</span>
                   <Info w={w} />
-                  {(w.url || t) && <Visit url={w.url ?? t?.url} repo={t?.repo} />}
                 </li>
               );
             })}
