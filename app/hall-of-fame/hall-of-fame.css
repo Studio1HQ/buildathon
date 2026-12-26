@@ -1,10 +1,21 @@
 /* Hall of fame: a wall of the teams' X posts */
 .hf-page { width: min(1180px, 100% - 40px); margin: 0 auto; padding: 150px 0 96px; }
-.hf-header { text-align: center; margin-bottom: 44px; }
+.hf-header { position: relative; z-index: 2; text-align: center; margin-bottom: 44px; }
 .hf-title { display: flex; align-items: center; justify-content: center; gap: 0.24em; white-space: nowrap; }
 .hf-leaves { flex: none; height: 0.92em; width: auto; color: #eda411; }
 .hf-leaves.is-right { transform: scaleX(-1); }
 .hf-intro { margin: 14px auto 0; max-width: 46ch; font-size: 18px; line-height: 1.5; color: #5c5c66; }
+.hf-tag { margin: 18px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: #d9480f; }
+.hf-share { position: relative; display: inline-block; margin-top: 22px; }
+.hf-share .btn { border: 0; font-family: inherit; cursor: pointer; }
+.hf-chev { margin-right: -6px; transition: transform 0.2s; }
+.hf-share [aria-expanded="true"] .hf-chev { transform: rotate(180deg); }
+.hf-places { position: absolute; top: calc(100% + 10px); left: 50%; width: 220px; margin: 0 0 0 -110px; padding: 6px; list-style: none; background: #fff; border: 1px solid #e4e4e9; border-radius: 16px; box-shadow: 0 16px 40px rgb(20 20 40 / 0.14); text-align: left; animation: hf-drop 0.16s ease-out; }
+.hf-places[hidden] { display: none; }
+.hf-places a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: 11px; font-size: 16px; font-weight: 500; color: #16161a; text-decoration: none; }
+.hf-places a:hover, .hf-places a:focus-visible { background: #f3f3f6; }
+@keyframes hf-drop { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .hf-places { animation: none; } }
 .hf-wall { display: flex; flex-direction: column; align-items: center; }
 .hf-cols { display: flex; align-items: flex-start; gap: 20px; width: 100%; }
 .hf-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
@@ -49,6 +60,7 @@
   .hf-title { gap: 0.16em; }
   .hf-leaves { height: 0.72em; }
   .hf-intro { font-size: 16.5px; }
+  .hf-tag { font-size: 23px; }
   .hf-cols { flex-direction: column; gap: 16px; }
   .hf-col { flex: none; width: 100%; gap: 16px; }
 }

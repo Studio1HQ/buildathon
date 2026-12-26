@@ -4,6 +4,7 @@ import { Nav, Reveal } from "@/components/Interactive";
 import { Footer } from "@/components/Site";
 import { nav, site } from "@/lib/content";
 import { famePosts } from "@/lib/hallOfFame";
+import { PostMenu } from "./PostMenu";
 import { PostWall } from "./PostWall";
 
 export const metadata: Metadata = {
@@ -53,7 +54,9 @@ export default function HallOfFame() {
             </span>
             <Leaves flip />
           </h1>
-          <p className="hf-intro">What the teams built at Buildathon 2026, in their own posts.</p>
+          <p className="hf-intro">See what the teams are building, in their own posts. To join them, post about your build with the hashtag and tag @Studio1HQ.</p>
+          <p className="hf-tag">#Buildathon2026</p>
+          <PostMenu />
         </header>
         <PostWall posts={famePosts} />
       </main>
