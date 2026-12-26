@@ -1059,22 +1059,25 @@ a.wm-by:hover { opacity: 0.75; }
 .wm-cal { width: 1.05em; height: 1.05em; flex: none; color: var(--accent); }
 
 /* footer: white like the page; links left, legal right, on the word's edges */
-.footer { background: #fff; }
+.footer { --fw: min(1130px, 100vw - 48px); background: #fff; }
 .pixel-shuffle { background: var(--soft); }
-.footer-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; max-width: 1130px; margin: 48px auto 0; }
-.footer-bar .footer-nav { margin: 0; justify-content: flex-start; gap: 8px 24px; max-width: none; }
-.footer-bar .footer-legal { margin: 0; justify-content: flex-end; }
+.footer-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; max-width: var(--fw); margin: 48px auto 0; }
+.footer-bar .footer-nav { margin: 0; justify-content: flex-start; gap: 8px 20px; max-width: none; }
+.footer-bar .footer-legal { flex: none; flex-wrap: nowrap; margin: 0; justify-content: flex-end; }
 a.footer-made { color: inherit; transition: color 0.2s ease; }
 a.footer-made:hover { color: var(--fg); }
-@media (max-width: 860px) {
+@media (max-width: 1177px) {
   .footer-bar { flex-direction: column; justify-content: center; }
   .footer-bar .footer-nav, .footer-bar .footer-legal { justify-content: center; }
 }
 .wm-cal { width: 1em; height: 1em; color: rgba(15, 15, 15, 0.62); filter: none; }
 /* Shuffle back in the top-right corner of the footer word */
 .pixel-word { position: relative; padding-top: 52px; }
-.pixel-shuffle { position: absolute; top: 0; right: max(0px, calc(50% - 565px)); margin-top: 0; }
-@media (max-width: 520px) { .pixel-shuffle { right: 0; } .pixel-word { padding-top: 48px; } }
+.pixel-shuffle { position: absolute; top: 0; right: calc(50% - var(--fw) / 2); margin-top: 0; }
+/* the word is exactly as wide as the row under it */
+.pixel-letters { --lh: calc(var(--fw) / 5.887); }
+@media (max-width: 720px) { .pixel-letters { --lh: calc(var(--fw) / 6.07); } }
+@media (max-width: 520px) { .pixel-word { padding-top: 52px; } }
 
 /* Notion page cover 1500 x 600: Notion shows a wide middle strip, so art stays inside y 170 to 430 */
 .brand-notion {
