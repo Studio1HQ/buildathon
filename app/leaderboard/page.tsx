@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Anton } from "next/font/google";
 import { PartyPoppers } from "@/components/PartyPoppers";
 import "./leaderboard.css";
 import { Nav, Reveal } from "@/components/Interactive";
@@ -10,9 +9,6 @@ import { Px } from "@/components/Logo";
 import { ShareButton } from "./ShareButton";
 import { awards, finalResults, teamEntry, type Person, type Winner } from "@/lib/finalResults";
 import { leaderboard } from "@/lib/leaderboard";
-
-// The ID card's lettering for names and teams.
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Final results",
@@ -125,7 +121,7 @@ function Share({ slug }: { slug: string }) {
   return a?.who ? <ShareButton slug={slug} what={`${a.who}, ${a.place}`} text={a.text} url={`${site.siteUrl}/leaderboard/${slug}`} /> : null;
 }
 
-/** The winner's details, set like the ID card: a small label over the value in bold capitals. */
+/** The winner's details, laid out like the ID card: a small label over each value. */
 function Info({ w }: { w: Winner }) {
   if (!w.team) return <h3 className="fr-name is-tba">To be announced</h3>;
   const names = w.names ?? w.people?.map((m) => m.name) ?? [];
@@ -187,7 +183,7 @@ export default function Leaderboard() {
       <Reveal />
       <Nav links={nav} cta={site.primaryCta} />
 
-      <main className={`lb-page ${anton.variable}`}>
+      <main className="lb-page">
         <header className="lb-header">
           <h1 className="page-title fr-title">
             <Leaves />
