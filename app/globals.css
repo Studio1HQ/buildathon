@@ -5207,6 +5207,11 @@ html:not(.results-live) .when-results { display: none !important; }
 html.results-live .when-pre-results { display: none !important; }
 /* Grand Finale submissions open at site.finaleSubmitAt (layout.tsx adds html.finale-live) */
 html:not(.finale-live) .when-finale, html.finale-live .when-pre-finale { display: none !important; }
+/* Phones on finale day: Hacker guide and Hall of fame side by side, Submit full width below */
+@media (max-width: 560px) {
+  html.finale-live.reg-closed .hero .ctas { grid-template-columns: 1fr 1fr; width: min(340px, 100%); }
+}
+@media (max-width: 720px) { html.finale-live .hero .ctas > .hero-submit-wrap { order: 1; } }
 .btn-soon { cursor: default; pointer-events: none; opacity: 0.92; }
 
 /* Top community partners post: the 200+ post's system on a petrol ground, ranked list with dividers */
