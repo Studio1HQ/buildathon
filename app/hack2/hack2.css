@@ -18,7 +18,7 @@ body:has(.h2) { background: #111; }
 .h2-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* one long page: sections under each other, a hairline between them; a jump stops right under the bar */
-html:has(.h2), html:has(.h2) body { background: #111; } html:has(.h2) { scroll-padding-top: 0; } .h2 .ny-page { scroll-margin-top: calc(var(--bar) - 1px); } .h2 .ny-page { border: 0 solid; border-image: linear-gradient(90deg, transparent var(--f), var(--line) var(--f) calc(100% - var(--f)), transparent calc(100% - var(--f))) 1; } .h2 .ny-page + .ny-page { border-top-width: 1px; } .h2 .ny-page:last-child { border-bottom-width: 1px; } .h2 .ny-top::after { display: none; }
+html:has(.h2), html:has(.h2) body { background: #111; } html:has(.h2) { scroll-padding-top: 0; } .h2 .ny-page { scroll-margin-top: calc(var(--bar) - 1px); } .h2 .ny-page { border: 0 solid transparent; border-image: linear-gradient(90deg, transparent var(--f), var(--line) var(--f) calc(100% - var(--f)), transparent calc(100% - var(--f))) 1; } .h2 .ny-page + .ny-page { border-top-width: 1px; } .h2 .ny-page:last-child { border-bottom-width: 1px; } .h2 .ny-top::after { display: none; }
 
 /* the bar: name, plain links, then the RSVP button and the small ID card; all inside the frame, with a line where the first page splits */
 .h2-bar { position: sticky; top: 0; z-index: 8; box-sizing: border-box; display: flex; align-items: center; height: var(--bar); padding: 0 clamp(24px, 5vw, 96px); background: var(--bg); font-size: clamp(13.5px, 0.9vw, 20px); letter-spacing: -0.012em; }
@@ -96,7 +96,7 @@ html:has(.h2), html:has(.h2) body { background: #111; } html:has(.h2) { scroll-p
 @media (max-width: 480px) { .h2-sponsors .h2-pill { padding: 0 1.1em; font-size: clamp(12px, 3.75vw, 14px); } }
 
 /* the last event: three frames, each moving between three photos, left to right */
-.h2 .h2-last { min-height: 0; padding-bottom: clamp(32px, 3.6vw, 80px); border: 0 solid; border-image: linear-gradient(90deg, transparent var(--f), var(--line) var(--f) calc(100% - var(--f)), transparent calc(100% - var(--f))) 1; border-top-width: 1px; }
+.h2 .h2-last { min-height: 0; padding-bottom: clamp(32px, 3.6vw, 80px); }
 .h2-last ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 .h2-last li { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 2px; background: #0c0e12; } .h2-last li img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 /* a turn: the next photo fades in over the one before, which stays whole underneath, so a frame is never empty or dim */
