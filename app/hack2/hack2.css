@@ -1,0 +1,202 @@
+/* The look of /hack2. Layout, sizes and type come from ../newyearhack/nyh.css; this file only changes colours, lines, buttons and pictures. */
+body:has(.h2) { background: #111; }
+.nyh.h2 {
+  --bg: #111; --fg: #d2d2d0; --card: #171717; --dim: color-mix(in srgb, var(--fg) 64%, var(--bg)); --line: color-mix(in srgb, var(--fg) 15%, var(--bg)); --edge-line: color-mix(in srgb, var(--fg) 30%, var(--bg)); --navy: var(--fg);
+  --s1: #ffffff; --s2: #c3c9d0; --s3: #7d858e; /* silver: light, middle, shade */
+  /* the frame: two thin lines down the page, --f in from each side; words and cards start --out inside them */
+  --out: clamp(12px, 1.7vw, 34px); --f: calc(clamp(24px, 5vw, 96px) - var(--out)); --lid: clamp(14px, 1.7vw, 34px); padding-block: var(--lid);
+  --studio: url("/studio1-logo-on-dark.svg"); --bar: clamp(56px, 4vw, 84px); background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased;
+}
+
+.h2 ::selection { background: var(--fg); color: var(--bg); }
+.h2 :is(a, button):focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+/* the year: a small outlined badge at the top of the letters */
+.h2-year { display: inline-block; box-sizing: border-box; margin-left: 0.32em; padding: 0.2em 0.24em 0.2em 0.2em; border: 0.09em solid currentColor; border-radius: 0.3em; font-size: 0.36em; font-style: normal; font-weight: 600; line-height: 0.86; letter-spacing: -0.03em; vertical-align: 0.6em; }
+.h2-name .h2-year { font-size: 0.56em; vertical-align: 0.22em; border-width: 1px; } .h2-panel .h2-year { font-size: 0.55em; vertical-align: 0.42em; }
+.h2-year::before { content: "27"; }
+.h2-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* one long page: sections under each other, a hairline between them; a jump stops right under the bar */
+html:has(.h2), html:has(.h2) body { background: #111; } html:has(.h2) { scroll-padding-top: 0; } .h2 .ny-page { scroll-margin-top: calc(var(--bar) - 1px); } .h2 .ny-page { border: 0 solid; border-image: linear-gradient(90deg, transparent var(--f), var(--line) var(--f) calc(100% - var(--f)), transparent calc(100% - var(--f))) 1; } .h2 .ny-page + .ny-page { border-top-width: 1px; } .h2 .ny-page:last-child { border-bottom-width: 1px; } .h2 .ny-top::after { display: none; }
+
+/* the bar: name, plain links, then the RSVP button and the small ID card; all inside the frame, with a line where the first page splits */
+.h2-bar { position: sticky; top: 0; z-index: 8; box-sizing: border-box; display: flex; align-items: center; height: var(--bar); padding: 0 clamp(24px, 5vw, 96px); background: var(--bg); font-size: clamp(13.5px, 0.9vw, 20px); letter-spacing: -0.012em; }
+.h2-bar::before { content: ""; position: absolute; top: 0; bottom: 0; pointer-events: none; border: 1px solid var(--line); } .h2-bar::before { left: var(--f); right: var(--f); }
+.h2-bar a { color: inherit; text-decoration: none; } .h2-name { flex: none; font-size: 1.36em; font-weight: 600; line-height: 0.88; letter-spacing: -0.055em; }
+.h2 .h2-studio { flex: none; display: flex; align-items: center; gap: 0.4em; margin-left: 1.2em; color: var(--dim); } .h2-studio i { display: block; height: 1.25em; aspect-ratio: 669 / 160; background: var(--studio) left / contain no-repeat; }
+.h2-bar ul { flex: 1; display: flex; gap: 2em; margin: 0 0 0 2.8em; padding: 0; list-style: none; } .h2-bar li a { display: block; padding: 0.5em 0; color: var(--dim); text-transform: capitalize; transition: color 0.15s ease; } .h2-bar li a:hover, .h2-bar li a[aria-current] { color: var(--fg); }
+.h2-do { flex: none; box-sizing: border-box; display: flex; align-items: center; height: 2.5em; margin-left: 0.75em; padding: 0 1em; border: 1px solid var(--edge-line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; font-weight: 500; letter-spacing: inherit; white-space: nowrap; cursor: pointer; transition: background 0.15s ease; } .h2-do:hover { background: color-mix(in srgb, var(--fg) 14%, var(--bg)); }
+
+.h2-menu { display: none; }
+@media (max-width: 1360px) { .h2-bar ul { gap: 1.2em; margin-left: 2.2em; } }
+/* narrower: the links move closer, so "by Studio1" is there in full on every screen */
+@media (max-width: 1120px) { .h2-bar ul { gap: clamp(12px, 2.6vw - 9px, 24px); margin-left: 22px; } .h2 .h2-studio { margin-left: 15px; } }
+@media (max-width: 960px) { .h2-bar li a { font-size: 12.5px; } }
+@media (max-width: 860px) {
+  .nyh.h2 { --bar: 60px; --f: 0px; --lid: 0px; } .h2-bar::before { border-width: 0 0 1px; } .h2-bar { padding: 0 20px; font-size: 15px; } .h2-name { font-size: 19px; } .h2 .h2-studio { margin: 0 auto 0 14px; font-size: 14px; }
+  .h2-do { height: 36px; padding: 0 0.85em; font-size: 14px; }
+  .h2-menu { position: relative; display: block; flex: none; width: 40px; height: 44px; margin: 0 -10px 0 4px; padding: 0; border: 0; background: none; cursor: pointer; } .h2-menu i { position: absolute; left: 10px; width: 20px; height: 1.5px; background: var(--fg); transition: transform 0.2s ease; } .h2-menu i:first-child { top: 18px; } .h2-menu i:last-child { top: 25px; }
+  [data-open] .h2-menu i:first-child { transform: translateY(3.5px) rotate(45deg); } [data-open] .h2-menu i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .h2-bar ul { position: absolute; top: 100%; left: 0; right: 0; display: none; margin: 0; padding: 4px 20px 16px; background: var(--bg); border-bottom: 1px solid var(--line); } .h2-bar[data-open] ul { display: block; } .h2-bar li + li { border-top: 1px solid var(--line); } .h2-bar li a { padding: 14px 0; font-size: 17px; color: var(--fg); }
+}
+/* phones: everything a size smaller, so the whole bar fits on one line */
+@media (max-width: 480px) {
+  .h2-bar { padding: 0 16px; } .h2-name { font-size: 18px; } .h2 .h2-studio { margin-left: 10px; font-size: 13px; gap: 4px; } .h2-do { height: 32px; margin-left: 0; padding: 0 0.7em; font-size: 12.5px; }
+  .h2-menu { width: 36px; margin: 0 -8px 0 2px; } .h2-menu i { left: 8px; } .h2-bar ul { padding-inline: 16px; }
+}
+@media (max-width: 384px) { .h2-bar { padding: 0 14px; } .h2-name { font-size: 16px; } .h2 .h2-studio { margin-left: 9px; font-size: 12px; } .h2-do { padding: 0 0.65em; font-size: 12px; } }
+@media (max-width: 350px) { .h2-bar { padding: 0 12px; } .h2-do span { display: none; } }
+
+/* first page */
+.h2 .ny-hero { background: var(--bg); color: var(--fg); min-height: max(100svh - var(--bar) - var(--lid), 310px); } .h2 .ny-hero::after { box-shadow: none; }
+/* the frame goes on over everything in it, so no box can cover its lines */
+@media (min-width: 861px) { .h2 .ny-hero:not(:has(.inv))::before { content: ""; position: absolute; z-index: 4; inset: 0 var(--f); border: solid var(--line); border-width: 0 1px; pointer-events: none; } }
+/* the event's mountain as a two-ink grain print; always wide enough for its panel, and the peak is never cut */
+.h2 .ny-mountain { container-type: size; background: #3274a6; overflow: hidden; } .h2 .ny-mountain::before { content: ""; position: absolute; inset: 0; background: url("/hack2/mountain-grain.png") 48% 100% / max(101cqw, min(150cqw, 193cqh)) auto no-repeat; }
+/* wide screens: the frame again. Words on the left; on the right the partners in two boxes, and the mountain in a panel under them */
+@media (min-aspect-ratio: 1001/1000) {
+  .h2 .ny-hero { --t: max(50px, min(8.4vw, 17.5svh)); --l: clamp(17px, 1.9vw, 44px); display: grid; grid-template: clamp(104px, 20svh, 230px) 1fr / 3fr 2fr; padding: 0 var(--f); }
+  .h2 .ny-hero::after { grid-area: 2 / 2; position: static; background: var(--card); border-left: 1px solid var(--line); }
+  .h2 .ny-head { grid-area: 1 / 1 / 3 / 2; position: relative; inset: auto; width: auto; align-items: flex-start; padding: 24px 24px 3svh var(--out); text-align: left; } .h2 .ny-head > h1 { margin-left: -0.045em; }
+  .h2 .ny-by { grid-area: 1 / 2; position: relative; inset: auto; height: auto; }
+  .h2 .ny-mountain { grid-area: 2 / 2; position: relative; z-index: 0; inset: auto; width: auto; height: auto; margin-left: 1px; }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-width: 860px) { .h2 .ny-hero { --t: clamp(40px, 15svh, 68px); --l: 16px; } .h2 .ny-head { padding-left: 20px; } .h2 .ny-host { display: none; } }
+/* the partners: two boxes in thin lines */
+.h2 .ny-by { box-sizing: border-box; display: grid; grid-template-columns: 2fr 1fr; align-items: stretch; border: solid var(--line); border-width: 0 0 1px 1px; background: var(--bg); color: var(--fg); font-size: clamp(12px, 0.94vw, 30px); }
+.h2 .ny-by > div, .h2 .ny-by > div:first-child { display: grid; grid-template: auto 1fr / 1fr 1fr; align-items: stretch; justify-items: stretch; gap: 0; padding: 0; } .h2 .ny-by > div + div { grid-template-columns: 1fr; border-left: 1px solid var(--line); }
+.h2 .ny-by span { justify-content: center; gap: 0.6em; padding: 0.5em 0.4em; border-bottom: 1px solid var(--line); color: var(--dim); font-size: 0.94em; } .h2 .ny-by span svg { height: 1.95em; color: color-mix(in srgb, var(--fg) 82%, var(--bg)); }
+.h2 .ny-by a { justify-content: center; height: auto; padding: 0.9em 0.6em; } .h2 .ny-by a + a { border-left: 1px solid var(--line); }
+.h2 .ny-by img { height: 1.95em; } .h2 .ny-by a + a img { height: 1.4em; } .h2 .ny-by div + div img { height: 1.24em; }
+.h2 .ny-pool a { padding: 0.72em 1.4em 0.76em 1em; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--edge-line); } .h2 .ny-pool a:hover { background: none; box-shadow: inset 0 0 0 1px var(--fg); }
+.h2 .ny-pool .fr-award { flex: none; width: 1.3em; height: 1.3em; margin: -0.15em 0; }
+.h2 .ny-line { color: var(--dim); } .h2 .ny-host { color: var(--dim); } .h2 .ny-host img { filter: none; content: var(--studio); }
+.h2 .nyh-btn { border: 1px solid var(--edge-line); border-radius: 999px; background: none; color: var(--fg); transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; } .h2 .nyh-btn:hover { border-color: var(--fg); background: none; color: var(--fg); }
+.h2 .nyh-get { border-color: var(--fg); background: var(--fg); color: var(--bg); } .h2 .nyh-get:hover { background: color-mix(in srgb, var(--fg) 86%, var(--bg)); color: var(--bg); }
+
+/* the other pages */
+.h2 .ny-sheet { --ink: var(--fg); --hair: var(--line); color: var(--dim); background: linear-gradient(var(--hair) 0 0) calc(var(--m) - var(--out)) 0 / 1px 100% no-repeat, linear-gradient(var(--hair) 0 0) calc(100% - var(--m) + var(--out)) 0 / 1px 100% no-repeat, var(--bg); }
+/* heading row: title, a grey sentence under it, a button at the right */
+.h2 .ny-top { display: flex; align-items: center; justify-content: space-between; gap: 2em; margin-bottom: 0; padding-bottom: calc(2.6 * var(--u)); } .h2 .ny-top p { max-width: 41em; margin-top: 1.1em; padding: 0; font-family: inherit; font-size: max(16px, 1.3 * var(--u)); line-height: 1.5; letter-spacing: -0.012em; } .h2 .ny-top .h2-join { flex: none; align-self: center; margin: 0; }
+.h2 .ny-sheet mark { background: none; padding: 0; margin: 0; color: var(--fg); }
+.h2 .ny-art { background-position: center; background-size: contain; background-repeat: no-repeat; background-origin: content-box; box-sizing: border-box; filter: drop-shadow(0 1.1em 1.1em rgb(0 0 0 / 0.38)); }
+.h2 .ny-cards > li { border: 1px solid var(--line); border-radius: 2px; background: none; } .h2 .ny-cards:not(.ny-notes) > li { transition: border-color 0.2s ease; } .h2 .ny-cards:not(.ny-notes) > li:hover { border-color: var(--edge-line); }
+.h2 .ny-cards:not(.ny-notes) .ny-art { transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); } .h2 .ny-cards:not(.ny-notes) > li:hover .ny-art { scale: 1.03; }
+.h2 .ny-cards.ny-notes > li > .ny-art { top: calc(1.5 * var(--u)); right: calc(1.7 * var(--u)); width: calc(5.6 * var(--u)); height: calc(5.6 * var(--u)); } .h2 .ny-notes h3 { display: flex; align-items: center; min-height: calc(5.2 * var(--u)); padding-right: calc(6.2 * var(--u)); }
+.h2 .ny-soc svg, .h2 .ny-soc svg + svg { background: var(--fg); color: var(--bg); box-shadow: 0 0 0 2px var(--card); }
+/* sponsors: a small label sits on each thin-lined box, the logos large and centred */
+.h2 .h2-sponsors { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); align-content: start; min-height: 0; padding-bottom: clamp(32px, 3.6vw, 80px); } .h2-sponsors > header, .h2-sponsors > header + div { grid-column: 1 / -1; } .h2-sponsors > header { display: flex; align-items: center; justify-content: space-between; gap: 1em; } .h2-sponsors > div { margin-top: calc(3.4 * var(--u)); }
+.h2 .h2-sponsors h3 { width: max-content; margin: 0; padding: 0.75em 0.9em 0.7em; background: #3274a6; color: #fff; font-family: var(--ny-mono), monospace; font-size: clamp(12px, 0.92vw, 19px); font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+.h2-sponsors ul { display: flex; margin: 0; padding: 0; border: 1px solid var(--line); list-style: none; } .h2-sponsors li { flex: 1 1 0; min-width: 0; } .h2-sponsors li + li { border-left: 1px solid var(--line); }
+.h2-sponsors li a { display: grid; place-items: center; height: clamp(150px, 13.6vw, 300px); transition: background 0.2s ease; } .h2-sponsors li a:hover { background: color-mix(in srgb, var(--fg) 5%, var(--bg)); } .h2-sponsors li a:focus-visible { outline: 2px solid var(--fg); outline-offset: -6px; }
+.h2-sponsors { --logo: clamp(30px, 3.3vw, 72px); } .h2-sponsors img { display: block; width: auto; height: var(--logo); } .h2-sponsors .is-cybedefend { height: calc(var(--logo) * 0.72); } .h2-sponsors .is-anchor-white { height: calc(var(--logo) * 0.76); } .h2-sponsors .is-one-forms-white { height: calc(var(--logo) * 1.42); }
+@media (max-width: 860px) { .h2-sponsors > div { margin-top: 26px; } .h2-sponsors li a { height: 124px; } } @media (max-width: 520px) { .h2-sponsors { --logo: 27px; } .h2-sponsors li a { height: 108px; } } @media (max-width: 350px) { .h2-sponsors { --logo: 23px; } }
+.h2-pill { display: inline-flex; align-items: center; flex: none; height: 2.9em; padding: 0 1.4em; border: 0; border-radius: 999px; background: var(--fg); color: var(--bg); font: inherit; font-size: clamp(15px, 1.05vw, 23px); font-weight: 500; line-height: 1; letter-spacing: -0.015em; white-space: nowrap; text-decoration: none; transition: opacity 0.15s ease; } .h2-pill:hover { opacity: 0.86; } .h2-pill:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (max-width: 480px) { .h2-sponsors .h2-pill { padding: 0 1.1em; font-size: clamp(12px, 3.75vw, 14px); } }
+
+/* the last event: three frames, each moving between three photos, left to right */
+.h2 .h2-last { min-height: 0; padding-bottom: clamp(32px, 3.6vw, 80px); border: 0 solid; border-image: linear-gradient(90deg, transparent var(--f), var(--line) var(--f) calc(100% - var(--f)), transparent calc(100% - var(--f))) 1; border-top-width: 1px; }
+.h2-last ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.h2-last li { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 2px; background: #0c0e12; } .h2-last li img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* a turn: the next photo fades in over the one before, which stays whole underneath, so a frame is never empty or dim */
+.h2-last li img { opacity: 0; transform: scale(1.045); will-change: opacity, transform; backface-visibility: hidden; } .h2-last li .is-was { z-index: 1; opacity: 1; transform: none; }
+.h2-last li .is-on { z-index: 2; opacity: 1; transform: none; transition: opacity 1.5s cubic-bezier(0.45, 0, 0.25, 1), transform 2.4s cubic-bezier(0.16, 1, 0.3, 1); } .h2-last li:nth-child(2) .is-on { transition-delay: 0.18s; } .h2-last li:nth-child(3) .is-on { transition-delay: 0.36s; }
+.h2-last footer { display: flex; align-items: center; justify-content: space-between; gap: 0.8em 2em; margin-top: calc(1.7 * var(--u)); font-size: max(15px, 1.15 * var(--u)); line-height: 1.3; letter-spacing: -0.012em; } .h2 .h2-last footer p { display: flex; align-items: center; gap: 0.5em; margin: 0; color: var(--dim); font-size: inherit; }
+.h2 .h2-last footer p + p { color: var(--fg); } .h2-last footer { --l: max(15px, 1.15 * var(--u)); } .h2 .h2-last footer img { display: block; width: auto; height: calc(1.15 * var(--l)); }
+.h2 .h2-last footer .h2-by { display: flex; align-items: center; gap: 0.4em; margin-left: 0.2em; padding-left: 0.75em; border-left: 1px solid var(--edge-line); color: var(--dim); font-size: calc(0.86 * var(--l)); line-height: 1.25; text-decoration: none; } .h2-by i { width: calc(1.12em * 669 / 160); height: 1.12em; background: var(--studio) left / contain no-repeat; }
+.h2-blur > span { display: inline-block; white-space: pre; transition: opacity 0.8s ease, filter 0.8s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); } .h2-blur[data-wait] > span { opacity: 0; filter: blur(14px); translate: 0 0.28em; transition: none; }
+@media (max-width: 860px) { .h2-last ul { grid-template-columns: 1fr 1fr; } .h2-last li:nth-child(2) { grid-column: 1 / -1; order: -1; } .h2-last footer { --l: 15px; flex-wrap: wrap; margin-top: 18px; white-space: nowrap; font-size: clamp(12px, 3.7vw, 15px); } }
+@media (prefers-reduced-motion: reduce) { .h2-last li img { transition: none; } }
+.ny-anchor { width: calc(0.84em * 114 / 20); height: 0.84em; background: currentColor; -webkit-mask: url("/newyearhack/partners/anchor-white.svg") left / contain no-repeat; mask: url("/newyearhack/partners/anchor-white.svg") left / contain no-repeat; }
+.h2-prizes { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.h2-prizes li { display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; min-width: 0; min-height: calc(26 * var(--u)); padding: calc(2.7 * var(--u)); border: 1px solid var(--line); border-radius: 2px; background: var(--bg); transition: border-color 0.2s ease; } .h2-prizes li:not(:last-child):hover { border-color: var(--edge-line); }
+.h2-prizes li > div { display: flex; align-items: center; justify-content: space-between; align-self: stretch; height: 1.6em; margin-bottom: 1.5em; color: var(--fg); font-size: max(20px, 1.65 * var(--u)); } .h2-prizes .ny-hush { font-weight: 600; letter-spacing: -0.04em; } .h2-prizes .ny-soc { margin: 0; font-size: 1.05em; }
+.h2-s1 { display: block; height: 1.15em; aspect-ratio: 669 / 160; background: var(--studio) left / contain no-repeat; }
+.h2 .h2-prizes h3 { font-size: max(19px, 1.5 * var(--u)); letter-spacing: -0.035em; line-height: 1.2; } .h2 .h2-prizes p { max-width: 24em; margin: 0.65em 0 1.8em; font-size: max(16px, 1.22 * var(--u)); line-height: 1.5; } .h2 .h2-prizes .h2-join { align-self: flex-start; margin-top: auto; }
+.h2 .h2-prizes p { color: color-mix(in srgb, var(--fg) 84%, var(--bg)); } .h2-prizes li:not(:last-child) { background: radial-gradient(130% 105% at 100% 100%, var(--g1), var(--g2) 28%, var(--g3) 52%, transparent 82%), var(--bg); }
+.h2-prizes strong { font-weight: 600; letter-spacing: -0.04em; } .h2 .h2-prizes li:last-child { align-items: stretch; padding: 0; border: 0; } .h2-prizes li:last-child .ny-art { flex: 1; }
+/* room around the objects, so none of them touches a title or a card's edge */
+.h2 .ny-pair a { font-size: max(26px, 2.15 * var(--u)); } .h2 .ny-cards:not(.ny-notes) > li > .ny-art { padding: 3% 6% 5%; } .h2 .ny-pair > li > .ny-art { padding: 7% 5%; } .h2-prizes .ny-art { padding: 2%; }
+@media (max-width: 860px) { .h2 .ny-cards:not(.ny-notes) > li > .ny-art { padding: 4px; } }
+/* the six steps: outlined squares like the prizes, each with a round silver icon, its name and a grey line */
+.h2 .h2-when { min-height: 0; }
+.h2 .h2-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.h2-steps li { box-sizing: border-box; min-height: calc(17 * var(--u)); padding: calc(2.4 * var(--u)); border: 1px solid var(--line); border-radius: 2px; transition: border-color 0.2s ease; } .h2-steps li:hover { border-color: var(--edge-line); }
+.h2 .h2-steps .ny-art { display: block; width: calc(8 * var(--u)); height: calc(7.4 * var(--u)); min-height: 0; margin: 0 0 calc(1.5 * var(--u)); background-position: 0 50%; transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: 0 50%; } .h2-steps li:hover .ny-art { scale: 1.04; }
+.h2 .h2-steps h3 { font-size: max(19px, 1.5 * var(--u)); letter-spacing: -0.035em; line-height: 1.3; } .h2 .h2-steps p { max-width: 22em; margin-top: 0.2em; font-size: max(16px, 1.22 * var(--u)); line-height: 1.5; }
+@media (max-width: 860px) { .h2 .ny-top { flex-direction: column; align-items: stretch; gap: 18px; padding-bottom: 24px; } .h2 .ny-top p { margin-top: 12px; font-size: 15px; } .h2 .ny-top .h2-join { align-self: flex-start; height: 44px; }
+  .h2 .h2-steps { grid-template-columns: 1fr 1fr; } .h2 .h2-steps li { min-height: 0; padding: 18px 14px 20px 16px; } .h2 .h2-steps .ny-art { width: 76px; height: 70px; margin-bottom: 14px; } .h2 .h2-steps p { font-size: 15px; line-height: 1.42; } }
+/* upright tablets: a section is as tall as what is in it, not as the screen */
+@media (max-aspect-ratio: 1/1) and (min-width: 861px) { .h2 .ny-sheet { min-height: 0; padding-block: 44px; } .h2 .ny-cards:not(.ny-notes) > li > .ny-art { min-height: 260px; } }
+@media (max-width: 1080px) and (min-width: 861px) { .h2-prizes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .h2-prizes { grid-template-columns: 1fr; } .h2-prizes li { min-height: 0; padding: 24px 22px; } .h2 .h2-prizes li:last-child { order: -1; height: 210px; } .h2 .h2-prizes .h2-join { height: 44px; margin-top: 0; } }
+@media (max-width: 860px) { .h2 .ny-sheet { background: var(--bg); } .h2 .ny-cards.ny-notes { gap: 14px; } .h2 .ny-cards.ny-notes > li > .ny-art { top: 12px; right: 16px; width: 54px; height: 54px; } .h2 .ny-notes h3 { min-height: 50px; padding-right: 64px; } }
+
+/* register now: a hairline grid, words and partners on the left, the panel on the right */
+.h2 .h2-reg { --m: var(--f); --side: 40%; --pad-in: clamp(24px, 3.3vw, 64px); display: grid; grid-template: 1fr auto / 1fr var(--side); padding-block: 0; background: linear-gradient(var(--hair) 0 0) var(--m) 0 / 1px 100% no-repeat, linear-gradient(var(--hair) 0 0) calc(100% - var(--m)) 0 / 1px 100% no-repeat, var(--bg); }
+.h2-say { display: flex; flex-direction: column; justify-content: center; padding: var(--pad-in); padding-left: var(--out); } .h2 .h2-say h2 { font-size: max(48px, min(7 * var(--u), 6.6vw)); }
+.h2 .h2-lead { margin: 1.1em 0 1.5em; font-size: max(20px, 1.9 * var(--u)); font-weight: 500; letter-spacing: -0.035em; line-height: 1.2; }
+.h2 .h2-say li { position: relative; padding: 0.4em 0 0.4em 1.5em; font-size: max(16px, 1.25 * var(--u)); color: var(--fg); } .h2 .h2-say li::before { content: ""; position: absolute; left: 0.15em; top: 1em; width: 0.32em; height: 0.32em; border-radius: 50%; background: var(--dim); }
+.h2-with { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1em 2em; padding: calc(2.6 * var(--u)) var(--pad-in) calc(2.6 * var(--u)) var(--out); border-top: 1px solid var(--line); } .h2-with > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9em 1.5em; }
+.h2-with a { display: flex; transition: opacity 0.18s ease; } .h2-with a:hover { opacity: 0.7; } .h2-with img { display: block; width: auto; height: 1.35em; } .h2-with div:first-child a:first-of-type img { height: 1.8em; }
+.h2-panel { grid-area: 1 / 2 / 3 / 3; align-self: stretch; display: flex; flex-direction: column; justify-content: center; margin-block: calc(7 * var(--u)); padding: var(--pad-in); background: var(--card); border: solid var(--line); border-width: 1px 0 1px 1px; }
+.h2-reg::before { content: ""; position: absolute; top: 0; bottom: 0; right: var(--m); width: calc((100% - 2 * var(--m)) * 0.4); box-sizing: border-box; border: solid var(--line); border-width: 0 1px; background: linear-gradient(var(--bg) 0 0) 50% / 1px 100%, linear-gradient(#1c486b 0 0) 0 0 / 50.1% 50%, linear-gradient(#3274a6 0 0) 100% 0 / 50.1% 50%, linear-gradient(#5f9cc8 0 0) 0 100% / 50.1% 50%, linear-gradient(#a9cee6 0 0) 100% 100% / 50.1% 50%; background-repeat: no-repeat; } .h2-reg > * { position: relative; }
+.h2-panel dl { margin: 1.2em 0 0; } .h2-panel dl > div { display: flex; justify-content: space-between; gap: 1em; padding: 1em 0; border-bottom: 1px solid var(--line); font-size: max(15px, 1.15 * var(--u)); } .h2-panel dt { font-family: var(--ny-mono), monospace; font-size: 0.86em; } .h2-panel dd { margin: 0; color: var(--fg); font-weight: 500; }
+.h2 .h2-join { align-self: flex-end; display: inline-flex; align-items: center; gap: 0.8em; height: 2.9em; margin-top: 2.2em; padding: 0 1.4em; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: max(15px, 1.15 * var(--u)); font-weight: 500; transition: background 0.2s ease; } .h2 .h2-join:hover { background: color-mix(in srgb, var(--fg) 86%, var(--bg)); } .h2-join svg { width: 1em; height: 1em; }
+@media (max-width: 860px) {
+  .h2 .h2-reg { --m: 20px; grid-template: auto / 1fr; min-height: 0; padding-bottom: 28px; background: var(--bg); } .h2-reg::before { display: none; }
+  .h2-say { padding: 36px 0 28px; } .h2-panel { grid-area: auto; order: 1; margin: 0; padding: 24px 20px; border-width: 1px; } .h2-with { order: 2; justify-content: flex-start; gap: 22px 36px; padding: 26px 0 4px; border: 0; font-size: 14px; } .h2-with p { width: 100%; } .h2 .h2-join { align-self: stretch; justify-content: center; height: 48px; margin-top: 24px; }
+}
+
+@media (min-aspect-ratio: 1001/1000) and (max-width: 860px) { .h2 .ny-by { font-size: 10.5px; } .h2 .ny-by span { padding: 0.35em 0.2em; } }
+
+/* upright screens: words above, the mountain below */
+@media (max-aspect-ratio: 1/1) {
+  .h2 .ny-head { background: var(--bg); }
+  .h2 .ny-hero { height: calc(100svh - var(--bar) - var(--lid)); }
+  .h2 .ny-mountain { left: 0; right: auto; width: 100%; height: auto; }
+  .h2 .ny-by { top: 0; left: var(--f); right: var(--f); height: auto; border-width: 0 0 1px; font-size: clamp(9.6px, 3.05vw, 15px); } .h2 .ny-by a { padding: 1.15em 0.6em; } .h2 .ny-by img { filter: none; opacity: 1; }
+}
+
+@media (max-aspect-ratio: 1/1) and (min-width: 861px) { .h2 .ny-mountain { width: calc(100% - 2 * var(--f)); } }
+
+/* the invitation: its first step in this page's colours, then the postcard as it is */
+.h2 .inv::before { background: rgb(10 10 10 / 0.86); } .h2 .inv-close, .h2 .inv-close:hover { background: none; }
+.h2 .ask form { --ink: var(--fg); background: var(--card); } .h2 .ask input { font-family: var(--ny-sans), sans-serif; } .h2 .ask button { border-radius: 999px; background: var(--fg); color: var(--bg); font-family: var(--ny-sans), sans-serif; } .h2 .ask button:hover { background: color-mix(in srgb, var(--fg) 86%, var(--bg)); }
+@media (prefers-reduced-motion: reduce) { .h2-menu i, .h2 .ny-art { transition: none !important; } }
+
+/* the blue glow, only in two places: behind the track objects and inside the prize cards */
+.nyh.h2 { --g1: #3a80b3; --g2: #245a83; --g3: #173850; }
+.h2 #tracks .ny-cards > li { background: radial-gradient(135% 82% at 100% 0, var(--g1), var(--g2) 28%, var(--g3) 52%, transparent 84%); }
+@media (max-width: 860px) { .h2 #tracks .ny-cards > li { background: radial-gradient(110% 150% at 0 100%, var(--g1), var(--g2) 24%, var(--g3) 48%, transparent 78%); } }
+
+/* "tell a friend" and "RSVP": two buttons of one kind, sharing the width of the card; then the window the first one opens */
+.h2-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .h2 .h2-acts .h2-join { justify-content: center; } .h2 .h2-tell { border: 0; font-family: inherit; letter-spacing: inherit; cursor: pointer; }
+@media (max-width: 860px) { .h2 .h2-acts .h2-join { padding: 0 0.6em; } }
+.h2-share { box-sizing: border-box; width: min(460px, 100vw - 32px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; overflow: auto; border: 1px solid var(--edge-line); border-radius: 14px; background: var(--card); color: var(--fg); font-size: 15px; line-height: 1.5; letter-spacing: -0.012em; text-align: left; } .h2-share::backdrop { background: rgb(8 8 8 / 0.72); }
+.h2-share > div { padding: 22px; } .h2-share header { display: flex; align-items: center; justify-content: space-between; } .h2-share strong { font-size: 26px; font-weight: 600; line-height: 1.1; letter-spacing: -0.05em; }
+.h2-share header button { display: grid; place-items: center; width: 34px; height: 34px; margin: -4px -6px -4px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--dim); cursor: pointer; } .h2-share header button:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); color: var(--fg); } .h2-share header svg { width: 18px; }
+.h2 .h2-share p { margin: 8px 0 18px; color: var(--dim); font-size: 15px; line-height: 1.5; } .h2-share img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; box-sizing: border-box; }
+.h2-copy { display: flex; align-items: center; margin: 14px 0 10px; padding: 4px; border: 1px solid var(--edge-line); border-radius: 10px; } .h2-copy:focus-within { border-color: var(--dim); } .h2-copy input { flex: 1; min-width: 0; padding: 0 10px; border: 0; outline: 0; background: none; color: var(--dim); font: inherit; font-size: 14px; text-overflow: ellipsis; } .h2-copy button { flex: none; min-width: 92px; height: 36px; padding: 0 14px; border: 0; border-radius: 7px; background: var(--fg); color: var(--bg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; } .h2-copy button:hover { opacity: 0.88; }
+.h2-share ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; } .h2-share li { margin: 0; padding: 0; } .h2-share li::before { content: none; } .h2-share li a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border: 1px solid var(--edge-line); border-radius: 10px; color: var(--fg); font-size: 14px; font-weight: 500; text-decoration: none; } .h2-share li a:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); } .h2-share li svg { width: 16px; height: 16px; }
+.h2-share :is(button, a):focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+@media (max-width: 420px) { .h2-share > div { padding: 18px; } .h2-share ul { grid-template-columns: 1.25fr 1.1fr 0.8fr; gap: 8px; } .h2-share li a { gap: 6px; font-size: 13px; } .h2-copy button { min-width: 82px; padding: 0 10px; } .h2-copy input { padding: 0 8px; font-size: 13px; } }
+@media (max-width: 350px) { .h2-share li a { gap: 4px; font-size: 12px; } .h2-share li svg { width: 14px; } }
+@media (prefers-reduced-motion: no-preference) { .h2-share[open] { animation: h2-share 0.18s ease-out; } @keyframes h2-share { from { opacity: 0; transform: translateY(8px); } } }
+
+/* the silver ID card at the end of the bar */
+.h2-id { flex: none; display: block; margin-left: 1em; } .h2-id img { display: block; width: auto; height: 2.5em; transition: transform 0.2s ease; } .h2-id:hover img { transform: scale(1.06); } .h2-id:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 860px) { .h2-id { margin-left: 12px; } .h2-id img { height: 36px; } } @media (max-width: 480px) { .h2-id { margin-left: 10px; } .h2-id img { height: 32px; } }
+/* a line between the names and the links, from the top of the bar to its bottom */
+@media (min-width: 861px) { .h2-bar ul { align-self: stretch; align-items: center; margin-left: 1.7em; padding-left: 1.7em; border-left: 1px solid var(--line); } }
+@media (min-width: 861px) and (max-width: 1120px) { .h2-bar ul { margin-left: 14px; padding-left: 14px; } }
+/* the 404 page */
+.h2-lost { display: grid; grid-template-columns: 3fr 2fr; box-sizing: border-box; min-height: calc(100svh - var(--bar) - var(--lid)); margin: 0 var(--f); border: solid var(--line); border-width: 0 1px 1px; }
+.h2-lost > div { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px clamp(24px, 5vw, 96px) 40px var(--out); }
+.h2 .h2-lost-tag { margin: 0; padding: 0.24em 0.5em 0.22em; border: 2px solid var(--fg); border-radius: 0.36em; color: var(--fg); font-size: clamp(22px, 1.9vw, 36px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.h2 .h2-lost h1 { max-width: 7.5em; margin: 0.32em 0 0 -0.045em; color: var(--fg); font-family: inherit; font-size: clamp(50px, min(7.4vw, 16svh), 150px); font-weight: 600; line-height: 0.9; letter-spacing: -0.068em; text-wrap: balance; }
+.h2 .h2-lost h1 + p { max-width: 27em; margin: 1.5em 0 0; color: var(--dim); font-size: clamp(16px, 1.25vw, 24px); line-height: 1.5; letter-spacing: -0.012em; text-wrap: balance; }
+.h2 .h2-lost .h2-join { align-self: flex-start; margin-top: 1.8em; text-decoration: none; }
+.h2 .h2-lost .ny-mountain { grid-area: 1 / 2; position: relative; z-index: 0; inset: auto; place-self: stretch; margin: 0; padding: 0; display: block; width: auto; height: auto; border-left: 1px solid var(--line); }
+@media (max-width: 860px) { .h2-lost { grid-template: 1fr minmax(230px, 40svh) / 1fr; margin: 0; border-width: 0; } .h2-lost > div { padding: 40px 20px; } .h2 .h2-lost .ny-mountain { grid-area: 2 / 1; border-left: 0; } }

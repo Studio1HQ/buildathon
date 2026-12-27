@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { snap, unlockAudio } from "@/lib/sound";
+import { snap, tap, unlockAudio } from "@/lib/sound";
 
 /**
  * Site-wide interaction layer:
@@ -21,7 +21,8 @@ export function ClickSound() {
       const el = (e.target as HTMLElement | null)?.closest("a, button");
       if (!el) return;
       // Elements with their own sound (the footer Shuffle) skip the click snap.
-      if (!el.closest("[data-silent]")) snap();
+      // The New Year's Hack page (/hack2) has a crisper click of its own.
+      if (!el.closest("[data-silent]")) (document.querySelector(".nyh.h2") ? tap : snap)();
       if (el instanceof HTMLAnchorElement && PLACEHOLDER.test(el.href)) {
         e.preventDefault();
         const what = el.href.includes("discord")

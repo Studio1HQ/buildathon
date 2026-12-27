@@ -114,6 +114,41 @@ function playSnap(c: AudioContext) {
   osc.stop(t + 0.09);
 }
 
+/** Clicks on the New Year's Hack page: one crisp, dry click, like a good mouse button. No note, no echo. */
+export function tap() {
+  whenRunning(playTap);
+}
+
+const tapNoise = new WeakMap<BaseAudioContext, AudioBuffer>();
+function playTap(c: BaseAudioContext) {
+  const t = c.currentTime;
+  const out = c.createGain();
+  out.gain.value = 0.2;
+  out.connect(c.destination);
+  // the snap of the button: a few thousandths of a second of noise around 2.8 kHz
+  const snapNoise = c.createBufferSource();
+  const bp = c.createBiquadFilter();
+  // the same noise every time, so every click sounds alike
+  if (!tapNoise.has(c)) tapNoise.set(c, noiseBuffer(c, 0.014, 9));
+  snapNoise.buffer = tapNoise.get(c)!;
+  bp.type = "bandpass";
+  bp.frequency.value = 2800;
+  bp.Q.value = 0.9;
+  snapNoise.connect(bp).connect(out);
+  snapNoise.start(t);
+  // the weight behind it: a low knock that is over before it can sound like a tone
+  const knock = c.createOscillator();
+  const kg = c.createGain();
+  knock.type = "sine";
+  knock.frequency.setValueAtTime(320, t);
+  knock.frequency.exponentialRampToValueAtTime(140, t + 0.014);
+  kg.gain.setValueAtTime(0.32, t);
+  kg.gain.exponentialRampToValueAtTime(0.001, t + 0.016);
+  knock.connect(kg).connect(out);
+  knock.start(t);
+  knock.stop(t + 0.018);
+}
+
 /**
  * ASMR brick build: close, soft, tactile clicks, like real plastic bricks
  * pressed onto studs, one per letter. No melody. Each brick is a crisp
