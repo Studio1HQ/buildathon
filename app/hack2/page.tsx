@@ -67,7 +67,7 @@ const Socials = () => (
 const Hush = () => <span className="ny-hush" role="img" aria-label="to be revealed" title="To be revealed"><span aria-hidden>₹XX,XXX</span></span>;
 
 const Out = ({ href, className, children }: { href: string; className?: string; children: ReactNode }) => <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
-const BUSBAR = "https://getbusbar.com", CYBEDEFEND = "https://www.cybedefend.com", ANCHOR = "https://anchorbrowser.io";
+const BUSBAR = "https://studio1.s.gy/busbar", CYBEDEFEND = "https://studio1.s.gy/cybedefend", ANCHOR = "https://studio1.s.gy/anchor";
 
 const TRACKS = [
   ["finally finish it", "tick", "Bring back the project you abandoned: an old college project, a half‑built app, last year’s hackathon idea."],
@@ -128,8 +128,8 @@ const hack = (
     <div className="ny-by">
       <div>
         <span><Laurel />in partnership with<Laurel /></span>
-        <a href="https://getbusbar.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/busbar-white.svg" alt="Busbar" width={86} height={27} /></a>
-        <a href="https://www.cybedefend.com" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/cybedefend.svg" alt="CybeDefend" width={117} height={20} /></a>
+        <a href="https://studio1.s.gy/busbar" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/busbar-white.svg" alt="Busbar" width={86} height={27} /></a>
+        <a href="https://studio1.s.gy/cybedefend" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/cybedefend.svg" alt="CybeDefend" width={117} height={20} /></a>
       </div>
       <div>
         <span><Laurel />supported by<Laurel /></span>
@@ -148,7 +148,7 @@ const hack = (
 
 /** Who is behind it, straight after the first screen: a label on each box, and every logo links to its company. */
 const TIERS = [
-  { label: "in partnership with", of: [["Busbar", "https://getbusbar.com", "/newyearhack/partners/busbar-white", 86, 27], ["CybeDefend", "https://www.cybedefend.com", "/newyearhack/partners/cybedefend", 117, 20]] },
+  { label: "in partnership with", of: [["Busbar", "https://studio1.s.gy/busbar", "/newyearhack/partners/busbar-white", 86, 27], ["CybeDefend", "https://studio1.s.gy/cybedefend", "/newyearhack/partners/cybedefend", 117, 20]] },
   { label: "supported by", of: [["Anchor Browser", ANCHOR, "/newyearhack/partners/anchor-white", 114, 20]] },
   { label: "in kind", of: [["One Forms", "https://forms.studio1hq.com", "/hack2/one-forms-white", 346, 124]] },
 ] as const;
