@@ -1,4 +1,4 @@
-// The pictures that go with links to the New Year's Hack: og.jpg for the page itself, one ground for each track, on which app/(hack)/in/picture writes the person's name, and the empty card that /hack2/card shows until the real one is drawn.
+// The pictures that go with links to the New Year's Hack: og.jpg for the page itself, one ground for each track, on which app/(hack)/in/picture writes the person's name, and the empty card that /card shows until the real one is drawn.
 // They are photographed from the running site: node scripts/hack2-share.mjs http://localhost:3000 <folder>, then python scripts/hack2-share.py <folder>
 import { spawn } from "node:child_process"; import { mkdirSync, writeFileSync } from "node:fs"; import { resolve } from "node:path";
 const [site = "http://localhost:3000", out = ".scratch/share"] = process.argv.slice(2), port = 9800 + Math.floor(Math.random() * 90), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -24,7 +24,7 @@ await style(`.h2-bar, .h2-ask, .h2 .h2-hero > header ul { display: none !importa
 await run(`document.querySelector(".h2-hero > header").insertAdjacentHTML("beforeend", '<div class="sh">16 to 31 January 2027<span>by <i></i></span></div>')`); await sleep(1200); await snap("og");
 
 // the empty card, as large as a tall phone shows it, with nothing behind it
-await send("Page.navigate", { url: `${site}/hack2/card` }); await sleep(3500);
+await send("Page.navigate", { url: `${site}/card` }); await sleep(3500);
 await style(".hc-view { position: fixed !important; inset: 0 auto auto 0 !important; width: 1080px !important; height: 1950px !important; max-height: none !important; z-index: 90; border-radius: 0 !important; }"); await sleep(1500);
 writeFileSync(resolve(out, "wait.png"), Buffer.from(await run(`document.querySelector(".hc-view canvas[role=img]").toDataURL("image/png").split(",")[1]`), "base64"));
 await send("Page.reload"); await sleep(3500);

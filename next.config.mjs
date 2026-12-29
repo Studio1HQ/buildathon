@@ -9,6 +9,7 @@ const nextConfig = {
       { source: "/nyh", destination: "/", permanent: false },
       { source: "/new-years-hack", destination: "/", permanent: false },
       { source: "/hack2", destination: "/", permanent: false },
+      { source: "/hack2/card", destination: "/card", permanent: false },
     ];
   },
 };

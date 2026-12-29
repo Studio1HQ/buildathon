@@ -44,7 +44,7 @@ export function Bar({ home = false }: { home?: boolean }) {
         <Link className="h2-name" href={home ? "#hack" : "/"} onClick={shut}>new year’s hack<Year /></Link>
         <a className="h2-studio" href="https://www.studio1hq.com" target="_blank" rel="noreferrer">by <i role="img" aria-label="Studio1" /></a>
         <ul id="h2-links">{PARTS.map((id) => <li key={id}><Link href={to(id)} onClick={shut} aria-current={on === id ? "location" : undefined}>{id}</Link></li>)}</ul>
-        <Link className="h2-do is-pale" href="/hack2/card" onClick={shut}>Get your card</Link>
+        <Link className="h2-do is-pale" href="/card" onClick={shut}>Get your card</Link>
         <Link className="h2-do" href={to("register")} onClick={shut}>RSVP<svg viewBox="0 0 16 16" aria-hidden><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></Link>
         <button type="button" className="h2-menu" aria-label="Menu" aria-expanded={menu} aria-controls="h2-links" onClick={() => setMenu(!menu)}><i /><i /></button>
       </div>

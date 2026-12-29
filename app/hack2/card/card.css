@@ -1,4 +1,4 @@
-/* /hack2/card: the form at the left and the card at the right, together as wide as every section of the main page */
+/* /card: the form at the left and the card at the right, together as wide as every section of the main page */
 .hc-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 5.4vw, 96px); box-sizing: border-box; width: var(--wide); min-height: clamp(580px, 100svh - var(--bar) - 32px, 880px); margin: 8px auto 0; }
 .hc-form { display: flex; flex-direction: column; justify-content: center; }
 .h2 .hc-lead { max-width: 30em; margin: 14px 0 28px; color: var(--dim); text-wrap: pretty; }
