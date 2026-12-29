@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { LumaLabel } from "../newyearhack/Postcard";
 import { Invitation } from "../newyearhack/Invitation";
 import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "../hack2/Bar";
@@ -13,6 +12,7 @@ import { Foot } from "../hack2/Foot";
 import { Blur, Slides } from "../hack2/Last";
 import { Ld } from "../hack2/Ld";
 import { ANCHOR, BUSBAR, CYBEDEFEND, LUMA_URL } from "../hack2/links";
+import { Rsvp } from "../hack2/Rsvp";
 import { Motion } from "../hack2/Motion";
 import { Notes, type Note } from "../hack2/Notes";
 import { Editor, Route } from "../hack2/Screens";
@@ -54,12 +54,6 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "Studio1", title: TITLE, description: ABOUT, url: PATH, images: [PREVIEW] },
 };
 export const viewport: Viewport = { themeColor: "#f6f6f4" };
-
-const Rsvp = () => (
-  <a className="nyh-btn nyh-rsvp" href={LUMA_URL} target="_blank" rel="noopener noreferrer" aria-label="RSVP on Luma">
-    <LumaLabel words="RSVP on" w={400} />
-  </a>
-);
 
 /** X and LinkedIn as two overlapping badges, beside "five best videos". */
 const Socials = () => (
@@ -200,7 +194,7 @@ const NOTES: Note[] = [
 ];
 const details = <Part id="details" title="good to know" lead="How projects are judged, what you hand in, and the rules in short."><Notes of={NOTES} /></Part>;
 
-const register = <End><Share url={abs(PATH)} image={PREVIEW.url} /><Out href={LUMA_URL} className="h2-join">RSVP on Luma<Arrow /></Out></End>;
+const register = <End><Share url={abs(PATH)} image={PREVIEW.url} /><Rsvp /></End>;
 
 export default function Home() {
   return (

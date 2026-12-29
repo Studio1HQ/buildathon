@@ -13,6 +13,7 @@ import { guide } from "./guides";
 import { Blur } from "./Last";
 import { Ld } from "./Ld";
 import { LUMA_URL } from "./links";
+import { Rsvp } from "./Rsvp";
 import { Motion } from "./Motion";
 import { abs } from "@/lib/seo";
 import "../newyearhack/nyh.css";
@@ -55,7 +56,7 @@ export function TestPage({ brief: b }: { brief: Brief }) {
       <Words title="play fair" of={b.fair} />
       <End>
         <Link className="h2-join h2-tell" href={`/${other.slug}`}>The other test: {other.title}</Link>
-        <a className="h2-join" href={LUMA_URL} target="_blank" rel="noopener noreferrer">RSVP on Luma<svg viewBox="0 0 16 16" aria-hidden><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></a>
+        <Rsvp />
       </End>
       <Foot />
       <Motion />

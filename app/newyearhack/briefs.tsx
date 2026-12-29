@@ -95,7 +95,7 @@ export const PULL_THE_PLUG: Brief = {
   early: "a head start",
   quest: [
     <><b>Set up Busbar and your two keys</b> before kickoff.</>,
-    <><b>Try the test</b> by 20 January.</>,
+    <><b>Try the test</b> by 20 January, then fix what breaks.</>,
     <><b>Only work done from 16 to 31 January</b> is scored.</>,
   ],
   fair: [
