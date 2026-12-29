@@ -1,4 +1,4 @@
-// The turning silver objects of the New Year's Hack, real 3D models: the cup, a calendar, a map pin and a form, the glass star of the lists and the laurel branch of the sponsors.
+// The turning silver objects of the New Year's Hack, real 3D models: the cup, a calendar, a map pin, a form and a gift, the glass star of the lists and the laurel branch of the sponsors.
 // node scripts/hack2-cup.mjs <folder> [frames] [width] [object] [from] [to] : draws one loop as PNGs (half a turn, as the turning ones look the same from behind, or what ROUND says), or the angles in between two, in degrees. scripts/hack2-cup.py packs them.
 // The objects themselves are in hack2-objects.mjs.
 import { spawn } from "node:child_process";

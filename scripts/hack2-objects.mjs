@@ -91,6 +91,15 @@ vec2 map(vec3 p) {
   float k = slab(b.z, min(length(b.xy - vec2(0., .13)) - .17, box(b.xy + vec2(0., .13), vec2(.075 - .10 * (b.y + .13), .24), .03)), .43, .03); return m < k ? vec2(m, 1.) : vec2(k, 0.);
 }
 `,
+  // the side quest: a box and its lid, a ribbon both ways around them and a bow of two loops
+  gift: `float loop(vec3 q, float side) { vec2 u = spin(vec2(q.x * side, q.y) - vec2(.05, .40), .62) - vec2(.44, 0.); float e = (length(u / vec2(.45, .25)) - 1.) * .25; return slab(q.z, abs(e) - .045, .17 - .05 * smoothstep(.0, -.44, u.x), .035); }
+vec2 map(vec3 p) {
+  vec3 q = p - vec3(0., 1.06, 0.), b = q + vec3(0., .42, 0.), l = q - vec3(0., .22, 0.); float round = .05 * swell(q.xy * .9) * swell(q.zy * .9);
+  float body = block(b, vec3(.80, .52, .80), .07) - round, lid = block(l, vec3(.90, .17, .90), .07) - round, m = min(body, lid);
+  float way = min(abs(q.x), abs(q.z)) - .17, k = max(min(body, lid) - .03, way); k = min(k, min(loop(q, 1.), loop(q, -1.))); k = min(k, (length((q - vec3(0., .47, 0.)) / vec3(.17, .15, .21)) - 1.) * .15);
+  return m < k ? vec2(m, 1.) : vec2(k, 0.);
+}
+`,
   // the six steps
   signup: `vec2 map(vec3 p) {
   vec3 q = p - vec3(-.20, 1.22, 0.); float m = length(q - vec3(0., .62, 0.)) - .43; vec3 u = (q + vec3(0., 1.0, 0.)) / vec3(.88, .92, .62); float e = (length(u) - 1.) * .62, f = -q.y - 1.0; vec2 g = vec2(e, f) + .07; m = min(m, length(max(g, 0.)) + min(max(g.x, g.y), 0.) - .07);
@@ -139,6 +148,14 @@ vec2 map(vec3 p) {
   vec3 q = p - vec3(0., 1.22, 0.); vec2 a = vec2(abs(q.x), q.y), c = q.xy + vec2(0., .13); float m = slab(q.z, box(q.xy, vec2(1.16, .80), .12), .17 + .05 * swell(q.xy), .07);
   float t = max(max(q.y - .64, a.x - 1.0), dot(a + vec2(0., .22), vec2(.628, -.778))), b = min(slab(q.z, t - .02, .24, .02), slab(q.z, line(a, vec2(.30, -.08), vec2(1.0, -.65)) - .026, .235, .02)); m = min(m, slab(q.z, t + .05, .25 + .06 * swell(q.xy), .05));
   b = min(b, slab(q.z, length(c) - .29, .33, .04)); m = min(m, slab(q.z, length(c) - .20, .40, .07)); return m < b ? vec2(m, 1.) : vec2(b, 0.);
+}
+`,
+  // the badge of a hackathon judge
+  badge: `vec2 map(vec3 p) {
+  vec3 q = p - vec3(0., 1.22, 0.); vec2 c = q.xy - vec2(0., .32), a = vec2(abs(q.x), q.y); float w = atan(c.x, c.y);
+  float m = slab(q.z, (length(c) - .84 - .035 * cos(w * 12.)) * .8, .16, .07), b = slab(q.z, length(c) - .62, .20 + .03 * swell(c), .03); m = min(m, slab(q.z, star(c - vec2(0., -.01), .47, 3.2) * .9 - .03, .32, .07));
+  vec2 t = spin(a - vec2(.30, -.62), -.30); float tail = max(box(t, vec2(.23, .56), .02), -(t.y + .40 + abs(t.x) * .9) * .72); b = min(b, slab(q.z + .06, tail, .07, .03));
+  return m < b ? vec2(m, 1.) : vec2(b, 0.);
 }
 `,
   shield: `vec2 map(vec3 p) {

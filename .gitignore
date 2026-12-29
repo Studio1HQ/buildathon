@@ -29,6 +29,9 @@ video/
 /private/
 /results/
 
+# Everything of the finished Buildathon 2026: registrations, photos, results and design files, with personal data. Local only.
+/archive/
+
 # Working files and crash logs
 /.scratch/
 hs_err_pid*.log

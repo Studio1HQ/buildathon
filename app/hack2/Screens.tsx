@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
-/** The pictures of the two tests, on soft folds of light (scripts/hack2-light.py). They are made of boxes, lines and text, so they stay sharp at every size; hack2.css moves them, once, when they are reached.
+/** The pictures of the two tracks and of Anchor Browser, on soft folds of light (scripts/hack2-light.py). They are made of boxes, lines and text, so they stay sharp at every size; hack2.css moves them, once, when they are reached.
  *  Each is one picture to a screen reader, told by its label. */
 const Scene = ({ says, light, children }: { says: string; light: string; children: ReactNode }) => <div className="h2-light" role="img" aria-label={says} data-screen="" style={{ "--light": `url(/hack2/light-${light}.webp)` } as CSSProperties}>{children}</div>;
 
@@ -77,5 +77,43 @@ export const Editor = () => (
       <ol>{FILE.map((line, i) => { const sign = /^[-+]/.exec(line)?.[0]; return <li key={i} data-sign={sign}><span>{colours(sign ? ` ${line.slice(1)}` : line)}</span></li>; })}</ol>
     </div>
     <div className="h2-says" aria-hidden><i className="ny-logo ny-cybedefend" /></div>
+  </Scene>
+);
+
+/** Anchor Browser's own playground (docs.anchorbrowser.io), with the order form of its docs: the task in code, the live browser that an AI agent works in, and the agent's log under it. */
+const TASK: [no: number | "", line: ReactNode][] = [
+  [1, <><u>import</u> {"{ chromium }"} <u>from</u> <q>&quot;playwright&quot;</q>;</>],
+  [2, ""],
+  [3, <><b>const</b> result = <u>await</u> ai.evaluate(</>],
+  [4, "  JSON.stringify({"],
+  [5, <>{"    "}prompt: <q>&quot;Fill in the order</q></>],
+  ["", <>{"      "}<q>form for my shop</q></>],
+  ["", <>{"      "}<q>and submit it.&quot;</q>,</>],
+  [6, "  }));"],
+  [7, "console.info(result);"],
+];
+const FIELDS = [["Full Name", "Ada Lovelace"], ["Phone Number", "555-0100"], ["Email", "ada@example.com"]];
+const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 16 16"><path d={d} /></svg>;
+export const Web = () => (
+  <Scene light="plug" says="The playground of Anchor Browser. On the left a task in code: fill in the order form for my shop and submit it. On the right a live browser, where an AI agent has filled in the name, phone number and email. The log says: task completed successfully.">
+    <div className="h2-web" aria-hidden>
+      <div className="is-code">
+        <header><span>example: <b>AI Form Filling</b><Icon d="M4.5 6.5L8 10l3.5-3.5" /></span></header>
+        {TASK.map(([no, line], i) => <p key={i}><i>{no}</i>{line}</p>)}
+        <small>Powered with ❤️ by Anchor Browser</small>
+      </div>
+      <div className="is-live">
+        <header><span className="is-icon"><Icon d="M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3" /></span><span className="is-icon"><Icon d="M6 6h7v7H6zM10 6V3H3v7h3" /></span><span><Icon d="M12.5 8a4.5 4.5 0 1 1-1.4-3.2M12.6 2.6v2.6H10" />Restart</span><span className="is-stop"><i />Stop</span></header>
+        <div>
+          <nav><span>Order Form<Icon d="M5 5l6 6M11 5l-6 6" /></span><Icon d="M8 4v8M4 8h8" /></nav>
+          <nav><Icon d="M12.5 8h-9M7 4.5L3.5 8 7 11.5" /><Icon d="M3.5 8h9M9 4.5L12.5 8 9 11.5" /><Icon d="M12.5 8a4.5 4.5 0 1 1-1.4-3.2M12.6 2.6v2.6H10" /><span>store.example/order</span></nav>
+          <section>{FIELDS.map(([name, value]) => <label key={name}>{name}<span><em>{value}</em></span></label>)}<strong>Submit</strong><svg className="is-hand" viewBox="0 0 16 16"><path d="M3 1.6l10 5.2-4.4 1.3-1.9 4.3z" /></svg></section>
+        </div>
+        <footer>
+          <p>▶️ [4/4] click: index: 4</p>
+          <p>✅ Task completed successfully</p>
+        </footer>
+      </div>
+    </div>
   </Scene>
 );

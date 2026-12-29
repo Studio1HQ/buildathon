@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-/** Copies the whole test as Markdown. Where a browser doesn't allow that, the text is saved as a file instead. */
+/** Copies the whole track as Markdown. Where a browser doesn't allow that, the text is saved as a file instead. */
 export function CopyGuide({ name, children: text }: { name: string; children: string }) {
   const [done, setDone] = useState("");
   const copy = async () => {
