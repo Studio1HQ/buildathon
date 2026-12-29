@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { LUMA_URL } from "./links";
 import { Year } from "./Year";
 
 const PARTS = ["sponsors", "tracks", "tests", "prizes", "schedule", "details"];
 
-/** The bar on top of every page of the hack: the name, the sections of the main page, then the card and the RSVP as two pills.
+/** The bar on top of every page of the hack: the name, the sections of the main page, then the card and the RSVP, which opens Luma, as two pills.
  *  It is clear while the page is at its top and gets the page's own colour once something scrolls under it. On small screens the links fill the screen behind a menu button. */
 export function Bar({ home = false }: { home?: boolean }) {
   const [menu, setMenu] = useState(false);
@@ -45,7 +46,7 @@ export function Bar({ home = false }: { home?: boolean }) {
         <a className="h2-studio" href="https://www.studio1hq.com" target="_blank" rel="noreferrer">by <i role="img" aria-label="Studio1" /></a>
         <ul id="h2-links">{PARTS.map((id) => <li key={id}><Link href={to(id)} onClick={shut} aria-current={on === id ? "location" : undefined}>{id}</Link></li>)}</ul>
         <Link className="h2-do is-pale" href="/card" onClick={shut}>Get your card</Link>
-        <Link className="h2-do" href={to("register")} onClick={shut}>RSVP<svg viewBox="0 0 16 16" aria-hidden><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></Link>
+        <a className="h2-do" href={LUMA_URL} target="_blank" rel="noopener noreferrer" aria-label="RSVP on Luma" onClick={shut}>RSVP<svg viewBox="0 0 16 16" aria-hidden><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></a>
         <button type="button" className="h2-menu" aria-label="Menu" aria-expanded={menu} aria-controls="h2-links" onClick={() => setMenu(!menu)}><i /><i /></button>
       </div>
     </nav>
