@@ -19,7 +19,7 @@ const COLUMNS: [title: string, links: [name: string, href: string][]][] = [
   ["archive", [["Buildathon 2026", "/buildathon-2026"]]], // past events, newest first; plain links, so each loads afresh with its own icon and styles
 ];
 
-/** The footer of every page of the hack: its name on the left, one list of links under each heading on the right, then Studio1 and its accounts. */
+/** The footer of every page of the hack: its name on the left, the links in short, even columns on the right, then Studio1 and its accounts. */
 export const Foot = () => (
   <footer className="h2-foot">
     <div>
