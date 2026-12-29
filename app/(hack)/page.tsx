@@ -6,7 +6,7 @@ import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "../hack2/Bar";
 import { Cup } from "../hack2/Cup";
 import { End } from "../hack2/End";
-import { ABOUT, FAQ, HAND_IN, KEYWORDS, plain, RULES, SCORES, STEPS, TESTS, TITLE, TRACKS, UPDATED } from "../hack2/facts";
+import { ABOUT, ENTER, FAQ, HAND_IN, KEYWORDS, plain, RESOLUTIONS, RULES, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED } from "../hack2/facts";
 import { Film } from "../hack2/Film";
 import { Foot } from "../hack2/Foot";
 import { Blur, Slides } from "../hack2/Last";
@@ -15,7 +15,7 @@ import { ANCHOR, BUSBAR, CYBEDEFEND, LUMA_URL } from "../hack2/links";
 import { Rsvp } from "../hack2/Rsvp";
 import { Motion } from "../hack2/Motion";
 import { Notes, type Note } from "../hack2/Notes";
-import { Editor, Route } from "../hack2/Screens";
+import { Editor, Route, Web } from "../hack2/Screens";
 import { Share } from "../hack2/Share";
 import { Sponsor } from "../hack2/Sponsor";
 import { Year } from "../hack2/Year";
@@ -42,7 +42,7 @@ const facts = () => ({
       keywords: KEYWORDS.join(", "),
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR", availability: "https://schema.org/InStock", url: LUMA_URL },
     },
-    { "@type": "ItemList", "@id": abs(`${PATH}#tracks-list`), name: "New Year's Hack 2027 tracks", numberOfItems: TRACKS.length, itemListElement: TRACKS.map(([name, , description], i) => ({ "@type": "ListItem", position: i + 1, name, description: plain(description) })) },
+    { "@type": "ItemList", "@id": abs(`${PATH}#tracks-list`), name: "New Year's Hack 2027 tracks", numberOfItems: TRACKS.length, itemListElement: TRACKS.map(({ name, what, brief }, i) => ({ "@type": "ListItem", position: i + 1, name, description: plain(what), url: abs(brief) })) },
     { "@type": "FAQPage", "@id": abs(`${PATH}#questions`), inLanguage: "en", mainEntity: FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ],
 });
@@ -69,11 +69,11 @@ const Hush = () => <span className="ny-hush" role="img" aria-label="to be reveal
 const Out = ({ href, className, label, children }: { href: string; className?: string; label?: string; children: ReactNode }) => <a href={href} className={className} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">{children}</a>;
 
 const PRIZES = [
-  { who: "overall winner", why: "The best project, from any resolution.", go: "RSVP on Luma", href: LUMA_URL },
-  { who: "best use of Busbar", by: "Busbar", why: "The app that keeps going when its AI model is switched off.", go: "Visit Busbar", href: BUSBAR },
-  { who: "best use of CybeDefend", by: "CybeDefend", why: "The app that finds its own security hole and fixes it.", go: "Visit CybeDefend", href: CYBEDEFEND },
-  { who: "five best videos", why: "One each, for videos on X or LinkedIn that show a project pass its test.", go: "See what you hand in", href: "#hand-in" },
-  { who: "credits for every builder", by: "Anchor", gives: "$100", why: "You don’t have to win. Everyone who builds gets Anchor Browser credits.", go: "Visit Anchor Browser", href: ANCHOR },
+  { who: "overall winner", why: "The best project of all, from any track.", go: "RSVP on Luma", href: LUMA_URL },
+  { who: "best use of Busbar", by: "Busbar", why: "The app that best keeps working when its AI model fails.", go: "Visit Busbar", href: BUSBAR },
+  { who: "best use of CybeDefend", by: "CybeDefend", why: "The app that best finds and fixes its own security holes.", go: "Visit CybeDefend", href: CYBEDEFEND },
+  { who: "five best videos", why: "One each, for videos on X or LinkedIn that show a project complete its track.", go: "See what you hand in", href: "#hand-in" },
+  { who: "credits for every builder", by: "Anchor", gives: "$100", why: "You don’t have to win. Everyone who builds gets Anchor Browser credits to use in their project.", go: "Visit Anchor Browser", href: ANCHOR },
 ];
 
 /** A silver object (scripts/hack2-cup.py) that takes whatever room its place has left. */
@@ -106,7 +106,7 @@ const hack = (
 const intro = (
   <section className="h2-intro">
     <p>New Year’s Hack is a free, two‑week hackathon by Studio1, open to anyone. Finish an old project or start a new one, alone or in a team of up to four.</p>
-    <p>Pick one of three tracks, build from 16 to 31 January 2027 and pass a sponsored test. If your app fails it, fix the app and try again.</p>
+    <p>Build any project you like, as long as it uses Busbar or CybeDefend. Those are the two tracks, and you can do both. Building runs from 16 to 31 January 2027.</p>
   </section>
 );
 
@@ -142,29 +142,36 @@ const last = (
   </Part>
 );
 
-const tracks = (
-  <Part id="tracks" title="pick your resolution" lead={<>Three simple tracks, two weeks, free and online. <mark>Everyone can join solo.</mark> Teams of up to four and old projects are welcome too.</>}>
-    <ul className="h2-cards h2-show is-three">{TRACKS.map(([t, art, d]) => <li key={t}><Art of={art} /><h3>{t}</h3><p>{d}</p></li>)}</ul>
+/** The idea of the hack: three ways to choose what to build. */
+const overview = (
+  <Part id="overview" title="pick your resolution" lead={<>The idea is simple: build the thing you keep putting off. <mark>Everyone can join solo.</mark> Teams of up to four and old projects are welcome too.</>}>
+    <ul className="h2-cards h2-show is-three">{RESOLUTIONS.map(([t, art, d]) => <li key={t}><Art of={art} /><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </Part>
 );
 
-/** The two tests side by side, a card each: a picture that shows it, its name, what to do, then its partner and the way to its brief. */
-const tests = (
-  <Part id="tests" title="prove it won’t quit" lead="Pass one sponsored test to enter, or both for extra points. If you fail, fix it and try again.">
-    <div className="h2-tests">{TESTS.map(({ name, what, by, href, brief }) => (
+/** The two tracks side by side, a card each: a picture that shows it, its name, what to build, then its partner and the way to its own page. Under them Anchor Browser, which goes with both. */
+const tracks = (
+  <Part id="tracks" title="choose your track" lead={<>Build any project you like, and use Busbar or CybeDefend in it. <mark>{ENTER}</mark></>}>
+    <div className="h2-tests" id="tests">{TRACKS.map(({ name, what, by, href, brief }) => (
       <article key={name}>
-        {name === "break in" ? <Editor /> : <Route />}
+        {by === "CybeDefend" ? <Editor /> : <Route />}
         <h3>{name}</h3>
         <p>{what}</p>
-        <footer><Out href={href}><Logo of={by} /></Out><Link className="h2-pill is-pale" href={brief}>What to build and how to pass</Link></footer>
+        <footer><Out href={href}><Logo of={by} /></Out><Link className="h2-pill is-pale" href={brief}>Open the {name}</Link></footer>
       </article>
     ))}</div>
+    <article className="h2-wide">
+      <Web />
+      <h3>Anchor Browser</h3>
+      <p>Let AI use the web in your project. Write a task in plain English, and Anchor does it in a real browser in the cloud, like ordering supplies, filling in forms or collecting prices. <mark>Everyone gets $100 in credits,</mark> and projects built with it can win exciting prizes.</p>
+      <Out href={ANCHOR}><Logo of="Anchor" /></Out>
+    </article>
   </Part>
 );
 
-/** The overall winner in one large panel with the trophy, the other four beside it: whose prize it is, what it is worth, then what it is for. */
+/** The overall winner in one large panel with the trophy, the other four beside it: whose prize it is, what it is worth, then what it is for. Under them, from edge to edge, the side quest. */
 const prizes = (
-  <Part id="prizes" title="win exciting prizes" lead="Four ways to win, and $100 in Anchor Browser credits for every builder.">
+  <Part id="prizes" title="win exciting prizes" lead="Prizes for the best projects, an extra one for the side quest, and $100 in Anchor Browser credits for every builder.">
     <ul className="h2-prizes">
       {PRIZES.map((z, i) => (
         <li key={z.who}>
@@ -177,13 +184,18 @@ const prizes = (
         </li>
       ))}
     </ul>
+    <aside className="h2-band" id="side-quest">
+      <Cup of="gift" />
+      <div><Out href={CYBEDEFEND}><Logo of="CybeDefend" /></Out><h3>side quest</h3><p>{SIDE_QUEST} We’ll announce the prize soon.</p></div>
+      <Link className="h2-join" href="/break-in#side-quest">See the side quest</Link>
+    </aside>
   </Part>
 );
 
 /** The six steps as a climb: a white stamp with a turning silver object for each, a little higher every time, with its name on one side and its words on the other. */
 const schedule = (
   <Part id="schedule" title="how it goes" lead={<>Six steps, all online, <mark>from 16 to 31 January 2027.</mark> RSVP on Luma for updates.</>}>
-    <ol className="h2-climb">{STEPS.map(([what, more]) => <li key={what}><h3>{what}</h3><Film of={what.replace(" ", "")} /><p>{more}</p></li>)}</ol>
+    <ol className="h2-climb">{STEPS.map(([what, film, more]) => <li key={what}><h3>{what}</h3><Film of={film} /><p>{more}</p></li>)}</ol>
   </Part>
 );
 
@@ -201,7 +213,7 @@ export default function Home() {
     <main className={`nyh h2 ${inter.variable} ${mono.variable}`}>
       <Ld of={facts()} />
       <Bar home />
-      {hack}{intro}{sponsors}{last}{tracks}{tests}{prizes}{schedule}{details}{register}
+      {hack}{intro}{sponsors}{last}{overview}{tracks}{prizes}{schedule}{details}{register}
       <Foot />
       <Motion />
     </main>

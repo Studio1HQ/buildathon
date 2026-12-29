@@ -21,7 +21,7 @@ import "../newyearhack/test-page.css";
 import "./hack2.css";
 
 const Points = ({ of }: { of: ReactNode[] }) => <ul>{of.map((t, i) => <li key={i}>{t}</li>)}</ul>;
-const Words = ({ title, of }: { title: string; of: ReactNode[] }) => <section className="h2-part h2-words"><header><h2><Blur>{title}</Blur></h2></header><Points of={of} /></section>;
+const Words = ({ id, title, of }: { id?: string; title: string; of: ReactNode[] }) => <section className="h2-part h2-words" id={id}><header><h2><Blur>{title}</Blur></h2></header><Points of={of} /></section>;
 
 /** The page's facts for search engines and AI assistants: what it is about and where it stands on the site. */
 const facts = ({ slug, page, title, about }: Brief) => ({
@@ -32,7 +32,7 @@ const facts = ({ slug, page, title, about }: Brief) => ({
   ],
 });
 
-/** Everything somebody needs for one sponsor's test: the main page's first screen with the test's own turning object before its name, four ideas, a card each for what you need, what you do and what you hand in, then the rest as plain text. The whole test can also be copied as Markdown, for a coding agent. The words are in ../newyearhack/briefs.tsx. */
+/** Everything somebody needs for one track: the main page's first screen with the track's own turning object before its name, four ideas, a card each for what you need, what you do and what you hand in, then the rest as plain text. All of it can also be copied as Markdown, for a coding agent. The words are in ../newyearhack/briefs.tsx. */
 export function TestPage({ brief: b }: { brief: Brief }) {
   const other = b === BREAK_IN ? PULL_THE_PLUG : BREAK_IN;
   return (
@@ -49,13 +49,13 @@ export function TestPage({ brief: b }: { brief: Brief }) {
       </section>
       <ul className="h2-cards is-four">{b.ideas.map(([name, what]) => <li key={name}><h3>{name}</h3><p>{what}</p></li>)}</ul>
       <section className="h2-part">
-        <header><h2><Blur>pass the test</Blur></h2><p>{b.how}</p><div className="h2-take"><Command>{b.command}</Command><CopyGuide name={b.slug}>{guide(b.slug)}</CopyGuide></div><small>Can’t do it by hand? Copy the guide and paste it into your coding agent.</small></header>
+        <header><h2><Blur>complete the track</Blur></h2><p>{b.how}</p><div className="h2-take"><Command>{b.command}</Command><CopyGuide name={b.slug}>{guide(b.slug)}</CopyGuide></div><small>Can’t do it by hand? Copy the guide and paste it into your coding agent.</small></header>
         <ul className="h2-lists">{([["start", "before you start", b.start], ["steps", "the steps", b.pass], ["hand", "what you hand in", b.handIn]] as const).map(([part, title, of]) => <li key={part}><h3><img src={`/hack2/plastic/${part}.svg`} width={56} height={56} alt="" />{title}</h3><Points of={of} /></li>)}</ul>
       </section>
-      <Words title={b.early} of={b.quest} />
+      <Words id={b.early.replace(" ", "-")} title={b.early} of={b.quest} />
       <Words title="play fair" of={b.fair} />
       <End>
-        <Link className="h2-join h2-tell" href={`/${other.slug}`}>The other test: {other.title}</Link>
+        <Link className="h2-join h2-tell" href={`/${other.slug}`}>The other track: {other.by}</Link>
         <Rsvp />
       </End>
       <Foot />

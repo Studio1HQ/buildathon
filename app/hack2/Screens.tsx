@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
-/** The pictures of the two tests, on soft folds of light (scripts/hack2-light.py). They are made of boxes, lines and text, so they stay sharp at every size; hack2.css moves them, once, when they are reached.
+/** The pictures of the two tracks and of Anchor Browser, on soft folds of light (scripts/hack2-light.py). They are made of boxes, lines and text, so they stay sharp at every size; hack2.css moves them, once, when they are reached.
  *  Each is one picture to a screen reader, told by its label. */
 const Scene = ({ says, light, children }: { says: string; light: string; children: ReactNode }) => <div className="h2-light" role="img" aria-label={says} data-screen="" style={{ "--light": `url(/hack2/light-${light}.webp)` } as CSSProperties}>{children}</div>;
 
@@ -77,5 +77,20 @@ export const Editor = () => (
       <ol>{FILE.map((line, i) => { const sign = /^[-+]/.exec(line)?.[0]; return <li key={i} data-sign={sign}><span>{colours(sign ? ` ${line.slice(1)}` : line)}</span></li>; })}</ol>
     </div>
     <div className="h2-says" aria-hidden><i className="ny-logo ny-cybedefend" /></div>
+  </Scene>
+);
+
+/** Anchor Browser at the first example of its own docs, "shop a store, stop before payment": somebody wrote a task, and an AI agent does it in a live browser. Two things are in the cart, and it is about to add the third. */
+export const Web = () => (
+  <Scene light="plug" says="Anchor Browser with an online store open. The task is: order supplies, stop before payment. An AI agent has put paper bags and tape in the cart and is about to add price labels.">
+    <div className="h2-web" aria-hidden>
+      <header><i /><i /><i /><span><svg viewBox="0 0 16 16"><path d="M4 7.5h8v5.5H4zM5.5 7.5V5.4a2.5 2.5 0 0 1 5 0v2.1" /></svg>online store</span><img src="/newyearhack/partners/anchor-white.svg" alt="" /></header>
+      <div>
+        <b>Shop supplies<small>Live</small></b>
+        <ul>{["Paper bags", "Packing tape", "Price labels", "Receipt rolls", "Gift wrap"].map((name, i) => <li key={name}><svg viewBox="0 0 16 16"><path d="M2.5 5.2L8 2.5l5.5 2.7v5.6L8 13.5l-5.5-2.7zM2.5 5.2L8 8l5.5-2.8M8 8v5.5" /></svg>{name}<em>Add to cart{i < 2 && <span><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.6" /></svg>In cart</span>}</em></li>)}</ul>
+        <p><svg viewBox="0 0 24 24"><path d="M5 3l14.5 6.6-6 2.3-2.6 6z" /></svg><span>AI agent</span></p>
+      </div>
+      <strong><small>Task</small>Order supplies, stop before payment</strong>
+    </div>
   </Scene>
 );

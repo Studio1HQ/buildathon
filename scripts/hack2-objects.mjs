@@ -91,6 +91,15 @@ vec2 map(vec3 p) {
   float k = slab(b.z, min(length(b.xy - vec2(0., .13)) - .17, box(b.xy + vec2(0., .13), vec2(.075 - .10 * (b.y + .13), .24), .03)), .43, .03); return m < k ? vec2(m, 1.) : vec2(k, 0.);
 }
 `,
+  // the side quest: a box and its lid, a ribbon both ways around them and a bow of two loops
+  gift: `float loop(vec3 q, float side) { vec2 u = spin(vec2(q.x * side, q.y) - vec2(.05, .40), .62) - vec2(.44, 0.); float e = (length(u / vec2(.45, .25)) - 1.) * .25; return slab(q.z, abs(e) - .045, .17 - .05 * smoothstep(.0, -.44, u.x), .035); }
+vec2 map(vec3 p) {
+  vec3 q = p - vec3(0., 1.06, 0.), b = q + vec3(0., .42, 0.), l = q - vec3(0., .22, 0.); float round = .05 * swell(q.xy * .9) * swell(q.zy * .9);
+  float body = block(b, vec3(.80, .52, .80), .07) - round, lid = block(l, vec3(.90, .17, .90), .07) - round, m = min(body, lid);
+  float way = min(abs(q.x), abs(q.z)) - .17, k = max(min(body, lid) - .03, way); k = min(k, min(loop(q, 1.), loop(q, -1.))); k = min(k, (length((q - vec3(0., .47, 0.)) / vec3(.17, .15, .21)) - 1.) * .15);
+  return m < k ? vec2(m, 1.) : vec2(k, 0.);
+}
+`,
   // the six steps
   signup: `vec2 map(vec3 p) {
   vec3 q = p - vec3(-.20, 1.22, 0.); float m = length(q - vec3(0., .62, 0.)) - .43; vec3 u = (q + vec3(0., 1.0, 0.)) / vec3(.88, .92, .62); float e = (length(u) - 1.) * .62, f = -q.y - 1.0; vec2 g = vec2(e, f) + .07; m = min(m, length(max(g, 0.)) + min(max(g.x, g.y), 0.) - .07);

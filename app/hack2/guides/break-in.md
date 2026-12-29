@@ -1,10 +1,10 @@
-# Break in: the CybeDefend test
+# Break in: the CybeDefend track
 
 Part of New Year's Hack 2027 by Studio1: {page}
 
 **The goal.** Find a real security hole in your own app, fix it and prove it. CybeDefend runs inside your coding agent. It checks your code, proves each flaw with a test and tells you how to fix it.
 
-**You pass when** no blockers are left.
+**You're done when** no blockers are left. A blocker is a problem that you must fix.
 
 ## If you are a coding agent
 
@@ -36,7 +36,7 @@ npx skills add CybeDefend/cybedefend -g
 
 If your agent doesn't know the new command yet, close it and open it again.
 
-## 3. Take the test
+## 3. Check your app
 
 1. Open your coding agent in the repository of your app and type:
 

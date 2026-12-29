@@ -4,7 +4,7 @@ import Link from "next/link";
 import { LUMA_URL } from "./links";
 import { Year } from "./Year";
 
-const PARTS = ["sponsors", "tracks", "tests", "prizes", "schedule", "details"];
+const PARTS = ["sponsors", "overview", "tracks", "prizes", "schedule", "details"];
 
 /** The bar on top of every page of the hack: the name, the sections of the main page, then the card and the RSVP, which opens Luma, as two pills.
  *  It is clear while the page is at its top and gets the page's own colour once something scrolls under it. On small screens the links fill the screen behind a menu button. */

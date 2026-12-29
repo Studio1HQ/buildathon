@@ -16,7 +16,7 @@ const PREVIEW = { url: "/newyearhack/og-mountain.jpg", width: 1200, height: 630,
 
 export const metadata: Metadata = {
   title: { absolute: "New Year's Hack 2027 by Studio1" },
-  description: "New Year's Hack 2027 by Studio1: a free, online, two-week buildathon. Pick a resolution, build it, and prove it won't quit by February. RSVP on Luma for updates.",
+  description: "New Year's Hack 2027 by Studio1: a free, online, two-week buildathon. Pick a resolution and build it with Busbar or CybeDefend, from 16 to 31 January. RSVP on Luma for updates.",
   alternates: { canonical: "/" },
   openGraph: { title: "New Year's Hack 2027 by Studio1", description: "A hackathon to start the year building. Register for updates.", url: "/newyearhack", images: [PREVIEW] },
   twitter: { card: "summary_large_image", title: "New Year's Hack 2027 by Studio1", description: "A hackathon to start the year building. Register for updates.", images: [PREVIEW] },
@@ -50,36 +50,36 @@ const Hush = () => <span className="ny-hush" role="img" aria-label="to be reveal
 const Out = ({ href, className, children }: { href: string; className?: string; children: ReactNode }) => <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
 const BUSBAR = "https://studio1.s.gy/busbar", CYBEDEFEND = "https://studio1.s.gy/cybedefend";
 
-const TRACKS = [
+const RESOLUTIONS = [
   ["finally finish it", "tick", "Bring back a project you abandoned, like an old college project."],
   ["build it for someone", "heart", "Solve one real person’s problem, like running your parents’ shop."],
   ["never do it by hand again", "gears", "Give your most boring task to AI, like sorting bills."],
 ];
-const TESTS = [
-  { name: "pull the plug", art: "plug", what: "Switch off your main AI model. Your app should keep working on a backup.", fits: "For apps that use AI.", by: "Busbar", href: BUSBAR, brief: "/newyearhack/pull-the-plug" },
-  { name: "break in", art: "lock", what: "Find a security hole in your own app with /cybedefend, fix it, and run it again until it passes.", fits: "For any app, with or without AI.", by: "CybeDefend", href: CYBEDEFEND, brief: "/newyearhack/break-in" },
+const TRACKS = [
+  { name: "Busbar track", art: "plug", what: "Build an app that keeps working when its AI model fails. Pull the plug on the main model, and Busbar switches to a backup.", by: "Busbar", href: BUSBAR, brief: "/newyearhack/pull-the-plug" },
+  { name: "CybeDefend track", art: "lock", what: "Build an app that is safe to use. Try to break in with CybeDefend, fix what it finds, then check it again.", by: "CybeDefend", href: CYBEDEFEND, brief: "/newyearhack/break-in" },
 ];
 const PRIZES = [
-  { who: "overall winner", why: "The best project, from any resolution.", go: "RSVP on Luma", href: LUMA_URL },
-  { who: "best use of", by: "Busbar", why: "The app that keeps going when its AI model is switched off.", go: "Visit Busbar", href: BUSBAR },
-  { who: "best use of", by: "CybeDefend", why: "The app that finds its own security hole and fixes it.", go: "Visit CybeDefend", href: CYBEDEFEND },
-  { who: "five best videos", why: "One each, for videos on X or LinkedIn that show a project pass its test.", go: "See what you hand in", href: "#details" },
+  { who: "overall winner", why: "The best project of all, from any track.", go: "RSVP on Luma", href: LUMA_URL },
+  { who: "best use of", by: "Busbar", why: "The app that best keeps working when its AI model fails.", go: "Visit Busbar", href: BUSBAR },
+  { who: "best use of", by: "CybeDefend", why: "The app that best finds and fixes its own security holes.", go: "Visit CybeDefend", href: CYBEDEFEND },
+  { who: "five best videos", why: "One each, for videos on X or LinkedIn that show a project complete its track.", go: "See what you hand in", href: "#details" },
 ];
-/** Only dates that are already public on Luma, plus the first-test date. Workshops and demo day wait until theirs are announced: the repo is public. */
+/** Only dates that are already public on Luma. Workshops and demo day wait until theirs are announced: the repo is public. */
 const STEPS = [
   ["sign up", "Join solo, or with a team of up to four."],
-  ["workshops", "See both tests done live."],
+  ["workshops", "See how both tracks work, live."],
   ["kickoff", "16 January. Building starts."],
-  ["first test", "Try it by 20 January, then fix what breaks."],
+  ["build and test", "Make your project and complete your track."],
   ["submit", "By 31 January, 11:59 PM IST."],
   ["demo day", "Finalists show their work live."],
 ];
-const SCORES = ["It solves a real problem for a real user.", "It passes a test, and does better still if it passes both.", "It uses Busbar or CybeDefend well.", "Its demo and write‑up are clear."];
+const SCORES = ["It solves a real problem for a real user.", "It completes a track, and does better still if it completes both.", "It uses Busbar or CybeDefend well.", "Its demo and write‑up are clear."];
 const HAND_IN = [
   "Your project’s name, a one‑line pitch and your track",
-  "A public repo with a README that a stranger can run",
-  "A demo video, three minutes or less, that shows the test",
-  "Proof of your test: Busbar’s config and its /stats before and after, or your first and last CybeDefend reports and the CybeDefend badge in your README",
+  "A public repo, with a README that helps a stranger run your project",
+  "A demo video, three minutes or less, that shows your track working",
+  "Proof of your track: Busbar’s settings file and its stats from before and after, or your first and last CybeDefend reports and the CybeDefend badge in your README",
   "A live link, if you have one",
 ];
 const RULES = [
@@ -125,25 +125,25 @@ const hack = (
   </section>
 );
 
-const tracks = (
+const overview = (
   <section className="ny-sheet">
-    <Head title="pick your resolution">Three simple tracks, two weeks, free and online. <mark>Everyone can join solo.</mark> Teams of up to four and old projects are welcome too.</Head>
-    <ul className="ny-cards ny-three">{TRACKS.map(([t, art, d]) => <li key={t}><Art of={`art/${art}`} /><div><h3>{t}</h3><p>{d}</p></div></li>)}</ul>
+    <Head title="pick your resolution">The idea is simple: build the thing you keep putting off. <mark>Everyone can join solo.</mark> Teams of up to four and old projects are welcome too.</Head>
+    <ul className="ny-cards ny-three">{RESOLUTIONS.map(([t, art, d]) => <li key={t}><Art of={`art/${art}`} /><div><h3>{t}</h3><p>{d}</p></div></li>)}</ul>
   </section>
 );
 
-const tests = (
+const tracks = (
   <section className="ny-sheet">
-    <Head title="prove it won’t quit">Pass one sponsored test to enter, or both for extra points. <mark>If you fail, fix it and try again.</mark></Head>
-    <ul className="ny-cards ny-pair">{TESTS.map((t) => (
-      <li key={t.name}><Art of={`art/${t.art}`} /><div><Out href={t.href}><Logo of={t.by} /></Out><h3>{t.name}</h3><p>{t.what} {t.fits}</p><Link className="nb-more" href={t.brief}>What to build and how to pass</Link></div></li>
+    <Head title="choose your track">Build any project you like, and use Busbar or CybeDefend in it. <mark>One is enough to enter. Use both for extra points.</mark></Head>
+    <ul className="ny-cards ny-pair">{TRACKS.map((t) => (
+      <li key={t.name}><Art of={`art/${t.art}`} /><div><Out href={t.href}><Logo of={t.by} /></Out><h3>{t.name}</h3><p>{t.what}</p><Link className="nb-more" href={t.brief}>Open the {t.name}</Link></div></li>
     ))}</ul>
   </section>
 );
 
 const prizes = (
   <section className="ny-sheet ny-win">
-    <div className="ny-cup"><h2>prizes</h2><p>Four ways to win. <mark>Any resolution counts.</mark></p><div className="ny-pile"><div>{["art/shirt", "art/star", "trophy", "art/cheque", "art/medal"].map((a) => <Art key={a} of={a} />)}</div></div></div>
+    <div className="ny-cup"><h2>prizes</h2><p>Four ways to win. <mark>Any project counts.</mark></p><div className="ny-pile"><div>{["art/shirt", "art/star", "trophy", "art/cheque", "art/medal"].map((a) => <Art key={a} of={a} />)}</div></div></div>
     <ul className="ny-prizes">{PRIZES.map((z, i) => (
       <li key={z.go}><h3>{i === 0 ? <span className="ny-first"><Laurel />{z.who}<Laurel /></span> : z.who}{z.by ? <Logo of={z.by} /> : i > 0 && <Socials />}</h3><p className="ny-what"><Hush /></p><p>{z.why}</p>{z.href[0] === "#" ? <a className="ny-go" href={z.href}>{z.go}</a> : <Out className="ny-go" href={z.href}>{z.go}</Out>}</li>
     ))}</ul>
@@ -168,7 +168,7 @@ export default function NewYearsHack() {
   return (
     <main className={`nyh ${inter.variable} ${mono.variable}`}>
       <Folder pages={[
-        ["hack", hack], ["tracks", tracks], ["tests", tests], ["prizes", prizes], ["schedule", schedule], ["details", details],
+        ["hack", hack], ["overview", overview], ["tracks", tracks], ["prizes", prizes], ["schedule", schedule], ["details", details],
       ]} />
     </main>
   );

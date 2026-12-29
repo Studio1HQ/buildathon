@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-/** The words of the two test pages, linked from the cards under "prove it won't quit". They are plain instructions: exact settings and commands stand in the Markdown guides (../hack2/guides). Each is shown in both looks: its own page on the site (off-white and black) and one under /newyearhack (white and blue).
- *  Dates here are the ones already public on Luma, plus the first-test date. */
+/** The words of the two track pages, linked from the cards under "choose your track". They are for everybody, so they are short and every technical word is explained. They are plain instructions: exact settings and commands stand in the Markdown guides (../hack2/guides). Each is shown in both looks: its own page on the site (off-white and black) and one under /newyearhack (white and blue).
+ *  Dates here are the ones already public on Luma. */
 export type Brief = {
   slug: string; title: string; art: "lock" | "plug"; by: "CybeDefend" | "Busbar"; href: string; page: string; about: string;
   intro: ReactNode; ideas: [name: string, what: string][];
@@ -13,30 +13,30 @@ export type Brief = {
 /** CybeDefend: what the tool needs and says comes from its README and skill (github.com/CybeDefend/cybedefend). */
 export const BREAK_IN: Brief = {
   slug: "break-in", title: "break in", art: "lock", by: "CybeDefend", href: "https://studio1.s.gy/cybedefend",
-  page: "Break in: the CybeDefend test | New Year's Hack 2027",
-  about: "Find a security hole in your own app, fix it and prove it with /cybedefend. What to build, what you need, how to pass and what to hand in.",
-  intro: <>Find a real security hole in your own app, fix it and prove it. <mark>Works with any track, solo or as a team.</mark> Need a start? Here are four ideas.</>,
+  page: "Break in: the CybeDefend track | New Year's Hack 2027",
+  about: "The CybeDefend track of New Year's Hack 2027: find the security holes in your own app and fix them. What to build, what you need, the steps and what to hand in.",
+  intro: <>This is the CybeDefend track. Build any app, find its security holes with CybeDefend, and fix them. <mark>Works with any project, solo or as a team.</mark> Need a start? Here are four ideas.</>,
   ideas: [
     ["an app with logins and payments", "Keep every user’s data private."],
     ["your old project", "Make it safe enough to put online."],
     ["a pull request bot", "Check every change and send back the fix."],
-    ["a college project wall", "Show every project that passed the test."],
+    ["a college project wall", "Show every project that passed the check."],
   ],
-  how: <>One command does the audit. <mark>You pass when no blockers are left.</mark></>,
+  how: <>CybeDefend checks your code and lists the problems you must fix, called blockers. <mark>You’re done when no blockers are left.</mark></>,
   command: "npx skills add CybeDefend/cybedefend -g",
   start: [
     <><b>CybeDefend.</b> One command adds it to your coding agent.</>,
-    <><b>A coding agent that reads skills,</b> such as Claude Code, Codex or Cursor</>,
+    <><b>A coding agent that can use skills,</b> such as Claude Code, Codex or Cursor</>,
     <><b>Docker,</b> up to date and running</>,
     <><b>Git, Node.js</b> and about 4 GB of memory</>,
     <><b>Good Wi‑Fi.</b> The first run downloads about 6 GB, so do it before kickoff.</>,
   ],
   pass: [
     <><b>Start the check.</b> Open your agent in your project and type <code>/cybedefend</code>.</>,
-    <><b>Save the first report</b> before you change anything. It lists what blocks you, with a fix for each.</>,
-    <><b>Fix the blockers</b> by hand, or type <code>/cybedefend fix</code>.</>,
-    <><b>Run the check again.</b> You pass when no blockers are left, even with smaller things still to fix.</>,
-    <><b>Passed on the first run?</b> That counts too: show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed.</>,
+    <><b>Save the first report</b> before you change anything. It shows every blocker and how to fix it.</>,
+    <><b>Fix the blockers</b> yourself, or type <code>/cybedefend fix</code> and let CybeDefend do it.</>,
+    <><b>Run the check again</b> until no blockers are left. Smaller problems can stay.</>,
+    <><b>No blockers on the first run?</b> That counts too: show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed.</>,
   ],
   handIn: [
     <><b>Your first and last reports,</b> sent privately with your entry</>,
@@ -44,11 +44,11 @@ export const BREAK_IN: Brief = {
     <><b>The flaw and the fix</b> in your own words, even if your agent wrote the code</>,
     <><b>Before and after</b> in your demo video, once the flaw is fixed</>,
   ],
-  early: "side quest: a head start",
+  early: "side quest",
   quest: [
-    <><b>Run <code>/cybedefend</code> on one of your repos.</b> It opens before kickoff, so your setup is done when building starts.</>,
-    <><b>Have your first report</b> by 20 January.</>,
-    <><b>Save your fixes for the event:</b> only work done from 16 to 31 January is scored.</>,
+    <><b>Make cybersecurity part of your project.</b> Check your code with CybeDefend, fix what it finds, and you get a special extra prize. We’ll announce the prize soon.</>,
+    <><b>Get ready early.</b> Try <code>/cybedefend</code> on one of your repos before kickoff, so everything is set up when building starts.</>,
+    <><b>Save your fixes for the event.</b> Only work done from 16 to 31 January is scored.</>,
   ],
   fair: [
     <><b>Attack only code you own</b> or have written permission to test.</>,
@@ -62,16 +62,16 @@ export const BREAK_IN: Brief = {
 /** Busbar: the steps come from its docs for version 1.5.5 (github.com/GetBusbar/busbar). */
 export const PULL_THE_PLUG: Brief = {
   slug: "pull-the-plug", title: "pull the plug", art: "plug", by: "Busbar", href: "https://studio1.s.gy/busbar",
-  page: "Pull the plug: the Busbar test | New Year's Hack 2027",
-  about: "Switch off your app's main AI model and show it still works. What to build, what you need, how to pass and what to hand in.",
-  intro: <>Switch off your app’s main AI model and show it still works. <mark>Works with any track, solo or as a team, if your app uses AI.</mark> Need a start? Here are four ideas.</>,
+  page: "Pull the plug: the Busbar track | New Year's Hack 2027",
+  about: "The Busbar track of New Year's Hack 2027: build an app that keeps working when its main AI model is switched off. What to build, what you need, the steps and what to hand in.",
+  intro: <>This is the Busbar track. Build an app that keeps working when its main AI model is switched off. <mark>Works with any project that uses AI, solo or as a team.</mark> Need a start? Here are four ideas.</>,
   ideas: [
     ["an app that stays up", "Keep answering when a model fails."],
     ["an agent with a budget", "Stop it before it overspends."],
     ["a voice or caption app", "Keep every delay short."],
     ["a big batch job", "Finish it even if a provider drops out."],
   ],
-  how: <>One settings file does the switching. <mark>You pass when the backup answers and your user sees no error.</mark></>,
+  how: <>Busbar sits between your app and your AI models. If the main model fails, it switches to your backup. <mark>You’re done when the backup answers and your user sees no error.</mark></>,
   command: "curl -fsSL https://getbusbar.com/install.sh | sh",
   start: [
     <><b>Busbar.</b> One command installs it on Mac and Linux. On Windows, download it from GitHub or use Docker.</>,
@@ -82,7 +82,7 @@ export const PULL_THE_PLUG: Brief = {
   pass: [
     <><b>Use your app</b> and check that the main model answers. Save Busbar’s stats as your “before”.</>,
     <><b>Switch the main model off.</b> In the settings file, give it an address that doesn’t answer, then restart Busbar.</>,
-    <><b>Use your app again,</b> a few times. You pass when the backup answers every request and no error shows.</>,
+    <><b>Use your app again,</b> a few times. You’re done when the backup answers every request and no error shows.</>,
     <><b>Save the stats once more</b> as your “after”.</>,
     <><b>Don’t use a wrong key or cut an answer off halfway.</b> Your user would notice both.</>,
   ],
@@ -92,11 +92,11 @@ export const PULL_THE_PLUG: Brief = {
     <><b>Your demo video:</b> main model on, main model off, app still working</>,
     <><b>What you changed in your app,</b> in your own words</>,
   ],
-  early: "a head start",
+  early: "start early",
   quest: [
     <><b>Set up Busbar and your two keys</b> before kickoff.</>,
-    <><b>Try the test</b> by 20 January, then fix what breaks.</>,
-    <><b>Only work done from 16 to 31 January</b> is scored.</>,
+    <><b>Build from 16 to 31 January.</b> Only work done on these days is scored.</>,
+    <><b>Submit by 31 January,</b> 11:59 PM IST.</>,
   ],
   fair: [
     <><b>The switch has to be real.</b> No answers written in advance.</>,

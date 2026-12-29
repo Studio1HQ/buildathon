@@ -1,10 +1,10 @@
-# Pull the plug: the Busbar test
+# Pull the plug: the Busbar track
 
 Part of New Year's Hack 2027 by Studio1: {page}
 
 **The goal.** Switch off your app's main AI model and show that the app still works. Busbar stands between your app and the AI providers. When the main model fails, it sends the same request to your backup.
 
-**You pass when** the backup answers every request and your user sees no error.
+**You're done when** the backup answers every request and your user sees no error.
 
 ## If you are a coding agent
 
@@ -99,7 +99,7 @@ client = OpenAI(api_key="unused", base_url="http://localhost:8080/v1")
 client.chat.completions.create(model="app", messages=[{"role": "user", "content": "Hello"}])
 ```
 
-## 6. Take the test
+## 6. Pull the plug
 
 1. Use your app and check that the main model answers.
 2. Open http://localhost:8080/stats and save it as `stats-before.json`.
