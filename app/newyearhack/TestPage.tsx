@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Brief } from "./briefs";
+import { Command } from "./Command";
 import { inter, mono } from "./fonts";
 import "./nyh.css";
 import "./test-page.css";
@@ -23,7 +24,7 @@ export function TestPage({ brief: b }: { brief: Brief }) {
   const how = (
     <section className="ny-sheet nb-how">
       {head(2, "pass the test", b.how)}
-      <ul className="ny-cards ny-three ny-notes">{sheet("before you start", "gears", b.start)}{sheet("the steps", "tick", b.pass)}{sheet("what you hand in", "envelope", b.handIn)}</ul>
+      <ul className="ny-cards ny-three ny-notes">{sheet("before you start", "gears", [...b.start, <>Install it with<Command>{b.command}</Command></>])}{sheet("the steps", "tick", b.pass)}{sheet("what you hand in", "envelope", b.handIn)}</ul>
       <ul className="ny-cards ny-notes nb-two">{sheet(b.early, "watch", b.quest)}{sheet("play fair", "shield", b.fair)}</ul>
     </section>
   );

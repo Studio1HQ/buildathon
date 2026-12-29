@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Command } from "./Command";
 
 /** The words of the two test pages, linked from the cards under "prove it won't quit". Each is shown in both looks: its own page on the site (off-white and black) and one under /newyearhack (white and blue).
  *  Dates here are the ones already public on Luma, plus the first-test date. */
 export type Brief = {
   slug: string; title: string; art: "lock" | "plug"; by: "CybeDefend" | "Busbar"; href: string; page: string; about: string;
   intro: ReactNode; ideas: [name: string, what: string][];
-  how: ReactNode; start: ReactNode[]; pass: ReactNode[]; handIn: ReactNode[];
+  how: ReactNode; command: string; start: ReactNode[]; pass: ReactNode[]; handIn: ReactNode[];
   early: string; quest: ReactNode[]; fair: ReactNode[];
 };
 
@@ -21,40 +20,41 @@ export const BREAK_IN: Brief = {
     ["an app with logins and payments", "Keep every user’s data private."],
     ["your old project", "Make it safe enough to put online."],
     ["a pull request bot", "Check every change and send back the fix."],
-    ["a college project wall", "Show every project that reached SHIP."],
+    ["a college project wall", "Show every project that passed the test."],
   ],
-  how: <>One command does the audit. <mark>You pass when NOT YET turns into SHIP.</mark></>,
+  how: <>One command does the audit. <mark>You pass when no blockers are left.</mark></>,
+  command: "npx skills add CybeDefend/cybedefend -g",
   start: [
-    "A coding agent that reads skills, such as Claude Code, Codex or Cursor",
-    "Docker running, with Docker Compose 2.24.4 or later",
-    "Git, Node.js and about 4 GB of memory",
-    "Good Wi‑Fi: the first run downloads about 6 GB, so do it before kickoff",
-    <>Install it with<Command>npx skills add CybeDefend/cybedefend -g</Command></>,
+    <><b>CybeDefend.</b> One command adds it to your coding agent.</>,
+    <><b>A coding agent that reads skills,</b> such as Claude Code, Codex or Cursor</>,
+    <><b>Docker running,</b> with Docker Compose 2.24.4 or later</>,
+    <><b>Git, Node.js</b> and about 4 GB of memory</>,
+    <><b>Good Wi‑Fi:</b> the first run downloads about 6 GB, so do it before kickoff</>,
   ],
   pass: [
-    <>Open your agent in your repo and type <code>/cybedefend</code>. It answers SHIP or NOT YET.</>,
-    "NOT YET? Save a copy of that first report before you change anything.",
-    "Fix what blocks and run it again. You pass when it says SHIP, even with smaller things left to fix.",
-    "SHIP on the first run passes too: show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed.",
+    <><b>Open your agent in your repo</b> and type <code>/cybedefend</code>. It lists what blocks you, with a fix for each.</>,
+    <><b>Save a copy of that first report</b> before you change anything.</>,
+    <><b>Fix the blockers and run it again.</b> You pass when none are left, even with smaller things still to fix.</>,
+    <><b>Passing on the first run counts too:</b> show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed.</>,
   ],
   handIn: [
-    <>Your first and last reports, sent privately with your entry. Each one is saved as <code>.cybedefend/out/audit-report.html</code></>,
-    "The SHIP badge in your README. The last report gives you the line to paste.",
-    "The flaw and the fix in your own words, even if your agent wrote the code",
-    "Before and after in your demo video, once the flaw is fixed",
+    <><b>Your first and last reports,</b> sent privately with your entry. Each one is saved as <code>.cybedefend/out/audit-report.html</code></>,
+    <><b>The CybeDefend badge</b> in your README. The last report gives you the line to paste.</>,
+    <><b>The flaw and the fix</b> in your own words, even if your agent wrote the code</>,
+    <><b>Before and after</b> in your demo video, once the flaw is fixed</>,
   ],
   early: "side quest: a head start",
   quest: [
-    <>Run <code>/cybedefend</code> on one of your repos. It opens before kickoff, so your setup is done when building starts.</>,
-    "Have your first report by 20 January.",
-    "Save your fixes for the event: only work done from 16 to 31 January is scored.",
+    <><b>Run <code>/cybedefend</code> on one of your repos.</b> It opens before kickoff, so your setup is done when building starts.</>,
+    <><b>Have your first report</b> by 20 January.</>,
+    <><b>Save your fixes for the event:</b> only work done from 16 to 31 January is scored.</>,
   ],
   fair: [
-    "Attack only code you own or have written permission to test.",
-    "Practice apps such as Juice Shop and VAmPI are for learning. They can’t win.",
-    "Test payments and made‑up data only, never real people’s.",
-    "Keep a flaw private until it’s fixed, in bot comments too.",
-    "A flaw you planted yourself scores zero.",
+    <><b>Attack only code you own</b> or have written permission to test.</>,
+    <><b>Practice apps such as Juice Shop and VAmPI</b> are for learning. They can’t win.</>,
+    <><b>Test payments and made‑up data only,</b> never real people’s.</>,
+    <><b>Keep a flaw private until it’s fixed,</b> in bot comments too.</>,
+    <><b>A flaw you planted yourself</b> scores zero.</>,
   ],
 };
 
@@ -71,34 +71,36 @@ export const PULL_THE_PLUG: Brief = {
     ["a big batch job", "Finish it even if a provider drops out."],
   ],
   how: <>One config file does the switching. <mark>You pass when the backup answers and your user sees no error.</mark></>,
+  command: "curl -fsSL https://getbusbar.com/install.sh | sh",
   start: [
-    <>Busbar. Mac and Linux:<Command>curl -fsSL https://getbusbar.com/install.sh | sh</Command>Windows: download it from GitHub or use Docker.</>,
-    "Keys for two different AI providers. Gemini, Groq, OpenRouter and Mistral are all on Busbar’s list.",
-    <>A <code>config.yaml</code> with both models in one pool. The builder at <a href="https://getbusbar.com/build" target="_blank" rel="noopener noreferrer">getbusbar.com/build</a> writes it for you.</>,
-    "Your app pointed at Busbar: change its base URL and key.",
+    <><b>Busbar.</b> One command installs it on Mac and Linux. On Windows, download it from GitHub or use Docker.</>,
+    <><b>Keys for two different AI providers.</b> Gemini, Groq, OpenRouter and Mistral are all on Busbar’s list.</>,
+    <><b>A <code>config.yaml</code></b> with both models in one pool. The builder at <a href="https://getbusbar.com/build" target="_blank" rel="noopener noreferrer">getbusbar.com/build</a> writes it for you.</>,
+    <><b>Your app pointed at Busbar:</b> change its base URL and key.</>,
   ],
   pass: [
-    <>Send a request, check your main model answers, and save a copy of Busbar’s <code>/stats</code>.</>,
-    <>Switch the main model off: in <code>config.yaml</code>, set that provider’s <code>base_url</code> to <code>http://127.0.0.1:9</code> and restart Busbar.</>,
-    "Send a few more requests. You pass when the backup answers them all with no error.",
-    "Don’t use a wrong API key as the off switch: your user would see that error. Don’t cut a model off halfway through an answer: Busbar can only switch before the answer starts.",
+    <><b>Send a request,</b> check your main model answers, and save a copy of Busbar’s <code>/stats</code>.</>,
+    <><b>Switch the main model off:</b> in <code>config.yaml</code>, set that provider’s <code>base_url</code> to <code>http://127.0.0.1:9</code> and restart Busbar.</>,
+    <><b>Send a few more requests.</b> You pass when the backup answers them all with no error.</>,
+    <><b>Don’t use a wrong API key</b> as the off switch: your user would see that error.</>,
+    <><b>Don’t cut a model off halfway</b> through an answer: Busbar can only switch before the answer starts.</>,
   ],
   handIn: [
-    <>Your <code>config.yaml</code>, with no keys in it</>,
-    <><code>/stats</code> before and after: the main model failing, the backup answering</>,
-    "Your demo video: main model on, main model off, app still working",
-    "What you changed in your app, in your own words",
+    <><b>Your <code>config.yaml</code>,</b> with no keys in it</>,
+    <><b><code>/stats</code> before and after:</b> the main model failing, the backup answering</>,
+    <><b>Your demo video:</b> main model on, main model off, app still working</>,
+    <><b>What you changed in your app,</b> in your own words</>,
   ],
   early: "a head start",
   quest: [
-    "Set up Busbar and your two keys before kickoff.",
-    "Try the test by 20 January.",
-    "Only work done from 16 to 31 January is scored.",
+    <><b>Set up Busbar and your two keys</b> before kickoff.</>,
+    <><b>Try the test</b> by 20 January.</>,
+    <><b>Only work done from 16 to 31 January</b> is scored.</>,
   ],
   fair: [
-    "The switch has to be real. No answers written in advance.",
-    "Switch off your own setup. Never flood a provider to make it fail.",
-    "Keep keys out of your repo, config and video.",
+    <><b>The switch has to be real.</b> No answers written in advance.</>,
+    <><b>Switch off your own setup.</b> Never flood a provider to make it fail.</>,
+    <><b>Keep keys out</b> of your repo, config and video.</>,
   ],
 };
 

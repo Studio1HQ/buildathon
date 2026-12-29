@@ -1,8 +1,10 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { BREAK_IN, PULL_THE_PLUG, type Brief } from "../newyearhack/briefs";
+import { Command } from "../newyearhack/Command";
 import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "./Bar";
+import { Cup } from "./Cup";
 import { End } from "./End";
 import { UPDATED } from "./facts";
 import { Foot } from "./Foot";
@@ -15,8 +17,8 @@ import "../newyearhack/nyh.css";
 import "../newyearhack/test-page.css";
 import "./hack2.css";
 
-const Art = ({ of }: { of: string }) => <span className="ny-art" style={{ "--art": `url(/hack2/silver/${of}.webp)` } as CSSProperties} />;
-const Sheet = ({ title, art, of }: { title: string; art: string; of: ReactNode[] }) => <li><Art of={art} /><h3>{title}</h3><ul>{of.map((t, i) => <li key={i}><div>{t}</div></li>)}</ul></li>;
+const Points = ({ of }: { of: ReactNode[] }) => <ul>{of.map((t, i) => <li key={i}>{t}</li>)}</ul>;
+const Words = ({ title, of }: { title: string; of: ReactNode[] }) => <section className="h2-part h2-words"><header><h2><Blur>{title}</Blur></h2></header><Points of={of} /></section>;
 
 /** The page's facts for search engines and AI assistants: what it is about and where it stands on the site. */
 const facts = ({ slug, page, title, about }: Brief) => ({
@@ -27,27 +29,28 @@ const facts = ({ slug, page, title, about }: Brief) => ({
   ],
 });
 
-/** Everything somebody needs for one sponsor's test, made of the main page's parts: a first screen with the sky, then cards. The words are in ../newyearhack/briefs.tsx. */
+/** Everything somebody needs for one sponsor's test: the main page's first screen with the test's own turning object before its name, four ideas, a card each for what you need, what you do and what you hand in, then the rest as plain text. The words are in ../newyearhack/briefs.tsx. */
 export function TestPage({ brief: b }: { brief: Brief }) {
   const other = b === BREAK_IN ? PULL_THE_PLUG : BREAK_IN;
   return (
     <main className={`nyh h2 ${inter.variable} ${mono.variable}`}>
       <Ld of={facts(b)} />
       <Bar />
-      <section className="h2-test">
-        <Art of={b.art} />
+      <section className="h2-hero h2-test">
+        <i className="h2-view" aria-hidden />
         <header>
           <a href={b.href} target="_blank" rel="noopener noreferrer"><i className={`ny-logo ny-${b.by.toLowerCase()}`} role="img" aria-label={b.by} /></a>
-          <h1>{b.title}</h1>
+          <h1><Cup of={b.art} />{b.title}</h1>
           <p>{b.intro}</p>
         </header>
       </section>
       <ul className="h2-cards is-four">{b.ideas.map(([name, what]) => <li key={name}><h3>{name}</h3><p>{what}</p></li>)}</ul>
       <section className="h2-part">
-        <header><h2><Blur>pass the test</Blur></h2><p>{b.how}</p></header>
-        <ul className="h2-cards h2-show h2-notes is-three"><Sheet title="before you start" art="gears" of={b.start} /><Sheet title="the steps" art="tick" of={b.pass} /><Sheet title="what you hand in" art="envelope" of={b.handIn} /></ul>
-        <ul className="h2-cards h2-show h2-notes is-two"><Sheet title={b.early} art="kickoff" of={b.quest} /><Sheet title="play fair" art="shield" of={b.fair} /></ul>
+        <header><h2><Blur>pass the test</Blur></h2><p>{b.how}</p><Command>{b.command}</Command></header>
+        <ul className="h2-lists">{([["before you start", b.start], ["the steps", b.pass], ["what you hand in", b.handIn]] as const).map(([title, of]) => <li key={title}><h3>{title}</h3><Points of={of} /></li>)}</ul>
       </section>
+      <Words title={b.early} of={b.quest} />
+      <Words title="play fair" of={b.fair} />
       <End>
         <Link className="h2-join h2-tell" href={`/${other.slug}`}>The other test: {other.title}</Link>
         <a className="h2-join" href={LUMA_URL} target="_blank" rel="noopener noreferrer">RSVP on Luma<svg viewBox="0 0 16 16" aria-hidden><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></a>

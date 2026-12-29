@@ -3,6 +3,7 @@ The turning cup, half a turn, 15 frames to a row, once for normal use and once a
   node scripts/hack2-cup.mjs <folder> 120 480 cup && python scripts/hack2-cup.py <folder> cup
 The swaying objects, 61 frames, 8 to a row, and every second one at half the size for normal use:
   node scripts/hack2-cup.mjs <folder> 61 480 calendar -9 36 && python scripts/hack2-cup.py <folder> calendar
+  (the plug and the lock of the test pages: 61 640 plug -18 36, 61 480 lock -18 36)
 Everything else stands still, so one frame is enough (the last number is its angle):
   node scripts/hack2-cup.mjs <folder> 1 1100 tick 34 && python scripts/hack2-cup.py <folder> tick"""
 import sys
@@ -13,7 +14,7 @@ folder, NAME = Path(sys.argv[1]), sys.argv[2]
 out = Path("public/hack2")
 frames = [Image.open(f).convert("RGBA") for f in sorted(folder.glob("*.png"))]
 boxes = [f.getchannel("A").point(lambda p: 255 * (p > 6)).getbbox() for f in frames]
-SWAY = ("calendar", "pin", "form")
+SWAY = ("calendar", "pin", "form", "plug", "lock")
 
 if NAME != "cup" and NAME not in SWAY:
     one, name = frames[0].crop(boxes[0]), NAME
@@ -28,7 +29,7 @@ if NAME != "cup" and NAME not in SWAY:
     sys.exit(f"{name}.webp {one.size} {(out / f'{name}.webp').stat().st_size // 1024} KB")
 
 # one crop for all frames, in the shape of a frame, with a little air on every side
-W, H, ROW = (256, 288, 15) if NAME == "cup" else (288, 336, 8)  # multiples of 16, so that no block of the file holds parts of two frames
+W, H, ROW = {"cup": (256, 288, 15), "plug": (432, 336, 8)}.get(NAME, (288, 336, 8))  # multiples of 16, so that no block of the file holds parts of two frames
 left, top, right, bottom = min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
 w = max(right - left + 4, (bottom - top + 4) * W / H); h = w * H / W
 x, y = round((left + right - w) / 2), round((top + bottom - h) / 2)

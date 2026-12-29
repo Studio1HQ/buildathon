@@ -57,7 +57,7 @@ const TRACKS = [
 ];
 const TESTS = [
   { name: "pull the plug", art: "plug", what: "Switch off your main AI model. Your app should keep working on a backup.", fits: "For apps that use AI.", by: "Busbar", href: BUSBAR, brief: "/newyearhack/pull-the-plug" },
-  { name: "break in", art: "lock", what: "Find a security hole in your own app with /cybedefend, fix it, and run it again until it says SHIP.", fits: "For any app, with or without AI.", by: "CybeDefend", href: CYBEDEFEND, brief: "/newyearhack/break-in" },
+  { name: "break in", art: "lock", what: "Find a security hole in your own app with /cybedefend, fix it, and run it again until it passes.", fits: "For any app, with or without AI.", by: "CybeDefend", href: CYBEDEFEND, brief: "/newyearhack/break-in" },
 ];
 const PRIZES = [
   { who: "overall winner", why: "The best project, from any resolution.", go: "RSVP on Luma", href: LUMA_URL },
@@ -79,7 +79,7 @@ const HAND_IN = [
   "Your project’s name, a one‑line pitch and your track",
   "A public repo with a README that a stranger can run",
   "A demo video, three minutes or less, that shows the test",
-  "Proof of your test: Busbar’s config and its /stats before and after, or your first and last CybeDefend reports and the SHIP badge in your README",
+  "Proof of your test: Busbar’s config and its /stats before and after, or your first and last CybeDefend reports and the CybeDefend badge in your README",
   "A live link, if you have one",
 ];
 const RULES = [
