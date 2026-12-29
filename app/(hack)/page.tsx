@@ -90,7 +90,7 @@ const hack = (
   <section className="h2-hero" id="hack">
     <i className="h2-view" aria-hidden />
     <header>
-      <Form id={JUDGE.form} name={JUDGE.go} early className="h2-judge"><img src="/hack2/judge-gavel.webp" alt="" width={102} height={150} />{JUDGE.go}<svg viewBox="0 0 16 16" aria-hidden><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></Form>
+      <Form id={JUDGE.form} name={JUDGE.go} early className="h2-judge">{JUDGE.go}<svg viewBox="0 0 16 16" aria-hidden><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></Form>
       <h1>new year’s hack<Year /></h1>
       <p>what will you finally ship this year?</p>
       <ul>

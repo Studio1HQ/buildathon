@@ -47,7 +47,7 @@ export const RULES = [
 ];
 
 /** The judges form: the words of its link on the first screen, and the sentence about it for the questions, search engines and AI assistants. */
-export const JUDGE = { text: "Help choose the winners of New Year’s Hack 2027. Judging is online and starts after 31 January.", go: "Apply as a judge", form: "FaOcC95PfJ8" };
+export const JUDGE = { text: "Help choose the winners of New Year’s Hack 2027. Judging is online and starts after 31 January.", go: "Apply as a hackathon judge", form: "FaOcC95PfJ8" };
 
 /** Text for machines: plain apostrophes, spaces and hyphens. */
 export const plain = (s: string) => s.replace(/[\u2018\u2019]/g, "'").replace(/\u00a0/g, " ").replace(/\u2011/g, "-");
