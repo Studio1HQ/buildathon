@@ -90,12 +90,12 @@ const hack = (
   <section className="h2-hero" id="hack">
     <i className="h2-view" aria-hidden />
     <header>
-      <Form id={JUDGE.form} name={JUDGE.go} early className="h2-judge"><span>{JUDGE.go}</span><svg viewBox="0 0 16 16" aria-hidden><path d="M2 8h11M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></Form>
+      <Form id={JUDGE.form} name={JUDGE.go} early className="h2-judge"><img src="/hack2/judge-gavel.webp" alt="" width={102} height={150} />{JUDGE.go}<svg viewBox="0 0 16 16" aria-hidden><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></Form>
       <h1>new year’s hack<Year /></h1>
       <p>what will you finally ship this year?</p>
       <ul>
         <li><Cup of="calendar" />16 to 31 January 2027</li>
-        <li><Cup of="pin" wait={500} />hybrid</li>
+        <li><Cup of="pin" wait={500} />online, solo</li>
         <li><a href="#prizes"><Cup wait={1000} />prize pool <Hush /></a></li>
         <li><Cup of="form" wait={1500} />registrations start 1 January</li>
       </ul>
