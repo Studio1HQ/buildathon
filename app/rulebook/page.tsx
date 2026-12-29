@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/seo";
 import type { ReactNode } from "react";
 import "./rulebook.css";
 import { Nav, Reveal } from "@/components/Interactive";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   description:
     "Buildathon 2026 rule book: choose a path (Geniffy inside a product, or Geniffy across coding agents) and show memory being saved and brought back. Quickstart, copy-paste agent prompts, the core patterns, project ideas, what to submit, judging and troubleshooting.",
   alternates: { canonical: "/rulebook" },
-  openGraph: { url: "/rulebook", title: "Rule book | Buildathon 2026 by Studio1" },
+  openGraph: share("/rulebook", "Rule book"),
 };
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (

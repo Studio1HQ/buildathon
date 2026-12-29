@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { share } from "@/lib/seo";
 import { Nav, Reveal } from "@/components/Interactive";
 import { ExternalLink, Footer, SectionHead, SideVox } from "@/components/Site";
 import { Voxel, sprites } from "@/components/Voxel";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "The tech communities partnering with Buildathon 2026 by Studio1. Community partner applications are now closed.",
   alternates: { canonical: "/community-partners" },
-  openGraph: { url: "/community-partners", title: "Community partners | Buildathon 2026 by Studio1" },
+  openGraph: share("/community-partners", "Community partners"),
 };
 
 export default function CommunityPartners() {

@@ -7,9 +7,11 @@ import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "../hack2/Bar";
 import { Cup } from "../hack2/Cup";
 import { End } from "../hack2/End";
+import { ABOUT, FAQ, HAND_IN, plain, RULES, SCORES, STEPS, TESTS, TITLE, TRACKS, UPDATED } from "../hack2/facts";
 import { Film } from "../hack2/Film";
 import { Foot } from "../hack2/Foot";
 import { Blur, Slides } from "../hack2/Last";
+import { Ld } from "../hack2/Ld";
 import { ANCHOR, BUSBAR, CYBEDEFEND, LUMA_URL } from "../hack2/links";
 import { Motion } from "../hack2/Motion";
 import { Notes, type Note } from "../hack2/Notes";
@@ -25,22 +27,23 @@ import "../hack2/hack2.css";
 // The site's main page: New Year's Hack on one scrolling page. First a full screen with the sky and the mountain, then calm sections with centred titles and outlined cards.
 // The look is in ../hack2/hack2.css, on top of the shared parts of ../newyearhack/nyh.css. The silver objects come from scripts/hack2-cup.mjs, the drawn screens from ../hack2/Screens.tsx, the mountain from scripts/hack2-mountain.py.
 // The Buildathon of 2026 is at /2026. Prizes are not public yet.
-const PATH = "/";
+const PATH = "/", EVENT = abs("/#hack-event");
 const PREVIEW = { url: "/hack2/og.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1. What will you finally ship this year?" };
-const TITLE = "New Year's Hack 2027: a free online buildathon by Studio1";
-const ABOUT = "A free, two-week online hackathon by Studio1, open to anyone. Finish an old project or start a new one, alone or in a team of up to four.";
 
-/** The page's facts for search engines and AI assistants (schema.org). Studio1 itself is described once for the whole site in lib/seo.ts. */
+/** The page's facts for search engines and AI assistants (schema.org): the event, its tracks and the questions people ask. Studio1 itself is described once for the whole site in lib/seo.ts. */
 const facts = () => ({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebPage", "@id": abs(PATH), url: abs(PATH), name: TITLE, description: ABOUT, inLanguage: "en", isAccessibleForFree: true, publisher: { "@id": abs("#org") }, primaryImageOfPage: { "@type": "ImageObject", url: abs(PREVIEW.url), width: 1200, height: 630 }, mainEntity: { "@id": abs(`${PATH}#tracks-list`) }, potentialAction: { "@type": "RegisterAction", name: "RSVP on Luma", target: LUMA_URL } },
+    { "@type": "WebPage", "@id": abs(PATH), url: abs(PATH), name: TITLE, description: ABOUT, inLanguage: "en", isAccessibleForFree: true, dateModified: UPDATED, isPartOf: { "@id": abs("#website") }, publisher: { "@id": abs("#org") }, primaryImageOfPage: { "@type": "ImageObject", url: abs(PREVIEW.url), width: 1200, height: 630 }, mainEntity: { "@id": EVENT }, potentialAction: { "@type": "RegisterAction", name: "RSVP on Luma", target: LUMA_URL } },
     {
-      "@type": "Event", "@id": abs(`${PATH}#hack-event`), name: "New Year's Hack 2027", description: ABOUT, url: abs(PATH), image: [abs(PREVIEW.url)], startDate: "2027-01-16T00:00:00+05:30", endDate: "2027-01-31T23:59:00+05:30",
-      eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode", location: { "@type": "VirtualLocation", url: abs(PATH) }, organizer: { "@id": abs("#org") }, isAccessibleForFree: true,
+      "@type": "Event", additionalType: "https://en.wikipedia.org/wiki/Hackathon", "@id": EVENT, name: "New Year's Hack 2027", alternateName: ["New Year's Hack 27", "New Year's Hack by Studio1"], description: ABOUT, url: abs(PATH), image: [abs(PREVIEW.url)], startDate: "2027-01-16T00:00:00+05:30", endDate: "2027-01-31T23:59:00+05:30",
+      eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode", location: { "@type": "VirtualLocation", url: LUMA_URL }, inLanguage: "en", isAccessibleForFree: true,
+      organizer: { "@type": "Organization", "@id": abs("#org"), name: "Studio1", url: "https://www.studio1hq.com/" }, sponsor: TIERS.flatMap(({ of }) => of.map(([name]) => ({ "@type": "Organization", name }))),
+      keywords: "online hackathon, free hackathon, hackathon January 2027, hackathon India, AI hackathon, solo hackathon",
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR", availability: "https://schema.org/InStock", url: LUMA_URL },
     },
-    { "@type": "ItemList", "@id": abs(`${PATH}#tracks-list`), name: "New Year's Hack 2027 tracks", numberOfItems: TRACKS.length, itemListElement: TRACKS.map(([name, , description], i) => ({ "@type": "ListItem", position: i + 1, name, description })) },
+    { "@type": "ItemList", "@id": abs(`${PATH}#tracks-list`), name: "New Year's Hack 2027 tracks", numberOfItems: TRACKS.length, itemListElement: TRACKS.map(([name, , description], i) => ({ "@type": "ListItem", position: i + 1, name, description: plain(description) })) },
+    { "@type": "FAQPage", "@id": abs(`${PATH}#questions`), inLanguage: "en", mainEntity: FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ],
 });
 
@@ -72,45 +75,12 @@ const Hush = () => <span className="ny-hush" role="img" aria-label="to be reveal
 
 const Out = ({ href, className, label, children }: { href: string; className?: string; label?: string; children: ReactNode }) => <a href={href} className={className} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">{children}</a>;
 
-const TRACKS = [
-  ["finally finish it", "tick", "Bring back a project you abandoned, like an old college project."],
-  ["build it for someone", "heart", "Solve one real person’s problem, like running your parents’ shop."],
-  ["never do it by hand again", "gears", "Give your most boring task to AI, like sorting bills."],
-];
-const TESTS = [
-  { name: "pull the plug", Screen: Route, what: "Switch off your main AI model. Your\u00a0app\u00a0should keep working on a backup.", by: "Busbar", href: BUSBAR, brief: "/hack2/pull-the-plug" },
-  { name: "break in", Screen: Editor, what: "Find a security hole in your own app with /cybedefend, fix it, and run it again until it says SHIP.", by: "CybeDefend", href: CYBEDEFEND, brief: "/hack2/break-in" },
-];
 const PRIZES = [
   { who: "overall winner", why: "The best project, from any resolution.", go: "RSVP on Luma", href: LUMA_URL },
   { who: "best use of Busbar", by: "Busbar", why: "The app that keeps going when its AI model is switched off.", go: "Visit Busbar", href: BUSBAR },
   { who: "best use of CybeDefend", by: "CybeDefend", why: "The app that finds its own security hole and fixes it.", go: "Visit CybeDefend", href: CYBEDEFEND },
   { who: "five best videos", why: "One each, for videos on X or LinkedIn that show a project pass its test.", go: "See what you hand in", href: "#hand-in" },
   { who: "credits for every builder", by: "Anchor", gives: "$100", why: "You don’t have to win. Everyone who builds gets Anchor Browser credits.", go: "Visit Anchor Browser", href: ANCHOR },
-];
-/** Only dates that are already public on Luma, plus the first-test date. Workshops and demo day wait until theirs are announced: the repo is public. */
-const STEPS = [
-  ["sign up", "Join solo, or with a team of up to four."],
-  ["workshops", "See both tests done live."],
-  ["kickoff", "16 January. Building starts."],
-  ["first test", "Try it by 20 January, then fix what breaks."],
-  ["submit", "By 31 January, 11:59 PM IST."],
-  ["demo day", "Finalists show their work live."],
-];
-const SCORES = ["It solves a real problem for a real user.", "It passes a test, and does better still if it passes both.", "It uses Busbar or CybeDefend well.", "Its demo is clear.", "Its write‑up is clear."];
-const HAND_IN = [
-  "Your project’s name, a one‑line pitch and your track",
-  "A public repo with a README that a stranger can run",
-  "A demo video, three minutes or less, that shows the test",
-  "Proof of your test: Busbar’s config and its /stats before and after, or your first and last CybeDefend reports and the SHIP badge in your README",
-  "A live link, if you have one",
-];
-const RULES = [
-  "One entry per person or team. The team is final once you submit.",
-  "Old projects are welcome if you tell us what existed before the event. Only work done from 16 to 31 January is scored.",
-  "Attack only code you own or have written permission to test. Practice apps such as Juice Shop can’t win.",
-  "If you find a flaw in someone else’s project, tell its maintainers privately. A flaw you planted yourself scores zero.",
-  "Keep keys, personal data and unfixed flaws out of your repo, logs and video. Use test payments and made‑up data.",
 ];
 
 /** A silver object (scripts/hack2-cup.py) that takes whatever room its place has left. */
@@ -188,9 +158,9 @@ const tracks = (
 /** The two tests side by side, a card each: a picture that shows it, its name, what to do, then its partner and the way to its brief. */
 const tests = (
   <Part id="tests" title="prove it won’t quit" lead="Pass one sponsored test to enter, or both for extra points. If you fail, fix it and try again.">
-    <div className="h2-tests">{TESTS.map(({ name, Screen, what, by, href, brief }) => (
+    <div className="h2-tests">{TESTS.map(({ name, what, by, href, brief }) => (
       <article key={name}>
-        <Screen />
+        {name === "break in" ? <Editor /> : <Route />}
         <h3>{name}</h3>
         <p>{what}</p>
         <footer><Out href={href}><Logo of={by} /></Out><Link className="h2-pill is-pale" href={brief}>What to build and how to pass</Link></footer>
@@ -236,7 +206,7 @@ const register = <End><Share url={abs(PATH)} image={PREVIEW.url} /><Out href={LU
 export default function Home() {
   return (
     <main className={`nyh h2 ${inter.variable} ${mono.variable}`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(facts()).replace(/</g, "\\u003c") }} />
+      <Ld of={facts()} />
       <Bar home />
       {hack}{intro}{sponsors}{last}{tracks}{tests}{prizes}{schedule}{details}{register}
       <Foot />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/seo";
 import "./hall-of-fame.css";
 import { Nav, Reveal } from "@/components/Interactive";
 import { Footer } from "@/components/Site";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "Hall of fame",
   description: "Posts from the teams building at Buildathon 2026 by Studio1.",
   alternates: { canonical: "/hall-of-fame" },
-  openGraph: { url: "/hall-of-fame", title: "Hall of fame | Buildathon 2026 by Studio1" },
+  openGraph: share("/hall-of-fame", "Hall of fame"),
 };
 
 export default function HallOfFame() {

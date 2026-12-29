@@ -15,7 +15,7 @@ const SOCIAL: [name: string, href: string, icon: string][] = [
 const PARTS = ["sponsors", "tracks", "tests", "prizes", "schedule", "details"];
 const COLUMNS: [title: string, links: [name: string, href: string][]][] = [
   ["the hack", PARTS.map((id) => [id, `/#${id}`])],
-  ["take part", [["RSVP on Luma", LUMA_URL], ["Get your card", "/card"], ["Pull the plug", "/hack2/pull-the-plug"], ["Break in", "/hack2/break-in"]]],
+  ["take part", [["RSVP on Luma", LUMA_URL], ["Get your card", "/card"], ["Pull the plug", "/pull-the-plug"], ["Break in", "/break-in"]]],
   ["archive", [["Buildathon 2026", "/2026"]]], // past events, newest first
 ];
 

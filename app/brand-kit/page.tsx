@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/seo";
 import { Nav, Reveal } from "@/components/Interactive";
 import { Footer, PixelTitle } from "@/components/Site";
 import { ReadmeCopy } from "@/components/ReadmeCopy";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: "Brand kit",
   description: "Download the Buildathon 2026 by Studio1 logo, icon, Studio1 logo and the 7-slide presentation template (PPTX and PDF) and the GitHub README template.",
   alternates: { canonical: "/brand-kit" },
+  openGraph: share("/brand-kit", "Brand kit"),
 };
 
 export default function BrandKit() {

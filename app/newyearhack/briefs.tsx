@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Command } from "./Command";
 
-/** The words of the two test pages, linked from the cards under "prove it won't quit". Each is shown in both looks: /newyearhack (white and blue) and /hack2 (off-white and black).
+/** The words of the two test pages, linked from the cards under "prove it won't quit". Each is shown in both looks: its own page on the site (off-white and black) and one under /newyearhack (white and blue).
  *  Dates here are the ones already public on Luma, plus the first-test date. */
 export type Brief = {
   slug: string; title: string; art: "lock" | "plug"; by: "CybeDefend" | "Busbar"; href: string; page: string; about: string;
@@ -102,13 +102,13 @@ export const PULL_THE_PLUG: Brief = {
   ],
 };
 
-/** Search engines get the version that the main page links to, the one under /hack2. */
-export function testMeta(b: Brief, home: "/newyearhack" | "/hack2"): Metadata {
-  const url = `/hack2/${b.slug}`, h2 = home === "/hack2";
-  const images = [{ url: h2 ? "/hack2/og.jpg" : "/newyearhack/og-mountain.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1, a hackathon to start the year building" }];
+/** Search engines get the version that the main page links to, at /pull-the-plug and /break-in. */
+export function testMeta(b: Brief, home: "/newyearhack" | "/"): Metadata {
+  const url = `/${b.slug}`, main = home === "/";
+  const images = [{ url: main ? "/hack2/og.jpg" : "/newyearhack/og-mountain.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1, a hackathon to start the year building" }];
   return {
     title: { absolute: b.page }, description: b.about, alternates: { canonical: url },
-    openGraph: { title: b.page, description: b.about, url: `${home}/${b.slug}`, images },
+    openGraph: { type: "website", siteName: "Studio1", title: b.page, description: b.about, url: main ? url : `${home}${url}`, images },
     twitter: { card: "summary_large_image", title: b.page, description: b.about, images },
   };
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/seo";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import "../rulebook/rulebook.css";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   description:
     "Studio1 Buildathon Grand Finale, Saturday 26 December 2026: how to reach the venue from Barrackpore Station, the agenda, what to bring, rules, judging and who to call.",
   alternates: { canonical: "/guide" },
-  openGraph: { url: "/guide", title: "Grand Finale hacker guide | Buildathon 2026 by Studio1" },
+  openGraph: share("/guide", "Grand Finale hacker guide"),
 };
 
 const MAP = "/venue/how-to-reach-rerf.webp";

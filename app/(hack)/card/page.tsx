@@ -11,9 +11,8 @@ import "../../hack2/card/card.css";
 
 const TITLE = "Make your New Year's Hack 2027 card", ABOUT = "Make your participant card for New Year's Hack 2027 by Studio1: add your photo and resolution, then download it as a GIF or PNG and post it on X or LinkedIn.";
 const PREVIEW = { url: "/hack2/og.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1" };
-// kept out of search
 export const metadata: Metadata = {
-  title: { absolute: TITLE }, description: ABOUT, alternates: { canonical: "/card" }, robots: { index: false, follow: true },
+  title: { absolute: TITLE }, description: ABOUT, alternates: { canonical: "/card" },
   openGraph: { type: "website", siteName: "Studio1", title: TITLE, description: ABOUT, url: "/card", images: [PREVIEW] },
   twitter: { card: "summary_large_image", title: TITLE, description: ABOUT, images: [PREVIEW] },
 };

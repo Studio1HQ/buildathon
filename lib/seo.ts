@@ -3,6 +3,12 @@ import { faq, site, sponsors } from "./content";
 /** Absolute URL on the live site. */
 export const abs = (path = "") => `${site.siteUrl}${path}`;
 
+/** What a page of the Buildathon 2026 shows when its link is shared. A page's own openGraph replaces the whole one of the layout, so it has to name the picture again. */
+export const share = (url: string, title: string) => ({
+  type: "website" as const, siteName: `${site.name} by Studio1`, locale: "en_IN", url, title: `${title} | ${site.name} ${site.edition} by Studio1`,
+  images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name} ${site.edition} by Studio1` }],
+});
+
 /**
  * Structured data (schema.org JSON-LD). Search engines use it for rich
  * results, and AI answer engines use it to quote exact facts: dates, format,
@@ -12,10 +18,10 @@ export function jsonLd() {
   const org = {
     "@type": "Organization",
     "@id": abs("#org"),
-    name: "Studio One",
-    alternateName: "Studio1",
+    name: "Studio1",
+    alternateName: ["Studio One", "Studio1HQ"],
     url: site.studioUrl,
-    sameAs: [site.studioUrl, "https://github.com/Studio1HQ", site.discordUrl],
+    sameAs: ["https://www.linkedin.com/company/studio1hq/", "https://x.com/Studio1HQ", "https://github.com/Studio1HQ", "https://www.instagram.com/studio1_hq/", "https://www.youtube.com/@studio1hq/", "https://dev.to/studio1hq", site.discordUrl],
     logo: abs("/studio1-logo.svg"),
     email: site.contact,
   };
@@ -87,8 +93,8 @@ export const buildathonLd = () => ({
         "@type": "Offer",
         price: "0",
         priceCurrency: "INR",
-        availability: "https://schema.org/InStock",
-        url: site.registerUrl,
+        availability: "https://schema.org/SoldOut", // it is over
+        url: abs("/2026"),
         validFrom: "2026-12-10",
       },
     },

@@ -54,7 +54,7 @@ html:has(.h2), body:has(.h2) { background: #f6f6f4; } html:has(.h2) { scroll-pad
   .h2-hero > .h2-view::before { background-position: 100% 0; background-size: max(126cqw, 92cqw + 520px) auto; } /* the peak a third of the way in, the long ridge under the text */
   .h2-hero > header { justify-self: end; margin: clamp(20px, 3.2vw, 68px) max(var(--pad), 50% - 720px + var(--pad)) 0 0; padding: 0; text-align: left; }
   /* the four facts one under the other: each object in the middle of a narrow column, so all the words start at one line */
-  .h2-hero > header ul { flex-direction: column; justify-content: flex-start; gap: 0.44em; margin-top: clamp(22px, 1.9vw, 36px); font-size: clamp(15px, 8.2px + 0.54vw, 20px); } .h2-hero > header :is(li:not(:has(a)), li a) { display: grid; grid-template-columns: 2.4em auto auto; justify-content: start; gap: 0.26em; } .h2-hero > header li .h2-cup { justify-self: center; margin: 0 0.3em 0 0; } .h2-hero .h2-cup img { height: 2.15em; }
+  .h2-hero > header ul { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; gap: 0.75em clamp(26px, 2.5vw, 52px); margin-top: clamp(22px, 1.9vw, 36px); font-size: clamp(15px, 8.2px + 0.54vw, 20px); } .h2-hero > header :is(li:not(:has(a)), li a) { display: grid; grid-template-columns: 2.4em auto auto; justify-content: start; gap: 0.26em; } .h2-hero > header li .h2-cup { justify-self: center; margin: 0 0.3em 0 0; } .h2-hero .h2-cup img { height: 2.15em; }
 }
 /* what it is, in two short paragraphs */
 .h2-intro { width: min(100% - 2 * var(--pad), 660px); margin: 0 auto; padding: calc(0.5 * var(--step)) 0 0; } .h2-intro p + p { margin-top: 24px; }

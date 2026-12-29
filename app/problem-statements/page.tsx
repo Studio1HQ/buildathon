@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { share } from "@/lib/seo";
 import "../rulebook/rulebook.css";
 import "./problem-statements.css";
 import { Nav, Reveal } from "@/components/Interactive";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   description:
     "Buildathon 2026 problem statements are live. Five real problems from Kolkata and Bengal: hospitals, neighbourhood shops, classrooms, farming and coding teams, plus open innovation. Build a working product with Geniffy and show real impact. Submissions open until 20 Dec 2026, 11:59 PM IST.",
   alternates: { canonical: "/problem-statements" },
-  openGraph: { url: "/problem-statements", title: "Problem statements | Buildathon 2026 by Studio1" },
+  openGraph: share("/problem-statements", "Problem statements"),
 };
 
 const ArrowIcon = () => (

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { share } from "@/lib/seo";
 import { IdCardMaker } from "@/components/IdCard";
 import { Nav } from "@/components/Interactive";
 import { Footer, PixelTitle } from "@/components/Site";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: "Get your badge",
   description: "Shortlisted in the Top 30 at Buildathon 2026 by Studio1? Upload your photo, generate your Top 30 badge and share it on LinkedIn, X, Facebook and Instagram.",
   alternates: { canonical: "/badge" },
+  openGraph: share("/badge", "Get your badge"),
 };
 
 export default function BadgePage() {

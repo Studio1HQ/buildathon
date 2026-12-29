@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/seo";
 import { PartyPoppers } from "@/components/PartyPoppers";
 import "./leaderboard.css";
 import { Nav, Reveal } from "@/components/Interactive";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: "Final results",
   description: "Final results of Buildathon 2026 by Studio1: the winning teams, best tracks, best feedback and the top 30 of the online round.",
   alternates: { canonical: "/leaderboard" },
-  openGraph: { url: "/leaderboard", title: "Final results | Buildathon 2026 by Studio1" },
+  openGraph: share("/leaderboard", "Final results"),
   // Kept out of search results until the real results are in.
   robots: leaderboard.published ? undefined : { index: false, follow: true },
 };

@@ -8,8 +8,9 @@ const nextConfig = {
     return [
       { source: "/nyh", destination: "/", permanent: false },
       { source: "/new-years-hack", destination: "/", permanent: false },
-      { source: "/hack2", destination: "/", permanent: false },
-      { source: "/hack2/card", destination: "/card", permanent: false },
+      // the pages of the hack moved here for good
+      { source: "/hack2", destination: "/", permanent: true },
+      { source: "/hack2/:page(card|pull-the-plug|break-in)", destination: "/:page", permanent: true },
     ];
   },
 };

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { share } from "@/lib/seo";
 import { Nav, Reveal } from "@/components/Interactive";
 import { Footer, SectionHead, SideVox } from "@/components/Site";
 import { Voxel, sprites } from "@/components/Voxel";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "The sponsors backing Buildathon 2026 by Studio1. Sponsor applications are now closed.",
   alternates: { canonical: "/sponsors" },
-  openGraph: { url: "/sponsors", title: "Sponsors | Buildathon 2026 by Studio1" },
+  openGraph: share("/sponsors", "Sponsors"),
 };
 
 export default function Sponsors() {

@@ -34,12 +34,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [{ url: abs("/og.png"), width: 1200, height: 630, alt: `${site.name} ${site.edition} by Studio1` }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: site.description,
-    images: [abs("/og.png")],
-  },
+  twitter: { card: "summary_large_image", site: "@Studio1HQ" }, // the words and the picture come from each page's openGraph
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   // Favicon: app/favicon.ico, app/icon.svg and app/apple-icon.png (linked automatically by Next.js)
   formatDetection: { email: false, telephone: false },
