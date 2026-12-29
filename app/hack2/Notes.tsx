@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
-export type Note = { id: string; title: string; art: string; of: string[] };
+export type Note = { id: string; title: string; art: string; of: (string | [question: string, answer: string])[] };
 
 /** "Good to know" as one panel: a switch on top, the silver object of the open part at the left and its points at the right.
  *  All parts are always in the page and take the same room, so nothing jumps, and a link such as #hand-in opens its own part. */
@@ -29,7 +29,7 @@ export function Notes({ of: notes }: { of: Note[] }) {
       </div>
       <div className="h2-sheet">
         <div className="h2-scene" aria-hidden>{notes.map((n, i) => <i key={n.id} data-on={on === i || undefined} style={{ backgroundImage: `url(/hack2/silver/${n.art}.webp)` }} />)}</div>
-        <div>{notes.map((n, i) => <ul key={n.id} id={n.id} role="tabpanel" aria-labelledby={`${n.id}-tab`} data-on={on === i || undefined}>{n.of.map((t) => <li key={t}>{t}</li>)}</ul>)}</div>
+        <div>{notes.map((n, i) => <ul key={n.id} id={n.id} role="tabpanel" aria-labelledby={`${n.id}-tab`} data-on={on === i || undefined}>{n.of.map((t) => typeof t === "string" ? <li key={t}>{t}</li> : <li key={t[0]}><div><b>{t[0]}</b> {t[1]}</div></li>)}</ul>)}</div>
       </div>
     </div>
   );

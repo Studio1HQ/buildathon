@@ -6,7 +6,7 @@ import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "../hack2/Bar";
 import { Cup } from "../hack2/Cup";
 import { End } from "../hack2/End";
-import { ABOUT, ENTER, FAQ, HAND_IN, JUDGE, KEYWORDS, plain, RESOLUTIONS, RULES, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED } from "../hack2/facts";
+import { ABOUT, ANSWERS, BONUS, ENTER, EXTRAS, FAQ, HAND_IN, JUDGE, KEYWORDS, plain, RESOLUTIONS, RULES, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED, WHICH } from "../hack2/facts";
 import { Film } from "../hack2/Film";
 import { Foot } from "../hack2/Foot";
 import { Form } from "../hack2/Form";
@@ -63,8 +63,8 @@ const Socials = () => (
   </span>
 );
 
-/** A prize that is not public yet: a sharp rupee sign and a blurred dummy. The real value must never be written in this repo or the page until it is announced. */
-const Hush = () => <span className="ny-hush" role="img" aria-label="to be revealed" title="To be revealed">₹<span aria-hidden>XX,XXX</span></span>;
+/** The label of a prize that is not public yet. The real value must never be written in this repo or the page until it is announced. */
+const HUSH = "To be revealed";
 
 const Out = ({ href, className, label, children }: { href: string; className?: string; label?: string; children: ReactNode }) => <a href={href} className={className} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">{children}</a>;
 
@@ -72,8 +72,9 @@ const PRIZES = [
   { who: "overall winner", why: "The best project of all, from any track.", go: "RSVP on Luma", href: LUMA_URL },
   { who: "best use of Busbar", by: "Busbar", why: "The app that best keeps working when its AI model fails.", go: "Visit Busbar", href: BUSBAR },
   { who: "best use of CybeDefend", by: "CybeDefend", why: "The app that best finds and fixes its own security holes.", go: "Visit CybeDefend", href: CYBEDEFEND },
+  { who: "best use of Anchor Browser", by: "Anchor", why: "For the project that uses the web best.", go: "See the bonus track", href: "#bonus-track" },
   { who: "five best videos", why: "One each, for videos on X or LinkedIn that show a project complete its track.", go: "See what you hand in", href: "#hand-in" },
-  { who: "credits for every builder", by: "Anchor", gives: "$100", why: "You don’t have to win. Everyone who builds gets Anchor Browser credits to use in their project.", go: "Visit Anchor Browser", href: ANCHOR },
+  { who: "$100 in credits", by: "Anchor", gives: "For everyone", why: "You don’t have to win. Claim your Anchor Browser credits when you register.", go: "Visit Anchor Browser", href: ANCHOR },
 ];
 
 /** A silver object (scripts/hack2-cup.py) that takes whatever room its place has left. */
@@ -90,13 +91,13 @@ const hack = (
   <section className="h2-hero" id="hack">
     <i className="h2-view" aria-hidden />
     <header>
-      <Form id={JUDGE.form} name={JUDGE.go} early className="h2-judge">{JUDGE.go}<svg viewBox="0 0 16 16" aria-hidden><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></Form>
+      <Form id={JUDGE.form} name={JUDGE.go} early className="h2-judge"><Cup of="badge" />{JUDGE.go}<svg viewBox="0 0 16 16" aria-hidden><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></Form>
       <h1>new year’s hack<Year /></h1>
       <p>what will you finally ship this year?</p>
       <ul>
         <li><Cup of="calendar" />16 to 31 January 2027</li>
         <li><Cup of="pin" wait={500} />online, solo</li>
-        <li><a href="#prizes"><Cup wait={1000} />prize pool <Hush /></a></li>
+        <li><a href="#prizes"><Cup wait={1000} />prizes to be revealed</a></li>
         <li><Cup of="form" wait={1500} />registrations start 1 January</li>
       </ul>
     </header>
@@ -107,7 +108,7 @@ const hack = (
 const intro = (
   <section className="h2-intro">
     <p>New Year’s Hack is a free, two‑week solo hackathon by Studio1, open to anyone. Finish an old project or start a new one, on your own.</p>
-    <p>Build whatever you like, then pick the track that fits: Busbar, CybeDefend or both. Building runs from 16 to 31 January 2027.</p>
+    <p>Build whatever you like, then pick the track that fits: Pull the plug, Break in or both. Building runs from 16 to 31 January 2027.</p>
   </section>
 );
 
@@ -143,28 +144,28 @@ const last = (
   </Part>
 );
 
-/** The idea of the hack: three ways to choose what to build. */
+/** The idea of the hack: three themes that help to choose what to build. */
 const overview = (
-  <Part id="overview" title="pick your resolution" lead={<>The idea is simple: build the thing you keep putting off. <mark>It’s a solo hackathon: one person, one project.</mark> Old projects are welcome too.</>}>
+  <Part id="overview" title="pick your resolution" lead={<>Pick a theme. It helps you decide what to build. <mark>It’s a solo hackathon: one person, one project.</mark> New and old projects are both welcome.</>}>
     <ul className="h2-cards h2-show is-three">{RESOLUTIONS.map(([t, art, d]) => <li key={t}><Art of={art} /><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </Part>
 );
 
-/** The two tracks side by side, a card each: a picture that shows it, its name, what to build, then its partner and the way to its own page. Under them Anchor Browser, which goes with both. */
+/** The two tracks side by side, a card each: a picture that shows it, its name, what to build, then its partner and the way to its own page. Under them the bonus track with Anchor Browser, which goes with both. */
 const tracks = (
-  <Part id="tracks" title="choose your track" lead={<>Build whatever you like, then pick the track that fits your project. <mark>{ENTER}</mark></>}>
+  <Part id="tracks" title="choose your track" lead={<>{ENTER} <mark>{WHICH}</mark></>}>
     <div className="h2-tests" id="tests">{TRACKS.map(({ name, what, by, href, brief }) => (
       <article key={name}>
         {by === "CybeDefend" ? <Editor /> : <Route />}
         <h3>{name}</h3>
-        <p>{what}</p>
-        <footer><Out href={href}><Logo of={by} /></Out><Link className="h2-pill is-pale" href={brief}>Open the {name}</Link></footer>
+        <p>{what} Made with {by}.</p>
+        <footer><Out href={href}><Logo of={by} /></Out><Link className="h2-pill is-pale" href={brief}>Open the {by} track</Link></footer>
       </article>
     ))}</div>
-    <article className="h2-wide">
+    <article className="h2-wide" id="bonus-track">
       <Web />
-      <h3>Anchor Browser</h3>
-      <p>A real browser in the cloud for AI agents. Give one a task in plain English, and it opens the website, clicks and fills in forms. <mark>Every builder gets $100 in credits,</mark> and projects that use it can win exciting prizes.</p>
+      <h3><small>Bonus track, optional</small>{BONUS.name}</h3>
+      <p>{BONUS.what} <mark>{BONUS.credits}</mark> {BONUS.prize}</p>
       <Out href={ANCHOR}><Logo of="Anchor" /></Out>
     </article>
   </Part>
@@ -172,13 +173,12 @@ const tracks = (
 
 /** The overall winner in one large panel with the trophy, the other four beside it: whose prize it is, what it is worth, then what it is for. Under them, from edge to edge, the side quest. */
 const prizes = (
-  <Part id="prizes" title="win exciting prizes" lead="Prizes for the best projects, an extra one for the side quest, and $100 in Anchor Browser credits for every builder.">
+  <Part id="prizes" title="win exciting prizes" lead="Prizes for the best projects, swag for the side quest, and $100 in Anchor Browser credits for everyone.">
     <ul className="h2-prizes">
       {PRIZES.map((z, i) => (
         <li key={z.who}>
-          <div>{z.by ? <Logo of={z.by} /> : i === 0 ? <i className="h2-s1" role="img" aria-label="Studio1" /> : <Socials />}</div>
+          <div>{z.by ? <Logo of={z.by} /> : i === 0 ? <i className="h2-s1" role="img" aria-label="Studio1" /> : <Socials />}<small>{z.gives ?? HUSH}</small></div>
           {i === 0 && <img src="/hack2/silver/trophy.webp" alt="" width={1000} height={1000} loading="lazy" />}
-          <strong>{z.gives ?? <Hush />}</strong>
           <h3>{z.who}</h3>
           <p>{z.why}</p>
           {z.href[0] === "#" ? <a className="h2-link" href={z.href}>{z.go}</a> : <Out className="h2-link" href={z.href}>{z.go}<Arrow /></Out>}
@@ -187,7 +187,7 @@ const prizes = (
     </ul>
     <aside className="h2-band" id="side-quest">
       <Cup of="gift" />
-      <div><Out href={CYBEDEFEND}><Logo of="CybeDefend" /></Out><h3>side quest</h3><p>{SIDE_QUEST} We’ll announce it soon.</p></div>
+      <div><Out href={CYBEDEFEND}><Logo of="CybeDefend" /></Out><h3>side quest</h3><p>{SIDE_QUEST}</p></div>
       <Link className="h2-join" href="/break-in#side-quest">See the side quest</Link>
     </aside>
   </Part>
@@ -195,7 +195,7 @@ const prizes = (
 
 /** The six steps as a climb: a white stamp with a turning silver object for each, a little higher every time, with its name on one side and its words on the other. */
 const schedule = (
-  <Part id="schedule" title="how it goes" lead={<>Six steps, all online, <mark>from 16 to 31 January 2027.</mark> RSVP on Luma for updates.</>}>
+  <Part id="schedule" title="how it goes" lead={<>Six steps, all online, <mark>from 16 to 31 January 2027.</mark> {EXTRAS}</>}>
     <ol className="h2-climb">{STEPS.map(([what, film, more]) => <li key={what}><h3>{what}</h3><Film of={film} /><p>{more}</p></li>)}</ol>
   </Part>
 );
@@ -204,8 +204,9 @@ const NOTES: Note[] = [
   { id: "judging", title: "how it’s judged", art: "gavel", of: SCORES },
   { id: "hand-in", title: "what you hand in", art: "envelope", of: HAND_IN },
   { id: "rules", title: "the rules", art: "shield", of: RULES },
+  { id: "answers", title: "quick answers", art: "workshops", of: ANSWERS },
 ];
-const details = <Part id="details" title="good to know" lead="How projects are judged, what you hand in, and the rules in short."><Notes of={NOTES} /></Part>;
+const details = <Part id="details" title="good to know" lead="How projects are judged, what you hand in, the rules, and answers to common questions."><Notes of={NOTES} /></Part>;
 
 const register = <End><Share url={abs(PATH)} image={PREVIEW.url} /><Rsvp /></End>;
 

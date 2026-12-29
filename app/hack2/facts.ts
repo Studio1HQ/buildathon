@@ -8,42 +8,67 @@ export const KEYWORDS = ["New Year's Hack", "New Year's Hack 2027", "Studio1", "
 /** The day these words last changed, for search engines. */
 export const UPDATED = "2026-12-30";
 
-/** The idea of the hack: three ways to pick a project. Not the tracks, which are the two partners' below. */
+/** How to take part in short, for the questions, search engines and AI assistants. On the page these words are part of STEPS. */
+export const FIVE = [
+  ["Sign up", "RSVP on Luma. Then fill in the sign‑up form when it opens on 1 January."],
+  ["Pick a theme", "Finish an old project, build for someone, or hand a boring task to AI."],
+  ["Choose a main track", "Pull the plug or Break in. One is enough. Do both for extra points."],
+  ["Build it", "From 16 to 31 January 2027. Follow your track’s three steps to show that it works."],
+  ["Submit", "Send your repo, a short video and your proof by 31 January, 11:59 PM IST."],
+];
+export const EXTRAS = "Optional extras: a side quest with its own swag, and a bonus track with its own prize.";
+/** The three themes help to decide what to build. They are never called tracks: those are the two below. */
 export const RESOLUTIONS = [
   ["finally finish it", "tick", "Bring back a project you abandoned, like an old college project."],
   ["build it for someone", "heart", "Solve one real person’s problem, like running your parents’ shop."],
   ["never do it by hand again", "gears", "Give your most boring task to AI, like sorting bills."],
 ];
-/** The two tracks, in plain words: what each is for. */
+export const THEMES = "Pick a theme. It helps you decide what to build. New and old projects are both welcome.";
+/** The two main tracks, in plain words. */
 export const TRACKS = [
-  { name: "Busbar track", what: "For apps that keep working when an AI model fails. If the main model goes down, Busbar switches to a backup.", by: "Busbar", href: BUSBAR, brief: "/pull-the-plug" },
-  { name: "CybeDefend track", what: "For apps that are safe to use. CybeDefend finds the security holes in your code and shows you how to fix them.", by: "CybeDefend", href: CYBEDEFEND, brief: "/break-in" },
+  { name: "Pull the plug", what: "Build an AI app that keeps working when its main AI model goes down.", by: "Busbar", href: BUSBAR, brief: "/pull-the-plug" },
+  { name: "Break in", what: "Build an app, find its security holes before anyone else does, and fix them.", by: "CybeDefend", href: CYBEDEFEND, brief: "/break-in" },
 ];
-export const ENTER = "One is enough to enter. Both earn extra points.";
-export const SIDE_QUEST = "A bonus for projects that take cybersecurity seriously. Check your code with CybeDefend, fix what it finds and get a special prize.";
+export const ENTER = "Pick one, or do both for extra points.", WHICH = "Does your app use AI? Take either one. No AI? Take Break in.";
+/** The two extras. Nobody needs them to enter or to win. */
+export const BONUS = {
+  name: "Let it browse", what: "Let your app use the web like a person does. Write a task in plain English, and Anchor Browser does it in a real browser in the cloud.",
+  credits: "Claim your $100 in credits when you register.", prize: "There’s a special prize for the best use of Anchor Browser.",
+};
+export const SIDE_QUEST = "Check your repo early, so you’re set up when building starts. Run CybeDefend once on any repo you own. You don’t have to fix anything, and it has its own swag.";
 /** Each step with its film (public/hack2/steps). */
 export const STEPS = [
-  ["sign up", "signup", "Join on your own. It’s solo only."],
-  ["workshops", "workshops", "See how both tracks work, live."],
-  ["kickoff", "kickoff", "16 January. Building starts."],
-  ["build and test", "firsttest", "Make your project and complete your track."],
-  ["submit", "submit", "By 31 January, 11:59 PM IST."],
+  ["sign up", "signup", "RSVP on Luma, then fill in the sign‑up form from 1 January."],
+  ["workshops", "workshops", "See both tracks live, and pick a theme for your project."],
+  ["kickoff", "kickoff", "16 January. Choose your track and start building. One is enough."],
+  ["build and test", "firsttest", "Follow your track’s three steps to show that it works."],
+  ["submit", "submit", "Send your repo, a short video and your proof by 31 January, 11:59 PM IST."],
   ["demo day", "demoday", "Finalists show their work live."],
 ];
 export const SCORES = ["It solves a real problem for a real user.", "It completes a track, and does better still if it completes both.", "It uses Busbar or CybeDefend well.", "Its demo is clear.", "Its write‑up is clear."];
 export const HAND_IN = [
-  "Your project’s name, a one‑line pitch and your track",
-  "A public repo, with a README that helps a stranger run your project",
-  "A demo video, three minutes or less, that shows your track working",
-  "Proof of your track: Busbar’s settings file and its stats from before and after, or your first and last CybeDefend reports and the CybeDefend badge in your README",
+  "Your project’s name, one line about it, your theme and your track",
+  "A public repo, with a README that helps a stranger run it",
+  "A video of three minutes or less that shows your track working, and Anchor Browser if you used it",
+  "Pull the plug: your settings file with no keys in it, the stats from before and after, and what you changed in your own words",
+  "Break in: your first and last reports, sent privately, the CybeDefend badge in your README, and the flaw and fix in your own words",
   "A live link, if you have one",
 ];
 export const RULES = [
   "Solo only: one person, one project, one entry.",
-  "Old projects are welcome if you tell us what existed before the event. Only work done from 16 to 31 January is scored.",
+  "Only work done from 16 to 31 January is scored.",
   "Attack only code you own or have written permission to test. Practice apps such as Juice Shop can’t win.",
-  "If you find a flaw in someone else’s project, tell its maintainers privately. A flaw you planted yourself scores zero.",
+  "Found a flaw in someone else’s project? Tell its maintainers privately.",
+  "A flaw you planted yourself scores zero.",
   "Keep keys, personal data and unfixed flaws out of your repo, logs and video. Use test payments and made‑up data.",
+];
+export const ANSWERS: [question: string, answer: string][] = [
+  ["Is the RSVP on Luma enough?", "No. Fill in the sign‑up form too, from 1 January."],
+  ["Can I join as a team?", "No. This hackathon is solo only."],
+  ["Can I bring an old project?", "Yes. Tell us what existed before 16 January."],
+  ["Can I enter with only Anchor Browser?", "No. Add it to a project that does Pull the plug or Break in."],
+  ["What if CybeDefend finds nothing the first time?", "It counts. Show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed."],
+  ["What if I don’t win?", "You still get $100 in Anchor Browser credits. Claim them when you register."],
 ];
 
 /** The judges form: the words of its link on the first screen, and the sentence about it for the questions, search engines and AI assistants. */
@@ -58,14 +83,15 @@ export const FAQ = ([
   ["What is New Year's Hack 2027?", "New Year's Hack is a free, two-week solo hackathon by Studio1, open to anyone. You finish an old project or start a new one, on your own."],
   ["When is New Year's Hack 2027?", "From 16 to 31 January 2027. Building starts on 16 January, and projects are due by 31 January, 11:59 PM IST."],
   ["What does it cost, and who can join?", "It is free and open to anyone. It is a solo hackathon, so everyone joins on their own and there are no teams."],
-  ["How do I sign up?", `RSVP on Luma: ${LUMA_URL}`],
-  ["What can I build?", `Anything you like. Then pick the track that fits: Busbar, CybeDefend or both. Three ideas help you choose. ${RESOLUTIONS.map(([name, , what]) => `${cap(name)}: ${what}`).join(" ")}`],
-  ["Can I bring an old project?", RULES[1]],
-  ["What are the tracks?", `There are two tracks: Busbar and CybeDefend. ${ENTER} ${TRACKS.map((t) => `${t.name}: ${t.what}`).join(" ")}`],
-  ["What is the side quest?", SIDE_QUEST],
-  ["What do I get from Anchor Browser?", "Everyone who builds gets $100 in Anchor Browser credits, and projects built with it can win exciting prizes. Anchor Browser is a real browser in the cloud for AI agents. Give one a task in plain English, and it opens the website, clicks and fills in forms."],
+  ["How do I sign up?", `RSVP on Luma: ${LUMA_URL} Then fill in the sign-up form, which opens on 1 January 2027. The RSVP alone is not enough.`],
+  ["How do I take part?", FIVE.map(([name, what], i) => `${i + 1}. ${name}: ${what}`).join(" ")],
+  ["What can I build?", `Anything you like. ${THEMES} ${RESOLUTIONS.map(([name, , what]) => `${cap(name)}: ${what}`).join(" ")}`],
+  ["What are the tracks?", `There are two main tracks. ${TRACKS.map((t) => `${t.name}, made with ${t.by}: ${t.what}`).join(" ")} ${ENTER} ${WHICH}`],
+  ["What is the bonus track?", `${BONUS.name}, made with Anchor Browser. It is optional and does not replace a main track. ${BONUS.what} ${BONUS.credits} ${BONUS.prize}`],
+  ["What is the side quest?", `It is optional. ${SIDE_QUEST}`],
+  ...ANSWERS.slice(2),
   ["How are projects judged?", SCORES.join(" ")],
   ["How can I become a judge?", `${JUDGE.text} Apply with this form: https://forms.studio1hq.com/f/${JUDGE.form}`],
   ["What do I hand in?", `${HAND_IN.join("; ")}.`],
-  ["What can I win?", "There are prizes for the overall winner, the best use of Busbar, the best use of CybeDefend and the five best videos. The amounts are to be revealed. There is also a side quest with CybeDefend, and everyone who builds gets $100 in Anchor Browser credits."],
+  ["What can I win?", "There are prizes for the overall winner, the best use of Busbar, the best use of CybeDefend, the best use of Anchor Browser and the five best videos. They are to be revealed. The side quest has its own swag, and everyone gets $100 in Anchor Browser credits, claimed at registration."],
 ] as [question: string, answer: string][]).map(([q, a]) => ({ q, a: plain(a) }));

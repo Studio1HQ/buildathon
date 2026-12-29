@@ -49,8 +49,8 @@ export function TestPage({ brief: b }: { brief: Brief }) {
       </section>
       <ul className="h2-cards is-four">{b.ideas.map(([name, what]) => <li key={name}><h3>{name}</h3><p>{what}</p></li>)}</ul>
       <section className="h2-part">
-        <header><h2><Blur>complete the track</Blur></h2><p>{b.how}</p><div className="h2-take"><Command>{b.command}</Command><CopyGuide name={b.slug}>{guide(b.slug)}</CopyGuide></div><small>Can’t do it by hand? Copy the guide and paste it into your coding agent.</small></header>
-        <ul className="h2-lists">{([["start", "before you start", b.start], ["steps", "the steps", b.pass], ["hand", "what you hand in", b.handIn]] as const).map(([part, title, of]) => <li key={part}><h3><img src={`/hack2/plastic/${part}.svg`} width={56} height={56} alt="" />{title}</h3><Points of={of} /></li>)}</ul>
+        <header><h2><Blur>complete the track</Blur></h2><p>{b.how}</p><div className="h2-take"><Command>{b.command}</Command><CopyGuide name={b.slug}>{guide(b.slug)}</CopyGuide></div><small>The full guide has every command. Copy it and paste it into your coding agent.</small></header>
+        <ul className="h2-lists">{([["start", "get ready before 16 January", b.start], ["steps", "your three steps", b.pass], ["hand", "what you hand in", b.handIn]] as const).map(([part, title, of]) => <li key={part}><h3><img src={`/hack2/plastic/${part}.svg`} width={56} height={56} alt="" />{title}</h3><Points of={of} /></li>)}</ul>
       </section>
       <Words id={b.early.replace(" ", "-")} title={b.early} of={b.quest} />
       <Words title="play fair" of={b.fair} />

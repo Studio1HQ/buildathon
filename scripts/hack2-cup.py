@@ -3,7 +3,7 @@ The turning cup, half a turn, 15 frames to a row, once for normal use and once a
   node scripts/hack2-cup.mjs <folder> 120 480 cup && python scripts/hack2-cup.py <folder> cup
 The swaying objects, 61 frames, 8 to a row, and every second one at half the size for normal use:
   node scripts/hack2-cup.mjs <folder> 61 480 calendar -9 36 && python scripts/hack2-cup.py <folder> calendar
-  (the plug and the lock of the test pages: 61 640 plug -18 36, 61 480 lock -18 36; the gift of the side quest: 61 480 gift -14 22)
+  (the plug and the lock of the test pages: 61 640 plug -18 36, 61 480 lock -18 36; the gift of the side quest: 61 480 gift -14 22; the badge of the judges: 61 480 badge -14 22)
 Everything else stands still, so one frame is enough (the last number is its angle):
   node scripts/hack2-cup.mjs <folder> 1 1100 tick 34 && python scripts/hack2-cup.py <folder> tick"""
 import sys
@@ -14,7 +14,7 @@ folder, NAME = Path(sys.argv[1]), sys.argv[2]
 out = Path("public/hack2")
 frames = [Image.open(f).convert("RGBA") for f in sorted(folder.glob("*.png"))]
 boxes = [f.getchannel("A").point(lambda p: 255 * (p > 6)).getbbox() for f in frames]
-SWAY = ("calendar", "pin", "form", "plug", "lock", "gift")
+SWAY = ("calendar", "pin", "form", "plug", "lock", "gift", "badge")
 
 if NAME != "cup" and NAME not in SWAY:
     one, name = frames[0].crop(boxes[0]), NAME

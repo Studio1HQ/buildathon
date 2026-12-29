@@ -1,4 +1,4 @@
-import { ABOUT, ENTER, FAQ, plain, RESOLUTIONS, RULES, SIDE_QUEST, STEPS, TRACKS, UPDATED } from "../hack2/facts";
+import { ABOUT, BONUS, ENTER, EXTRAS, FAQ, FIVE, HAND_IN, plain, RESOLUTIONS, RULES, SIDE_QUEST, STEPS, THEMES, TRACKS, UPDATED, WHICH } from "../hack2/facts";
 import { LUMA_URL } from "../hack2/links";
 import { site } from "@/lib/content";
 import { abs } from "@/lib/seo";
@@ -24,29 +24,35 @@ This is the site of Studio1's hackathons, and New Year's Hack 2027 is the next o
 - Where: online, so anyone can join from anywhere
 - Cost: free
 - Who can join: anyone. It is solo only, with no teams
-- Sign up: RSVP on Luma, ${LUMA_URL}
+- Sign up: RSVP on Luma, ${LUMA_URL}, then fill in the sign-up form, which opens on 1 January 2027
 - In partnership with: Busbar and CybeDefend. Supported by: Anchor Browser. In kind: One Forms
 - Contact: ${site.contact}
 
-## The idea: pick your resolution
+## Five steps to take part
 
-Build any project you like. These three ideas help you choose:
+${FIVE.map(([name, what], i) => `${i + 1}. ${name}: ${what}`).join("\n")}
+
+${EXTRAS}
+
+## Themes: pick your resolution
+
+${THEMES}
 
 ${list(RESOLUTIONS.map(([name, , what]) => `${name}: ${what}`))}
 
-## Tracks
+## Main tracks
 
-Pick the track that fits your project. ${ENTER}
+${ENTER} ${WHICH}
 
-${TRACKS.map((t) => `- [${t.name}](${abs(t.brief)}), by ${t.by}: ${t.what}`).join("\n")}
+${TRACKS.map((t) => `- [${t.name}](${abs(t.brief)}), made with ${t.by}: ${t.what}`).join("\n")}
 
-## Side quest
+## Side quest (optional)
 
 ${SIDE_QUEST} More: ${abs("/break-in#side-quest")}
 
-## Anchor Browser
+## Bonus track (optional): ${BONUS.name}
 
-Anchor Browser is a real browser in the cloud for AI agents. Give one a task in plain English, and it opens the website, clicks and fills in forms. Everyone who builds gets $100 in credits, and projects built with it can win exciting prizes.
+Made with Anchor Browser, a real browser in the cloud for AI agents. ${BONUS.what} ${BONUS.credits} ${BONUS.prize} It does not replace a main track.
 
 ## How it goes
 
@@ -55,6 +61,10 @@ ${STEPS.map(([name, , what], i) => `${i + 1}. ${name}: ${what}`).join("\n")}
 ## Questions and answers
 
 ${FAQ.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
+
+## What to submit
+
+${list(HAND_IN)}
 
 ## Rules
 

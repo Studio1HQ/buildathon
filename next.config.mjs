@@ -10,6 +10,8 @@ const nextConfig = {
       { source: "/new-years-hack", destination: "/", permanent: false },
       // the pages of the hack moved here for good
       { source: "/hack2", destination: "/", permanent: true },
+      { source: "/newyearhack", destination: "/", permanent: true },
+      { source: "/newyearhack/:page(pull-the-plug|break-in)", destination: "/:page", permanent: true },
       { source: "/hack2/:page(card|pull-the-plug|break-in)", destination: "/:page", permanent: true },
       // the Buildathon 2026 has its own part of the site; its old addresses are on posters, QR codes and posts
       { source: "/:old(2026|buildathon2026)", destination: "/buildathon-2026", permanent: true },

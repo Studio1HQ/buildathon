@@ -150,6 +150,14 @@ vec2 map(vec3 p) {
   b = min(b, slab(q.z, length(c) - .29, .33, .04)); m = min(m, slab(q.z, length(c) - .20, .40, .07)); return m < b ? vec2(m, 1.) : vec2(b, 0.);
 }
 `,
+  // the badge of a hackathon judge
+  badge: `vec2 map(vec3 p) {
+  vec3 q = p - vec3(0., 1.22, 0.); vec2 c = q.xy - vec2(0., .32), a = vec2(abs(q.x), q.y); float w = atan(c.x, c.y);
+  float m = slab(q.z, (length(c) - .84 - .035 * cos(w * 12.)) * .8, .16, .07), b = slab(q.z, length(c) - .62, .20 + .03 * swell(c), .03); m = min(m, slab(q.z, star(c - vec2(0., -.01), .47, 3.2) * .9 - .03, .32, .07));
+  vec2 t = spin(a - vec2(.30, -.62), -.30); float tail = max(box(t, vec2(.23, .56), .02), -(t.y + .40 + abs(t.x) * .9) * .72); b = min(b, slab(q.z + .06, tail, .07, .03));
+  return m < b ? vec2(m, 1.) : vec2(b, 0.);
+}
+`,
   shield: `vec2 map(vec3 p) {
   vec3 q = p - vec3(0., 1.24, 0.); vec2 a = vec2(abs(q.x), q.y), e = vec2(a.y > .2 ? a.x - .92 : length(a - vec2(-.5305, .2)) - 1.4505, dot(a - vec2(0., 1.08), vec2(.12, .993))) + .10; float o = length(max(e, 0.)) + min(max(e.x, e.y), 0.) - .10;
   float m = slab(q.z, o, .24, .08), b = slab(q.z, o + .19, .255, .02); m = min(m, slab(q.z, min(line(q.xy, vec2(-.40, .0), vec2(-.10, -.32)), line(q.xy, vec2(-.10, -.32), vec2(.42, .38))) - .13, .38, .08));

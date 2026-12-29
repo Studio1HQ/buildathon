@@ -7,9 +7,9 @@ const CUP = [{ row: 15, rows: 8, frames: 120, H: 144 }, { row: 15, rows: 8, fram
 const HALF_TURN = 4600, START = 1400, SWING = 6400; // ms
 const FACE = 0.2; // the flat objects sway from -9 to 36 degrees, where the light falls on them, and start a fifth of the way, looking straight ahead
 
-/** A silver object: the cup of the prizes, turning at one even speed, or a calendar, a map pin, a form, a plug, a lock or a gift. Those sway and always show their face, as some are flat and nothing but an edge from the side. Every refresh of the screen draws the exact position, blended from the two frames around it.
+/** A silver object: the cup of the prizes, turning at one even speed, or a calendar, a map pin, a form, a plug, a lock, a gift or the badge of a judge. Those sway and always show their face, as some are flat and nothing but an edge from the side. Every refresh of the screen draws the exact position, blended from the two frames around it.
  *  The still picture is there first, and stays with reduced motion, without scripts and in browsers that can't read the frames. */
-export function Cup({ of = "cup", wait = 0 }: { of?: "cup" | "calendar" | "pin" | "form" | "plug" | "lock" | "gift"; wait?: number }) {
+export function Cup({ of = "cup", wait = 0 }: { of?: "cup" | "calendar" | "pin" | "form" | "plug" | "lock" | "gift" | "badge"; wait?: number }) {
   const place = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = place.current, pen = canvas?.getContext("2d");
