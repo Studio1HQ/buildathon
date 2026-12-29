@@ -102,7 +102,7 @@ const hack = (
         <li><Cup of="calendar" />16 to 31 January 2027</li>
         <li><Cup of="pin" wait={500} />hybrid</li>
         <li><a href="#prizes"><Cup wait={1000} />prize pool <Hush /></a></li>
-        <li><Cup of="form" wait={1500} />registrations open soon</li>
+        <li><Cup of="form" wait={1500} />registrations start 1 January</li>
       </ul>
     </header>
     <div className="h2-ask"><Invitation register={LUMA_URL} /><Rsvp /></div>
