@@ -4,6 +4,7 @@ import { BUSBAR, CYBEDEFEND, LUMA_URL } from "./links";
  *  Only dates that are already public on Luma, plus the first-test date. Workshops and demo day wait until theirs are announced, and prizes until they are revealed: the repo is public. */
 export const TITLE = "New Year's Hack 2027: a free online hackathon by Studio1";
 export const ABOUT = "A free two-week online hackathon by Studio1, 16 to 31 January 2027. Open to anyone: finish an old project or start a new one, alone or in a team of up to four.";
+export const KEYWORDS = ["New Year's Hack", "New Year's Hack 2027", "Studio1", "online hackathon", "free hackathon", "hackathon January 2027", "hackathon India", "AI hackathon", "solo hackathon"];
 /** The day these words last changed, for search engines. */
 export const UPDATED = "2026-12-29";
 

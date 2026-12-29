@@ -548,7 +548,7 @@ export function IdCardMaker() {
   };
 
   const open = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
-  const link = encodeURIComponent(`${site.siteUrl}/2026`);
+  const link = encodeURIComponent(`${site.siteUrl}/buildathon-2026`);
 
   const shareTo = async (where: "x" | "linkedin" | "facebook" | "instagram" | "device") => {
     if (where === "device") {

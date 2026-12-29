@@ -32,7 +32,8 @@ export function jsonLd() {
       {
         "@type": "WebSite",
         "@id": abs("#website"),
-        name: `${site.name} by Studio1`,
+        name: "Studio1 Hackathons",
+        alternateName: ["New Year's Hack by Studio1", `${site.name} by Studio1`],
         url: abs(),
         publisher: { "@id": abs("#org") },
         inLanguage: "en",
@@ -41,7 +42,7 @@ export function jsonLd() {
   };
 }
 
-/** The Buildathon of 2026 itself: dates, venue, sponsors and FAQ. Only on its own page, /2026. */
+/** The Buildathon of 2026 itself: dates, venue, sponsors and FAQ. Only on its own page, /buildathon-2026. */
 export const buildathonLd = () => ({
   "@context": "https://schema.org",
   "@graph": [
@@ -49,17 +50,17 @@ export const buildathonLd = () => ({
       "@type": "Event",
       additionalType: "https://en.wikipedia.org/wiki/Hackathon",
       keywords: site.keywords.join(", "),
-      "@id": abs("/2026#event"),
+      "@id": abs("/buildathon-2026#event"),
       name: `${site.name} ${site.edition} by Studio1`,
       description: site.description,
-      url: abs("/2026"),
+      url: abs("/buildathon-2026"),
       image: [abs("/og.png")],
       startDate: "2026-12-12",
       endDate: "2026-12-26",
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
       location: [
-        { "@type": "VirtualLocation", url: abs("/2026") },
+        { "@type": "VirtualLocation", url: abs("/buildathon-2026") },
         {
           "@type": "Place",
           name: "Regent Education and Research Foundation (RERF), Barrackpore",
@@ -94,13 +95,13 @@ export const buildathonLd = () => ({
         price: "0",
         priceCurrency: "INR",
         availability: "https://schema.org/SoldOut", // it is over
-        url: abs("/2026"),
+        url: abs("/buildathon-2026"),
         validFrom: "2026-12-10",
       },
     },
     {
       "@type": "FAQPage",
-      "@id": abs("/2026#faq"),
+      "@id": abs("/buildathon-2026#faq"),
       mainEntity: faq.map((f) => ({
         "@type": "Question",
         name: f.q,

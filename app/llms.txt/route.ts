@@ -1,10 +1,10 @@
 import { ABOUT, FAQ, plain, RULES, STEPS, TESTS, TRACKS, UPDATED } from "../hack2/facts";
 import { LUMA_URL } from "../hack2/links";
-import { site, sponsors, tierLabel } from "@/lib/content";
+import { site } from "@/lib/content";
 import { abs } from "@/lib/seo";
 
 // llms.txt: a plain summary for AI assistants and answer engines (llmstxt.org).
-// New Year's Hack comes from app/hack2/facts.ts and the Buildathon 2026 from lib/content.ts, so it always matches the site.
+// Made from app/hack2/facts.ts, so it always matches the page. The Buildathon 2026 has its own at /buildathon-2026/llms.txt.
 export const dynamic = "force-static";
 
 const list = (of: string[]) => of.map((x) => `- ${x}`).join("\n");
@@ -14,7 +14,7 @@ export function GET() {
 
 > ${ABOUT}
 
-This is the site of Studio1's hackathons. New Year's Hack 2027 is the next one. The last one, ${site.name} ${site.edition}, is over and its final results are out. Last updated: ${UPDATED}.
+This is the site of Studio1's hackathons, and New Year's Hack 2027 is the next one. Last updated: ${UPDATED}.
 
 ## Key facts
 
@@ -57,20 +57,9 @@ ${list(RULES)}
 - [Break in](${abs("/break-in")}): the CybeDefend test, with what to build, what you need, how to pass and what to hand in
 - [Make your hack card](${abs("/card")}): a participant card with your photo and resolution, as a GIF or PNG
 
-## Past event: ${site.name} ${site.edition}
+## Past event
 
-- What: a free hybrid hackathon in Kolkata, India, for teams of two
-- When: 12 to 26 December 2026. It is over, and registration and submissions are closed
-- Final day: 26 December 2026 at ${site.venue.name}, ${site.venue.area}
-${sponsors.map((s) => `- ${tierLabel[s.tier]}: ${s.name}${s.href ? ` (${s.href})` : ""}`).join("\n")}
-
-- [Final results](${abs("/leaderboard")}): the winning teams, best tracks, best feedback and the top 30 of the online round
-- [About ${site.name} ${site.edition}](${abs("/2026")}): format, dates, judges and mentors, sponsors and FAQ
-- [Problem statements](${abs("/problem-statements")}): the six tracks and their full briefs
-- [Rule book](${abs("/rulebook")}): the challenge, quickstart, what to submit and judging
-- [Hacker guide](${abs("/guide")}): the final day in Barrackpore
-- [Hall of fame](${abs("/hall-of-fame")}): posts from the teams
-- [Sponsors](${abs("/sponsors")}) and [community partners](${abs("/community-partners")})
+- [${site.name} ${site.edition}](${abs("/buildathon-2026")}): Studio1's hybrid hackathon in Kolkata, 12 to 26 December 2026. It is over; its facts and final results are in ${abs("/buildathon-2026/llms.txt")}
 `;
   return new Response(plain(body), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

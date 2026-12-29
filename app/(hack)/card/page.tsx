@@ -14,7 +14,6 @@ const PREVIEW = { url: "/hack2/og.jpg", width: 1200, height: 630, alt: "New Year
 export const metadata: Metadata = {
   title: { absolute: TITLE }, description: ABOUT, alternates: { canonical: "/card" },
   openGraph: { type: "website", siteName: "Studio1", title: TITLE, description: ABOUT, url: "/card", images: [PREVIEW] },
-  twitter: { card: "summary_large_image", title: TITLE, description: ABOUT, images: [PREVIEW] },
 };
 export const viewport: Viewport = { themeColor: "#f6f6f4" };
 

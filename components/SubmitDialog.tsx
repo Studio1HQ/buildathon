@@ -83,7 +83,7 @@ export function SubmitDialog({
               <span className="sd-text">
                 <b>Built for a problem statement</b>
                 <span>
-                  <a href="/problem-statements">View problem statements</a>
+                  <a href="/buildathon-2026/problem-statements">View problem statements</a>
                 </span>
               </span>
             </li>

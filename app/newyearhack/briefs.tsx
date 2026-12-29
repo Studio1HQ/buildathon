@@ -109,6 +109,5 @@ export function testMeta(b: Brief, home: "/newyearhack" | "/"): Metadata {
   return {
     title: { absolute: b.page }, description: b.about, alternates: { canonical: url },
     openGraph: { type: "website", siteName: "Studio1", title: b.page, description: b.about, url: main ? url : `${home}${url}`, images },
-    twitter: { card: "summary_large_image", title: b.page, description: b.about, images },
   };
 }

@@ -1,2 +1,2 @@
-// Any address that does not exist gets the hack's 404. Missing Buildathon results and certificates keep the Buildathon's own (../not-found.tsx).
+// The 404 of New Year's Hack, for every address of the site that does not exist. The Buildathon 2026 has its own (../(buildathon)/not-found.tsx).
 export { default } from "../hack2/not-found";

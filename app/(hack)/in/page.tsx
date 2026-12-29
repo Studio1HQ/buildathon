@@ -11,7 +11,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const images = [{ url: who.name ? url.replace("/in?", "/in/picture?") : "/hack2/og.jpg", width: 1200, height: 630, alt: title }];
   return {
     title: { absolute: title }, description, alternates: { canonical: url }, robots: { index: false, follow: true },
-    openGraph: { type: "website", siteName: "Studio1", title, description, url, images }, twitter: { card: "summary_large_image", title, description, images },
+    openGraph: { type: "website", siteName: "Studio1", title, description, url, images },
   };
 }
 

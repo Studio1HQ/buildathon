@@ -16,7 +16,7 @@ const PARTS = ["sponsors", "tracks", "tests", "prizes", "schedule", "details"];
 const COLUMNS: [title: string, links: [name: string, href: string][]][] = [
   ["the hack", PARTS.map((id) => [id, `/#${id}`])],
   ["take part", [["RSVP on Luma", LUMA_URL], ["Get your card", "/card"], ["Pull the plug", "/pull-the-plug"], ["Break in", "/break-in"]]],
-  ["archive", [["Buildathon 2026", "/2026"]]], // past events, newest first
+  ["archive", [["Buildathon 2026", "/buildathon-2026"]]], // past events, newest first; plain links, so each loads afresh with its own icon and styles
 ];
 
 /** The footer of every page of the hack: its name on the left, one list of links under each heading on the right, then Studio1 and its accounts. */
@@ -26,7 +26,7 @@ export const Foot = () => (
       <p><Link href="/">new year’s hack<Year /></Link></p>
       {COLUMNS.map(([title, links]) => (
         <nav key={title} aria-label={title}><h2>{title}</h2><ul>{links.map(([name, href]) => (
-          <li key={name}>{href[0] === "/" ? <Link href={href}>{name}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>}</li>
+          <li key={name}>{title === "archive" ? <a href={href}>{name}</a> : href[0] === "/" ? <Link href={href}>{name}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>}</li>
         ))}</ul></nav>
       ))}
     </div>

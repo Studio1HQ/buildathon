@@ -11,6 +11,10 @@ const nextConfig = {
       // the pages of the hack moved here for good
       { source: "/hack2", destination: "/", permanent: true },
       { source: "/hack2/:page(card|pull-the-plug|break-in)", destination: "/:page", permanent: true },
+      // the Buildathon 2026 has its own part of the site; its old addresses are on posters, QR codes and posts
+      { source: "/:old(2026|buildathon2026)", destination: "/buildathon-2026", permanent: true },
+      { source: "/:page(leaderboard|hall-of-fame|problem-statements|rulebook|guide|sponsors|community-partners|badge|brand-kit)", destination: "/buildathon-2026/:page", permanent: true },
+      { source: "/leaderboard/:winner", destination: "/buildathon-2026/leaderboard/:winner", permanent: true },
     ];
   },
 };

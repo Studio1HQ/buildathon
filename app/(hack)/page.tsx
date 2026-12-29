@@ -7,7 +7,7 @@ import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "../hack2/Bar";
 import { Cup } from "../hack2/Cup";
 import { End } from "../hack2/End";
-import { ABOUT, FAQ, HAND_IN, plain, RULES, SCORES, STEPS, TESTS, TITLE, TRACKS, UPDATED } from "../hack2/facts";
+import { ABOUT, FAQ, HAND_IN, KEYWORDS, plain, RULES, SCORES, STEPS, TESTS, TITLE, TRACKS, UPDATED } from "../hack2/facts";
 import { Film } from "../hack2/Film";
 import { Foot } from "../hack2/Foot";
 import { Blur, Slides } from "../hack2/Last";
@@ -26,7 +26,7 @@ import "../hack2/hack2.css";
 /* eslint-disable @next/next/no-img-element */
 // The site's main page: New Year's Hack on one scrolling page. First a full screen with the sky and the mountain, then calm sections with centred titles and outlined cards.
 // The look is in ../hack2/hack2.css, on top of the shared parts of ../newyearhack/nyh.css. The silver objects come from scripts/hack2-cup.mjs, the drawn screens from ../hack2/Screens.tsx, the mountain from scripts/hack2-mountain.py.
-// The Buildathon of 2026 is at /2026. Prizes are not public yet.
+// The Buildathon of 2026 is at /buildathon-2026. Prizes are not public yet.
 const PATH = "/", EVENT = abs("/#hack-event");
 const PREVIEW = { url: "/hack2/og.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1. What will you finally ship this year?" };
 
@@ -39,7 +39,7 @@ const facts = () => ({
       "@type": "Event", additionalType: "https://en.wikipedia.org/wiki/Hackathon", "@id": EVENT, name: "New Year's Hack 2027", alternateName: ["New Year's Hack 27", "New Year's Hack by Studio1"], description: ABOUT, url: abs(PATH), image: [abs(PREVIEW.url)], startDate: "2027-01-16T00:00:00+05:30", endDate: "2027-01-31T23:59:00+05:30",
       eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode", location: { "@type": "VirtualLocation", url: LUMA_URL }, inLanguage: "en", isAccessibleForFree: true,
       organizer: { "@type": "Organization", "@id": abs("#org"), name: "Studio1", url: "https://www.studio1hq.com/" }, sponsor: TIERS.flatMap(({ of }) => of.map(([name]) => ({ "@type": "Organization", name }))),
-      keywords: "online hackathon, free hackathon, hackathon January 2027, hackathon India, AI hackathon, solo hackathon",
+      keywords: KEYWORDS.join(", "),
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR", availability: "https://schema.org/InStock", url: LUMA_URL },
     },
     { "@type": "ItemList", "@id": abs(`${PATH}#tracks-list`), name: "New Year's Hack 2027 tracks", numberOfItems: TRACKS.length, itemListElement: TRACKS.map(([name, , description], i) => ({ "@type": "ListItem", position: i + 1, name, description: plain(description) })) },
@@ -52,7 +52,6 @@ export const metadata: Metadata = {
   description: ABOUT,
   alternates: { canonical: PATH },
   openGraph: { type: "website", siteName: "Studio1", title: TITLE, description: ABOUT, url: PATH, images: [PREVIEW] },
-  twitter: { card: "summary_large_image", title: TITLE, description: ABOUT, images: [PREVIEW] },
 };
 export const viewport: Viewport = { themeColor: "#f6f6f4" };
 

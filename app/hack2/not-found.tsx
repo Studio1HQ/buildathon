@@ -16,7 +16,7 @@ export default function NotFound() {
           <b>404</b>
           <h1>this page never shipped</h1>
           <p>The link is broken, or the page has moved. The hack is still on.</p>
-          <div><Link className="h2-join" href="/">Back to the hack</Link><Link className="h2-join h2-tell" href="/2026">Buildathon 2026</Link></div>
+          <div><Link className="h2-join" href="/">Back to the hack</Link><a className="h2-join h2-tell" href="/buildathon-2026">Buildathon 2026</a></div>
         </header>
       </section>
       <Foot />
