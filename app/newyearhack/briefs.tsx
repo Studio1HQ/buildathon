@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-/** The words of the two test pages, linked from the cards under "prove it won't quit". Each is shown in both looks: its own page on the site (off-white and black) and one under /newyearhack (white and blue).
+/** The words of the two test pages, linked from the cards under "prove it won't quit". They are plain instructions: exact settings and commands stand in the Markdown guides (../hack2/guides). Each is shown in both looks: its own page on the site (off-white and black) and one under /newyearhack (white and blue).
  *  Dates here are the ones already public on Luma, plus the first-test date. */
 export type Brief = {
   slug: string; title: string; art: "lock" | "plug"; by: "CybeDefend" | "Busbar"; href: string; page: string; about: string;
@@ -27,18 +27,19 @@ export const BREAK_IN: Brief = {
   start: [
     <><b>CybeDefend.</b> One command adds it to your coding agent.</>,
     <><b>A coding agent that reads skills,</b> such as Claude Code, Codex or Cursor</>,
-    <><b>Docker running,</b> with Docker Compose 2.24.4 or later</>,
-    <><b>Git, Node.js</b> and about 4 GB of memory</>,
-    <><b>Good Wi‑Fi:</b> the first run downloads about 6 GB, so do it before kickoff</>,
+    <><b>Docker,</b> up to date and running</>,
+    <><b>Git, Node.js</b> and about 4 GB of memory</>,
+    <><b>Good Wi‑Fi.</b> The first run downloads about 6 GB, so do it before kickoff.</>,
   ],
   pass: [
-    <><b>Open your agent in your repo</b> and type <code>/cybedefend</code>. It lists what blocks you, with a fix for each.</>,
-    <><b>Save a copy of that first report</b> before you change anything.</>,
-    <><b>Fix the blockers and run it again.</b> You pass when none are left, even with smaller things still to fix.</>,
-    <><b>Passing on the first run counts too:</b> show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed.</>,
+    <><b>Start the check.</b> Open your agent in your project and type <code>/cybedefend</code>.</>,
+    <><b>Save the first report</b> before you change anything. It lists what blocks you, with a fix for each.</>,
+    <><b>Fix the blockers</b> by hand, or type <code>/cybedefend fix</code>.</>,
+    <><b>Run the check again.</b> You pass when no blockers are left, even with smaller things still to fix.</>,
+    <><b>Passed on the first run?</b> That counts too: show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed.</>,
   ],
   handIn: [
-    <><b>Your first and last reports,</b> sent privately with your entry. Each one is saved as <code>.cybedefend/out/audit-report.html</code></>,
+    <><b>Your first and last reports,</b> sent privately with your entry</>,
     <><b>The CybeDefend badge</b> in your README. The last report gives you the line to paste.</>,
     <><b>The flaw and the fix</b> in your own words, even if your agent wrote the code</>,
     <><b>Before and after</b> in your demo video, once the flaw is fixed</>,
@@ -70,24 +71,24 @@ export const PULL_THE_PLUG: Brief = {
     ["a voice or caption app", "Keep every delay short."],
     ["a big batch job", "Finish it even if a provider drops out."],
   ],
-  how: <>One config file does the switching. <mark>You pass when the backup answers and your user sees no error.</mark></>,
+  how: <>One settings file does the switching. <mark>You pass when the backup answers and your user sees no error.</mark></>,
   command: "curl -fsSL https://getbusbar.com/install.sh | sh",
   start: [
     <><b>Busbar.</b> One command installs it on Mac and Linux. On Windows, download it from GitHub or use Docker.</>,
     <><b>Keys for two different AI providers.</b> Gemini, Groq, OpenRouter and Mistral are all on Busbar’s list.</>,
-    <><b>A <code>config.yaml</code></b> with both models in one pool. The builder at <a href="https://getbusbar.com/build" target="_blank" rel="noopener noreferrer">getbusbar.com/build</a> writes it for you.</>,
-    <><b>Your app pointed at Busbar:</b> change its base URL and key.</>,
+    <><b>One settings file</b> that names your main model and your backup. <a href="https://getbusbar.com/build" target="_blank" rel="noopener noreferrer">Busbar’s builder</a> writes it for you.</>,
+    <><b>Your app connected to Busbar,</b> so that every AI request goes through it</>,
   ],
   pass: [
-    <><b>Send a request,</b> check your main model answers, and save a copy of Busbar’s <code>/stats</code>.</>,
-    <><b>Switch the main model off:</b> in <code>config.yaml</code>, set that provider’s <code>base_url</code> to <code>http://127.0.0.1:9</code> and restart Busbar.</>,
-    <><b>Send a few more requests.</b> You pass when the backup answers them all with no error.</>,
-    <><b>Don’t use a wrong API key</b> as the off switch: your user would see that error.</>,
-    <><b>Don’t cut a model off halfway</b> through an answer: Busbar can only switch before the answer starts.</>,
+    <><b>Use your app</b> and check that the main model answers. Save Busbar’s stats as your “before”.</>,
+    <><b>Switch the main model off.</b> In the settings file, give it an address that doesn’t answer, then restart Busbar.</>,
+    <><b>Use your app again,</b> a few times. You pass when the backup answers every request and no error shows.</>,
+    <><b>Save the stats once more</b> as your “after”.</>,
+    <><b>Don’t use a wrong key or cut an answer off halfway.</b> Your user would notice both.</>,
   ],
   handIn: [
-    <><b>Your <code>config.yaml</code>,</b> with no keys in it</>,
-    <><b><code>/stats</code> before and after:</b> the main model failing, the backup answering</>,
+    <><b>Your settings file,</b> with no keys in it</>,
+    <><b>Busbar’s stats, before and after:</b> the main model failing, the backup answering</>,
     <><b>Your demo video:</b> main model on, main model off, app still working</>,
     <><b>What you changed in your app,</b> in your own words</>,
   ],

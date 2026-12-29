@@ -4,10 +4,12 @@ import { BREAK_IN, PULL_THE_PLUG, type Brief } from "../newyearhack/briefs";
 import { Command } from "../newyearhack/Command";
 import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "./Bar";
+import { CopyGuide } from "./CopyGuide";
 import { Cup } from "./Cup";
 import { End } from "./End";
 import { UPDATED } from "./facts";
 import { Foot } from "./Foot";
+import { guide } from "./guides";
 import { Blur } from "./Last";
 import { Ld } from "./Ld";
 import { LUMA_URL } from "./links";
@@ -29,7 +31,7 @@ const facts = ({ slug, page, title, about }: Brief) => ({
   ],
 });
 
-/** Everything somebody needs for one sponsor's test: the main page's first screen with the test's own turning object before its name, four ideas, a card each for what you need, what you do and what you hand in, then the rest as plain text. The words are in ../newyearhack/briefs.tsx. */
+/** Everything somebody needs for one sponsor's test: the main page's first screen with the test's own turning object before its name, four ideas, a card each for what you need, what you do and what you hand in, then the rest as plain text. The whole test can also be copied as Markdown, for a coding agent. The words are in ../newyearhack/briefs.tsx. */
 export function TestPage({ brief: b }: { brief: Brief }) {
   const other = b === BREAK_IN ? PULL_THE_PLUG : BREAK_IN;
   return (
@@ -46,8 +48,8 @@ export function TestPage({ brief: b }: { brief: Brief }) {
       </section>
       <ul className="h2-cards is-four">{b.ideas.map(([name, what]) => <li key={name}><h3>{name}</h3><p>{what}</p></li>)}</ul>
       <section className="h2-part">
-        <header><h2><Blur>pass the test</Blur></h2><p>{b.how}</p><Command>{b.command}</Command></header>
-        <ul className="h2-lists">{([["before you start", b.start], ["the steps", b.pass], ["what you hand in", b.handIn]] as const).map(([title, of]) => <li key={title}><h3>{title}</h3><Points of={of} /></li>)}</ul>
+        <header><h2><Blur>pass the test</Blur></h2><p>{b.how}</p><div className="h2-take"><Command>{b.command}</Command><CopyGuide name={b.slug}>{guide(b.slug)}</CopyGuide></div><small>Can’t do it by hand? Copy the guide and paste it into your coding agent.</small></header>
+        <ul className="h2-lists">{([["start", "before you start", b.start], ["steps", "the steps", b.pass], ["hand", "what you hand in", b.handIn]] as const).map(([part, title, of]) => <li key={part}><h3><img src={`/hack2/plastic/${part}.svg`} width={56} height={56} alt="" />{title}</h3><Points of={of} /></li>)}</ul>
       </section>
       <Words title={b.early} of={b.quest} />
       <Words title="play fair" of={b.fair} />
