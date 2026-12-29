@@ -6,7 +6,7 @@ import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "../hack2/Bar";
 import { Cup } from "../hack2/Cup";
 import { End } from "../hack2/End";
-import { ABOUT, ENTER, FAQ, HAND_IN, KEYWORDS, plain, RESOLUTIONS, RULES, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED } from "../hack2/facts";
+import { ABOUT, ENTER, FAQ, HAND_IN, JUDGE, KEYWORDS, plain, RESOLUTIONS, RULES, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED } from "../hack2/facts";
 import { Film } from "../hack2/Film";
 import { Foot } from "../hack2/Foot";
 import { Form } from "../hack2/Form";
@@ -90,6 +90,7 @@ const hack = (
   <section className="h2-hero" id="hack">
     <i className="h2-view" aria-hidden />
     <header>
+      <Form id={JUDGE.form} name={JUDGE.go} early className="h2-judge"><span>{JUDGE.go}</span><svg viewBox="0 0 16 16" aria-hidden><path d="M2 8h11M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></Form>
       <h1>new year’s hack<Year /></h1>
       <p>what will you finally ship this year?</p>
       <ul>

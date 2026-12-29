@@ -46,8 +46,8 @@ export const RULES = [
   "Keep keys, personal data and unfixed flaws out of your repo, logs and video. Use test payments and made‑up data.",
 ];
 
-/** The update on top of every page of the hack (News.tsx): what it is, the way in, and the form that it opens. The sentence about it is for search engines and AI assistants. */
-export const NEWS = { title: "Call for Judges", text: "Help choose the winners of New Year’s Hack 2027. Judging is online and starts after 31 January.", go: "Apply now", form: "FaOcC95PfJ8" };
+/** The judges form: the words of its link on the first screen, and the sentence about it for the questions, search engines and AI assistants. */
+export const JUDGE = { text: "Help choose the winners of New Year’s Hack 2027. Judging is online and starts after 31 January.", go: "Apply as a judge", form: "FaOcC95PfJ8" };
 
 /** Text for machines: plain apostrophes, spaces and hyphens. */
 export const plain = (s: string) => s.replace(/[\u2018\u2019]/g, "'").replace(/\u00a0/g, " ").replace(/\u2011/g, "-");
@@ -65,7 +65,7 @@ export const FAQ = ([
   ["What is the side quest?", SIDE_QUEST],
   ["What do I get from Anchor Browser?", "Everyone who builds gets $100 in Anchor Browser credits, and projects built with it can win exciting prizes. Anchor Browser is a real browser in the cloud for AI agents. Give one a task in plain English, and it opens the website, clicks and fills in forms."],
   ["How are projects judged?", SCORES.join(" ")],
-  ["How can I become a judge?", `${NEWS.text} Apply with this form: https://forms.studio1hq.com/f/${NEWS.form}`],
+  ["How can I become a judge?", `${JUDGE.text} Apply with this form: https://forms.studio1hq.com/f/${JUDGE.form}`],
   ["What do I hand in?", `${HAND_IN.join("; ")}.`],
   ["What can I win?", "There are prizes for the overall winner, the best use of Busbar, the best use of CybeDefend and the five best videos. The amounts are to be revealed. There is also a side quest with CybeDefend, and everyone who builds gets $100 in Anchor Browser credits."],
 ] as [question: string, answer: string][]).map(([q, a]) => ({ q, a: plain(a) }));

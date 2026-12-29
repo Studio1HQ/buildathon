@@ -2,12 +2,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { LUMA_URL } from "./links";
-import { News } from "./News";
 import { Year } from "./Year";
 
 const PARTS = ["sponsors", "overview", "tracks", "prizes", "schedule", "details"];
 
-/** The top of every page of the hack: the strip with the latest update (News.tsx), which scrolls away, then the bar, which stays: the name, the sections of the main page, then the card and the RSVP, which opens Luma, as two pills.
+/** The bar on top of every page of the hack: the name, the sections of the main page, then the card and the RSVP, which opens Luma, as two pills.
  *  It is clear while the page is at its top and gets the page's own colour once something scrolls under it. On small screens the links fill the screen behind a menu button. */
 export function Bar({ home = false }: { home?: boolean }) {
   const [menu, setMenu] = useState(false);
@@ -40,8 +39,7 @@ export function Bar({ home = false }: { home?: boolean }) {
   }, [menu]);
 
   const shut = () => setMenu(false);
-  return (<>
-    <News />
+  return (
     <nav className="h2-bar" aria-label="New Year's Hack" data-moved={moved || undefined} data-open={menu || undefined}>
       <div>
         <Link className="h2-name" href={home ? "#hack" : "/"} onClick={shut}>new year’s hack<Year /></Link>
@@ -52,5 +50,5 @@ export function Bar({ home = false }: { home?: boolean }) {
         <button type="button" className="h2-menu" aria-label="Menu" aria-expanded={menu} aria-controls="h2-links" onClick={() => setMenu(!menu)}><i /><i /></button>
       </div>
     </nav>
-  </>);
+  );
 }
