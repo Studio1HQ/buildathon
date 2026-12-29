@@ -15,7 +15,7 @@ export const BREAK_IN: Brief = {
   slug: "break-in", title: "break in", art: "lock", by: "CybeDefend", href: "https://studio1.s.gy/cybedefend",
   page: "Break in: the CybeDefend track | New Year's Hack 2027",
   about: "The CybeDefend track of New Year's Hack 2027: find the security holes in your own app and fix them. What to build, what you need, the steps and what to hand in.",
-  intro: <>This is the CybeDefend track. Build any app, find its security holes with CybeDefend, and fix them. <mark>Works with any project, solo or as a team.</mark> Need a start? Here are four ideas.</>,
+  intro: <>This is the CybeDefend track. Build any app, find its security holes with CybeDefend, and fix them. <mark>Works with any project.</mark> Need a start? Here are four ideas.</>,
   ideas: [
     ["an app with logins and payments", "Keep every user’s data private."],
     ["your old project", "Make it safe enough to put online."],
@@ -64,7 +64,7 @@ export const PULL_THE_PLUG: Brief = {
   slug: "pull-the-plug", title: "pull the plug", art: "plug", by: "Busbar", href: "https://studio1.s.gy/busbar",
   page: "Pull the plug: the Busbar track | New Year's Hack 2027",
   about: "The Busbar track of New Year's Hack 2027: build an app that keeps working when its main AI model is switched off. What to build, what you need, the steps and what to hand in.",
-  intro: <>This is the Busbar track. Build an app that keeps working when its main AI model is switched off. <mark>Works with any project that uses AI, solo or as a team.</mark> Need a start? Here are four ideas.</>,
+  intro: <>This is the Busbar track. Build an app that keeps working when its main AI model is switched off. <mark>Works with any project that uses AI.</mark> Need a start? Here are four ideas.</>,
   ideas: [
     ["an app that stays up", "Keep answering when a model fails."],
     ["an agent with a budget", "Stop it before it overspends."],

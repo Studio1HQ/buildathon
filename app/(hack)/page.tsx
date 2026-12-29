@@ -105,7 +105,7 @@ const hack = (
 
 const intro = (
   <section className="h2-intro">
-    <p>New Year’s Hack is a free, two‑week hackathon by Studio1, open to anyone. Finish an old project or start a new one, alone or in a team of up to four.</p>
+    <p>New Year’s Hack is a free, two‑week solo hackathon by Studio1, open to anyone. Finish an old project or start a new one, on your own.</p>
     <p>Build whatever you like, then pick the track that fits: Busbar, CybeDefend or both. Building runs from 16 to 31 January 2027.</p>
   </section>
 );
@@ -144,7 +144,7 @@ const last = (
 
 /** The idea of the hack: three ways to choose what to build. */
 const overview = (
-  <Part id="overview" title="pick your resolution" lead={<>The idea is simple: build the thing you keep putting off. <mark>Everyone can join solo.</mark> Teams of up to four and old projects are welcome too.</>}>
+  <Part id="overview" title="pick your resolution" lead={<>The idea is simple: build the thing you keep putting off. <mark>It’s a solo hackathon: one person, one project.</mark> Old projects are welcome too.</>}>
     <ul className="h2-cards h2-show is-three">{RESOLUTIONS.map(([t, art, d]) => <li key={t}><Art of={art} /><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </Part>
 );
