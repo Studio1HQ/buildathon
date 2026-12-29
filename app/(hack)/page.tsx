@@ -149,7 +149,7 @@ const last = (
 );
 
 const tracks = (
-  <Part id="tracks" title="pick your resolution" lead="Three simple tracks, two weeks, free and online. Everyone can join solo. Teams of up to four and old projects are welcome too.">
+  <Part id="tracks" title="pick your resolution" lead={<>Three simple tracks, two weeks, free and online. <mark>Everyone can join solo.</mark> Teams of up to four and old projects are welcome too.</>}>
     <ul className="h2-cards h2-show is-three">{TRACKS.map(([t, art, d]) => <li key={t}><Art of={art} /><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </Part>
 );
@@ -188,7 +188,7 @@ const prizes = (
 
 /** The six steps as a climb: a white stamp with a turning silver object for each, a little higher every time, with its name on one side and its words on the other. */
 const schedule = (
-  <Part id="schedule" title="how it goes" lead="Six steps, all online, from 16 to 31 January 2027. RSVP on Luma for updates.">
+  <Part id="schedule" title="how it goes" lead={<>Six steps, all online, <mark>from 16 to 31 January 2027.</mark> RSVP on Luma for updates.</>}>
     <ol className="h2-climb">{STEPS.map(([what, more]) => <li key={what}><h3>{what}</h3><Film of={what.replace(" ", "")} /><p>{more}</p></li>)}</ol>
   </Part>
 );
