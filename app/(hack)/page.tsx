@@ -9,6 +9,7 @@ import { End } from "../hack2/End";
 import { ABOUT, ENTER, FAQ, HAND_IN, KEYWORDS, plain, RESOLUTIONS, RULES, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED } from "../hack2/facts";
 import { Film } from "../hack2/Film";
 import { Foot } from "../hack2/Foot";
+import { Form } from "../hack2/Form";
 import { Blur, Slides } from "../hack2/Last";
 import { Ld } from "../hack2/Ld";
 import { ANCHOR, BUSBAR, CYBEDEFEND, LUMA_URL } from "../hack2/links";
@@ -17,7 +18,6 @@ import { Motion } from "../hack2/Motion";
 import { Notes, type Note } from "../hack2/Notes";
 import { Editor, Route, Web } from "../hack2/Screens";
 import { Share } from "../hack2/Share";
-import { Sponsor } from "../hack2/Sponsor";
 import { Year } from "../hack2/Year";
 import { abs } from "@/lib/seo";
 import "../newyearhack/nyh.css";
@@ -106,7 +106,7 @@ const hack = (
 const intro = (
   <section className="h2-intro">
     <p>New Year’s Hack is a free, two‑week hackathon by Studio1, open to anyone. Finish an old project or start a new one, alone or in a team of up to four.</p>
-    <p>Build any project you like, as long as it uses Busbar or CybeDefend. Those are the two tracks, and you can do both. Building runs from 16 to 31 January 2027.</p>
+    <p>Build whatever you like, then pick the track that fits: Busbar, CybeDefend or both. Building runs from 16 to 31 January 2027.</p>
   </section>
 );
 
@@ -117,7 +117,7 @@ const TIERS = [
   { label: "in kind", of: [["One Forms", "https://forms.studio1hq.com", "/hack2/one-forms-white", 346, 124]] },
 ] as const;
 const sponsors = (
-  <Part id="sponsors" title="sponsors" lead="The companies behind the hack." action={<Sponsor />}>
+  <Part id="sponsors" title="sponsors" lead="The companies behind the hack." action={<Form id="FqFENfNW1Og" name="Apply to sponsor" early className="h2-pill">Apply to sponsor</Form>}>
     <div className="h2-sponsors">{TIERS.map(({ label, of }) => (
       <div key={label}>
         <h3>{label}</h3>
@@ -151,7 +151,7 @@ const overview = (
 
 /** The two tracks side by side, a card each: a picture that shows it, its name, what to build, then its partner and the way to its own page. Under them Anchor Browser, which goes with both. */
 const tracks = (
-  <Part id="tracks" title="choose your track" lead={<>Build any project you like, and use Busbar or CybeDefend in it. <mark>{ENTER}</mark></>}>
+  <Part id="tracks" title="choose your track" lead={<>Build whatever you like, then pick the track that fits your project. <mark>{ENTER}</mark></>}>
     <div className="h2-tests" id="tests">{TRACKS.map(({ name, what, by, href, brief }) => (
       <article key={name}>
         {by === "CybeDefend" ? <Editor /> : <Route />}
@@ -163,7 +163,7 @@ const tracks = (
     <article className="h2-wide">
       <Web />
       <h3>Anchor Browser</h3>
-      <p>Let AI use the web in your project. Write a task in plain English, and Anchor does it in a real browser in the cloud, like ordering supplies, filling in forms or collecting prices. <mark>Everyone gets $100 in credits,</mark> and projects built with it can win exciting prizes.</p>
+      <p>A real browser in the cloud for AI agents. Give one a task in plain English, and it opens the website, clicks and fills in forms. <mark>Every builder gets $100 in credits,</mark> and projects that use it can win exciting prizes.</p>
       <Out href={ANCHOR}><Logo of="Anchor" /></Out>
     </article>
   </Part>
@@ -186,7 +186,7 @@ const prizes = (
     </ul>
     <aside className="h2-band" id="side-quest">
       <Cup of="gift" />
-      <div><Out href={CYBEDEFEND}><Logo of="CybeDefend" /></Out><h3>side quest</h3><p>{SIDE_QUEST} We’ll announce the prize soon.</p></div>
+      <div><Out href={CYBEDEFEND}><Logo of="CybeDefend" /></Out><h3>side quest</h3><p>{SIDE_QUEST} We’ll announce it soon.</p></div>
       <Link className="h2-join" href="/break-in#side-quest">See the side quest</Link>
     </aside>
   </Part>

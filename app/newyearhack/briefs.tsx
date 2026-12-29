@@ -46,7 +46,7 @@ export const BREAK_IN: Brief = {
   ],
   early: "side quest",
   quest: [
-    <><b>Make cybersecurity part of your project.</b> Check your code with CybeDefend, fix what it finds, and you get a special extra prize. We’ll announce the prize soon.</>,
+    <><b>A bonus for projects that take cybersecurity seriously.</b> Check your code with CybeDefend, fix what it finds and get a special prize. We’ll announce it soon.</>,
     <><b>Get ready early.</b> Try <code>/cybedefend</code> on one of your repos before kickoff, so everything is set up when building starts.</>,
     <><b>Save your fixes for the event.</b> Only work done from 16 to 31 January is scored.</>,
   ],

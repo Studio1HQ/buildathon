@@ -1,5 +1,5 @@
 /* /card: the form at the left and the card at the right, together as wide as every section of the main page */
-.hc-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36 * var(--px), 5.4vw, 96 * var(--px)); box-sizing: border-box; width: var(--wide); min-height: clamp(580 * var(--px), 100svh - var(--bar) - 32 * var(--px), 880 * var(--px)); margin: calc(8 * var(--px)) auto 0; }
+.hc-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36 * var(--px), 5.4vw, 96 * var(--px)); box-sizing: border-box; width: var(--wide); min-height: clamp(580 * var(--px), 100svh - var(--news) - var(--bar) - 32 * var(--px), 880 * var(--px)); margin: calc(8 * var(--px)) auto 0; }
 .hc-form { display: flex; flex-direction: column; justify-content: center; }
 .h2 .hc-lead { max-width: 30em; margin: calc(14 * var(--px)) 0 calc(28 * var(--px)); color: var(--dim); text-wrap: pretty; }
 .hc form { display: grid; gap: calc(16 * var(--px)); font-size: calc(15 * var(--tx)); letter-spacing: -0.012em; } .hc input, .hc button { font: inherit; letter-spacing: inherit; }

@@ -36,7 +36,7 @@ ${list(RESOLUTIONS.map(([name, , what]) => `${name}: ${what}`))}
 
 ## Tracks
 
-There are two tracks, and every project uses at least one of them. ${ENTER}
+Pick the track that fits your project. ${ENTER}
 
 ${TRACKS.map((t) => `- [${t.name}](${abs(t.brief)}), by ${t.by}: ${t.what}`).join("\n")}
 
@@ -46,7 +46,7 @@ ${SIDE_QUEST} More: ${abs("/break-in#side-quest")}
 
 ## Anchor Browser
 
-Anchor Browser lets AI use the web in your project: write a task in plain English, and it opens a real browser in the cloud and does it, such as ordering supplies, filling in forms or collecting prices. Everyone who builds gets $100 in credits, and projects built with it can win exciting prizes.
+Anchor Browser is a real browser in the cloud for AI agents. Give one a task in plain English, and it opens the website, clicks and fills in forms. Everyone who builds gets $100 in credits, and projects built with it can win exciting prizes.
 
 ## How it goes
 

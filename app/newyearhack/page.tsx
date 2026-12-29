@@ -56,8 +56,8 @@ const RESOLUTIONS = [
   ["never do it by hand again", "gears", "Give your most boring task to AI, like sorting bills."],
 ];
 const TRACKS = [
-  { name: "Busbar track", art: "plug", what: "Build an app that keeps working when its AI model fails. Pull the plug on the main model, and Busbar switches to a backup.", by: "Busbar", href: BUSBAR, brief: "/newyearhack/pull-the-plug" },
-  { name: "CybeDefend track", art: "lock", what: "Build an app that is safe to use. Try to break in with CybeDefend, fix what it finds, then check it again.", by: "CybeDefend", href: CYBEDEFEND, brief: "/newyearhack/break-in" },
+  { name: "Busbar track", art: "plug", what: "For apps that keep working when an AI model fails. If the main model goes down, Busbar switches to a backup.", by: "Busbar", href: BUSBAR, brief: "/newyearhack/pull-the-plug" },
+  { name: "CybeDefend track", art: "lock", what: "For apps that are safe to use. CybeDefend finds the security holes in your code and shows you how to fix them.", by: "CybeDefend", href: CYBEDEFEND, brief: "/newyearhack/break-in" },
 ];
 const PRIZES = [
   { who: "overall winner", why: "The best project of all, from any track.", go: "RSVP on Luma", href: LUMA_URL },
@@ -134,7 +134,7 @@ const overview = (
 
 const tracks = (
   <section className="ny-sheet">
-    <Head title="choose your track">Build any project you like, and use Busbar or CybeDefend in it. <mark>One is enough to enter. Use both for extra points.</mark></Head>
+    <Head title="choose your track">Build whatever you like, then pick the track that fits your project. <mark>One is enough to enter. Both earn extra points.</mark></Head>
     <ul className="ny-cards ny-pair">{TRACKS.map((t) => (
       <li key={t.name}><Art of={`art/${t.art}`} /><div><Out href={t.href}><Logo of={t.by} /></Out><h3>{t.name}</h3><p>{t.what}</p><Link className="nb-more" href={t.brief}>Open the {t.name}</Link></div></li>
     ))}</ul>
