@@ -67,15 +67,15 @@ function colours(line: string) {
 }
 const ICONS = ["M9.5 3.5H5.5v12.5h9V8.5zM9.5 3.5v5h5M12 18.5H3V7", "M8.7 14a5.3 5.3 0 1 0 0-10.6 5.3 5.3 0 0 0 0 10.6ZM12.6 12.6l4.4 4.4", "M6 7.5v5M6 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 16.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM14 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM14 9.5c0 2.5-3 2.5-6 3.7", "M6.5 4v12l9.5-6z", "M3.5 10.5h6v6h-6zM10.5 10.5h6v6h-6zM3.5 3.5h6v6h-6zM12 3.3h5v5h-5z"];
 
-/** Break in: the hole in the file, the line that closes it, and what /cybedefend says before and after. */
+/** Break in: the hole in the file and the line that closes it, checked by CybeDefend. */
 export const Editor = () => (
-  <Scene light="break" says="A code editor with the file orders.ts. The line that lets anyone open any order is marked in red, the line that only finds your own orders in green. CybeDefend first says NOT YET, then SHIP.">
+  <Scene light="break" says="A code editor with the file orders.ts. The line that lets anyone open any order is marked in red, the line that only finds your own orders in green.">
     <div className="h2-editor" aria-hidden>
       <header><i /><i /><i /><svg viewBox="0 0 48 16"><path d="M14 8H3M7 3.5 2.5 8 7 12.5M32 8h11M39 3.5 43.5 8 39 12.5" /></svg><span>Search</span></header>
       <nav>{ICONS.map((d) => <svg key={d} viewBox="0 0 20 20"><path d={d} /></svg>)}</nav>
       <p><b>TS</b>orders.ts<svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" /></svg></p>
       <ol>{FILE.map((line, i) => { const sign = /^[-+]/.exec(line)?.[0]; return <li key={i} data-sign={sign}><span>{colours(sign ? ` ${line.slice(1)}` : line)}</span></li>; })}</ol>
     </div>
-    <div className="h2-says" aria-hidden><i className="ny-logo ny-cybedefend" /><span><b>NOT YET</b><b>SHIP</b></span></div>
+    <div className="h2-says" aria-hidden><i className="ny-logo ny-cybedefend" /></div>
   </Scene>
 );

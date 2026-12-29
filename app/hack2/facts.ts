@@ -15,7 +15,7 @@ export const TRACKS = [
 ];
 export const TESTS = [
   { name: "pull the plug", what: "Switch off your main AI model. Your\u00a0app\u00a0should keep working on a backup.", by: "Busbar", href: BUSBAR, brief: "/pull-the-plug" },
-  { name: "break in", what: "Find a security hole in your own app with /cybedefend, fix it, and run it again until it says SHIP.", by: "CybeDefend", href: CYBEDEFEND, brief: "/break-in" },
+  { name: "break in", what: "Find a security hole in your own app with /cybedefend, fix it, and run it again until it passes.", by: "CybeDefend", href: CYBEDEFEND, brief: "/break-in" },
 ];
 export const STEPS = [
   ["sign up", "Join solo, or with a team of up to four."],
@@ -30,7 +30,7 @@ export const HAND_IN = [
   "Your project’s name, a one‑line pitch and your track",
   "A public repo with a README that a stranger can run",
   "A demo video, three minutes or less, that shows the test",
-  "Proof of your test: Busbar’s config and its /stats before and after, or your first and last CybeDefend reports and the SHIP badge in your README",
+  "Proof of your test: Busbar’s config and its /stats before and after, or your first and last CybeDefend reports and the CybeDefend badge in your README",
   "A live link, if you have one",
 ];
 export const RULES = [
