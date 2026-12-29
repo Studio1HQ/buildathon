@@ -83,7 +83,7 @@ export const FAQ = ([
   ["What is New Year's Hack 2027?", "New Year's Hack is a free, two-week solo hackathon by Studio1, open to anyone. You finish an old project or start a new one, on your own."],
   ["When is New Year's Hack 2027?", "From 16 to 31 January 2027. Building starts on 16 January, and projects are due by 31 January, 11:59 PM IST."],
   ["What does it cost, and who can join?", "It is free and open to anyone. It is a solo hackathon, so everyone joins on their own and there are no teams."],
-  ["How do I sign up?", `RSVP on Luma: ${LUMA_URL} Then fill in the sign-up form, which opens on 1 January 2027. The RSVP alone is not enough.`],
+  ["How do I sign up?", `RSVP on Luma (${LUMA_URL}), then fill in the sign-up form, which opens on 1 January 2027. The RSVP alone is not enough.`],
   ["How do I take part?", FIVE.map(([name, what], i) => `${i + 1}. ${name}: ${what}`).join(" ")],
   ["What can I build?", `Anything you like. ${THEMES} ${RESOLUTIONS.map(([name, , what]) => `${cap(name)}: ${what}`).join(" ")}`],
   ["What are the tracks?", `There are two main tracks. ${TRACKS.map((t) => `${t.name}, made with ${t.by}: ${t.what}`).join(" ")} ${ENTER} ${WHICH}`],

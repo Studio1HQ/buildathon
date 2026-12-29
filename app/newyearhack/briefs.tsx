@@ -14,7 +14,7 @@ export type Brief = {
 export const BREAK_IN: Brief = {
   slug: "break-in", title: "break in", art: "lock", by: "CybeDefend", href: "https://studio1.s.gy/cybedefend",
   page: "Break in: the CybeDefend track | New Year's Hack 2027",
-  about: "The CybeDefend track of New Year's Hack 2027: find the security holes in your own app and fix them. What to build, what you need, the steps and what to hand in.",
+  about: "Break in, the CybeDefend track of New Year's Hack 2027: build an app, find its security holes before anyone else does, and fix them. Free, online and solo.",
   intro: <>Build an app, find its security holes before anyone else does, and fix them. <mark>Made with CybeDefend. Works with any project.</mark> Need a start? Here are four ideas.</>,
   ideas: [
     ["a shared bills app", "Flatmates see only their own payments."],
@@ -63,7 +63,7 @@ export const BREAK_IN: Brief = {
 export const PULL_THE_PLUG: Brief = {
   slug: "pull-the-plug", title: "pull the plug", art: "plug", by: "Busbar", href: "https://studio1.s.gy/busbar",
   page: "Pull the plug: the Busbar track | New Year's Hack 2027",
-  about: "The Busbar track of New Year's Hack 2027: build an app that keeps working when its main AI model is switched off. What to build, what you need, the steps and what to hand in.",
+  about: "Pull the plug, the Busbar track of New Year's Hack 2027: build an AI app that keeps working when its main AI model goes down. Free, online and solo.",
   intro: <>Build an AI app that keeps working when its main AI model goes down. <mark>Made with Busbar. Works with any project that uses AI.</mark> Need a start? Here are four ideas.</>,
   ideas: [
     ["an exam helper", "It still answers the night before."],
