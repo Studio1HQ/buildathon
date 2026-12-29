@@ -15,7 +15,7 @@ export const BREAK_IN: Brief = {
   slug: "break-in", title: "break in", art: "lock", by: "CybeDefend", href: "https://studio1.s.gy/cybedefend",
   page: "Break in: the CybeDefend test | New Year's Hack 2027",
   about: "Find a security hole in your own app, fix it and prove it with /cybedefend. What to build, what you need, how to pass and what to hand in.",
-  intro: <>Find a real security hole in your own app, fix it and prove it. <mark>Works with any track, solo or as a team.</mark> Need a start? Here are four ideas.</>,
+  intro: <>Find a real security hole in your own app, fix it and prove it. <mark>Works with any track.</mark> Need a start? Here are four ideas.</>,
   ideas: [
     ["an app with logins and payments", "Keep every user’s data private."],
     ["your old project", "Make it safe enough to put online."],
@@ -64,7 +64,7 @@ export const PULL_THE_PLUG: Brief = {
   slug: "pull-the-plug", title: "pull the plug", art: "plug", by: "Busbar", href: "https://studio1.s.gy/busbar",
   page: "Pull the plug: the Busbar test | New Year's Hack 2027",
   about: "Switch off your app's main AI model and show it still works. What to build, what you need, how to pass and what to hand in.",
-  intro: <>Switch off your app’s main AI model and show it still works. <mark>Works with any track, solo or as a team, if your app uses AI.</mark> Need a start? Here are four ideas.</>,
+  intro: <>Switch off your app’s main AI model and show it still works. <mark>Works with any track, if your app uses AI.</mark> Need a start? Here are four ideas.</>,
   ideas: [
     ["an app that stays up", "Keep answering when a model fails."],
     ["an agent with a budget", "Stop it before it overspends."],

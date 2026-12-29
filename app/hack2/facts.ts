@@ -3,7 +3,7 @@ import { BUSBAR, CYBEDEFEND, LUMA_URL } from "./links";
 /** The words of New Year's Hack in one place. The main page shows them, and its facts for search engines (schema.org) and llms.txt are made of them, so the three never say different things.
  *  Only dates that are already public on Luma, plus the first-test date. Workshops and demo day wait until theirs are announced, and prizes until they are revealed: the repo is public. */
 export const TITLE = "New Year's Hack 2027: a free online hackathon by Studio1";
-export const ABOUT = "A free two-week online hackathon by Studio1, 16 to 31 January 2027. Open to anyone: finish an old project or start a new one, alone or in a team of up to four.";
+export const ABOUT = "A free two-week online solo hackathon by Studio1, 16 to 31 January 2027. Open to anyone: finish an old project or start a new one, on your own.";
 export const KEYWORDS = ["New Year's Hack", "New Year's Hack 2027", "Studio1", "online hackathon", "free hackathon", "hackathon January 2027", "hackathon India", "AI hackathon", "solo hackathon"];
 /** The day these words last changed, for search engines. */
 export const UPDATED = "2026-12-29";
@@ -18,7 +18,7 @@ export const TESTS = [
   { name: "break in", what: "Find a security hole in your own app with /cybedefend, fix it, and run it again until it passes.", by: "CybeDefend", href: CYBEDEFEND, brief: "/break-in" },
 ];
 export const STEPS = [
-  ["sign up", "Join solo, or with a team of up to four."],
+  ["sign up", "Join on your own. It’s solo only."],
   ["workshops", "See both tests done live."],
   ["kickoff", "16 January. Building starts."],
   ["first test", "Try it by 20 January, then fix what breaks."],
@@ -34,7 +34,7 @@ export const HAND_IN = [
   "A live link, if you have one",
 ];
 export const RULES = [
-  "One entry per person or team. The team is final once you submit.",
+  "Solo only: one person, one project, one entry.",
   "Old projects are welcome if you tell us what existed before the event. Only work done from 16 to 31 January is scored.",
   "Attack only code you own or have written permission to test. Practice apps such as Juice Shop can’t win.",
   "If you find a flaw in someone else’s project, tell its maintainers privately. A flaw you planted yourself scores zero.",
@@ -47,9 +47,9 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** What people ask search engines and AI assistants about the hack. Every answer stands on the main page. */
 export const FAQ = ([
-  ["What is New Year's Hack 2027?", "New Year's Hack is a free, two-week hackathon by Studio1, open to anyone. You finish an old project or start a new one, alone or in a team of up to four."],
+  ["What is New Year's Hack 2027?", "New Year's Hack is a free, two-week solo hackathon by Studio1, open to anyone. You finish an old project or start a new one, on your own."],
   ["When is New Year's Hack 2027?", "From 16 to 31 January 2027. Building starts on 16 January, and projects are due by 31 January, 11:59 PM IST."],
-  ["What does it cost, and who can join?", "It is free and open to anyone. You can join solo or with a team of up to four."],
+  ["What does it cost, and who can join?", "It is free and open to anyone. It is a solo hackathon, so everyone joins on their own and there are no teams."],
   ["How do I sign up?", `RSVP on Luma: ${LUMA_URL}`],
   ["What can I build?", `Pick one of three tracks. ${TRACKS.map(([name, , what]) => `${cap(name)}: ${what}`).join(" ")}`],
   ["Can I bring an old project?", RULES[1]],

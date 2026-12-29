@@ -6,7 +6,7 @@ export const End = ({ children }: { children: ReactNode }) => (
   <section className="h2-end" id="register">
     <i className="h2-view" aria-hidden />
     <h2><Blur>rsvp now</Blur></h2>
-    <p>For the project you keep putting off. Free, solo or in a team of up to four.</p>
+    <p>For the project you keep putting off. Free, online and solo.</p>
     <div>{children}</div>
   </section>
 );

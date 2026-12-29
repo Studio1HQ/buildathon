@@ -67,7 +67,7 @@ const PRIZES = [
 ];
 /** Only dates that are already public on Luma, plus the first-test date. Workshops and demo day wait until theirs are announced: the repo is public. */
 const STEPS = [
-  ["sign up", "Join solo, or with a team of up to four."],
+  ["sign up", "Join on your own. It’s solo only."],
   ["workshops", "See both tests done live."],
   ["kickoff", "16 January. Building starts."],
   ["first test", "Try it by 20 January, then fix what breaks."],
@@ -83,7 +83,7 @@ const HAND_IN = [
   "A live link, if you have one",
 ];
 const RULES = [
-  "One entry per person or team. The team is final once you submit.",
+  "Solo only: one person, one project, one entry.",
   "Old projects are welcome if you tell us what existed before the event. Only work done from 16 to 31 January is scored.",
   "Attack only code you own or have written permission to test. Practice apps such as Juice Shop can’t win.",
   "If you find a flaw in someone else’s project, tell its maintainers privately.",
@@ -127,7 +127,7 @@ const hack = (
 
 const tracks = (
   <section className="ny-sheet">
-    <Head title="pick your resolution">Three simple tracks, two weeks, free and online. <mark>Everyone can join solo.</mark> Teams of up to four and old projects are welcome too.</Head>
+    <Head title="pick your resolution">Three simple tracks, two weeks, free and online. <mark>It’s a solo hackathon: one person, one project.</mark> Old projects are welcome too.</Head>
     <ul className="ny-cards ny-three">{TRACKS.map(([t, art, d]) => <li key={t}><Art of={`art/${art}`} /><div><h3>{t}</h3><p>{d}</p></div></li>)}</ul>
   </section>
 );

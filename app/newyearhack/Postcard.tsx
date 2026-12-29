@@ -87,7 +87,7 @@ export function NyhPostcard({ register, to, toSize = 72, visit }: { register?: s
           Ne<Px>w</Px> <Px>Y</Px>ear&rsquo;s Ha<Px>c</Px>k 2027
         </h1>
         <p className="npc-msg">
-          Studio1 invites you to start the year building. Bring an idea, find a team, and turn it into something that works.
+          Studio1 invites you to start the year building. Bring an idea and turn it into something that works.
         </p>
         <p className="npc-label npc-cta">{register || visit ? "studio1hq.com" : "Dates and registration on Luma"}</p>
 

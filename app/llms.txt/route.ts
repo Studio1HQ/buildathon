@@ -23,7 +23,7 @@ This is the site of Studio1's hackathons, and New Year's Hack 2027 is the next o
 - Dates: 16 to 31 January 2027. Projects are due by 31 January, 11:59 PM IST
 - Where: online, so anyone can join from anywhere
 - Cost: free
-- Who can join: anyone, solo or in a team of up to four
+- Who can join: anyone. It is solo only, with no teams
 - Sign up: RSVP on Luma, ${LUMA_URL}
 - In partnership with: Busbar and CybeDefend. Supported by: Anchor Browser. In kind: One Forms
 - Contact: ${site.contact}
