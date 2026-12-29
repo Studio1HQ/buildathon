@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+export const metadata: Metadata = { title: { absolute: "Page not found | New Year's Hack 2027" }, robots: { index: false } };
+
+export default function Missing() {
+  notFound();
+}

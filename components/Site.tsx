@@ -58,6 +58,7 @@ export function ExternalLink({ href, className, children }: { href: string; clas
 
 export function Footer() {
   const links = [
+    { label: "New Year's Hack", href: "/" },
     { label: "Hacker guide", href: "/guide" },
     { label: "Rule book", href: site.rulebookUrl },
     { label: "Problem statements", href: "/problem-statements" },

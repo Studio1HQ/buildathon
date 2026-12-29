@@ -42,7 +42,7 @@ export default function CommunityPartners() {
               <Link href="#partners" className="btn btn-blue">
                 Meet our communities
               </Link>
-              <Link href="/" className="btn btn-soft">
+              <Link href="/2026" className="btn btn-soft">
                 Back to Buildathon
               </Link>
             </div>

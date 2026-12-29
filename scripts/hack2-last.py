@@ -10,7 +10,7 @@ SRC, OUT = Path("public/prev"), Path("public/hack2/last")
 
 
 # black, through the page's blue, to a pale blue in the lights
-AT, INKS = (0, 0.5, 1), np.array([(9, 12, 17), (50, 116, 166), (232, 242, 250)], np.float32)
+AT, INKS = (0, 0.5, 1), np.array([(9, 12, 17), (31, 87, 174), (232, 239, 251)], np.float32)
 
 
 def film(im):

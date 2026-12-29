@@ -24,10 +24,10 @@ export const metadata: Metadata = {
   creator: "Studio One",
   publisher: "Studio One",
   category: "technology",
-  alternates: { canonical: abs("/") },
+  alternates: { canonical: abs("/2026") },
   openGraph: {
     type: "website",
-    url: abs("/"),
+    url: abs("/2026"),
     siteName: `${site.name} by Studio1`,
     title,
     description: site.description,

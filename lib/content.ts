@@ -73,10 +73,10 @@ export const site = {
 };
 
 export const nav = [
-  { label: "About", href: "/#about" },
-  { label: "Timeline", href: "/#timeline" },
-  { label: "Judges", href: "/#judges" },
-  { label: "Sponsors", href: "/#sponsors" },
+  { label: "About", href: "/2026#about" },
+  { label: "Timeline", href: "/2026#timeline" },
+  { label: "Judges", href: "/2026#judges" },
+  { label: "Sponsors", href: "/2026#sponsors" },
   { label: "Partners", href: "/community-partners" },
 ];
 

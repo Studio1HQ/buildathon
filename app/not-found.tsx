@@ -41,7 +41,7 @@ export default function NotFound() {
             </h1>
             <p className="hero-intro">This page doesn&apos;t exist, or it has moved.</p>
             <div className="ctas">
-              <Link href="/" className="btn btn-dark">
+              <Link href="/2026" className="btn btn-dark">
                 Back to Buildathon
               </Link>
               <Link href="/community-partners" className="btn btn-soft">

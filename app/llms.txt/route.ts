@@ -40,7 +40,8 @@ ${faq.map((f) => `- ${f.q} ${f.a}`).join("\n")}
 
 ## Links
 
-- [Home](${abs("/")}): about, format, key dates, judges and mentors, sponsors, FAQ
+- [New Year's Hack 2027](${abs("/")}): Studio1's next event, a free online buildathon from 16 to 31 January 2027
+- [Buildathon ${site.edition}](${abs("/2026")}): about, format, key dates, judges and mentors, sponsors, FAQ
 - [Community partners](${abs("/community-partners")}): our community partners (applications closed)
 - [Sponsors](${abs("/sponsors")}): our sponsors (applications closed)
 - [Register](${site.registerUrl}): registration form (Google Form)

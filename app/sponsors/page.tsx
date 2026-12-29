@@ -39,10 +39,10 @@ export default function Sponsors() {
             <h1 className="page-title">Spo<span className="px-letter">n</span>sors</h1>
             <p className="hero-intro">Back the people who build.</p>
             <div className="ctas">
-              <Link href="/#sponsors" className="btn btn-blue">
+              <Link href="/2026#sponsors" className="btn btn-blue">
                 Meet our sponsors
               </Link>
-              <Link href="/" className="btn btn-soft">
+              <Link href="/2026" className="btn btn-soft">
                 Back to Buildathon
               </Link>
             </div>

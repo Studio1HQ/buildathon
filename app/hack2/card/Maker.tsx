@@ -2,23 +2,34 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent, type PointerEvent } from "react";
 import { air, fit, H, hang, kit, PHOTO, print, scale, TRACKS, W, type Kit, type Person } from "./draw";
 import { gif } from "./gif";
+import { toLink } from "./link";
 import { sky, type Sky } from "./sky";
 
 /* eslint-disable @next/next/no-img-element */
 const GIF = { w: 720, h: 900, frames: 64, delay: 12 }, FINE = 3840, START_AT = 12;
 const clamp = (v: number) => Math.min(1, Math.max(-1, v));
+/** Where a card can be posted. Neither site lets a web page put a file into a post, but both show the picture of a link that is in it: here one with the person's name (link.ts). */
+const SITES = {
+  x: { name: "X", by: "@Studio1HQ", open: (text: string, url: string) => `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, icon: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" },
+  linkedin: { name: "LinkedIn", by: "Studio1", open: (text: string, url: string) => `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${text}\n${url}`)}`, icon: "M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" },
+};
+type Site = keyof typeof SITES;
+const Icon = ({ of }: { of: Site }) => <svg viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d={SITES[of].icon} /></svg>;
 const START: Person = { name: "", handle: "", track: 0, photo: null, zoom: 1, at: { x: 0, y: -0.3 } };
 
 /** The form on the left and the card on the right. Everything is drawn in the visitor's browser; the photo is never uploaded anywhere. */
-export function Maker({ url }: { url: string }) {
+export function Maker({ home }: { home: string }) {
   const [who, setWho] = useState<Person>(START);
   const [tools, setTools] = useState<Kit | null>(null);
   const [busy, setBusy] = useState("");
+  const [menu, setMenu] = useState<"" | "save" | "post">("");
   const [note, setNote] = useState("");
   const [over, setOver] = useState(false);
   const [drawn, setDrawn] = useState(false);
+  const [post, setPost] = useState<{ site: Site; link: string; there: boolean; file?: File; hands?: boolean } | null>(null);
+  const sheet = useRef<HTMLDialogElement>(null), made = useRef<{ of: Person; gif: Blob } | null>(null);
   const view = useRef<HTMLCanvasElement>(null), behind = useRef<HTMLCanvasElement>(null), live = useRef<Sky | null>(null), file = useRef<HTMLInputElement>(null), nameBox = useRef<HTMLInputElement>(null), grip = useRef<{ x: number; y: number } | null>(null);
-  const set = (part: Partial<Person>) => setWho((w) => ({ ...w, ...part }));
+  const set = (part: Partial<Person>) => { setWho((w) => ({ ...w, ...part })); setNote(""); };
 
   useEffect(() => { kit(view.current!).then(setTools, () => setNote("The card couldn’t load. Refresh the page to try again.")); }, []);
 
@@ -71,10 +82,10 @@ export function Maker({ url }: { url: string }) {
     set({ at: { x: sx > 1 ? clamp(who.at.x - dx / sx) : 0, y: sy > 1 ? clamp(who.at.y - dy / sy) : 0 } });
   };
 
+  const named = () => { if (who.name.trim()) return true; setNote("Write your name first."); nameBox.current?.focus(); return false; };
   const ready = () => {
     if (!who.photo) { setNote("Add your photo first."); file.current?.focus(); return false; }
-    if (!who.name.trim()) { setNote("Write your name first."); nameBox.current?.focus(); return false; }
-    return !!tools;
+    return named() && !!tools;
   };
   const picture = (w: number, h: number) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
   const shot = (tall: number) => new Promise<Blob>((ok, no) => {
@@ -94,24 +105,51 @@ export function Maker({ url }: { url: string }) {
     a.href = href; a.download = `new-years-hack-27-${who.name.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-") || "card"}.${kind}`; a.click();
     setTimeout(() => URL.revokeObjectURL(href), 10_000);
   };
-  const run = async (what: "gif" | "png" | "x") => {
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    list.current?.querySelector("ul")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const key = (e: KeyboardEvent) => { if (e.key !== "Escape") return; list.current?.querySelector<HTMLElement>("[aria-expanded=true]")?.focus(); setMenu(""); };
+    const press = (e: globalThis.PointerEvent) => { if (!list.current?.contains(e.target as Node)) setMenu(""); };
+    addEventListener("keydown", key); addEventListener("pointerdown", press);
+    return () => { removeEventListener("keydown", key); removeEventListener("pointerdown", press); };
+  }, [menu]);
+  const words = (site: Site) => `I'm building at the New Year's Hack by ${SITES[site].by} (16 to 31 January)!\n\nMy resolution: ${TRACKS[who.track][0]}.\n\nTwo weeks to build, free and online. Join in:`;
+  /** The site's own post box, with the words and the link in it, in a small window beside this one. */
+  const visit = (site: Site, link: string) => !!window.open(SITES[site].open(words(site), link), "_blank", `popup,width=${Math.min(720, screen.availWidth)},height=${Math.min(820, screen.availHeight)},left=0,top=0`);
+  const download = async (what: "gif" | "png") => {
+    setMenu("");
     if (busy || !ready()) return;
     setNote(""); setBusy(what === "png" ? "…" : "0%");
-    const text = `I'm participating in New Year's Hack 2027 by @Studio1HQ.\nMy resolution: ${TRACKS[who.track][0]}.`;
+    try { if (what === "png") save(await still(), "png"); else save(await film(), "gif"); setNote(`${what.toUpperCase()} downloaded.`); }
+    catch { setNote("Something went wrong. Please try again."); } finally { setBusy(""); }
+  };
+  // the same card is only drawn once, however often it is saved or posted
+  const film = async () => { if (made.current?.of !== who) made.current = { of: who, gif: await moving() }; return made.current.gif; };
+  /** Opens the post at once, while the click still counts. The link brings its picture along, so there is nothing to attach. */
+  const publish = (site: Site) => {
+    setMenu("");
+    if (busy || !named()) return;
+    const link = (location.protocol === "https:" ? location.origin : home) + toLink(who); // the sites can only fetch the picture from a public address
+    setNote(""); setPost({ site, link, there: visit(site, link) });
+  };
+  useEffect(() => { if (post && !sheet.current?.open) sheet.current?.showModal(); }, [post]);
+  const again = () => { if (post && visit(post.site, post.link)) setPost({ ...post, there: true }); };
+  /** The moving card with the photo, for people who want to add it themselves. Phones hand it to the app that is picked; browsers only allow that right after a tap, so there it waits for a second one. */
+  const animate = async () => {
+    if (!post || busy) return;
+    if (!who.photo) { sheet.current?.close(); setNote("Add your photo first, then post the moving card."); file.current?.focus(); return; }
+    setBusy("0%");
     try {
-      if (what === "png") { save(await still(), "png"); setNote("PNG downloaded."); return; }
-      const b = await moving();
-      if (what === "gif") { save(b, "gif"); setNote("GIF downloaded."); return; }
-      // phones hand the GIF straight to the X app; a computer can't put a file into X's post box, so it is downloaded to be added there
-      const f = new File([b], "new-years-hack-27.gif", { type: "image/gif" });
-      if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [f] })) {
-        try { await navigator.share({ files: [f], text: `${text}\n${url}` }); return; } catch (e) { if ((e as Error).name === "AbortError") return; }
-      }
-      save(b, "gif");
-      const post = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-      if (window.open(post, "_blank")) setNote("Your GIF is downloaded. Add it to the post that just opened.");
-      else setNote("Your GIF is downloaded. Allow pop-ups to open X.");
-    } catch { setNote("Something went wrong. Please try again."); } finally { setBusy(""); }
+      const b = await film(), f = new File([b], "new-years-hack-27.gif", { type: "image/gif" }), hands = matchMedia("(pointer: coarse)").matches && !!navigator.canShare?.({ files: [f] });
+      if (!hands) save(b, "gif");
+      setPost((p) => p && { ...p, file: f, hands });
+    } catch { sheet.current?.close(); setNote("Something went wrong. Please try again."); } finally { setBusy(""); }
+  };
+  const hand = async () => {
+    if (!post?.file) return;
+    try { await navigator.share({ files: [post.file], text: `${words(post.site)} ${home}` }); sheet.current?.close(); }
+    catch (e) { if ((e as Error).name !== "AbortError") { save(post.file, "gif"); setPost({ ...post, hands: false }); } }
   };
 
   return (
@@ -119,7 +157,7 @@ export function Maker({ url }: { url: string }) {
       <div className="hc-form">
         <h1>your hack card</h1>
         <p className="hc-lead">Make your participant card, then share it with the people who’ll keep you to your resolution.</p>
-        <form onSubmit={(e) => { e.preventDefault(); run("gif"); }}>
+        <form onSubmit={(e) => { e.preventDefault(); setMenu("save"); }}>
           <label className={`hc-photo${over ? " is-over" : ""}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}>
             <input ref={file} type="file" accept="image/*" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
             <svg viewBox="0 0 24 24" aria-hidden><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M4.5 15v4.5h15V15" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
@@ -130,17 +168,37 @@ export function Maker({ url }: { url: string }) {
             <label className="hc-field"><span>Name</span><input ref={nameBox} value={who.name} maxLength={40} autoComplete="name" placeholder="Your name" onChange={(e) => set({ name: e.target.value })} /></label>
             <label className="hc-field"><span>X handle</span><input value={who.handle} maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="yourhandle" onChange={(e) => set({ handle: e.target.value.replace(/^.*\//, "").replace(/[@\s]/g, "") })} /></label>
           </div>
-          <label className="hc-field"><span>Email <i>not shown on your card</i></span><input type="email" autoComplete="email" placeholder="you@example.com" /></label>
           <fieldset><legend>My resolution</legend>{TRACKS.map(([t, a], i) => (
             <label key={t}><input type="radio" name="track" checked={who.track === i} onChange={() => set({ track: i })} /><img src={`/hack2/silver/${a}.webp`} alt="" /><span>{t}</span></label>
           ))}</fieldset>
-          <div className="hc-go">
-            <button type="submit" disabled={!tools || !!busy}>{busy && busy !== "…" ? `Making GIF ${busy}` : "Download GIF"}</button>
-            <button type="button" disabled={!tools || !!busy} onClick={() => run("png")}>Download PNG</button>
-            <button type="button" disabled={!tools || !!busy} onClick={() => run("x")}><svg viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>Post on X</button>
+          <div className="hc-go" ref={list}>
+            {([
+              ["save", "Download", [["gif", "GIF", "moving"], ["png", "PNG", "still picture"]]],
+              ["post", "Post", [["x", "X", "with picture"], ["linkedin", "LinkedIn", "with picture"]]],
+            ] as const).map(([id, label, items]) => (
+              <div key={id}>
+                <button type="button" aria-expanded={menu === id} aria-controls={`hc-${id}`} disabled={!tools || !!busy} onClick={() => setMenu(menu === id ? "" : id)}>
+                  {busy && !post && id === "save" ? (busy === "…" ? "Making PNG" : `Making GIF ${busy}`) : <>{label}<svg viewBox="0 0 16 16" aria-hidden><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></>}
+                </button>
+                {menu === id && <ul id={`hc-${id}`}>{items.map(([what, name, more]) => <li key={what}><button type="button" onClick={() => (what === "gif" || what === "png" ? download(what) : publish(what))}>{what in SITES && <Icon of={what as Site} />}{name}{more && <small>{more}</small>}</button></li>)}</ul>}
+              </div>
+            ))}
           </div>
           <p className="hc-note" role="status">{note}</p>
         </form>
+        <dialog ref={sheet} className="h2-share hc-post" aria-label="Post your card" onClose={() => setPost(null)} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+          {post && (
+            <div>
+              <header><strong>{post.there ? "your post is open" : "your post is ready"}</strong><button type="button" aria-label="Close" onClick={() => sheet.current?.close()}><svg viewBox="0 0 20 20" aria-hidden><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></button></header>
+              <img src={toLink(who).replace("/in?", "/in/picture?")} alt="The picture in your post: your name on a hack card" width={1200} height={630} />
+              <p>{post.file && !post.hands ? `The GIF is in your downloads. Drag it into the post on ${SITES[post.site].name}, and it takes the picture’s place.` : post.file ? `Tap “Share the GIF” and pick ${SITES[post.site].name}.` : `${SITES[post.site].name} adds this picture by itself. Just press post.`}</p>
+              <div>
+                <button type="button" className="h2-join" onClick={again}><Icon of={post.site} />{`Open ${SITES[post.site].name}${post.there ? " again" : ""}`}</button>
+                <button type="button" className="h2-join is-line" disabled={!!busy} onClick={post.hands ? hand : animate}>{busy ? `Making GIF ${busy}` : post.hands ? "Share the GIF" : post.file ? "Download again" : "Use my moving card"}</button>
+              </div>
+            </div>
+          )}
+        </dialog>
       </div>
       <div className="hc-view">
         <canvas ref={behind} className="hc-sky" aria-hidden />

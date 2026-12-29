@@ -1,10 +1,10 @@
 """The hero's mountain for /hack2: python scripts/hack2-mountain.py
-The mountain of /newyearhack itself, printed in two inks, cream and dark brown, as fine grain. The sky is cut away; the page puts a flat blue there."""
+The mountain of /newyearhack itself, printed in two inks, white and dark blue, as fine grain. The sky is cut away; the page puts its blue there."""
 import cv2
 import numpy as np
 from PIL import Image
 
-INK, CREAM = (51, 32, 15), (253, 245, 234)
+INK, SNOW = (20, 63, 138), (255, 255, 255)
 W = 2400
 src = np.asarray(Image.open("public/newyearhack/mountain.webp").convert("RGB"))[330:941, 235:1515]
 clean = cv2.bilateralFilter(cv2.fastNlMeansDenoisingColored(src, None, 5, 8, 5, 15), 7, 28, 5)
@@ -33,6 +33,6 @@ tone = np.clip((tone - 0.08) / 0.96, 0, 1)
 
 cream = tone > 0.03 + 0.94 * np.random.default_rng(27).random(tone.shape)
 im = Image.fromarray(np.where(m > 0, np.where(cream, 2, 1), 0).astype(np.uint8), "P")
-im.putpalette([50, 116, 166, *INK, *CREAM])
-im.save("public/hack2/mountain-grain.png", transparency=0, optimize=True, bits=2)
+im.putpalette([31, 87, 174, *INK, *SNOW])
+im.save("public/hack2/mountain-blue.png", transparency=0, optimize=True, bits=2)
 print(im.size)

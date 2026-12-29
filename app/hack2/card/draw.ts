@@ -75,7 +75,7 @@ export function card(p: Person, k: Kit, z: number) {
   // the photo, or a place for it
   x.save(); box(x, PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h, 4); x.clip();
   const g = x.createRadialGradient(PHOTO.x + PHOTO.w, PHOTO.y + PHOTO.h, 0, PHOTO.x + PHOTO.w, PHOTO.y + PHOTO.h, 800);
-  g.addColorStop(0, "#3a80b3"); g.addColorStop(0.35, "#245a83"); g.addColorStop(0.7, "#173850"); g.addColorStop(1, "#13212c");
+  g.addColorStop(0, "#2f69c6"); g.addColorStop(0.35, "#1b4b9d"); g.addColorStop(0.7, "#12306a"); g.addColorStop(1, "#101c36");
   x.fillStyle = g; x.fillRect(PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h);
   if (p.photo) { const f = fit(p); x.imageSmoothingQuality = "high"; x.drawImage(p.photo, f.x, f.y, f.w, f.h); }
   else {
@@ -86,7 +86,7 @@ export function card(p: Person, k: Kit, z: number) {
   x.restore();
   type(x, k.mono, 20, 500, "#fff", 0);
   const said = "I’M PARTICIPATING", tw = x.measureText(said).width + 32;
-  x.fillStyle = "#3274a6"; x.fillRect(PHOTO.x, PHOTO.y + PHOTO.h - 46, tw, 46); x.fillStyle = "#fff"; x.fillText(said, PHOTO.x + 16, PHOTO.y + PHOTO.h - 16);
+  x.fillStyle = "#1f57ae"; x.fillRect(PHOTO.x, PHOTO.y + PHOTO.h - 46, tw, 46); x.fillStyle = "#fff"; x.fillText(said, PHOTO.x + 16, PHOTO.y + PHOTO.h - 16);
   // who it is; a long name gets smaller until it fits
   const name = p.name.trim() || "your name"; let size = 62;
   do type(x, k.sans, size, 600, p.name.trim() ? "#f1f1ee" : "#6f6f6d", -0.05); while (x.measureText(name).width > PHOTO.w && --size > 26);

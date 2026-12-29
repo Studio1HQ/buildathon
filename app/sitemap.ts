@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     { url: abs("/"), lastModified: now, changeFrequency: "daily", priority: 1 },
+    { url: abs("/2026"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: abs("/community-partners"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: abs("/sponsors"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: abs("/rulebook"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },

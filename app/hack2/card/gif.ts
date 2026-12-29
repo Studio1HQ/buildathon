@@ -73,6 +73,9 @@ function lzw(px: Uint8Array, out: Bytes) {
   flush(); out.push(0);
 }
 
+/** Lets the page draw between frames. A message and not a timer: browsers slow timers down to one a second while another window covers the page. */
+const breath = () => new Promise<void>((go) => { const { port1, port2 } = new MessageChannel(); port1.onmessage = () => { port1.close(); go(); }; port2.postMessage(0); });
+
 /** `frame(i)` gives the RGBA pixels of frame i; `delay` is in hundredths of a second. The page stays alive between frames. */
 export async function gif(w: number, h: number, frames: number, delay: number, frame: (i: number) => Uint8ClampedArray, progress: (part: number) => void) {
   const colours = palette([0, 0.25, 0.5, 0.75].map((p) => frame(Math.floor(p * frames))));
@@ -100,7 +103,7 @@ export async function gif(w: number, h: number, frames: number, delay: number, f
     out.push(0x2c); out.word(0); out.word(0); out.word(w); out.word(h); out.push(0, 8);
     lzw(now, out);
     progress((f + 1) / frames);
-    await new Promise((r) => setTimeout(r));
+    await breath();
   }
   out.push(0x3b);
   return new Blob([out.data.subarray(0, out.size)], { type: "image/gif" });

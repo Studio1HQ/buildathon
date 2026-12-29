@@ -137,5 +137,5 @@ Never commit \`.env\`. Keep \`GENIFFY_API_KEY\` in server code only.
 
 ---
 
-<p align="center">Built at <a href="${site.siteUrl}">Buildathon ${site.edition}</a> by Studio1 · Memory by <a href="https://geniffy.com">Geniffy</a></p>
+<p align="center">Built at <a href="${site.siteUrl}/2026">Buildathon ${site.edition}</a> by Studio1 · Memory by <a href="https://geniffy.com">Geniffy</a></p>
 `;

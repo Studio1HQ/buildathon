@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { LumaLabel } from "./Postcard";
 import { Invitation } from "./Invitation";
 import { Folder } from "./Folder";
 import { inter, mono } from "./fonts";
 import "./nyh.css";
+import "./test-page.css";
 
 /* eslint-disable @next/next/no-img-element */
 // New Year's Hack by Studio1: a folder of white pages, one screen each, opened from the tabs along the top. The first page is the printed mountain.
-// Dates are not public yet. "Get invitation" asks for a name and opens the envelope; RSVP is on Luma.
+// "Get invitation" asks for a name and opens the envelope; RSVP is on Luma.
 const LUMA_URL = "https://luma.com/9xqa1ewd";
 const PREVIEW = { url: "/newyearhack/og-mountain.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1, a hackathon to start the year building" };
 
 export const metadata: Metadata = {
   title: { absolute: "New Year's Hack 2027 by Studio1" },
   description: "New Year's Hack 2027 by Studio1: a free, online, two-week buildathon. Pick a resolution, build it, and prove it won't quit by February. RSVP on Luma for updates.",
-  alternates: { canonical: "/newyearhack" },
+  alternates: { canonical: "/" },
   openGraph: { title: "New Year's Hack 2027 by Studio1", description: "A hackathon to start the year building. Register for updates.", url: "/newyearhack", images: [PREVIEW] },
   twitter: { card: "summary_large_image", title: "New Year's Hack 2027 by Studio1", description: "A hackathon to start the year building. Register for updates.", images: [PREVIEW] },
 };
@@ -49,13 +51,13 @@ const Out = ({ href, className, children }: { href: string; className?: string; 
 const BUSBAR = "https://studio1.s.gy/busbar", CYBEDEFEND = "https://studio1.s.gy/cybedefend";
 
 const TRACKS = [
-  ["finally finish it", "tick", "Bring back the project you abandoned: an old college project, a half‑built app, last year’s hackathon idea."],
-  ["build it for someone", "heart", "Pick one real person and solve their problem: your parents’ shop, your friend’s exams, your local clinic."],
-  ["never do it by hand again", "gears", "Give your most boring task to AI: sorting bills, meeting notes, chasing payments."],
+  ["finally finish it", "tick", "Bring back a project you abandoned, like an old college project."],
+  ["build it for someone", "heart", "Solve one real person’s problem, like running your parents’ shop."],
+  ["never do it by hand again", "gears", "Give your most boring task to AI, like sorting bills."],
 ];
 const TESTS = [
-  { name: "pull the plug", art: "plug", what: "Switch off your main AI model. Your app should keep working on a backup.", fits: "For apps that use AI.", by: "Busbar", href: BUSBAR },
-  { name: "break in", art: "lock", what: "Find a security hole in your own app, fix it, and show before and after.", fits: "For any app, with or without AI.", by: "CybeDefend", href: CYBEDEFEND },
+  { name: "pull the plug", art: "plug", what: "Switch off your main AI model. Your app should keep working on a backup.", fits: "For apps that use AI.", by: "Busbar", href: BUSBAR, brief: "/newyearhack/pull-the-plug" },
+  { name: "break in", art: "lock", what: "Find a security hole in your own app with /cybedefend, fix it, and run it again until it says SHIP.", fits: "For any app, with or without AI.", by: "CybeDefend", href: CYBEDEFEND, brief: "/newyearhack/break-in" },
 ];
 const PRIZES = [
   { who: "overall winner", why: "The best project, from any resolution.", go: "RSVP on Luma", href: LUMA_URL },
@@ -63,13 +65,13 @@ const PRIZES = [
   { who: "best use of", by: "CybeDefend", why: "The app that finds its own security hole and fixes it.", go: "Visit CybeDefend", href: CYBEDEFEND },
   { who: "five best videos", why: "One each, for videos on X or LinkedIn that show a project pass its test.", go: "See what you hand in", href: "#details" },
 ];
-/** Dates stay out of this file until they are announced: the repo is public. */
+/** Only dates that are already public on Luma, plus the first-test date. Workshops and demo day wait until theirs are announced: the repo is public. */
 const STEPS = [
-  ["sign up", "Alone or with your team."],
+  ["sign up", "Join solo, or with a team of up to four."],
   ["workshops", "See both tests done live."],
-  ["kickoff", "Building starts."],
-  ["first test", "Try it early, then fix what breaks."],
-  ["submit", "Send in your project."],
+  ["kickoff", "16 January. Building starts."],
+  ["first test", "Try it by 20 January, then fix what breaks."],
+  ["submit", "By 31 January, 11:59 PM IST."],
   ["demo day", "Finalists show their work live."],
 ];
 const SCORES = ["It solves a real problem for a real user.", "It passes a test, and does better still if it passes both.", "It uses Busbar or CybeDefend well.", "Its demo and write‑up are clear."];
@@ -77,16 +79,16 @@ const HAND_IN = [
   "Your project’s name, a one‑line pitch and your track",
   "A public repo with a README that a stranger can run",
   "A demo video, three minutes or less, that shows the test",
-  "Proof of your test: Busbar’s config and log, or your first and last CybeDefend reports",
+  "Proof of your test: Busbar’s config and its /stats before and after, or your first and last CybeDefend reports and the SHIP badge in your README",
   "A live link, if you have one",
 ];
 const RULES = [
-  "One entry per team. The team is final once you submit.",
-  "Old projects are welcome if you tell us what existed before the event. Only work done during it is scored.",
-  "Attack only code you own or have written permission to test.",
+  "One entry per person or team. The team is final once you submit.",
+  "Old projects are welcome if you tell us what existed before the event. Only work done from 16 to 31 January is scored.",
+  "Attack only code you own or have written permission to test. Practice apps such as Juice Shop can’t win.",
   "If you find a flaw in someone else’s project, tell its maintainers privately.",
   "A flaw you planted yourself scores zero.",
-  "Keep keys, personal data and unfixed flaws out of your repo, logs and video.",
+  "Keep keys, personal data and unfixed flaws out of your repo, logs and video. Use test payments and made‑up data.",
 ];
 
 /** The silver and blue objects, drawn to go with the trophy. */
@@ -125,7 +127,7 @@ const hack = (
 
 const tracks = (
   <section className="ny-sheet">
-    <Head title="pick your resolution">A free online buildathon for the project you keep putting off. Build it in two weeks, alone or in a team of up to four. <mark>Old projects are welcome.</mark></Head>
+    <Head title="pick your resolution">Three simple tracks, two weeks, free and online. <mark>Everyone can join solo.</mark> Teams of up to four and old projects are welcome too.</Head>
     <ul className="ny-cards ny-three">{TRACKS.map(([t, art, d]) => <li key={t}><Art of={`art/${art}`} /><div><h3>{t}</h3><p>{d}</p></div></li>)}</ul>
   </section>
 );
@@ -134,7 +136,7 @@ const tests = (
   <section className="ny-sheet">
     <Head title="prove it won’t quit">Pass one sponsored test to enter, or both for extra points. <mark>If you fail, fix it and try again.</mark></Head>
     <ul className="ny-cards ny-pair">{TESTS.map((t) => (
-      <li key={t.name}><Art of={`art/${t.art}`} /><div><Out href={t.href}><Logo of={t.by} /></Out><h3>{t.name}</h3><p>{t.what} {t.fits}</p></div></li>
+      <li key={t.name}><Art of={`art/${t.art}`} /><div><Out href={t.href}><Logo of={t.by} /></Out><h3>{t.name}</h3><p>{t.what} {t.fits}</p><Link className="nb-more" href={t.brief}>What to build and how to pass</Link></div></li>
     ))}</ul>
   </section>
 );
@@ -150,7 +152,7 @@ const prizes = (
 
 const schedule = (
   <section className="ny-sheet ny-when">
-    <Head title="how it goes">Six steps, all online. <mark>Dates will be revealed soon.</mark> <Out href={LUMA_URL}>RSVP on Luma</Out> to hear about them.</Head>
+    <Head title="how it goes">Six steps, all online, <mark>from 16 to 31 January 2027.</mark> <Out href={LUMA_URL}>RSVP on Luma</Out> for updates.</Head>
     <div className="ny-clock"><Art of="art/watch" /><ol>{STEPS.map(([what, more], i) => <li key={what}><b>{`0${i + 1}`}</b><h3>{what}</h3><p>{more}</p></li>)}</ol></div>
   </section>
 );

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type React from "react";
 import Link from "next/link";
 import { Icon } from "@/components/ui/compose-icons";
@@ -10,6 +11,7 @@ import { SubmitDialog } from "@/components/SubmitDialog";
 import { Voxel, sprites } from "@/components/Voxel";
 import { faq, buildDay, judges, nav, rounds, site, sponsors, tierLabel, timeline, welcome, type Person } from "@/lib/content";
 import { finalsOut } from "@/lib/finalResults";
+import { buildathonLd } from "@/lib/seo";
 import { STATEMENTS, OPEN_INNOVATION, code } from "@/lib/problemStatements";
 import { Caveat } from "next/font/google";
 
@@ -106,9 +108,13 @@ function People({ list }: { list: Person[] }) {
   );
 }
 
-export default function Home() {
+// The Buildathon of 2026, kept as an archive. The site's main page is the New Year's Hack (../(hack)/page.tsx), whose footer links here. Title and share picture come from the layout.
+export const metadata: Metadata = { alternates: { canonical: "/2026" } };
+
+export default function Buildathon2026() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildathonLd()).replace(/</g, "\\u003c") }} />
       <Reveal />
       <Nav links={nav} cta={site.primaryCta} />
 

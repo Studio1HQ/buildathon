@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${site.name} ${site.edition} by Studio1`,
     short_name: site.name,
     description: site.description,
-    start_url: "/",
+    start_url: "/2026",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#ffffff",

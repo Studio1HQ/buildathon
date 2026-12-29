@@ -36,9 +36,9 @@ float sky(vec2 p) {
 }
 void main() {
   vec2 v = gl_FragCoord.xy / size, p = (v - .5) * room;
-  vec3 blue = mix(vec3(.40, .665, .865), vec3(.105, .365, .625), pow(v.y, .85));
+  vec3 blue = mix(vec3(.36, .60, .91), vec3(.10, .29, .62), pow(v.y, .85));
   float d = sky(p), thick = smoothstep(.545, .665, d), lit = clamp(.62 + (d - sky(p + vec2(-.012, .022))) * 7., 0., 1.);
-  vec3 white = mix(vec3(.70, .81, .91), vec3(1.), lit);
+  vec3 white = mix(vec3(.71, .79, .93), vec3(1.), lit);
   gl_FragColor = vec4(mix(blue, white, thick * .95), 1.);
 }`;
 
