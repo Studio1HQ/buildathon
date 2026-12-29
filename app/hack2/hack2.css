@@ -53,35 +53,30 @@ html:has(.h2), html:has(.h2) body { background: #f6f6f4; } html:has(.nyh.h2) { s
 @media (max-width: 384px) { .h2-bar { padding: 0 14px; } .h2-name { font-size: 16px; } .h2 .h2-studio { margin-left: 9px; font-size: 12px; } .h2-do { padding: 0 0.75em; font-size: 12px; } }
 @media (max-width: 350px) { .h2-bar { padding: 0 12px; } .h2-do span { display: none; } }
 
-/* first page */
-.h2 .ny-hero { background: var(--bg); color: var(--fg); min-height: max(100svh - var(--bar) - var(--lid), 310px); } .h2 .ny-hero::after { box-shadow: none; }
-/* the event's mountain, printed as white grain in the deep blues of /newyearhack; always wide enough for its panel, and the peak is never cut */
-.h2 .ny-mountain { container-type: size; background: linear-gradient(#143f8a, #1b4b9d 28%, #1f57ae 64%); overflow: hidden; } .h2 .ny-mountain::before { content: ""; position: absolute; inset: 0; background: url("/hack2/mountain-blue.png") 48% 100% / max(101cqw, min(150cqw, 193cqh)) auto no-repeat; }
-@container (min-aspect-ratio: 2/1) { .h2 .ny-mountain::before { background-position: 48% 7cqh; } } /* a very low panel on small phones: some sky stays above the peak */
-/* wide screens: the frame again. Words on the left; on the right the partners in two boxes, and the mountain in a panel under them */
-@media (min-aspect-ratio: 1001/1000) {
-  .h2 .ny-hero { --t: max(50px, min(8.4vw, 17.5svh)); --l: clamp(17px, 1.9vw, 44px); display: grid; grid-template: clamp(104px, 20svh, 230px) 1fr / 3fr 2fr; padding: 0 var(--f); }
-  .h2 .ny-hero::after { grid-area: 2 / 2; position: static; background: var(--card); border-left: 1px solid var(--line); }
-  .h2 .ny-head { grid-area: 1 / 1 / 3 / 2; position: relative; inset: auto; width: auto; align-items: flex-start; padding: 24px 24px 3svh var(--out); text-align: left; } .h2 .ny-head > h1 { margin-left: -0.045em; }
-  .h2 .ny-by { grid-area: 1 / 2; position: relative; inset: auto; height: auto; }
-  .h2 .ny-mountain { grid-area: 2 / 2; position: relative; z-index: 0; inset: auto; width: auto; height: auto; margin-left: 1px; }
+/* first page: one big line of title across the frame; under it the words on the left and the whole mountain on the right, melting into the page; the facts in a row at the bottom */
+.h2 .ny-hero { --edge: clamp(24px, 5vw, 96px); --t: min((100vw - 2 * var(--edge)) / 7.1, 22.5svh); --l: clamp(18px, 2vw, 46px); display: flex; flex-direction: column; height: calc(100svh - var(--bar) - var(--lid)); min-height: min-content; padding: 0 var(--f); background: var(--bg); color: var(--fg); } .h2 .ny-hero::after { display: none; }
+.h2 .ny-head { position: relative; inset: auto; flex: none; align-items: stretch; width: auto; min-height: 0; padding: clamp(24px, 5.6svh, 84px) var(--out) clamp(22px, 4svh, 60px); background: none; text-align: left; } .h2 .ny-head > h1 { margin-left: -0.045em; white-space: nowrap; }
+.h2 .ny-head > h1 > span { display: inline-block; } .h2 .ny-pool { align-self: flex-start; margin: 0 0 clamp(14px, 2.6svh, 40px); }
+.h2-ask { display: flex; align-items: center; justify-content: space-between; gap: 16px 2em; margin-top: calc(0.17 * var(--t)); } .h2 .ny-line { margin: 0; } .h2 .nyh-actions { flex: none; width: max(332px, 25 * var(--v)); margin: 0; }
+/* the facts: a small label over each, thin lines between them, the prize pool lightly tinted */
+.h2-facts { flex: none; display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; margin: 0; border: solid var(--line); border-width: 1px 0; } .h2-facts > div { display: grid; gap: 0.5em; padding: clamp(13px, 2.1svh, 30px) var(--out); } .h2-facts > div + div { border-left: 1px solid var(--line); }
+.h2-facts dt { color: var(--dim); font-size: clamp(13px, 0.98vw, 22px); line-height: 1.1; letter-spacing: -0.02em; } .h2-facts dd { margin: 0; font-size: clamp(16px, 1.55vw, 38px); font-weight: 600; line-height: 1.1; letter-spacing: var(--close); white-space: nowrap; }
+/* the event's mountain, printed in white and light blue; always wide enough for its place, and the peak is never cut */
+.h2 .ny-mountain { container-type: size; position: relative; z-index: 0; inset: auto; flex: 1 1 0; align-self: stretch; width: auto; height: auto; min-height: 170px; margin: 0; padding: 0; background: var(--sky); overflow: hidden; } .h2 .ny-mountain::before { content: ""; position: absolute; inset: 0; background: url("/hack2/mountain-light.png") 48% 100% / max(101cqw, min(150cqw, 193cqh)) auto no-repeat; }
+@container (min-aspect-ratio: 2/1) { .h2 .ny-mountain::before { background-position: 48% 5cqh; } } /* a low, wide place: the peak and some sky above it, the foot runs out of the picture */
+/* wide screens: no box round the mountain. It reaches from the facts up to the title (--top is where the title ends), and its left side fades out before the words */
+@media (min-aspect-ratio: 1001/1000) and (min-width: 701px) {
+  .h2 .ny-hero { --top: calc(clamp(24px, 5.6svh, 84px) + max(36px, 1.56 * var(--l)) + clamp(14px, 2.6svh, 40px) + 0.86 * var(--t)); display: grid; grid-template: 1fr auto / minmax(0, 1fr); height: auto; min-height: calc(100svh - var(--bar) - var(--lid)); } .h2 .ny-head { grid-area: 1 / 1; z-index: 2; justify-content: flex-start; }
+  .h2 .h2-ask { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: clamp(18px, 3.4svh, 44px); margin-top: clamp(16px, 0.24 * var(--t), 60px); }
+  .h2 .ny-hero > .ny-mountain { grid-area: 1 / 1; min-height: 0; background: radial-gradient(58% 74% at 72% 100%, #d3e2fa, transparent); }
+  .h2 .ny-hero > .ny-mountain::before { inset: auto 0 0 auto; width: min(86cqw, 2.094 * (100cqh - var(--top) + 0.2 * var(--t))); aspect-ratio: 2400 / 1146; background: url("/hack2/mountain-light.png") 0 0 / 100% 100% no-repeat; -webkit-mask: linear-gradient(90deg, transparent 5%, rgb(0 0 0 / 0.1) 18%, rgb(0 0 0 / 0.45) 34%, rgb(0 0 0 / 0.85) 48%, #000 58%); mask: linear-gradient(90deg, transparent 5%, rgb(0 0 0 / 0.1) 18%, rgb(0 0 0 / 0.45) 34%, rgb(0 0 0 / 0.85) 48%, #000 58%); }
 }
-@media (min-aspect-ratio: 1001/1000) and (max-width: 860px) { .h2 .ny-hero { --t: clamp(40px, 15svh, 68px); --l: 16px; } .h2 .ny-head { padding-left: 20px; } .h2 .ny-host { display: none; } }
-/* the partners: two boxes in thin lines */
-.h2 .ny-by { box-sizing: border-box; display: grid; grid-template-columns: 2fr 1fr; align-items: stretch; border: solid var(--line); border-width: 0 0 1px 1px; background: var(--bg); color: var(--fg); font-size: clamp(12px, 0.94vw, 30px); }
-.h2 .ny-by > div, .h2 .ny-by > div:first-child { display: grid; grid-template: auto 1fr / 1fr 1fr; align-items: stretch; justify-items: stretch; gap: 0; padding: 0; } .h2 .ny-by > div + div { grid-template-columns: 1fr; border-left: 1px solid var(--line); }
-.h2 .ny-by span { justify-self: start; padding: 0.72em 0.85em 0.68em; background: #1f57ae; color: #fff; font-family: var(--ny-mono), monospace; font-size: 0.82em; letter-spacing: 0; text-transform: uppercase; } /* the same blue tags as on the sponsors' boxes */
-.h2 .ny-by a { justify-content: center; height: auto; padding: 0.9em 0.6em 1.5em; } .h2 .ny-by a:hover { opacity: 1; }
-.h2 .ny-by img { height: 1.95em; } .h2 .ny-by a + a img { height: 1.4em; } .h2 .ny-by div + div img { height: 1.24em; }
 /* the prizes pill: about as high as the buttons, its words a size smaller than the line under the title */
 .h2 .ny-pool { font-size: max(14.5px, 0.64 * var(--l)); } .h2 .ny-pool a { box-sizing: border-box; height: max(36px, 1.56 * var(--l)); padding: 0 1.45em 0 0.95em; gap: 0.6em; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--edge-line); } .h2 .ny-pool a:hover { background: none; box-shadow: inset 0 0 0 1px var(--fg); }
 /* the 3D cup stands a little out of the pill and turns all the way round (Cup.tsx, scripts/hack2-cup.mjs) */
 .h2 .ny-pool .h2-cup { flex: none; align-self: flex-end; position: relative; display: block; margin: 0 0 calc(0.1 * var(--l)); filter: drop-shadow(0 0.1em 0.16em rgb(20 30 45 / 0.22)); } .h2 .ny-pool .h2-cup img { display: block; width: auto; height: max(2.3 * var(--l), min(46px, 7.2svh)); margin: 0; filter: none; } .h2-cup canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .h2-cup[data-turning] img { visibility: hidden; }
-.h2 .ny-line { letter-spacing: var(--close); color: var(--dim); } .h2 :is(.ny-head > h1, .h2-panel h3) { letter-spacing: var(--tight); } .h2 .ny-pool { letter-spacing: var(--close); } @media (min-aspect-ratio: 1001/1000) { .h2 .ny-line { margin-top: calc(var(--under) * var(--t)); } } .h2 .ny-host { color: var(--dim); } .h2 .ny-host img { filter: none; content: var(--studio); }
-.h2 .nyh-actions { width: max(272px, min(var(--t) * 2.95, 40 * var(--v))); } .h2-ask { display: contents; }
-/* wide screens: the two buttons together are as wide as the line above them, with the same gap to it as between the line and the title */
-@media (min-aspect-ratio: 1001/1000) { .h2-ask { display: grid; width: max-content; min-width: 272px; } .h2 .nyh-actions { width: auto; margin-top: calc(0.29 * var(--t)); } }
- .h2 .nyh-btn { height: var(--btn); font-size: var(--btn-t); border: 1px solid var(--edge-line); border-radius: 999px; background: none; color: var(--fg); transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; } .h2 .nyh-btn:hover { border-color: var(--fg); background: none; color: var(--fg); }
+.h2 .ny-line { letter-spacing: var(--close); color: var(--dim); } .h2 :is(.ny-head > h1, .h2-panel h3) { letter-spacing: var(--tight); } .h2 .ny-pool { letter-spacing: var(--close); }
+.h2 .nyh-btn { height: var(--btn); font-size: var(--btn-t); border: 1px solid var(--edge-line); border-radius: 999px; background: none; color: var(--fg); transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; } .h2 .nyh-btn:hover { border-color: var(--fg); background: none; color: var(--fg); }
 .h2 .nyh-get { border-color: var(--fg); background: var(--fg); color: var(--bg); } .h2 .nyh-get:hover { background: color-mix(in srgb, var(--fg) 86%, var(--bg)); color: var(--bg); }
 
 /* the other pages */
@@ -100,7 +95,7 @@ html:has(.h2), html:has(.h2) body { background: #f6f6f4; } html:has(.nyh.h2) { s
 .h2 .ny-soc svg, .h2 .ny-soc svg + svg { background: var(--fg); color: var(--bg); box-shadow: 0 0 0 2px var(--card); }
 /* sponsors: a small label sits on each thin-lined box, the logos large and centred */
 .h2 .h2-sponsors { display: grid; grid-template-columns: 1fr 1fr; align-content: start; min-height: 0; } .h2-sponsors > header, .h2-sponsors > header + div { grid-column: 1 / -1; } .h2-sponsors > header { display: flex; align-items: center; justify-content: space-between; gap: 1em; } .h2-sponsors > div { margin-top: var(--head); } .h2-sponsors { column-gap: var(--gap); } /* two kinds of support, so two boxes with a gap between them */
-.h2 .h2-sponsors h3 { width: max-content; margin: 0; padding: 0.75em 0.9em 0.7em; background: #1f57ae; color: #fff; font-family: var(--ny-mono), monospace; font-size: clamp(12px, 0.92vw, 19px); font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+.h2 .h2-sponsors h3 { width: max-content; margin: 0; padding: 0.75em 0.9em 0.7em; background: var(--ice); color: #1f4f9f; font-family: var(--ny-mono), monospace; font-size: clamp(12px, 0.92vw, 19px); font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
 .h2-sponsors ul { display: flex; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--box); list-style: none; } .h2-sponsors li { flex: 1 1 0; min-width: 0; } .h2-sponsors li + li { border-left: 1px solid var(--line); }
 .h2-sponsors li a { display: grid; place-items: center; height: clamp(150px, 13.6vw, 300px); } .h2-sponsors li a:focus-visible { outline: 2px solid var(--fg); outline-offset: -6px; }
 .h2-sponsors { --logo: clamp(30px, 3.3vw, 72px); } .h2-sponsors img { display: block; width: auto; height: var(--logo); } .h2-sponsors .is-cybedefend { height: calc(var(--logo) * 0.72); } .h2-sponsors .is-anchor-white { height: calc(var(--logo) * 0.76); } .h2-sponsors .is-one-forms-white { height: calc(var(--logo) * 1.42); }
@@ -108,7 +103,7 @@ html:has(.h2), html:has(.h2) body { background: #f6f6f4; } html:has(.nyh.h2) { s
 .h2-pill { display: inline-flex; align-items: center; flex: none; height: var(--btn); padding: 0 1.4em; border: 0; border-radius: 999px; background: var(--fg); color: var(--bg); font: inherit; font-size: var(--btn-t); font-weight: 500; line-height: 1; letter-spacing: -0.015em; white-space: nowrap; text-decoration: none; transition: opacity 0.15s ease; } .h2-pill:hover { opacity: 0.86; } .h2-pill:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 @media (max-width: 480px) { .h2-sponsors .h2-pill { padding: 0 1.1em; font-size: clamp(12.5px, 3.75vw, 15px); } }
 
-/* the last event: three frames, each moving between three photos, left to right */
+/* the last event, in black and white: three frames, each moving between three photos, left to right */
 .h2 .h2-last { min-height: 0; }
 .h2-last ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 .h2-last li { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 2px; background: #e9edf0; } .h2-last li img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -128,7 +123,7 @@ html:has(.h2), html:has(.h2) body { background: #f6f6f4; } html:has(.nyh.h2) { s
 /* the logos carry one visual weight, not one height */
 .h2-prizes .ny-busbar { font-size: 1.12em; } .h2-prizes .ny-cybedefend { font-size: 1.06em; } .h2-prizes .ny-anchor { font-size: 0.9em; } .h2-s1 { display: block; height: 1.06em; aspect-ratio: 669 / 160; background: var(--studio) left / contain no-repeat; }
 .h2 .h2-prizes p { max-width: 26em; margin-bottom: 1.6em; } .h2 .h2-prizes .h2-join { align-self: flex-start; margin-top: auto; }
-.h2 .h2-prizes p { color: color-mix(in srgb, var(--fg) 84%, var(--bg)); } .h2-prizes li:not(:last-child) { background: radial-gradient(130% 105% at 100% 100%, var(--g1), var(--g2) 28%, var(--g3) 52%, transparent 82%), var(--bg); }
+.h2 .h2-prizes p { color: color-mix(in srgb, var(--fg) 84%, var(--bg)); }
 .h2-prizes strong { font-weight: 600; letter-spacing: -0.04em; } .h2 .h2-prizes > li:last-child { align-items: stretch; padding: 0; border: 0; } .h2-prizes li:last-child .ny-art { flex: 1; }
 /* room around the objects, so none of them touches a title or a card's edge */
 .h2 .ny-cards:not(.ny-notes) > li > .ny-art { padding: 3% 6% 5%; } .h2 .ny-pair > li > .ny-art { padding: 7% 5%; } .h2-prizes .ny-art { padding: 2%; }
@@ -163,7 +158,7 @@ html:has(.h2), html:has(.h2) body { background: #f6f6f4; } html:has(.nyh.h2) { s
 /* tablets, and phones on their side: more cards next to each other */
 @media (min-width: 641px) and (max-width: 860px) {
   .h2 .ny-three:not(.ny-notes), .h2 .h2-steps { grid-template-columns: repeat(3, 1fr); } .h2 .ny-pair, .h2 .h2-prizes { grid-template-columns: 1fr 1fr; } .h2 .h2-prizes > li:last-child { order: 0; height: auto; }
-  .h2 .ny-three:not(.ny-notes) > li { flex-direction: column; align-items: stretch; gap: 14px; } .h2 .ny-three:not(.ny-notes) > li > .ny-art { flex: none; width: auto; height: 150px; aspect-ratio: auto; } .h2 #tracks .ny-cards > li { background-image: radial-gradient(135% 82% at 100% 0, var(--g1), var(--g2) 28%, var(--g3) 52%, transparent 84%); }
+  .h2 .ny-three:not(.ny-notes) > li { flex-direction: column; align-items: stretch; gap: 14px; } .h2 .ny-three:not(.ny-notes) > li > .ny-art { flex: none; width: auto; height: 150px; aspect-ratio: auto; }
 }
 
 /* register now: a hairline grid, words and partners on the left, the panel on the right */
@@ -173,40 +168,31 @@ html:has(.h2), html:has(.h2) body { background: #f6f6f4; } html:has(.nyh.h2) { s
 .h2 .h2-say li { position: relative; letter-spacing: var(--close); padding: 0.4em 0 0.4em 1.5em; font-size: max(16px, 1.25 * var(--u)); color: var(--fg); } .h2 .h2-say li::before { content: ""; position: absolute; left: 0.15em; top: 1em; width: 0.32em; height: 0.32em; border-radius: 50%; background: var(--dim); }
 /* the footer: the 2026 archive on the left, Studio1's accounts on the right */
 .h2-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1em 2em; padding: calc(2.2 * var(--u)) var(--pad-in) calc(2.2 * var(--u)) var(--out); border-top: 1px solid var(--line); font-size: max(15px, 1.15 * var(--u)); }
-.h2 .h2-arch { position: relative; display: flex; align-items: center; gap: 0.75em; color: var(--fg); line-height: 1; letter-spacing: var(--close); text-decoration: none; white-space: nowrap; } .h2-arch::after { content: ""; position: absolute; inset: 50% 0 auto; height: 44px; translate: 0 -50%; } .h2-arch span { color: var(--dim); } .h2-arch img { display: block; width: auto; height: 1.3em; } .h2-arch svg { width: 1em; height: 1em; transition: translate 0.25s var(--ease); }
+.h2-arch { display: grid; justify-items: start; gap: 0.75em; line-height: 1.15; letter-spacing: -0.02em; } .h2-arch h3 { margin: 0; color: var(--dim); font-size: 0.88em; font-weight: 500; line-height: inherit; letter-spacing: inherit; } .h2 .h2-arch a { position: relative; color: var(--fg); font-weight: 600; text-decoration: none; } .h2-arch a::after { content: ""; position: absolute; inset: 50% 0 auto; height: 44px; translate: 0 -50%; }
 .h2-foot ul { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; } .h2-foot li { margin: 0; } .h2-foot li a { position: relative; display: grid; place-items: center; width: max(38px, 2.6 * var(--u)); aspect-ratio: 1; box-sizing: border-box; border: 1px solid var(--line); border-radius: 50%; color: var(--dim); transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; } .h2-foot li a::after { content: ""; position: absolute; inset: -4px; }
 .h2-foot li svg { width: 48%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .h2-foot li .is-solid { width: 44%; fill: currentColor; stroke: none; }
-@media (hover: hover) { .h2-arch:hover svg { translate: 3px -3px; } .h2-foot li a:hover { border-color: var(--fg); background: var(--fg); color: var(--bg); } }
-.h2-panel { grid-area: 1 / 2 / 3 / 3; align-self: stretch; display: flex; flex-direction: column; justify-content: center; margin-block: calc(7 * var(--u)); padding: var(--pad-in); background: var(--card); border: solid var(--line); border-width: 1px 0 1px 1px; }
-.h2-reg::before { content: ""; position: absolute; top: 0; bottom: 0; right: var(--m); width: calc((100% - 2 * var(--m)) * 0.4); box-sizing: border-box; border: solid var(--line); border-width: 0 0 0 1px; background: linear-gradient(var(--bg) 0 0) 50% / 1px 100%, linear-gradient(#143f8a 0 0) 0 0 / 50.1% 50%, linear-gradient(#1f57ae 0 0) 100% 0 / 50.1% 50%, linear-gradient(#5d8ad6 0 0) 0 100% / 50.1% 50%, linear-gradient(#a9c3ef 0 0) 100% 100% / 50.1% 50%; background-repeat: no-repeat; } .h2-reg > * { position: relative; }
+@media (hover: hover) { .h2 .h2-arch a:hover { text-decoration: underline; text-underline-offset: 0.25em; } .h2-foot li a:hover { border-color: var(--fg); background: var(--fg); color: var(--bg); } }
+.h2-panel { grid-area: 1 / 2 / 3 / 3; align-self: stretch; display: flex; flex-direction: column; justify-content: center; margin: calc(5 * var(--u)) var(--gap); padding: calc(var(--pad-in) * 0.9); background: var(--card); }
+.h2-reg::before { content: ""; position: absolute; top: 0; bottom: 0; right: var(--m); width: calc((100% - 2 * var(--m)) * 0.4); box-sizing: border-box; border: solid var(--line); border-width: 0 0 0 1px; background: var(--sky); } .h2-reg > * { position: relative; }
 .h2-panel dl { margin: 1.2em 0 0; } .h2-panel dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; padding: 1em 0; border-bottom: 1px solid var(--line); font-size: max(15px, 1.15 * var(--u)); } .h2-panel dt { font-family: var(--ny-mono), monospace; font-size: 0.86em; } .h2-panel dd { margin: 0; color: var(--fg); font-weight: 500; } .h2-panel :is(dt, dd) { letter-spacing: var(--close); }
 .h2 .h2-join { align-self: flex-end; display: inline-flex; align-items: center; gap: 0.7em; height: var(--btn); margin-top: 2.2em; padding: 0 1.4em; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: var(--btn-t); font-weight: 500; line-height: 1; letter-spacing: -0.015em; white-space: nowrap; text-decoration: none; transition: background 0.2s ease; } .h2 .h2-join:hover { background: color-mix(in srgb, var(--fg) 86%, var(--bg)); } .h2-join svg { width: 1em; height: 1em; }
 @media (max-width: 860px) {
   .h2 .h2-reg { --m: 20px; grid-template: auto / 1fr; min-height: 0; padding-bottom: 28px; background: var(--bg); } .h2-reg::before { display: none; }
-  .h2-say { padding: 36px 0 28px; } .h2-panel { grid-area: auto; order: 1; margin: 0; padding: var(--in); border-width: 1px; } .h2-foot { order: 2; gap: 20px 24px; margin-top: 28px; padding: 26px 0 0; font-size: 15px; } .h2 .h2-panel .h2-join { align-self: stretch; justify-content: center; margin-top: 24px; }
+  .h2-say { padding: 36px 0 28px; } .h2-panel { grid-area: auto; order: 1; margin: 0; padding: var(--in); border: 12px solid var(--ice); } .h2-foot { order: 2; gap: 20px 24px; margin-top: 28px; padding: 26px 0 0; font-size: 15px; } .h2 .h2-panel .h2-join { align-self: stretch; justify-content: center; margin-top: 24px; }
 }
 
-@media (min-aspect-ratio: 1001/1000) and (max-width: 860px) { .h2 .ny-by { font-size: 10.5px; } }
 
-/* upright screens: words above, the mountain below */
-@media (max-aspect-ratio: 1/1) {
-  .h2 .ny-head { background: var(--bg); }
-  .h2 .ny-hero { height: calc(100svh - var(--bar) - var(--lid)); }
-  .h2 .ny-mountain { left: 0; right: auto; width: 100%; height: auto; }
-  .h2 .ny-by { top: 0; left: var(--f); right: var(--f); height: auto; border-width: 0 0 1px; font-size: clamp(9.6px, 3.05vw, 15px); } .h2 .ny-by a { padding: 1.5em 0.6em 1.7em; } .h2 .ny-by img { filter: invert(1); opacity: 1; }
+/* upright screens and phones: the title on two lines, the facts two by two */
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .h2 .ny-hero { --t: min(18.4vw, 15svh); --l: clamp(17px, 4.7vw, 32px); } .h2 .ny-head > h1 > span { display: block; } .h2-ask { flex-direction: column; align-items: stretch; gap: clamp(18px, 2.6svh, 34px); margin-top: calc(0.26 * var(--t)); } .h2 .nyh-actions { width: 100%; max-width: 440px; }
+  .h2-facts { grid-template-columns: 1.3fr 1fr; } .h2-facts > div:nth-child(3) { border-left: 0; } .h2-facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
-
-@media (max-aspect-ratio: 1/1) and (min-width: 861px) { .h2 .ny-mountain { width: calc(100% - 2 * var(--f)); } }
+@media (max-width: 860px) { .h2 .ny-head { padding-inline: 20px; } .h2-facts > div { padding-inline: 20px; } .h2-facts > div:nth-child(even) { padding-right: 8px; } }
 
 /* the invitation: its first step in this page's colours, then the postcard as it is */
 .h2 .inv::before { background: rgb(10 10 10 / 0.86); } .h2 .inv-close, .h2 .inv-close:hover { background: none; }
 .h2 .ask form { --ink: var(--fg); background: var(--card); } .h2 .ask input { font-family: var(--ny-sans), sans-serif; } .h2 .ask button { border-radius: 999px; background: var(--fg); color: var(--bg); font-family: var(--ny-sans), sans-serif; } .h2 .ask button:hover { background: color-mix(in srgb, var(--fg) 86%, var(--bg)); }
 @media (prefers-reduced-motion: reduce) { .h2-menu i, .h2 .ny-art { transition: none !important; } }
-
-/* the blue glow, only in two places: behind the track objects and inside the prize cards */
-.nyh.h2 { --g1: #5d8ad6; --g2: #a9c3ef; --g3: #e1eafa; }
-.h2 #tracks .ny-cards > li { background-image: radial-gradient(135% 82% at 100% 0, var(--g1), var(--g2) 28%, var(--g3) 52%, transparent 84%); }
-@media (max-width: 640px) { .h2 #tracks .ny-cards > li { background-image: radial-gradient(110% 150% at 0 100%, var(--g1), var(--g2) 24%, var(--g3) 48%, transparent 78%); } }
 
 /* "tell a friend" and "RSVP": two buttons of one kind, sharing the width of the card; then the window the first one opens */
 .h2-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .h2 .h2-acts .h2-join { justify-content: center; } .h2 .h2-tell { border: 0; font-family: inherit; letter-spacing: inherit; cursor: pointer; }
@@ -231,11 +217,11 @@ html:has(.h2), html:has(.h2) body { background: #f6f6f4; } html:has(.nyh.h2) { s
 @media (hover: hover) and (min-width: 861px) { .h2-bar li a:hover { background-color: var(--over); } }
 @media (min-width: 861px) and (max-width: 1360px) { .h2-bar ul { --sp: 1.4em; } }
 @media (min-width: 861px) and (max-width: 1120px) { .h2-bar ul { --sp: clamp(12px, 2.6vw - 9px, 24px); --in: 14px; } }
-/* every card turns grey under the pointer; the blue glow stays on top of it */
+/* every card answers the pointer: grey on the page, a little lighter on the blue */
 .h2 :is(.ny-cards > li, .h2-steps li, .h2-prizes li) { transition: background-color 0.25s ease, border-color 0.25s ease; }
 @media (hover: hover) { .h2 :is(.ny-cards > li, .h2-steps li, .h2-prizes li:not(:last-child)):hover { background-color: var(--over); } .h2 :is(.ny-cards > li, .h2-steps li, .h2-prizes li:not(:last-child)):hover { border-color: var(--edge-line); } }
 /* the logos are white files: turned black for the white page */
-.h2 .ny-by img, .h2-sponsors img, .h2-arch img, .h2 .h2-last footer img { filter: invert(1); }
+.h2-sponsors img, .h2 .h2-last footer img { filter: invert(1); }
 /* the 404 page */
 .h2-lost { display: grid; grid-template-columns: 3fr 2fr; box-sizing: border-box; min-height: calc(100svh - var(--bar) - var(--lid)); margin: 0 var(--f); border: solid var(--line); border-width: 0 0 1px; }
 .h2-lost > div { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px clamp(24px, 5vw, 96px) 40px var(--out); }
@@ -254,8 +240,6 @@ html:has(.h2), html:has(.h2) body { background: #f6f6f4; } html:has(.nyh.h2) { s
 @media (min-width: 861px) { .h2-reg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); } .h2-reg::before { left: calc(var(--m) + (100% - 2 * var(--m)) * 0.6); right: var(--m); width: auto; } }
 
 /* small screens: the partners' labels stay readable, and small links get a larger area for the thumb without looking any bigger */
-.h2 .ny-by span { font-size: max(0.84em, 11px); }
-@media (max-width: 400px) { .h2 .ny-by span { padding-inline: 0.6em; letter-spacing: -0.02em; } }
 @media (max-width: 860px) {
   .h2 :is(.h2-bar .h2-name, .h2-bar .h2-studio, .h2-do, .h2-id, .h2-by, .ny-pool a) { position: relative; }
   .h2 :is(.h2-bar .h2-name, .h2-bar .h2-studio, .h2-do, .h2-id, .h2-by, .ny-pool a)::after { content: ""; position: absolute; inset: 50% 0 auto; height: 44px; transform: translateY(-50%); }
@@ -270,7 +254,34 @@ html:has(.h2), html:has(.h2) body { background: #f6f6f4; } html:has(.nyh.h2) { s
 .h2 :is(.ny-head > h1 > span, .h2-lost h1) { animation: h2-focus 0.9s var(--ease) backwards; } .h2 .ny-head > h1 > span + span { animation-delay: 0.1s; }
 .h2 :is(.ny-head > :not(h1, .h2-ask), .h2-ask > *, .h2-lost > div > :not(h1), .hc-form > :not(dialog, form), .hc form > *, .nb-ideas > :is(.nb-by, .nb-art), .nb-ideas .ny-top, .nb-four > li) { animation: h2-in 0.8s var(--ease) calc(0.16s + var(--n, 0) * 0.07s) backwards; }
 .h2 :is(.ny-line, .hc form > :nth-child(2), .nb-ideas .ny-top, .h2-lost > div > .h2-ways) { --n: 1; } .h2 :is(.h2-ask > .nyh-actions, .hc form > :nth-child(3), .nb-four > li:nth-child(1)) { --n: 2; } .h2 :is(.hc form > :nth-child(4), .nb-four > li:nth-child(2)) { --n: 3; } .h2 :is(.hc form > :nth-child(5), .nb-four > li:nth-child(3)) { --n: 4; } .h2 .nb-four > li:nth-child(4) { --n: 5; }
-.h2 .ny-by > div > * { animation: h2-in 0.8s var(--ease) 0.2s backwards; } .h2 .ny-mountain::before { animation: h2-peak 1.5s cubic-bezier(0.16, 0.8, 0.24, 1) backwards; }
+.h2-facts > div { animation: h2-in 0.8s var(--ease) 0.34s backwards; } .h2 .ny-hero:has(.inv) .h2-facts { visibility: hidden; } .h2 .ny-mountain::before { animation: h2-peak 1.5s cubic-bezier(0.16, 0.8, 0.24, 1) backwards; }
 /* buttons answer: the arrow moves the way it points, and a press can be felt */
 .h2 :is(.h2-join, .h2-pill, .nyh-btn, .h2-do) { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, scale 0.2s var(--ease); } .h2 :is(.h2-join, .h2-pill, .nyh-btn, .h2-do):active { scale: 0.97; } .h2-join svg { transition: translate 0.25s var(--ease); }
 @media (hover: hover) { .h2-join:hover svg { translate: 2px -2px; } .h2-tell:hover svg { translate: 0 -2px; } }
+
+/* ---------- the light of the first screen, carried through the page: white cards, and a pale blue only behind the silver objects ---------- */
+.nyh.h2 { --ice: #e2ecfb; --sky: linear-gradient(#d6e4fa, #edf3fd); }
+.h2 :is(.ny-cards > li, .h2-prizes > li:not(:last-child), .h2-steps > li) { background: var(--card); } @media (hover: hover) { .h2 :is(.ny-cards > li, .h2-prizes > li:not(:last-child), .h2-steps > li):hover { background-color: var(--card); border-color: color-mix(in srgb, #1f57ae 45%, var(--line)); } }
+.h2 :is(#tracks, #tests, #schedule, .ny-notes) .ny-art { filter: contrast(1.08) drop-shadow(0 0.6em 0.7em rgb(31 70 140 / 0.26)); }
+/* the first prize has the tint, like nothing else in its section */
+.h2 #prizes .h2-prizes > li:first-child { --over: #d6e4fa; border-color: transparent; background-color: var(--ice); }
+/* tracks: the object on its pale ground, the words on white under it */
+.h2 #tracks .ny-cards > li::before { content: ""; background: var(--sky); } .h2 #tracks .ny-cards > li > .ny-art { position: relative; }
+@media (min-width: 861px) { .h2 #tracks .ny-cards > li::before { grid-area: 1 / 1; margin: calc(-1 * var(--in)) calc(-1 * var(--in)) 0; } .h2 #tracks .ny-cards > li > .ny-art { grid-area: 1 / 1; margin: 0; padding: 0 5% var(--in); } .h2 #tracks .ny-cards h3 { margin-top: calc(0.9 * var(--in)); } }
+@media (max-width: 860px) { .h2 #tracks .ny-cards > li { position: relative; display: grid; grid-template: 1fr / 118px minmax(0, 1fr); align-items: center; column-gap: 18px; padding: 18px 18px 18px 0; } .h2 #tracks .ny-cards > li::before { grid-area: 1 / 1; place-self: stretch; margin-block: -18px; } .h2 #tracks .ny-cards > li > .ny-art { grid-area: 1 / 1; place-self: center; width: 92px; height: 92px; margin: 0; padding: 0; } }
+@media (min-width: 641px) and (max-width: 860px) { .h2 #tracks .ny-cards > li { grid-template: 170px 1fr / 1fr; align-items: start; padding: 0 16px 18px; } .h2 #tracks .ny-cards > li::before { margin: 0 -16px; } .h2 #tracks .ny-cards > li > .ny-art { width: 132px; height: 132px; } .h2 #tracks .ny-cards h3 { margin-top: 16px; } }
+/* tests: words on the left, the object on its pale ground at the right */
+.h2 #tests .ny-pair > li::before { content: ""; background: var(--sky); } .h2 #tests .ny-pair > li > .ny-art { position: relative; }
+@media (min-width: 1180px) { .h2 #tests .ny-pair > li { grid-template-columns: max(53%, 278px) 1fr; } .h2 #tests .ny-pair > li::before { grid-area: 1 / 2 / -1 / 3; margin: calc(-1 * var(--in)); margin-left: 0; } .h2 #tests .ny-pair > li > .ny-art { padding: 5% 0 5% 9%; } .h2 #tests .ny-pair :is(h3, p) { padding-right: 1em; } .h2 #tests .ny-pair h3 { padding-right: 0; } }
+@media (min-width: 861px) and (max-width: 1179px) { .h2 #tests .ny-pair { grid-template-rows: minmax(250px, 1fr) auto auto auto auto; } .h2 #tests .ny-pair > li::before { grid-area: 1 / 1; margin: calc(-1 * var(--in)) calc(-1 * var(--in)) 0; } .h2 #tests .ny-pair > li > .ny-art { grid-area: 1 / 1; margin: 0; padding: 0 0 var(--in); } .h2 #tests .ny-pair a:has(.ny-logo) { grid-row: 2; margin-block: 1.1em 0.9em; } }
+@media (max-width: 860px) { .h2 #tests .ny-pair > li::before { grid-area: 1 / 2 / 3 / 3; width: 112px; height: 112px; } .h2 #tests .ny-pair > li > .ny-art { margin: 0; padding: 12px; } }
+/* schedule: the object on a pale tile, the step beside it */
+.h2 .h2-steps > li { display: grid; grid-template: 1fr auto auto 1fr / calc(12 * var(--u)) minmax(0, 1fr); column-gap: var(--in); min-height: calc(13 * var(--u)); padding: 0 var(--in) 0 0; } .h2 .h2-steps > li::before { content: ""; grid-area: 1 / 1 / -1 / 2; background: var(--sky); }
+.h2 .h2-steps > li > .ny-art { grid-area: 1 / 1 / -1 / 2; place-self: center; width: 62%; height: calc(7.6 * var(--u)); margin: 0; background-position: 50%; transform-origin: 50%; } .h2 .h2-steps h3 { grid-area: 2 / 2; } .h2 .h2-steps p { grid-area: 3 / 2; }
+@media (max-width: 860px) { .h2 .h2-steps { grid-template-columns: 1fr; } .h2 .h2-steps > li { grid-template-columns: 104px minmax(0, 1fr); column-gap: 18px; min-height: 104px; padding: 0 16px 0 0; } .h2 .h2-steps > li > .ny-art { width: 64px; height: 64px; } }
+@media (min-width: 641px) and (max-width: 1080px) { .h2 .h2-steps { grid-template-columns: 1fr 1fr; } }
+/* good to know, and the steps of a test: a pale band behind each card's title */
+.h2 .ny-notes > li > h3 { min-height: calc(8.4 * var(--u)); margin: calc(-1 * var(--in)) calc(-1 * var(--in)) 0; padding: 0 calc(7.4 * var(--u)) 0 var(--in); background: var(--sky); } .h2 .ny-cards.ny-notes > li > .ny-art { top: calc(1.5 * var(--u)); } .h2 .ny-notes > li > ul { margin-top: calc(0.7 * var(--u)); } .h2 .ny-notes > li > ul > li:first-child { border-top: 0; }
+@media (max-width: 860px) { .h2 .ny-notes > li > h3 { min-height: 76px; padding-right: 84px; } .h2 .ny-cards.ny-notes > li > .ny-art { top: 11px; } .h2 .ny-notes > li > ul { margin-top: 6px; } }
+/* an amount that is not public yet: the rupee sign stays sharp, only the number behind it is hidden */
+.h2 .ny-hush > span { display: inline-block; margin-left: 0.07em; filter: blur(0.17em); }

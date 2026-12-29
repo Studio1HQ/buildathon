@@ -62,8 +62,8 @@ const Socials = () => (
   </span>
 );
 
-/** A prize that is not public yet: a blurred dummy. The real value must never be written in this repo or the page until it is announced. */
-const Hush = () => <span className="ny-hush" role="img" aria-label="to be revealed" title="To be revealed"><span aria-hidden>₹XX,XXX</span></span>;
+/** A prize that is not public yet: a sharp rupee sign and a blurred dummy. The real value must never be written in this repo or the page until it is announced. */
+const Hush = () => <span className="ny-hush" role="img" aria-label="to be revealed" title="To be revealed">₹<span aria-hidden>XX,XXX</span></span>;
 
 const Out = ({ href, className, label, children }: { href: string; className?: string; label?: string; children: ReactNode }) => <a href={href} className={className} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">{children}</a>;
 const BUSBAR = "https://studio1.s.gy/busbar", CYBEDEFEND = "https://studio1.s.gy/cybedefend", ANCHOR = "https://studio1.s.gy/anchor";
@@ -123,27 +123,21 @@ const Sheet = ({ title, art, of }: { title: string; art: string; of: string[] })
 
 const hack = (
   <section className="ny-hero">
-    <i className="ny-mountain" aria-hidden />
-    <div className="ny-by">
-      <div>
-        <span>in partnership with</span>
-        <a href="https://studio1.s.gy/busbar" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/busbar-white.svg" alt="Busbar" width={86} height={27} /></a>
-        <a href="https://studio1.s.gy/cybedefend" target="_blank" rel="noreferrer"><img src="/newyearhack/partners/cybedefend.svg" alt="CybeDefend" width={117} height={20} /></a>
-      </div>
-      <div>
-        <span>supported by</span>
-        <a href={ANCHOR} target="_blank" rel="noreferrer"><img src="/newyearhack/partners/anchor-white.svg" alt="Anchor Browser" width={114} height={20} /></a>
-      </div>
-    </div>
     <div className="ny-head">
       <p className="ny-pool"><a href="#prizes"><Cup />win exciting prizes</a></p>
       <h1><span>new year’s</span> <span>hack<Year /></span></h1>
-      <p className="ny-host">by <a href="https://www.studio1hq.com" target="_blank" rel="noreferrer"><img src="/studio1-logo.svg" alt="Studio1" width={669} height={160} /></a></p>
       <div className="h2-ask">
         <p className="ny-line">what will you finally ship this year?</p>
         <div className="nyh-actions"><Invitation register={LUMA_URL} /><Rsvp /></div>
       </div>
     </div>
+    <dl className="h2-facts">
+      <div><dt>when</dt><dd>16 to 31 January 2027</dd></div>
+      <div><dt>where</dt><dd>Hybrid</dd></div>
+      <div><dt>prize pool</dt><dd><Hush /></dd></div>
+      <div><dt>registrations</dt><dd>Open soon</dd></div>
+    </dl>
+    <i className="ny-mountain" aria-hidden />
   </section>
 );
 
@@ -165,7 +159,7 @@ const sponsors = (
   </section>
 );
 
-/** The last event, in the mountain's blue and black (scripts/hack2-last.py). Each frame holds three photos and moves between them. */
+/** The last event, in black and white (scripts/hack2-last.py). Each frame holds three photos and moves between them. */
 const FRAMES: [name: string, alt: string][][] = [
   [["thinking", "A participant in glasses thinking a problem through"], ["focus", "A participant reading their screen"], ["laptop", "A participant with a badge working on a laptop"]],
   [["demo", "A participant showing their project on a laptop"], ["pair", "Two teammates looking at one laptop together"], ["team", "A team typing on their laptops side by side"]],
@@ -239,6 +233,9 @@ const SOCIAL: [name: string, href: string, icon: string][] = [
   ["DEV", "https://dev.to/studio1hq", "M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"],
 ];
 
+/** Past events, newest first: plain names in the footer, one under the other. */
+const PAST = [["Buildathon 2026", "/2026"]];
+
 /** The way in, last on the page, with the site's footer under it. Sign-ups are kept by Luma, so the panel has a button and no form of its own. */
 const FACTS = [["cost", "free"], ["where", "online"], ["when", "16 to 31 Jan 2027"], ["team", "solo, or up to four"]];
 const register = (
@@ -253,7 +250,7 @@ const register = (
       </ul>
     </div>
     <footer className="h2-foot">
-      <Link className="h2-arch" href="/2026"><span>2026 archive</span><img src="/topbar/buildathon-wordmark-white.png" alt="Buildathon" width={561} height={96} /><Arrow /></Link>
+      <nav className="h2-arch" aria-label="Past events"><h3>archive</h3>{PAST.map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}</nav>
       <ul aria-label="Studio1 on social media">{SOCIAL.map(([name, href, icon]) => (
         <li key={name}><Out href={href} label={name}><svg viewBox="0 0 24 24" className={name === "DEV" ? "is-solid" : undefined} aria-hidden><path d={icon} /></svg></Out></li>
       ))}</ul>

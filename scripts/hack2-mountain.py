@@ -35,4 +35,7 @@ cream = tone > 0.03 + 0.94 * np.random.default_rng(27).random(tone.shape)
 im = Image.fromarray(np.where(m > 0, np.where(cream, 2, 1), 0).astype(np.uint8), "P")
 im.putpalette([31, 87, 174, *INK, *SNOW])
 im.save("public/hack2/mountain-blue.png", transparency=0, optimize=True, bits=2)
+# the page itself uses a lighter ink on a pale sky; the dark print stays for the share pictures
+im.putpalette([214, 228, 250, 93, 138, 214, *SNOW])
+im.save("public/hack2/mountain-light.png", transparency=0, optimize=True, bits=2)
 print(im.size)
