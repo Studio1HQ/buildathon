@@ -10,11 +10,11 @@ export const Blur = ({ children }: { children: string }) => {
     const el = at.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || el.getBoundingClientRect().top < innerHeight) return;
     setWait(true);
-    const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setWait(false); eye.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" });
+    const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setWait(false); eye.disconnect(); } }, { rootMargin: "99999px 0px -12% 0px" });
     eye.observe(el);
     return () => eye.disconnect();
   }, []);
-  return <span ref={at} className="h2-blur" data-wait={wait || undefined}>{children.split(" ").map((w, i) => <span key={i} style={{ transitionDelay: wait ? "0s" : `${i * 90}ms` }}>{w}{" "}</span>)}</span>;
+  return <span ref={at} className="h2-blur" data-wait={wait || undefined}>{children.split(" ").map((w, i, all) => <span key={i} style={{ transitionDelay: wait ? "0s" : `${i * 90}ms` }}>{i < all.length - 1 ? `${w} ` : w}</span>)}</span>;
 };
 
 type Photo = [name: string, alt: string];

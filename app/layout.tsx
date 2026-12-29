@@ -5,46 +5,30 @@ import { Figtree } from "next/font/google";
 import "./globals.css";
 import "./hero-phone.css";
 import { site } from "@/lib/content";
-import { abs, jsonLd } from "@/lib/seo";
-import { TopBar } from "@/components/Site";
+import { eventState } from "@/lib/eventState";
+import { jsonLd } from "@/lib/seo";
 import { ClickSound } from "@/components/ClickSound";
+import { ABOUT, KEYWORDS, TITLE } from "./hack2/facts";
 
 // Same faces as the Studio One Discord site: Figtree + Geist Pixel Square.
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
 
-const title = `${site.name} ${site.edition} by Studio1 | Hackathon in Kolkata, 12 to 26 December`;
-
+/** The frame of every page. Its words for search engines and link previews are New Year's Hack's, the site's main page; the Buildathon 2026 has its own in ./(buildathon)/layout.tsx. */
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
-  title: { default: title, template: `%s | ${site.name} ${site.edition} by Studio1` },
-  description: site.description,
-  keywords: site.keywords,
-  applicationName: `${site.name} by Studio1`,
-  authors: [{ name: "Studio One", url: abs() }],
-  creator: "Studio One",
-  publisher: "Studio One",
+  title: { default: TITLE, template: "%s | New Year's Hack 2027" },
+  description: ABOUT,
+  keywords: KEYWORDS,
+  applicationName: "New Year's Hack by Studio1",
+  manifest: "/manifest.webmanifest",
+  authors: [{ name: "Studio1", url: site.studioUrl }],
+  creator: "Studio1",
+  publisher: "Studio1",
   category: "technology",
-  alternates: { canonical: abs("/") },
-  openGraph: {
-    type: "website",
-    url: abs("/"),
-    siteName: `${site.name} by Studio1`,
-    title,
-    description: site.description,
-    locale: "en_IN",
-    images: [{ url: abs("/og.png"), width: 1200, height: 630, alt: `${site.name} ${site.edition} by Studio1` }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: site.description,
-    images: [abs("/og.png")],
-  },
+  twitter: { card: "summary_large_image", site: "@Studio1HQ" }, // the words and the picture come from each page's openGraph
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-  // Favicon: app/favicon.ico, app/icon.svg and app/apple-icon.png (linked automatically by Next.js)
+  // Icons: app/icon.svg, app/icon1.png and app/apple-icon.png (linked by Next.js), and public/favicon.ico for everything that asks for it by name
   formatDetection: { email: false, telephone: false },
-  // Local search: the final day is held in Kolkata, West Bengal
-  other: { "geo.region": "IN-WB", "geo.placename": "Kolkata", "geo.position": "22.5726;88.3639", ICBM: "22.5726, 88.3639" },
 };
 
 // Partner links: www.buildathon.studio1hq.com/?ref=<code>, e.g. ?ref=reactkolkata. The code is kept in this
@@ -96,18 +80,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${figtree.variable} ${GeistPixelSquare.variable}`} suppressHydrationWarning>
       <body>
         {/* After the deadline, mark the page closed before it paints: register and submit buttons swap to their closed state. */}
-        <script
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var c=Date.parse(${JSON.stringify(site.closesAt)}),d=c-Date.now();function s(){document.documentElement.classList.add("reg-closed")}if(d<=0)s();else if(d<864e5)setTimeout(s,d)})();(function(){var r=Date.parse(${JSON.stringify(site.resultsAt)})-Date.now();function l(){document.documentElement.classList.add("results-live")}if(r<=0)l();else if(r<864e5)setTimeout(l,r)})();(function(){var f=Date.parse(${JSON.stringify(site.finaleSubmitAt)})-Date.now();function o(){document.documentElement.classList.add("finale-live")}if(f<=0)o();else if(f<864e5)setTimeout(o,f)})();`,
-          }}
-        />
+        {/* eslint-disable-next-line react/no-danger */}
+        <script dangerouslySetInnerHTML={{ __html: eventState }} />
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, "\\u003c") }}
         />
-        <TopBar />
         {children}
         <ClickSound />
         <Script id="site-init" strategy="afterInteractive">

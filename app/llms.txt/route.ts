@@ -1,53 +1,65 @@
-import { faq, facts, site, sponsors, tierLabel, timeline } from "@/lib/content";
+import { ABOUT, FAQ, plain, RULES, STEPS, TESTS, TRACKS, UPDATED } from "../hack2/facts";
+import { LUMA_URL } from "../hack2/links";
+import { site } from "@/lib/content";
 import { abs } from "@/lib/seo";
 
 // llms.txt: a plain summary for AI assistants and answer engines (llmstxt.org).
-// Built from lib/content.ts, so it always matches the site.
+// Made from app/hack2/facts.ts, so it always matches the page. The Buildathon 2026 has its own at /buildathon-2026/llms.txt.
 export const dynamic = "force-static";
 
-export function GET() {
-  const fact = (k: string) => facts.find((f) => f.k.toLowerCase().includes(k))?.v ?? "To be announced";
-  const body = `# ${site.name} ${site.edition} by Studio1
+const list = (of: string[]) => of.map((x) => `- ${x}`).join("\n");
 
-> ${site.description}
+export function GET() {
+  const body = `# New Year's Hack 2027 by Studio1
+
+> ${ABOUT}
+
+This is the site of Studio1's hackathons, and New Year's Hack 2027 is the next one. Last updated: ${UPDATED}.
 
 ## Key facts
 
-- Name: ${site.name} ${site.edition} by Studio1
-- Organiser: Studio One (also written Studio1)
-- Dates: ${site.dateLine}
-- Format: hybrid. Round one is online; the final build and demo day is in person.
-- Team size: 2 members per team
-- Cost: free to register
-- Who can join: students, professionals and hobbyists
-- Registration deadline: ${site.registrationDeadline} 2026
-- Offline final day venue: ${site.venue.name} (RERF), ${site.venue.area}. Map: ${site.venue.mapsUrl}
-- Final day: 26 December 2026, 10 AM to 5 PM IST, closing ceremony at 5 PM
-- Problem statements: live (${abs("/problem-statements")})
-- Project submissions: live, open till ${site.registrationDeadline} 2026 (${site.submitUrl})
-- Note: ${site.provisional}
-- Prize pool: ${fact("prize")} in prizes and swag, plus career opportunities (Studio1 is hiring)
-${sponsors.map((s) => `- ${tierLabel[s.tier]}: ${s.name}${s.href ? ` (${s.href})` : ""}`).join("\n")}
+- Name: New Year's Hack 2027 (also written New Year's Hack 27)
+- Organiser: Studio1 (also written Studio One), ${site.studioUrl}
+- Dates: 16 to 31 January 2027. Projects are due by 31 January, 11:59 PM IST
+- Where: online, so anyone can join from anywhere
+- Cost: free
+- Who can join: anyone, solo or in a team of up to four
+- Sign up: RSVP on Luma, ${LUMA_URL}
+- In partnership with: Busbar and CybeDefend. Supported by: Anchor Browser. In kind: One Forms
 - Contact: ${site.contact}
 
-## Dates (${site.edition})
+## Tracks
 
-${timeline.map((t) => `- ${t.date}: ${t.title}`).join("\n")}
+${list(TRACKS.map(([name, , what]) => `${name}: ${what}`))}
 
-## FAQ
+## Sponsored tests
 
-${faq.map((f) => `- ${f.q} ${f.a}`).join("\n")}
+Pass one to enter, or both for extra points. If you fail, fix it and try again.
 
-## Links
+${TESTS.map((t) => `- [${t.name}](${abs(t.brief)}), by ${t.by}: ${t.what}`).join("\n")}
 
-- [Home](${abs("/")}): about, format, key dates, judges and mentors, sponsors, FAQ
-- [Community partners](${abs("/community-partners")}): our community partners (applications closed)
-- [Sponsors](${abs("/sponsors")}): our sponsors (applications closed)
-- [Register](${site.registerUrl}): registration form (Google Form)
-- [Submit your project](${site.submitUrl}): project submission form (Google Form)
-- [Problem statements](${abs("/problem-statements")}): the six tracks and their full briefs
-- [Grand Finale hacker guide](${abs("/guide")}): how to reach the venue on 26 December, agenda, what to bring, rules, judging and contacts
-- [Rule book](${abs("/rulebook")}): the challenge and its two paths (Geniffy inside a product, or Geniffy across coding agents), quickstart, agent prompts, what to demonstrate and submit, judging and troubleshooting
+## How it goes
+
+${STEPS.map(([name, what], i) => `${i + 1}. ${name}: ${what}`).join("\n")}
+
+## Questions and answers
+
+${FAQ.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
+
+## Rules
+
+${list(RULES)}
+
+## Pages
+
+- [New Year's Hack 2027](${abs("/")}): the tracks, tests, prizes, schedule, judging and rules
+- [Pull the plug](${abs("/pull-the-plug")}): the Busbar test, with what to build, what you need, how to pass and what to hand in
+- [Break in](${abs("/break-in")}): the CybeDefend test, with what to build, what you need, how to pass and what to hand in
+- [Make your hack card](${abs("/card")}): a participant card with your photo and resolution, as a GIF or PNG
+
+## Past event
+
+- [${site.name} ${site.edition}](${abs("/buildathon-2026")}): Studio1's hybrid hackathon in Kolkata, 12 to 26 December 2026. It is over; its facts and final results are in ${abs("/buildathon-2026/llms.txt")}
 `;
-  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(plain(body), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

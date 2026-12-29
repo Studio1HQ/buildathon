@@ -1,5 +1,5 @@
-"""Photos of the last Buildathon for /hack2, in blue and black: python scripts/hack2-last.py
-Printed like the hero's mountain: its blue and near black, with a fine grain. The originals stay in public/prev and are not published."""
+"""Photos of the last Buildathon for the main page, printed in the blue of its mountain: python scripts/hack2-last.py
+A dark ink in the shadows, the mountain's light blue between, almost white in the lights, with a fine grain. The originals stay in public/prev and are not published."""
 import subprocess
 from pathlib import Path
 import cv2
@@ -9,8 +9,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 SRC, OUT = Path("public/prev"), Path("public/hack2/last")
 
 
-# black, through the page's blue, to a pale blue in the lights
-AT, INKS = (0, 0.5, 1), np.array([(9, 12, 17), (50, 116, 166), (232, 242, 250)], np.float32)
+# dark blue ink, through the light blue of the mountain, to the lightest sky
+AT, INKS = (0, 0.5, 1), np.array([(24, 40, 78), (114, 149, 208), (242, 246, 253)], np.float32)
 
 
 def film(im):

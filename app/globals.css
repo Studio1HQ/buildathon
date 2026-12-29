@@ -1236,7 +1236,7 @@ a.footer-made:hover { color: var(--fg); }
 
 /* small phones: keep Register and the badge button on screen */
 @media (max-width: 600px) {
-  .nav-pill a[href$="#judges"], .nav-pill a[href="/community-partners"] { display: none; }
+  .nav-pill a[href$="#judges"], .nav-pill a[href$="/community-partners"] { display: none; }
 }
 @media (max-width: 430px) {
   .nav-pill a[href$="#sponsors"] { display: none; }

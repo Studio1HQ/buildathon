@@ -1,0 +1,20 @@
+/* The white pages about the two tests (TestPage.tsx) and the links to them; everything else comes from nyh.css. The commands and code words are also used by ../hack2/TestPage.tsx. */
+.nyh .ny-pair .nb-more { margin: 1em 0 0; font-size: max(14.5px, var(--s)); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.nyh code { padding: 0.1em 0.35em; border-radius: 0.3em; background: #e6eefc; font-family: var(--ny-mono), monospace; font-size: 0.92em; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.nyh code { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* a command on a line of its own, with its copy button */
+.nb-run { display: flex; align-items: stretch; margin: 0.55em 0; border: 1px solid var(--hair); border-radius: 10px; background: #fff; overflow: hidden; } .nyh .nb-run code { flex: 1; min-width: 0; align-self: center; padding: 0.6em 0.8em; border-radius: 0; background: none; color: inherit; font-size: 0.86em; line-height: 1.4; }
+.nb-run button { flex: none; display: grid; place-items: center; width: 44px; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--hair); background: none; color: inherit; cursor: pointer; transition: background-color 0.2s ease; } .nb-run button:hover { background: color-mix(in srgb, currentColor 8%, transparent); } .nb-run button:focus-visible { outline-offset: -4px; } .nb-run svg { width: 20px; height: 20px; }
+.nyh .nb-how .ny-notes li > span:only-child { flex: 1; min-width: 0; text-wrap: pretty; } .nyh .nb-how .ny-notes li a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+.ny-sheet.nb-ideas { min-height: 0; } .nb-by { align-self: flex-start; margin-bottom: calc(1.6 * var(--u)); color: var(--ink); font-size: max(20px, 1.6 * var(--u)); }
+.nb-four { grid-template-columns: repeat(4, 1fr); } .ny-cards.nb-four > li { justify-content: flex-start; } .nb-four h3 { min-height: 2.1em; }
+.nb-two { grid-template-columns: 1fr 1fr; margin-top: calc(var(--gap) + 1.4 * var(--u)); }
+.nyh .nb-how .ny-notes h3 { padding-right: calc(6.4 * var(--u)); }
+
+@media (max-width: 1100px) { .nb-four { grid-template-columns: 1fr 1fr; } .nb-four h3 { min-height: 0; } }
+@media (max-width: 860px) {
+  .nyh .ny-cards.nb-four > li { flex-direction: column; align-items: flex-start; gap: 0; } .nb-two { grid-template-columns: 1fr; margin-top: 26px; }
+  .nyh .nb-how .ny-notes h3 { padding-right: 76px; } .nb-run button { min-height: 44px; } .nb-by { position: relative; } .nb-by::after { content: ""; position: absolute; inset: 50% 0 auto; height: 44px; translate: 0 -50%; }
+}
+@media (max-width: 600px) { .nb-four { grid-template-columns: 1fr; } }

@@ -58,13 +58,14 @@ export function ExternalLink({ href, className, children }: { href: string; clas
 
 export function Footer() {
   const links = [
-    { label: "Hacker guide", href: "/guide" },
+    { label: "New Year's Hack", href: "/" },
+    { label: "Hacker guide", href: "/buildathon-2026/guide" },
     { label: "Rule book", href: site.rulebookUrl },
-    { label: "Problem statements", href: "/problem-statements" },
-    { label: "Partners", href: "/community-partners" },
+    { label: "Problem statements", href: "/buildathon-2026/problem-statements" },
+    { label: "Partners", href: "/buildathon-2026/community-partners" },
     { label: "Sponsors", href: sponsorCta.href },
     { label: "Discord", href: site.discordUrl, ext: true },
-    { label: "Brand kit", href: "/brand-kit" },
+    { label: "Brand kit", href: "/buildathon-2026/brand-kit" },
     { label: "Contact", href: `mailto:${site.contact}` },
   ];
   return (
@@ -80,7 +81,7 @@ export function Footer() {
                 {l.label}
               </ExternalLink>
             ) : (
-              l.href.startsWith("/") ? (
+              l.href.startsWith("/buildathon-2026") ? ( // New Year's Hack is loaded afresh, with its own icon
                 <Link key={l.label} href={l.href}>
                   {l.label}
                 </Link>
@@ -171,7 +172,7 @@ export function TopBar() {
   return (
     <>
       <div className="topbar tb when-pre-results">{inner(false)}</div>
-      <a href="/leaderboard" className="topbar tb when-results" aria-label={finalsOut ? "Final results are out. View results" : "Top 30 announced. View results"}>
+      <a href="/buildathon-2026/leaderboard" className="topbar tb when-results" aria-label={finalsOut ? "Final results are out. View results" : "Top 30 announced. View results"}>
         {inner(true)}
       </a>
     </>

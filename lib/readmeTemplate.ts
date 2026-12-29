@@ -62,7 +62,7 @@ export const README_MD = `<p align="center">
 | Video (3 minutes) | <link> |
 | Live app | <link> |
 | Slides (PDF) | [docs/slides.pdf](docs/slides.pdf) |
-| Problem statement | PS-0X · <title> ([all statements](${site.siteUrl}/problem-statements)) |
+| Problem statement | PS-0X · <title> ([all statements](${site.siteUrl}/buildathon-2026/problem-statements)) |
 
 ## The problem
 
@@ -137,5 +137,5 @@ Never commit \`.env\`. Keep \`GENIFFY_API_KEY\` in server code only.
 
 ---
 
-<p align="center">Built at <a href="${site.siteUrl}">Buildathon ${site.edition}</a> by Studio1 · Memory by <a href="https://geniffy.com">Geniffy</a></p>
+<p align="center">Built at <a href="${site.siteUrl}/buildathon-2026">Buildathon ${site.edition}</a> by Studio1 · Memory by <a href="https://geniffy.com">Geniffy</a></p>
 `;

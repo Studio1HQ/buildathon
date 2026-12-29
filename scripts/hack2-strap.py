@@ -1,4 +1,4 @@
-"""One repeat of the woven Studio1 strap on /hack2/card: black twill with stitched edges and the logo printed on it. python scripts/hack2-strap.py <logo on black, 1338x320> <out.webp>"""
+"""One repeat of the woven Studio1 strap on /card: black twill with stitched edges and the logo printed on it. python scripts/hack2-strap.py <logo on black, 1338x320> <out.webp>"""
 import sys
 import numpy as np
 from PIL import Image, ImageFilter

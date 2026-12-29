@@ -28,7 +28,7 @@ export const site = {
     area: "Barrackpore, Kolkata",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Regent+Education+and+Research+Foundation+Barrackpore+Kolkata",
   }, // Google Form: project submissions
-  rulebookUrl: "/rulebook", // Rule book page on this site
+  rulebookUrl: "/buildathon-2026/rulebook", // Rule book page on this site
   studioUrl: "https://www.studio1hq.com/", // Studio1 main website
   discordUrl: "https://discord.gg/cCbjnxVhzx", // Studio One Discord server
   // One Luma page takes both community partner and sponsor applications.
@@ -73,11 +73,11 @@ export const site = {
 };
 
 export const nav = [
-  { label: "About", href: "/#about" },
-  { label: "Timeline", href: "/#timeline" },
-  { label: "Judges", href: "/#judges" },
-  { label: "Sponsors", href: "/#sponsors" },
-  { label: "Partners", href: "/community-partners" },
+  { label: "About", href: "/buildathon-2026#about" },
+  { label: "Timeline", href: "/buildathon-2026#timeline" },
+  { label: "Judges", href: "/buildathon-2026#judges" },
+  { label: "Sponsors", href: "/buildathon-2026#sponsors" },
+  { label: "Partners", href: "/buildathon-2026/community-partners" },
 ];
 
 export const facts = [
@@ -272,7 +272,7 @@ export const sponsorPerks = [
 export const sponsorCta = {
   text: "Want to support open source builders? We'd love to have you on board.",
   label: "Become a sponsor",
-  href: "/sponsors",
+  href: "/buildathon-2026/sponsors",
 };
 
 export const faq = [
@@ -280,7 +280,7 @@ export const faq = [
   { q: "Is it free?", a: "Yes. Registration is free." },
   { q: "How does the hybrid format work?", a: "The first round is online from 12 to 20 December. Shortlisted teams build live on 26 December." },
   { q: "Where is the final day?", a: "At Regent Education and Research Foundation (RERF), Barrackpore, Kolkata, on 26 December, from 10 AM with the closing ceremony at 5 PM." },
-  { q: "How do I submit my project?", a: "Submissions are live. Submit your project through the form linked from the Submit your project button on the site, by 20 December, 11:59 PM IST. The deadline has been extended from 19 December." },
+  { q: "How do I submit my project?", a: "Submissions are closed. They were open until 20 December, 11:59 PM IST." },
   { q: "What are the problem statements?", a: "Six tracks: healthcare, retail, education, agriculture, developer tools and open innovation. Full briefs are on the problem statements page." },
   { q: "Is Studio1 hiring?", a: "Yes. Studio1 is hiring, and the Buildathon is a great way to show us what you can build." },
 ];

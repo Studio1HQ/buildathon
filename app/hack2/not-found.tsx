@@ -1,26 +1,25 @@
 import Link from "next/link";
 import { inter, mono } from "../newyearhack/fonts";
-import { Year } from "./Year";
+import { Bar } from "./Bar";
+import { Foot } from "./Foot";
 import "../newyearhack/nyh.css";
 import "./hack2.css";
 
-/** The hack's own 404: the frame, the bar and the mountain of the first screen. */
+/** The site's 404: the main page's first screen, with the two ways on. */
 export default function NotFound() {
   return (
     <main className={`nyh h2 ${inter.variable} ${mono.variable}`}>
-      <nav className="h2-bar" aria-label="New Year's Hack">
-        <Link className="h2-name" href="/hack2">new year’s<br />hack<Year /></Link>
-        <a className="h2-studio" href="https://www.studio1hq.com" target="_blank" rel="noreferrer">by <i role="img" aria-label="Studio1" /></a>
-      </nav>
-      <section className="h2-lost">
-        <div>
-          <p className="h2-lost-tag">404</p>
+      <Bar />
+      <section className="h2-hero h2-lost">
+        <i className="h2-view" aria-hidden />
+        <header>
+          <b>404</b>
           <h1>this page never shipped</h1>
           <p>The link is broken, or the page has moved. The hack is still on.</p>
-          <Link className="h2-join" href="/hack2">Back to the hack</Link>
-        </div>
-        <i className="ny-mountain" aria-hidden />
+          <div><Link className="h2-join" href="/">Back to the hack</Link><a className="h2-join h2-tell" href="/buildathon-2026">Buildathon 2026</a></div>
+        </header>
       </section>
+      <Foot />
     </main>
   );
 }
