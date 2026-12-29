@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { preload } from "react-dom";
 import { abs } from "@/lib/seo";
 import { inter, mono } from "../../newyearhack/fonts";
-import { Year } from "../Year";
+import { Bar } from "../Bar";
+import { Foot } from "../Foot";
 import { Maker } from "./Maker";
 import "../../newyearhack/nyh.css";
 import "../hack2.css";
@@ -23,12 +23,9 @@ export default function CardPage() {
   preload("/hack2/card/sky.webp", { as: "image", fetchPriority: "high" });
   return (
     <main className={`nyh h2 hc ${inter.variable} ${mono.variable}`}>
-      <nav className="h2-bar" aria-label="New Year's Hack">
-        <Link className="h2-name" href="/">new year’s<br />hack<Year /></Link>
-        <a className="h2-studio" href="https://www.studio1hq.com" target="_blank" rel="noreferrer">by <i role="img" aria-label="Studio1" /></a>
-        <Link className="h2-do" href="/">Back to the hack</Link>
-      </nav>
+      <Bar />
       <Maker home={abs("")} />
+      <Foot />
     </main>
   );
 }

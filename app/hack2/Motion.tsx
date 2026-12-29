@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 
 /** The parts that arrive one after another: each section's sentence and button, then its cards. Titles have their own effect (Blur in Last.tsx); the last section, "rsvp now", stands still. */
-const PARTS = [".ny-top p", ".ny-top > a", ".h2-sponsors > header > a", ".h2-sponsors > div", ".ny-cards > li", ".h2-prizes > li", ".h2-steps > li", ".h2-last ul > li", ".h2-last footer"].map((part) => `.h2 .ny-page ${part}`).join();
+const PARTS = [".h2-intro p", ".h2-part > header > :not(h2, dialog)", ".h2-sponsors > div", ".h2-cards > li", ".h2-prizes > li", ".h2-tests > article", ".h2-climb > li", ".h2-last ul > li"].map((part) => `.h2 ${part}`).join();
 const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
 
 /** What is still below the screen when the page opens rises into place once, when it is reached; a card's silver object settles a moment after it.
@@ -21,7 +21,11 @@ export function Motion() {
       });
     }, { rootMargin: "99999px 0px -8% 0px" }); // everything above the screen counts as reached, so a quick jump leaves nothing hidden behind
     parts.forEach((part) => { part.setAttribute("data-wait", ""); eye.observe(part); });
-    return () => { eye.disconnect(); parts.forEach((part) => part.removeAttribute("data-wait")); };
+    // a drawn screen stands at its start until most of it can be seen, then plays; it rests while it is off the screen
+    const screens = [...document.querySelectorAll<HTMLElement>(".h2 [data-screen]")].filter((s) => s.getBoundingClientRect().top > innerHeight);
+    const stage = new IntersectionObserver((all) => all.forEach(({ target, intersectionRatio: seen }) => { if (seen >= 0.55) target.setAttribute("data-play", "on"); else if (!seen) target.setAttribute("data-play", "wait"); }), { threshold: [0, 0.55] });
+    screens.forEach((s) => { s.setAttribute("data-play", "wait"); stage.observe(s); });
+    return () => { eye.disconnect(); stage.disconnect(); parts.forEach((part) => part.removeAttribute("data-wait")); screens.forEach((s) => s.removeAttribute("data-play")); };
   }, []);
   return null;
 }

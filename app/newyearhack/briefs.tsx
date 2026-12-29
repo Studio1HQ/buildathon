@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Command } from "./Command";
 
@@ -100,3 +101,14 @@ export const PULL_THE_PLUG: Brief = {
     "Keep keys out of your repo, config and video.",
   ],
 };
+
+/** Search engines get the version that the main page links to, the one under /hack2. */
+export function testMeta(b: Brief, home: "/newyearhack" | "/hack2"): Metadata {
+  const url = `/hack2/${b.slug}`, h2 = home === "/hack2";
+  const images = [{ url: h2 ? "/hack2/og.jpg" : "/newyearhack/og-mountain.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1, a hackathon to start the year building" }];
+  return {
+    title: { absolute: b.page }, description: b.about, alternates: { canonical: url },
+    openGraph: { title: b.page, description: b.about, url: `${home}/${b.slug}`, images },
+    twitter: { card: "summary_large_image", title: b.page, description: b.about, images },
+  };
+}

@@ -14,7 +14,7 @@ export const Blur = ({ children }: { children: string }) => {
     eye.observe(el);
     return () => eye.disconnect();
   }, []);
-  return <span ref={at} className="h2-blur" data-wait={wait || undefined}>{children.split(" ").map((w, i) => <span key={i} style={{ transitionDelay: wait ? "0s" : `${i * 90}ms` }}>{w}{" "}</span>)}</span>;
+  return <span ref={at} className="h2-blur" data-wait={wait || undefined}>{children.split(" ").map((w, i, all) => <span key={i} style={{ transitionDelay: wait ? "0s" : `${i * 90}ms` }}>{i < all.length - 1 ? `${w} ` : w}</span>)}</span>;
 };
 
 type Photo = [name: string, alt: string];
