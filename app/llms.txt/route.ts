@@ -48,7 +48,7 @@ ${TRACKS.map((t) => `- [${t.name}](${abs(t.brief)}), made with ${t.by}: ${t.what
 
 ## Side quest (optional)
 
-${SIDE_QUEST} More: ${abs("/break-in#side-quest")}
+${SIDE_QUEST} More: ${abs("/side-quest")}
 
 ## Bonus track (optional): ${BONUS.name}
 
@@ -75,6 +75,7 @@ ${list(RULES)}
 - [New Year's Hack 2027](${abs("/")}): the idea, tracks, prizes, side quest, schedule, judging and rules
 - [Pull the plug](${abs("/pull-the-plug")}): the Busbar track, with what to build, what you need, the steps and what to hand in
 - [Break in](${abs("/break-in")}): the CybeDefend track, with what to build, what you need, the steps and what to hand in
+- [Side quest](${abs("/side-quest")}): one CybeDefend check of any repo you own, with what you need and the steps. Reports are due by 20 January
 - [Make your hack card](${abs("/card")}): a participant card with your photo and resolution, as a GIF or PNG
 
 ## Past event

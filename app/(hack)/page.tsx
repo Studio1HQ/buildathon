@@ -189,7 +189,7 @@ const prizes = (
     <aside className="h2-band" id="side-quest">
       <Cup of="gift" />
       <div><Out href={CYBEDEFEND}><Logo of="CybeDefend" /></Out><h3>side quest</h3><p>{SIDE_QUEST}</p></div>
-      <footer><Link className="h2-join" href="/break-in#side-quest">See the side quest</Link><Repo /></footer>
+      <footer><Link className="h2-join" href="/side-quest">See the side quest</Link><Repo /></footer>
     </aside>
   </Part>
 );
