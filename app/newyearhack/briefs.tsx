@@ -46,7 +46,7 @@ export const BREAK_IN: Brief = {
   quest: [
     <><b>Optional: one check on any repo you own.</b> You don’t have to fix anything. The track above is about your hackathon project, and there you do fix what it finds.</>,
     <><b>Type <code>/cybedefend</code> in one of your repos.</b> The side quest opens before kickoff, so you’re set up when building starts.</>,
-    <><b>Send your first report through our form.</b> We’ll share the link and the last day for it. Don’t post the report in public.</>,
+    <><b>Send your first report by 20 January.</b> It goes through our form, and we’ll share the link. Don’t post the report in public.</>,
     <><b>Save your fixes for the hack.</b> Only work done from 16 January is scored.</>,
     <><b>The reward:</b> its own swag</>,
   ],
@@ -54,7 +54,7 @@ export const BREAK_IN: Brief = {
     <><b>Attack only code you own</b> or have written permission to test.</>,
     <><b>Practice apps such as Juice Shop and VAmPI</b> are for learning. They can’t win.</>,
     <><b>Test payments and made‑up data only,</b> never real people’s.</>,
-    <><b>Keep a flaw private until it’s fixed,</b> in bot comments too.</>,
+    <><b>Keep a flaw private until it’s fixed,</b> in bot comments too. Your repo can stay private while you build, and goes public the day you submit.</>,
     <><b>A flaw you planted yourself</b> scores zero.</>,
   ],
 };
