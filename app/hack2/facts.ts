@@ -35,7 +35,7 @@ export const BONUS = {
   name: "Let it browse", what: "Let your app use the web like a person does. Write a task in plain English, and Anchor Browser does it in a real browser in the cloud.",
   credits: "Claim your $100 in credits when you register.", prize: "There’s a special prize for the best use of Anchor Browser.",
 };
-export const SIDE_QUEST = "Check your repo early, so you’re set up when building starts. Run CybeDefend once on any repo you own. You don’t have to fix anything, and it has its own swag.";
+export const SIDE_QUEST = "Check your repo early, so you’re set up when building starts. Run CybeDefend once on any repo you own, and send us the report by 20 January. You don’t have to fix anything, and it has its own swag.";
 /** Each step with its film (public/hack2/steps). */
 export const STEPS = [
   ["sign up", "signup", "RSVP on Luma, then fill in the sign‑up form from 1 January."],
@@ -48,7 +48,7 @@ export const STEPS = [
 export const SCORES = ["It solves a real problem for a real user.", "It completes a track, and does better still if it completes both.", "It uses Busbar or CybeDefend well.", "Its demo is clear.", "Its write‑up is clear."];
 export const HAND_IN = [
   "Your project’s name, one line about it, your theme and your track",
-  "A public repo, with a README that helps a stranger run it",
+  "Your repo, with a README that helps a stranger run it (it can stay private while you build, and goes public the day you submit)",
   "A video of three minutes or less that shows your track working, and Anchor Browser if you used it",
   "Pull the plug: your settings file with no keys in it, the stats from before and after, and what you changed in your own words",
   "Break in: your first and last reports, sent privately, the CybeDefend badge in your README, and the flaw and fix in your own words",

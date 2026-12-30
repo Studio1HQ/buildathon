@@ -13,6 +13,7 @@ import { Form } from "../hack2/Form";
 import { Blur, Slides } from "../hack2/Last";
 import { Ld } from "../hack2/Ld";
 import { ANCHOR, BUSBAR, CYBEDEFEND, LUMA_URL } from "../hack2/links";
+import { Repo } from "../hack2/Repo";
 import { Rsvp } from "../hack2/Rsvp";
 import { Motion } from "../hack2/Motion";
 import { Notes, type Note } from "../hack2/Notes";
@@ -188,7 +189,7 @@ const prizes = (
     <aside className="h2-band" id="side-quest">
       <Cup of="gift" />
       <div><Out href={CYBEDEFEND}><Logo of="CybeDefend" /></Out><h3>side quest</h3><p>{SIDE_QUEST}</p></div>
-      <Link className="h2-join" href="/break-in#side-quest">See the side quest</Link>
+      <footer><Link className="h2-join" href="/side-quest">See the side quest</Link><Repo /></footer>
     </aside>
   </Part>
 );

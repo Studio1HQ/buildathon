@@ -4,11 +4,13 @@ import type { ReactNode } from "react";
 /** The words of the two track pages, linked from the cards under "choose your track". They are for everybody, so they are short and every technical word is explained. They are plain instructions: exact settings and commands stand in the Markdown guides (../hack2/guides). Each is shown in both looks: its own page on the site (off-white and black) and one under /newyearhack (white and blue).
  *  Dates here are the ones already public on Luma. */
 export type Brief = {
-  slug: string; title: string; art: "lock" | "plug"; by: "CybeDefend" | "Busbar"; href: string; page: string; about: string;
+  slug: string; title: string; art: "lock" | "plug" | "gift"; by: "CybeDefend" | "Busbar"; href: string; page: string; about: string;
   intro: ReactNode; ideas: [name: string, what: string][];
   how: ReactNode; command: string; start: ReactNode[]; pass: ReactNode[]; handIn: ReactNode[];
-  early: string; quest: ReactNode[]; fair: ReactNode[];
+  early?: ReactNode[]; fair: ReactNode[];
 };
+/** What the side quest shares with the tracks. */
+export type Head = Pick<Brief, "slug" | "title" | "art" | "by" | "href" | "page" | "about" | "intro">;
 
 /** CybeDefend: what the tool needs and says comes from its README and skill (github.com/CybeDefend/cybedefend). */
 export const BREAK_IN: Brief = {
@@ -42,20 +44,41 @@ export const BREAK_IN: Brief = {
     <><b>The flaw and the fix,</b> in your own words</>,
     <><b>Your track working</b> in your video of three minutes or less</>,
   ],
-  early: "side quest",
-  quest: [
-    <><b>Optional: one check on any repo you own.</b> You don’t have to fix anything. The track above is about your hackathon project, and there you do fix what it finds.</>,
-    <><b>Type <code>/cybedefend</code> in one of your repos.</b> The side quest opens before kickoff, so you’re set up when building starts.</>,
-    <><b>Send your first report through our form.</b> We’ll share the link and the last day for it. Don’t post the report in public.</>,
-    <><b>Save your fixes for the hack.</b> Only work done from 16 January is scored.</>,
-    <><b>The reward:</b> its own swag</>,
-  ],
   fair: [
     <><b>Attack only code you own</b> or have written permission to test.</>,
     <><b>Practice apps such as Juice Shop and VAmPI</b> are for learning. They can’t win.</>,
     <><b>Test payments and made‑up data only,</b> never real people’s.</>,
-    <><b>Keep a flaw private until it’s fixed,</b> in bot comments too.</>,
+    <><b>Keep a flaw private until it’s fixed,</b> in bot comments too. Your repo can stay private while you build, and goes public the day you submit.</>,
     <><b>A flaw you planted yourself</b> scores zero.</>,
+  ],
+};
+
+/** The side quest has a page of its own, because its rules are not the track's: the same tool on any repo, a report instead of a fix, and an earlier last day. */
+export const QUEST: Head & Pick<Brief, "how" | "command" | "start" | "pass"> & { know: ReactNode[] } = {
+  slug: "side-quest", title: "side quest", art: "gift", by: "CybeDefend", href: BREAK_IN.href,
+  page: "Side quest: check your repo with CybeDefend | New Year's Hack 2027",
+  about: "The optional side quest of New Year's Hack 2027: run CybeDefend on any repo you own and send the report by 20 January. Nothing to fix, and it has its own swag.",
+  intro: <>Run CybeDefend once on any repo you own, and send us the report <mark>by 20 January.</mark> You don’t have to fix anything. It’s optional, and the reward is swag.</>,
+  how: <>CybeDefend works inside your coding agent and looks for security holes in your code. Try it before kickoff, so you’re set up when building starts. <mark>You’re done when you’ve sent us the report.</mark></>,
+  command: BREAK_IN.command,
+  start: [
+    <><b>A repo you own.</b> An old project is fine.</>,
+    <><b>A coding agent that can use skills,</b> such as Claude Code, Codex or Cursor</>,
+    <><b>Docker,</b> up to date and running</>,
+    <><b>Git, Node.js</b> and about 4 GB of memory</>,
+    <><b>Good Wi‑Fi.</b> The first run downloads about 6 GB.</>,
+  ],
+  pass: [
+    <><b>Install CybeDefend</b> with the command above.</>,
+    <><b>Check your repo.</b> Open it in your coding agent and type <code>/cybedefend</code>. You get a report of what it found.</>,
+    <><b>Send us that first report by 20 January.</b> It goes through our form, and we’ll share the link.</>,
+  ],
+  know: [
+    <><b>You don’t have to fix anything here.</b> Only the Break in track asks for fixes, in your hackathon project.</>,
+    <><b>Don’t post the report in public.</b> It can list holes that are still open.</>,
+    <><b>Save your fixes for the hack.</b> Only work done from 16 January is scored.</>,
+    <><b>Check only code you own</b> or have written permission to test.</>,
+    <><b>The reward:</b> its own swag</>,
   ],
 };
 
@@ -90,8 +113,7 @@ export const PULL_THE_PLUG: Brief = {
     <><b>What you changed,</b> in your own words</>,
     <><b>Your track working</b> in your video of three minutes or less</>,
   ],
-  early: "start early",
-  quest: [
+  early: [
     <><b>Set up Busbar and your two keys</b> before kickoff.</>,
     <><b>Build from 16 to 31 January.</b> Only work done on these days is scored.</>,
     <><b>Submit by 31 January,</b> 11:59 PM IST.</>,
@@ -104,7 +126,7 @@ export const PULL_THE_PLUG: Brief = {
 };
 
 /** Search engines get the version that the main page links to, at /pull-the-plug and /break-in. */
-export function testMeta(b: Brief, home: "/newyearhack" | "/"): Metadata {
+export function testMeta(b: Head, home: "/newyearhack" | "/"): Metadata {
   const url = `/${b.slug}`, main = home === "/";
   const images = [{ url: main ? "/hack2/og.jpg" : "/newyearhack/og-mountain.jpg", width: 1200, height: 630, alt: "New Year's Hack 2027 by Studio1, a hackathon to start the year building" }];
   return {

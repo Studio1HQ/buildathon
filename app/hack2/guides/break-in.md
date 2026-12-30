@@ -1,5 +1,7 @@
 # Break in: the CybeDefend track
 
+CybeDefend on GitHub: https://github.com/CybeDefend/cybedefend
+
 Part of New Year's Hack 2027 by Studio1: {page}
 
 **The goal.** Find a real security hole in your own app, fix it and prove it. CybeDefend runs inside your coding agent. It checks your code, proves each flaw with a test and tells you how to fix it.
@@ -72,5 +74,6 @@ If your agent doesn't know the new command yet, close it and open it again.
 - Practice apps such as Juice Shop and VAmPI are for learning. They can't win.
 - Test payments and made-up data only, never real people's.
 - Keep a flaw private until it's fixed, in bot comments too.
+- Your repo can stay private while you build. Make it public the day you submit.
 - A flaw you planted yourself scores zero.
 - Only work done from 16 to 31 January 2027 is scored.
