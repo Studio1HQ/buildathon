@@ -50,7 +50,6 @@ body .npc { box-sizing: border-box; }
 }
 .npc-btn:hover { background: #173b82; }
 .npc-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-.npc-luma { height: 1.2em; display: block; overflow: visible; }
 
 /* phones and small tablets: the two halves stacked on a 900 wide sheet */
 @media (max-width: 900px), (max-height: 560px) {

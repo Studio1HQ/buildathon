@@ -14,7 +14,7 @@ import { Blur } from "./Last";
 import { Ld } from "./Ld";
 import { LUMA_URL } from "./links";
 import { Repo } from "./Repo";
-import { Rsvp } from "./Rsvp";
+import { Register } from "./Register";
 import { Motion } from "./Motion";
 import { abs } from "@/lib/seo";
 import "../newyearhack/nyh.css";
@@ -48,7 +48,7 @@ const Page = ({ of: b, next, children }: { of: Head; next: ReactNode; children: 
       </header>
     </section>
     {children}
-    <End>{next}<Rsvp /></End>
+    <End>{next}<Register /></End>
     <Foot />
     <Motion />
   </main>
