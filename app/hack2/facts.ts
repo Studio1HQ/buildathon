@@ -1,4 +1,4 @@
-import { BUSBAR, CYBEDEFEND, LUMA_URL } from "./links";
+import { BUSBAR, CYBEDEFEND, LUMA_URL, REGISTER_URL } from "./links";
 
 /** The words of New Year's Hack in one place. The main page shows them, and its facts for search engines (schema.org) and llms.txt are made of them, so the three never say different things.
  *  Only dates that are already public on Luma. Workshops and demo day wait until theirs are announced, and prizes until they are revealed: the repo is public. */
@@ -6,11 +6,11 @@ export const TITLE = "New Year's Hack 2027: a free online hackathon by Studio1";
 export const ABOUT = "A free two-week online solo hackathon by Studio1, 16 to 31 January 2027. Open to anyone: finish an old project or start a new one, on your own.";
 export const KEYWORDS = ["New Year's Hack", "New Year's Hack 2027", "Studio1", "online hackathon", "free hackathon", "hackathon January 2027", "hackathon India", "AI hackathon", "solo hackathon"];
 /** The day these words last changed, for search engines. */
-export const UPDATED = "2026-12-30";
+export const UPDATED = "2026-12-31";
 
 /** How to take part in short, for the questions, search engines and AI assistants. On the page these words are part of STEPS. */
 export const FIVE = [
-  ["Sign up", "RSVP on Luma. Then fill in the sign‑up form when it opens on 1 January."],
+  ["Register", "Fill in the registration form. It takes about two minutes."],
   ["Pick a theme", "Finish an old project, build for someone, or hand a boring task to AI."],
   ["Choose a main track", "Pull the plug or Break in. One is enough. Do both for extra points."],
   ["Build it", "From 16 to 31 January 2027. Follow your track’s three steps to show that it works."],
@@ -38,7 +38,7 @@ export const BONUS = {
 export const SIDE_QUEST = "Check your repo early, so you’re set up when building starts. Run CybeDefend once on any repo you own, and send us the report by 20 January. You don’t have to fix anything, and it has its own swag.";
 /** Each step with its film (public/hack2/steps). */
 export const STEPS = [
-  ["sign up", "signup", "RSVP on Luma, then fill in the sign‑up form from 1 January."],
+  ["register", "signup", "Fill in the registration form. It takes about two minutes."],
   ["workshops", "workshops", "See both tracks live, and pick a theme for your project."],
   ["kickoff", "kickoff", "16 January. Choose your track and start building. One is enough."],
   ["build and test", "firsttest", "Follow your track’s three steps to show that it works."],
@@ -63,7 +63,7 @@ export const RULES = [
   "Keep keys, personal data and unfixed flaws out of your repo, logs and video. Use test payments and made‑up data.",
 ];
 export const ANSWERS: [question: string, answer: string][] = [
-  ["Is the RSVP on Luma enough?", "No. Fill in the sign‑up form too, from 1 January."],
+  ["Is joining on Luma enough?", "No. Luma is for updates. To take part, fill in the registration form."],
   ["Can I join as a team?", "No. This hackathon is solo only."],
   ["Can I bring an old project?", "Yes. Tell us what existed before 16 January."],
   ["Can I enter with only Anchor Browser?", "No. Add it to a project that does Pull the plug or Break in."],
@@ -83,7 +83,7 @@ export const FAQ = ([
   ["What is New Year's Hack 2027?", "New Year's Hack is a free, two-week solo hackathon by Studio1, open to anyone. You finish an old project or start a new one, on your own."],
   ["When is New Year's Hack 2027?", "From 16 to 31 January 2027. Building starts on 16 January, and projects are due by 31 January, 11:59 PM IST."],
   ["What does it cost, and who can join?", "It is free and open to anyone. It is a solo hackathon, so everyone joins on their own and there are no teams."],
-  ["How do I sign up?", `RSVP on Luma (${LUMA_URL}), then fill in the sign-up form, which opens on 1 January 2027. The RSVP alone is not enough.`],
+  ["How do I register?", `Fill in the registration form (${REGISTER_URL}). It takes about two minutes. Luma (${LUMA_URL}) is for updates, so joining there is not enough on its own.`],
   ["How do I take part?", FIVE.map(([name, what], i) => `${i + 1}. ${name}: ${what}`).join(" ")],
   ["What can I build?", `Anything you like. ${THEMES} ${RESOLUTIONS.map(([name, , what]) => `${cap(name)}: ${what}`).join(" ")}`],
   ["What are the tracks?", `There are two main tracks. ${TRACKS.map((t) => `${t.name}, made with ${t.by}: ${t.what}`).join(" ")} ${ENTER} ${WHICH}`],

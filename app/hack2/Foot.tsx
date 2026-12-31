@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { LUMA_URL } from "./links";
+import { LUMA_URL, REGISTER_URL } from "./links";
+import { Register } from "./Register";
 import { Year } from "./Year";
 
 /** Studio1's own accounts and icons, as in the footer of www.studio1hq.com. */
@@ -15,7 +16,7 @@ const SOCIAL: [name: string, href: string, icon: string][] = [
 const PARTS = ["sponsors", "overview", "tracks", "prizes", "schedule", "details"];
 const COLUMNS: [title: string, links: [name: string, href: string][]][] = [
   ["the hack", PARTS.map((id) => [id, `/#${id}`])],
-  ["take part", [["RSVP on Luma", LUMA_URL], ["Get your card", "/card"], ["Busbar track", "/pull-the-plug"], ["CybeDefend track", "/break-in"]]],
+  ["take part", [["Register now", REGISTER_URL], ["Get your card", "/card"], ["Busbar track", "/pull-the-plug"], ["CybeDefend track", "/break-in"], ["Updates on Luma", LUMA_URL]]],
   ["archive", [["Buildathon 2026", "/buildathon-2026"]]], // past events, newest first; plain links, so each loads afresh with its own icon and styles
 ];
 
@@ -26,7 +27,7 @@ export const Foot = () => (
       <p><Link href="/">new year’s hack<Year /></Link></p>
       {COLUMNS.map(([title, links]) => (
         <nav key={title} aria-label={title}><h2>{title}</h2><ul>{links.map(([name, href]) => (
-          <li key={name}>{title === "archive" ? <a href={href}>{name}</a> : href[0] === "/" ? <Link href={href}>{name}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>}</li>
+          <li key={name}>{title === "archive" ? <a href={href}>{name}</a> : href[0] === "/" ? <Link href={href}>{name}</Link> : href === REGISTER_URL ? <Register className="" /> : <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>}</li>
         ))}</ul></nav>
       ))}
     </div>

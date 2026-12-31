@@ -71,8 +71,8 @@ body:has(.inv) { overflow: hidden; }
 }
 .nyh-get { background: #123f8c; color: #fff; }
 .nyh-get:hover { background: #0c2f6c; }
-.nyh-rsvp { background: #fff; color: #123f8c; }
-.nyh-rsvp:hover { background: #123f8c; color: #fff; }
+.nyh-register { background: #fff; color: #123f8c; }
+.nyh-register:hover { background: #123f8c; color: #fff; }
 
 .nyh-btn:focus-visible, .inv-close:focus-visible, .ny-end a:focus-visible { outline: 3px solid var(--navy, #74b4ff); outline-offset: 3px; }
 .inv-close:focus-visible, .ny-end a:focus-visible { outline-color: #fff; }

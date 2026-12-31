@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-/** The parts that arrive one after another: each section's sentence and button, then its cards. Titles have their own effect (Blur in Last.tsx); the last section, "rsvp now", stands still. */
+/** The parts that arrive one after another: each section's sentence and button, then its cards. Titles have their own effect (Blur in Last.tsx); the last section, "register now", stands still. */
 const PARTS = [".h2-intro p", ".h2-part > header > :not(h2, dialog)", ".h2-sponsors > div", ".h2-cards > li", ".h2-lists > li", ".h2-words li", ".h2-prizes > li", ".h2-tests > article", ".h2-wide", ".h2-band", ".h2-climb > li", ".h2-last ul > li"].map((part) => `.h2 ${part}`).join();
 const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
 

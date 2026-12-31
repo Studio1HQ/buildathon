@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://www.buildathon.studio1hq.com">Website</a> ·
-  <a href="https://luma.com/9xqa1ewd">RSVP on Luma</a> ·
+  <a href="https://forms.studio1hq.com/f/fR_DDETtZTE">Register now</a> ·
   <a href="https://www.buildathon.studio1hq.com/pull-the-plug">Pull the plug</a> ·
   <a href="https://www.buildathon.studio1hq.com/break-in">Break in</a> ·
   <a href="https://www.buildathon.studio1hq.com/buildathon-2026">Buildathon 2026</a>

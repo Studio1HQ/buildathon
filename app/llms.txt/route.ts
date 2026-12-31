@@ -1,5 +1,5 @@
 import { ABOUT, BONUS, ENTER, EXTRAS, FAQ, FIVE, HAND_IN, plain, RESOLUTIONS, RULES, SIDE_QUEST, STEPS, THEMES, TRACKS, UPDATED, WHICH } from "../hack2/facts";
-import { LUMA_URL } from "../hack2/links";
+import { LUMA_URL, REGISTER_URL } from "../hack2/links";
 import { site } from "@/lib/content";
 import { abs } from "@/lib/seo";
 
@@ -24,7 +24,8 @@ This is the site of Studio1's hackathons, and New Year's Hack 2027 is the next o
 - Where: online, so anyone can join from anywhere
 - Cost: free
 - Who can join: anyone. It is solo only, with no teams
-- Sign up: RSVP on Luma, ${LUMA_URL}, then fill in the sign-up form, which opens on 1 January 2027
+- Register: registration is live. Fill in the form, ${REGISTER_URL}
+- Updates: on Luma, ${LUMA_URL}. Joining there does not register you
 - In partnership with: Busbar and CybeDefend. Supported by: Anchor Browser. In kind: One Forms
 - Contact: ${site.contact}
 
