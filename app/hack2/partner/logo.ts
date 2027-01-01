@@ -1,7 +1,8 @@
 /** A partner's logo, cleaned in the browser: its plain background goes, its edges stay smooth, and the empty margins are cut off so that it can stand exactly in the middle. Nothing is uploaded. */
 export type Mode = "all" | "around" | "keep";
 export type Source = { w: number; h: number; data: Uint8ClampedArray; clear: boolean; back: number[] | null };
-export type Mark = { art: HTMLCanvasElement; pale: boolean };
+export type Plate = "white" | "black";
+export type Mark = { art: HTMLCanvasElement; on: Plate; solid: boolean };
 
 const LONG = 1600, NEAR = 34; // pixels at the longest side; how far a colour may be from the background's and still count as it (photos of logos are never perfectly even)
 const paper = (w: number, h: number) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
@@ -38,8 +39,12 @@ function plain(p: Uint8ClampedArray, rim: number[]) {
 }
 const far = (p: Uint8ClampedArray, i: number, b: number[]) => Math.max(Math.abs(p[i] - b[0]), Math.abs(p[i + 1] - b[1]), Math.abs(p[i + 2] - b[2]));
 
-/** "all" also clears the background inside letters, "around" only what is connected to the rim, "keep" nothing. */
-export function clean({ w, h, data, back }: Source, mode: Mode): Mark {
+/** How light a colour looks, from 0 to 1, as the rules for readable text measure it. */
+const LINE = Array.from({ length: 256 }, (_, v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)), glow = (r: number, g: number, b: number) => 0.2126 * LINE[r] + 0.7152 * LINE[g] + 0.0722 * LINE[b];
+
+/** A dark logo goes on white and a light one on black: `on` is the one on which more of it can be seen. `solid` is a picture that still has its own background.
+ *  "all" also clears the background inside letters, "around" only what is connected to the rim, "keep" nothing. */
+export function clean({ w, h, data, clear, back }: Source, mode: Mode): Mark {
   const p = new Uint8ClampedArray(data), n = w * h;
   if (back && mode !== "keep") {
     const gone = new Uint8Array(n);
@@ -65,16 +70,9 @@ export function clean({ w, h, data, back }: Source, mode: Mode): Mark {
       p[i * 4 + 3] = Math.round(data[i * 4 + 3] * Math.min(1, Math.max(0, up / down)));
     }
   }
-  let l = w, t = h, r = -1, b = -1, light = 0, seen = 0;
-  for (let y = 0; y < h; y++) for (let c = 0; c < w; c++) { const i = (y * w + c) * 4; if (p[i + 3] < 20) continue; if (c < l) l = c; if (c > r) r = c; if (y < t) t = y; if (y > b) b = y; if (p[i + 3] > 128) { light += p[i] * 0.299 + p[i + 1] * 0.587 + p[i + 2] * 0.114; seen++; } }
+  let l = w, t = h, r = -1, b = -1, onWhite = 0, onBlack = 0;
+  for (let y = 0; y < h; y++) for (let c = 0; c < w; c++) { const i = (y * w + c) * 4; if (p[i + 3] < 20) continue; if (c < l) l = c; if (c > r) r = c; if (y < t) t = y; if (y > b) b = y; if (p[i + 3] > 128) { const l = glow(p[i], p[i + 1], p[i + 2]); onWhite += Math.min(4.5, 1.05 / (l + 0.05)); onBlack += Math.min(4.5, (l + 0.05) / 0.055); } }
   if (r < 0) { l = t = 0; r = w - 1; b = h - 1; }
   const art = paper(r - l + 1, b - t + 1); art.getContext("2d")!.putImageData(new ImageData(p, w, h), -l, -t);
-  return { art, pale: seen > 0 && light / seen > 205 && !(back && mode === "keep") };
-}
-
-/** The same shape in the posters' black, for a white logo that would be lost on the pale sky. */
-export function ink(art: HTMLCanvasElement) {
-  const c = paper(art.width, art.height), x = c.getContext("2d")!;
-  x.drawImage(art, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = "#0b0c0f"; x.fillRect(0, 0, c.width, c.height);
-  return c;
+  return { art, on: onWhite >= onBlack ? "white" : "black", solid: !clear && (!back || mode === "keep") };
 }

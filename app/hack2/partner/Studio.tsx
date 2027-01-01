@@ -1,14 +1,15 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent } from "react";
 import { draw, H, place, W, type Look } from "./draw";
-import { clean, ink, open, type Mode, type Source } from "./logo";
+import { clean, open, type Mode, type Plate, type Source } from "./logo";
 import { caption, count, KINDS, LIMIT, SITES, type Site } from "./words";
 import "../card/card.css";
 import "./partner.css";
 
 /* eslint-disable @next/next/no-img-element */
-const BASE = "/hack2/kit/poster-community-partner", START = { mode: "all" as Mode, size: 1, at: { x: 0, y: 0 }, under: null as boolean | null, black: null as boolean | null };
+const BASE = "/hack2/kit/poster-community-partner", START = { mode: "all" as Mode, size: 1, at: { x: 0, y: 0 }, under: null as boolean | null, plate: null as Plate | "none" | null };
 const MODES: [Mode, string][] = [["all", "Remove it"], ["around", "Only around it"], ["keep", "Keep it"]];
+const PLATES: [Plate | "none", string][] = [["white", "White"], ["black", "Black"], ["none", "None"]];
 const picture = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
 /** The partner's own poster: they add a logo and a name, see both on the poster, and take it with a caption that is written for them. Everything happens in their browser; the logo is never uploaded. */
@@ -21,11 +22,11 @@ export function Studio() {
   const base = useRef<Promise<HTMLImageElement> | null>(null), made = useRef<{ of: Look; file: Promise<File> } | null>(null);
   const change = (part: Partial<typeof START>) => { setOwn((o) => ({ ...o, ...part })); setNote(""); };
 
-  const mark = useMemo(() => logo && clean(logo, own.mode), [logo, own.mode]), black = own.black ?? !!mark?.pale;
-  const art = useMemo(() => mark && (black ? ink(mark.art) : mark.art), [mark, black]);
+  const mark = useMemo(() => logo && clean(logo, own.mode), [logo, own.mode]), art = mark?.art ?? null;
+  const plate = own.plate ?? (!mark || mark.solid ? "none" : mark.on); // a dark logo gets a white button and a light one a black button, until somebody picks another
   const under = own.under ?? (!!art && art.width < art.height * 1.7); // a round or square logo is often only a symbol, so the name stands under it
-  const look = useMemo<Look>(() => ({ art, name: name.trim(), under, size: own.size, at: own.at }), [art, name, under, own.size, own.at]);
-  const text = typed[site] ?? caption(site, kind, name, handle), box = art && place(look);
+  const look = useMemo<Look>(() => ({ art, plate: plate === "none" ? null : plate, name: name.trim(), under, size: own.size, at: own.at }), [art, plate, name, under, own.size, own.at]);
+  const text = typed[site] ?? caption(site, kind, name, handle), spot = art && place(look), box = spot && (spot.button ?? spot.logo);
 
   useEffect(() => { try { setHands(matchMedia("(pointer: coarse)").matches && !!navigator.canShare?.({ files: [new File([""], "a.png", { type: "image/png" })] })); } catch { /* stays a download */ } }, []);
 
@@ -99,10 +100,10 @@ export function Studio() {
         </div>
         {logo && <>
           {logo.back && <fieldset><legend>Background</legend>{MODES.map(([id, label]) => <label key={id}><input type="radio" name="background" checked={own.mode === id} onChange={() => change({ mode: id })} /><span>{label}</span></label>)}</fieldset>}
+          <fieldset><legend>Button behind the logo</legend>{PLATES.map(([id, label]) => <label key={id}><input type="radio" name="plate" checked={plate === id} onChange={() => change({ plate: id })} /><span>{label}</span></label>)}</fieldset>
           <div className="h2-fit">
             <label className="hc-zoom"><span>Size</span><input type="range" min={0.4} max={1.5} step={0.01} value={own.size} onChange={(e) => change({ size: +e.target.value })} /></label>
             <button type="button" className="h2-pill" onClick={() => change({ at: START.at, size: 1 })}>Centre</button>
-            <label className="h2-tick"><input type="checkbox" checked={black} onChange={(e) => change({ black: e.target.checked })} />In black</label>
             <label className="h2-tick"><input type="checkbox" checked={under} onChange={(e) => change({ under: e.target.checked })} />Name under it</label>
           </div>
         </>}
