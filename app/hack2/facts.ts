@@ -35,8 +35,6 @@ export const BONUS = {
   name: "Let it browse", what: "Let your app use the web like a person does. Write a task in plain English, and Anchor Browser does it in a real browser in the cloud.",
   credits: "Claim your $100 in credits when you register.", prize: "There’s a special prize for the best use of Anchor Browser.",
 };
-/** Sandcovery's credits are not for everyone. */
-export const LIMITED = { name: "sandbox credits for 100 people", what: "We’ll send a short form on Luma that asks what you’re building, and choose 100 people from the answers." };
 export const SIDE_QUEST = "Check your repo early, so you’re set up when building starts. Run CybeDefend once on any repo you own, and send us the report by 20 January. You don’t have to fix anything, and it has its own swag.";
 /** Each step with its film (public/hack2/steps). */
 export const STEPS = [
@@ -70,6 +68,7 @@ export const ANSWERS: [question: string, answer: string][] = [
   ["Can I bring an old project?", "Yes. Tell us what existed before 16 January."],
   ["Can I enter with only Anchor Browser?", "No. Add it to a project that does Pull the plug or Break in."],
   ["What if CybeDefend finds nothing the first time?", "It counts. Show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed."],
+  ["Who gets free sandbox hours from Sandcovery?", "Up to 100 selected participants, 18 or older. We’ll ask what you’re building in a short form on Luma."],
   ["What if I don’t win?", "You still get $100 in Anchor Browser credits. Claim them when you register."],
 ];
 

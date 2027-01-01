@@ -6,7 +6,7 @@ import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "../hack2/Bar";
 import { Cup } from "../hack2/Cup";
 import { End } from "../hack2/End";
-import { ABOUT, ANSWERS, BONUS, ENTER, EXTRAS, FAQ, HAND_IN, JUDGE, KEYWORDS, LIMITED, plain, RESOLUTIONS, RULES, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED, WHICH } from "../hack2/facts";
+import { ABOUT, ANSWERS, BONUS, ENTER, EXTRAS, FAQ, HAND_IN, JUDGE, KEYWORDS, plain, RESOLUTIONS, RULES, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED, WHICH } from "../hack2/facts";
 import { Film } from "../hack2/Film";
 import { Foot } from "../hack2/Foot";
 import { Form } from "../hack2/Form";
@@ -116,9 +116,8 @@ const intro = (
 /** Who is behind it: a small label for each kind of support and a thin-lined card for every logo, which links to its company. */
 const TIERS = [
   { label: "in partnership with", of: [["Busbar", BUSBAR, "/newyearhack/partners/busbar-white", 86, 27], ["CybeDefend", CYBEDEFEND, "/newyearhack/partners/cybedefend", 117, 20]] },
-  { label: "supported by", of: [["Anchor Browser", ANCHOR, "/newyearhack/partners/anchor-white", 114, 20]] },
+  { label: "supported by", of: [["Anchor Browser", ANCHOR, "/newyearhack/partners/anchor-white", 114, 20], ["Sandcovery", SANDCOVERY, "/newyearhack/partners/sandcovery", 988, 200]] },
   { label: "in kind", of: [["One Forms", "https://forms.studio1hq.com", "/hack2/one-forms-white", 346, 124]] },
-  { label: "in kind", of: [["Sandcovery", SANDCOVERY, "/newyearhack/partners/sandcovery", 988, 200]] },
 ] as const;
 const sponsors = (
   <Part id="sponsors" title="sponsors" lead="The companies behind the hack." action={<Form id="FqFENfNW1Og" name="Apply to sponsor" early className="h2-pill">Apply to sponsor</Form>}>
@@ -128,10 +127,6 @@ const sponsors = (
         <ul>{of.map(([name, href, file, w, h]) => <li key={name}><a href={href} target="_blank" rel="noreferrer"><img className={`is-${file.split("/").pop()}`} src={`${file}.svg`} alt={name} width={w} height={h} /></a></li>)}</ul>
       </div>
     ))}
-      <div className="h2-few">
-        <h3>limited edition</h3>
-        <div><b>{LIMITED.name}</b><p>{LIMITED.what} <a href={LUMA_URL} target="_blank" rel="noreferrer">Join us on Luma</a> to get it.</p></div>
-      </div>
     </div>
   </Part>
 );
