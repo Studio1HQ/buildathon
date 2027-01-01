@@ -8,6 +8,7 @@ import { Blur } from "./Last";
 import { Ld } from "./Ld";
 import { LUMA_URL, REGISTER_URL } from "./links";
 import { Motion } from "./Motion";
+import { Studio } from "./partner/Studio";
 import { Register } from "./Register";
 import { facts } from "./TestPage";
 import { site } from "@/lib/content";
@@ -18,7 +19,7 @@ import "./hack2.css";
 /** The brand kit: what a community partner needs to tell people about the hack. Its files are in public/hack2/kit; each picture has a small .webp beside it for this page. */
 export const KIT = {
   slug: "kit", title: "brand kit", page: "Brand kit | New Year's Hack 2027 by Studio1",
-  about: "The brand kit of New Year's Hack 2027 for community partners: the logo as SVG and PNG, posters for WhatsApp, Instagram and LinkedIn, and a message to copy.",
+  about: "The brand kit of New Year's Hack 2027 for community partners: the logo as SVG and PNG, posters for WhatsApp, Instagram and LinkedIn, a poster with your own logo and its caption, and a message to copy.",
 };
 const LOGOS: [name: string, file: string, dark?: true][] = [
   ["New Year’s Hack, black", "new-years-hack-2027-black"], ["New Year’s Hack, white", "new-years-hack-2027-white", true],
@@ -63,8 +64,12 @@ export const KitPage = () => (
     <section className="h2-part" id="posters">
       <header><h2><Blur>the posters</Blur></h2><p>Ready to post. The code on each one opens the registration form.</p></header>
       <ul className="h2-kit is-posters">{POSTERS.map(([name, what, file]) => (
-        <li key={file}><img src={`/hack2/kit/${file}.webp`} alt={`The ${name} poster of New Year’s Hack 2027`} width={720} height={900} loading="lazy" /><footer><div><h3>{name}</h3><p>{what}</p></div><Get file={file} type="PNG" /></footer></li>
+        <li key={file}><img src={`/hack2/kit/${file}.webp`} alt={`The ${name} poster of New Year’s Hack 2027`} width={720} height={900} loading="lazy" /><footer><div><h3>{name}</h3><p>{what}</p></div>{file.endsWith("partner") ? <a className="h2-pill" href="#partner">Make yours</a> : <Get file={file} type="PNG" />}</footer></li>
       ))}</ul>
+    </section>
+    <section className="h2-part" id="partner">
+      <header><h2><Blur>your own poster</Blur></h2><p>Add your logo and your community’s name. We clear the background, centre the logo and write the caption.</p></header>
+      <Studio />
     </section>
     <section className="h2-part" id="words">
       <header><h2><Blur>the words</Blur></h2><p>A short message for your group, page or newsletter.</p></header>
