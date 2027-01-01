@@ -27,6 +27,7 @@ This is the site of Studio1's hackathons, and New Year's Hack 2027 is the next o
 - Register: registration is live. Fill in the form, ${REGISTER_URL}
 - Updates: on Luma, ${LUMA_URL}. Joining there does not register you
 - In partnership with: Busbar and CybeDefend. Supported by: Anchor Browser and Sandcovery. In kind: One Forms
+- Brand kit for community partners (logos, posters and a message to copy): ${abs("/kit")}
 - Contact: ${site.contact}
 
 ## Five steps to take part

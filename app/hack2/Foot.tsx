@@ -16,7 +16,7 @@ const SOCIAL: [name: string, href: string, icon: string][] = [
 const PARTS = ["sponsors", "overview", "tracks", "prizes", "schedule", "details"];
 const COLUMNS: [title: string, links: [name: string, href: string][]][] = [
   ["the hack", PARTS.map((id) => [id, `/#${id}`])],
-  ["take part", [["Register now", REGISTER_URL], ["Get your card", "/card"], ["Busbar track", "/pull-the-plug"], ["CybeDefend track", "/break-in"], ["Updates on Luma", LUMA_URL]]],
+  ["take part", [["Register now", REGISTER_URL], ["Get your card", "/card"], ["Busbar track", "/pull-the-plug"], ["CybeDefend track", "/break-in"], ["Updates on Luma", LUMA_URL], ["Brand kit", "/kit"]]],
   ["archive", [["Buildathon 2026", "/buildathon-2026"]]], // past events, newest first; plain links, so each loads afresh with its own icon and styles
 ];
 

@@ -6,7 +6,7 @@ export const TITLE = "New Year's Hack 2027: a free online hackathon by Studio1";
 export const ABOUT = "A free two-week online solo hackathon by Studio1, 16 to 31 January 2027. Open to anyone: finish an old project or start a new one, on your own.";
 export const KEYWORDS = ["New Year's Hack", "New Year's Hack 2027", "Studio1", "online hackathon", "free hackathon", "hackathon January 2027", "hackathon India", "AI hackathon", "solo hackathon"];
 /** The day these words last changed, for search engines. */
-export const UPDATED = "2026-12-31";
+export const UPDATED = "2027-01-01";
 
 /** How to take part in short, for the questions, search engines and AI assistants. On the page these words are part of STEPS. */
 export const FIVE = [
