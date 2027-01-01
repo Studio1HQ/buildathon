@@ -35,7 +35,7 @@ const MESSAGE = `New Year's Hack 2027 is a free two-week online hackathon by Stu
 
 Registration is open now.
 Build from 16 to 31 January 2027.
-Open to anyone, solo only.
+Open to all: students, professionals and builders. Solo only.
 
 Register: ${REGISTER_URL}
 Updates: ${LUMA_URL}`;

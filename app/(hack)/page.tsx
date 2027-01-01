@@ -108,7 +108,7 @@ const hack = (
 
 const intro = (
   <section className="h2-intro">
-    <p>New Year’s Hack is a free, two‑week solo hackathon by Studio1, open to anyone. Finish an old project or start a new one, on your own.</p>
+    <p>New Year’s Hack is a free, two‑week online hackathon by Studio1, open to all: students, professionals and builders. Finish an old project or start a new one, on your own.</p>
     <p>Build whatever you like, then pick the track that fits: Pull the plug, Break in or both. Building runs from 16 to 31 January 2027.</p>
   </section>
 );
