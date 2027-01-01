@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent } from "react";
-import { draw, H, place, W, type Look } from "./draw";
+import { GLASS, draw, H, place, W, type Look } from "./draw";
 import { clean, open, type Mode, type Plate, type Source } from "./logo";
-import { caption, count, KINDS, LIMIT, SITES, type Site } from "./words";
+import { Places } from "./Places";
+import { caption, count, KINDS, SITES, type Site } from "./words";
 import "../card/card.css";
 import "./partner.css";
 
 /* eslint-disable @next/next/no-img-element */
-const BASE = "/hack2/kit/poster-community-partner", START = { mode: "all" as Mode, size: 1, at: { x: 0, y: 0 }, under: null as boolean | null, plate: null as Plate | "none" | null };
+const BASE = "/hack2/kit/poster-community-partner", START = { mode: "all" as Mode, size: 1, at: { x: 0, y: 0 }, under: null as boolean | null, plate: null as Plate | "none" | null, glass: null as number | null };
 const MODES: [Mode, string][] = [["all", "Remove it"], ["around", "Only around it"], ["keep", "Keep it"]];
 const PLATES: [Plate | "none", string][] = [["white", "White"], ["black", "Black"], ["none", "None"]];
 const picture = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -24,9 +25,10 @@ export function Studio() {
 
   const mark = useMemo(() => logo && clean(logo, own.mode), [logo, own.mode]), art = mark?.art ?? null;
   const plate = own.plate ?? (!mark || mark.solid ? "none" : mark.on); // a dark logo gets a white button and a light one a black button, until somebody picks another
+  const glass = own.glass ?? GLASS[plate === "none" ? "white" : plate];
   const under = own.under ?? (!!art && art.width < art.height * 1.7); // a round or square logo is often only a symbol, so the name stands under it
-  const look = useMemo<Look>(() => ({ art, plate: plate === "none" ? null : plate, name: name.trim(), under, size: own.size, at: own.at }), [art, plate, name, under, own.size, own.at]);
-  const text = typed[site] ?? caption(site, kind, name, handle), spot = art && place(look), box = spot && (spot.button ?? spot.logo);
+  const look = useMemo<Look>(() => ({ art, plate: plate === "none" ? null : plate, glass, name: name.trim(), under, size: own.size, at: own.at }), [art, plate, glass, name, under, own.size, own.at]);
+  const text = typed[site] ?? caption(site, kind, name, handle), spot = art && place(look), box = spot && (spot.button ?? spot.logo), { max } = SITES[site];
 
   useEffect(() => { try { setHands(matchMedia("(pointer: coarse)").matches && !!navigator.canShare?.({ files: [new File([""], "a.png", { type: "image/png" })] })); } catch { /* stays a download */ } }, []);
 
@@ -76,13 +78,13 @@ export function Studio() {
   const act = async (post: boolean) => {
     if (busy || !ready()) return;
     setNote(""); setBusy(true);
-    const { name: where, open: address } = SITES[site];
+    const { name: where, open: address, tip } = SITES[site], mail = site === "email";
     try {
       const said = post ? navigator.clipboard?.writeText(text).then(() => true, () => false) : undefined, share = post && hands;
-      if (post && !hands) window.open(address(text), "_blank", `popup,width=${Math.min(760, screen.availWidth)},height=${Math.min(820, screen.availHeight)},left=0,top=0`);
+      if (post && !hands && mail) location.href = address(text); else if (post && !hands) window.open(address(text), "_blank", `popup,width=${Math.min(760, screen.availWidth)},height=${Math.min(820, screen.availHeight)},left=0,top=0`);
       const f = await finish(look);
       if (share) try { await navigator.share({ files: [f], text }); setNote("If the caption is missing in your post, paste it: it’s copied."); return; } catch (e) { if ((e as Error).name === "AbortError") return; }
-      save(f); setNote(!post ? "Your poster is downloaded." : `Your poster is downloaded${(await said) ? " and the caption is copied" : ""}. Add both to your post on ${where}.`);
+      save(f); setNote(!post ? "Your poster is downloaded." : `Your poster is downloaded${(await said) ? " and the caption is copied" : ""}. ${mail ? "Attach the poster to your email." : `Add both to your post on ${where}.`}${tip ? ` ${tip}` : ""}`);
     } catch { setNote("Something went wrong. Please try again."); } finally { setBusy(false); }
   };
 
@@ -100,25 +102,26 @@ export function Studio() {
         </div>
         {logo && <>
           {logo.back && <fieldset><legend>Background</legend>{MODES.map(([id, label]) => <label key={id}><input type="radio" name="background" checked={own.mode === id} onChange={() => change({ mode: id })} /><span>{label}</span></label>)}</fieldset>}
-          <fieldset><legend>Button behind the logo</legend>{PLATES.map(([id, label]) => <label key={id}><input type="radio" name="plate" checked={plate === id} onChange={() => change({ plate: id })} /><span>{label}</span></label>)}</fieldset>
+          <fieldset><legend>Button behind the logo</legend>{PLATES.map(([id, label]) => <label key={id}><input type="radio" name="plate" checked={plate === id} onChange={() => change({ plate: id, glass: null })} /><span>{label}</span></label>)}</fieldset>
           <div className="h2-fit">
             <label className="hc-zoom"><span>Size</span><input type="range" min={0.4} max={1.5} step={0.01} value={own.size} onChange={(e) => change({ size: +e.target.value })} /></label>
+            {plate !== "none" && <label className="hc-zoom"><span>Opacity</span><input type="range" min={0} max={1} step={0.01} value={glass} onChange={(e) => change({ glass: +e.target.value })} /></label>}
             <button type="button" className="h2-pill" onClick={() => change({ at: START.at, size: 1 })}>Centre</button>
             <label className="h2-tick"><input type="checkbox" checked={under} onChange={(e) => change({ under: e.target.checked })} />Name under it</label>
           </div>
         </>}
         <div className="h2-said-as">
-          <div className="h2-switch" role="tablist" aria-label="Caption for">{(Object.keys(SITES) as Site[]).map((id) => <button key={id} type="button" role="tab" aria-selected={site === id} onClick={() => { setSite(id); setNote(""); }}>{SITES[id].name}</button>)}</div>
-          <textarea value={text} rows={9} aria-label={`Caption for ${SITES[site].name}`} onChange={(e) => setTyped({ ...typed, [site]: e.target.value })} />
+          <Places site={site} onPick={(id) => { setSite(id); setNote(SITES[id].tip ?? ""); }} />
+          <textarea value={text} rows={14} aria-label={`Caption for ${SITES[site].name}`} onChange={(e) => setTyped({ ...typed, [site]: e.target.value })} />
           <footer>
             <button type="button" className="h2-pill" onClick={() => { setKind((kind + 1) % KINDS); setTyped({}); }}>Another caption</button>
             <button type="button" className="h2-pill" onClick={copy}><span aria-live="polite">{copied ? "Copied" : "Copy caption"}</span></button>
-            {site === "x" && <small className={count(text) > LIMIT ? "is-over" : undefined}>{count(text)} / {LIMIT}</small>}
+            {max && <small className={count(site, text) > max ? "is-over" : undefined}>{count(site, text)} / {max}</small>}
           </footer>
         </div>
         <div className="h2-out">
           <button type="button" className="h2-join" disabled={busy} onClick={() => act(false)}>Download poster</button>
-          <button type="button" className="h2-join h2-tell" disabled={busy} onClick={() => act(true)}>{hands ? "Share poster" : `Post on ${SITES[site].name}`}</button>
+          <button type="button" className="h2-join h2-tell" disabled={busy} onClick={() => act(true)}>{hands ? "Share poster" : SITES[site].post ?? `Post on ${SITES[site].name}`}</button>
         </div>
         <p className="hc-note" role="status">{note}</p>
       </form>

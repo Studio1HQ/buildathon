@@ -1,25 +1,51 @@
 import { REGISTER_URL } from "../links";
 
-/** The captions: three for each place, in its own length and with Studio1's name as it is there. Facts as in ../facts.ts; no prize is named before the reveal. */
+const enc = encodeURIComponent, GRAM = "https://www.instagram.com/studio1_hq/", IN = "https://www.linkedin.com/company/studio1hq/", X = "https://x.com/Studio1HQ";
+const TITLE = "New Year's Hack 2027: a free two-week online hackathon, 16 to 31 January", TAGS = "#NewYearsHack #Studio1 #hackathon", JOIN = `Register: ${REGISTER_URL}`, FOLLOW = `Follow Studio1\nInstagram: ${GRAM}\nX: ${X}\nLinkedIn: ${IN}`;
+/** Where a partner can post. `by` is Studio1's name there, a tag where it has an account; `end` comes after the words, with Studio1's accounts (the ones in the footer). `bold` is how a chat makes the hack's name bold. */
+type Place = { name: string; by: string; end: string; open: (t: string) => string; post?: string; short?: true; max?: number; bold?: string; hello?: string; tip?: string };
+const place = (p: Place) => p;
 export const SITES = {
-  instagram: { name: "Instagram", by: "@studio1_hq", open: () => "https://www.instagram.com/" },
-  linkedin: { name: "LinkedIn", by: "Studio1", open: (t: string) => `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(t)}` },
-  x: { name: "X", by: "@Studio1HQ", open: (t: string) => `https://x.com/intent/post?text=${encodeURIComponent(t)}` },
-  whatsapp: { name: "WhatsApp", by: "Studio1", open: (t: string) => `https://wa.me/?text=${encodeURIComponent(t)}` },
-} as const;
+  // a link in an Instagram caption can't be tapped, so it gets the short address that people can type
+  instagram: place({ name: "Instagram", by: "@studio1_hq", end: `Register at buildathon.studio1hq.com\nFollow @studio1_hq for updates.\n\n${TAGS}`, open: () => "https://www.instagram.com/" }),
+  linkedin: place({ name: "LinkedIn", by: "@Studio1", end: `${JOIN}\nFollow Studio1: ${IN}\n\n${TAGS}`, open: (t) => `https://www.linkedin.com/feed/?shareActive=true&text=${enc(t)}`, tip: "To tag Studio1 on LinkedIn, type @Studio1 again in your post and pick it from the list." }),
+  x: place({ name: "X", by: "@Studio1HQ", end: JOIN, open: (t) => `https://x.com/intent/post?text=${enc(t)}`, short: true, max: 280 }),
+  whatsapp: place({ name: "WhatsApp", by: "Studio1", end: `${JOIN}\n\n${FOLLOW}`, open: (t) => `https://wa.me/?text=${enc(t)}`, post: "Send on WhatsApp", bold: "*" }),
+  facebook: place({ name: "Facebook", by: "Studio1", end: `${JOIN}\nFollow Studio1: ${GRAM}\n\n${TAGS}`, open: () => "https://www.facebook.com/" }),
+  threads: place({ name: "Threads", by: "@studio1_hq", end: JOIN, open: (t) => `https://www.threads.net/intent/post?text=${enc(t)}`, max: 500 }),
+  telegram: place({ name: "Telegram", by: "Studio1", end: `${JOIN}\n\n${FOLLOW}`, open: (t) => `https://t.me/share/url?url=${enc(REGISTER_URL)}&text=${enc(t.replace(`${JOIN}\n\n`, ""))}`, post: "Send on Telegram" }), // Telegram puts the link first by itself
+  discord: place({ name: "Discord", by: "Studio1", end: `${JOIN}\n\n${FOLLOW}`, open: () => "https://discord.com/channels/@me", bold: "**" }),
+  reddit: place({ name: "Reddit", by: "Studio1", end: `${JOIN}\n\nStudio1 on X: ${X}`, open: (t) => `https://www.reddit.com/submit?type=TEXT&title=${enc(TITLE)}&text=${enc(t)}` }),
+  email: place({ name: "Email", by: "Studio1", end: `${JOIN}\n\n${FOLLOW}`, open: (t) => `mailto:?subject=${enc(TITLE)}&body=${enc(t.replace(/\n/g, "\r\n"))}`, post: "Send by email", hello: "Hi everyone,\n\n" }),
+};
 export type Site = keyof typeof SITES;
-export const KINDS = 3;
+
+/** The captions. Facts as in ../facts.ts; no prize is named before the reveal. Each has the whole text, and a shorter one for X. `is` is "CommitX is" or "We're", `by` Studio1's name there. */
+const WORDS: ((is: string, by: string) => [long: string, short: string])[] = [
+  (is, by) => [`${is} a community partner of New Year's Hack 2027 by ${by}.\n\nTwo weeks to finish an old project or start a new one. It's free, online and open to anyone.\n\nBuild on your own from 16 to 31 January 2027.`, `${is} a community partner of New Year's Hack 2027 by ${by}.\n\nTwo weeks to finish an old project or start a new one. Free and online, 16 to 31 January.`],
+  (is, by) => [`Count us in! ${is} joining New Year's Hack 2027 by ${by} as a community partner.\n\nFrom 16 to 31 January 2027, finish an old project or start a new one, on your own. It's a free online hackathon, and anyone can join.`, `Count us in! ${is} joining New Year's Hack 2027 by ${by} as a community partner.\n\nBuild solo from 16 to 31 January. Free and online.`],
+  (is, by) => [`That project you never finished? Now is the time.\n\n${is} a community partner of New Year's Hack 2027, a free online hackathon by ${by}. You get two weeks, 16 to 31 January, and old projects are welcome.`, `That project you never finished? Now is the time.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.`],
+  (is, by) => [`One person. One project. Two weeks.\n\n${is} a community partner of New Year's Hack 2027, a free online hackathon by ${by}. Build on your own from 16 to 31 January 2027, and show what you made.`, `One person. One project. Two weeks.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.`],
+  (is, by) => [`New year, old project.\n\nOpen that folder you haven't touched in months and finish what's inside. ${is} a community partner of New Year's Hack 2027 by ${by}, and you have from 16 to 31 January to do it. It's free and online.`, `New year, old project. Open that folder and finish what's inside.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.`],
+  (is, by) => [`What would you build if you had two weeks?\n\nFind out from 16 to 31 January 2027. ${is} a community partner of New Year's Hack 2027 by ${by}: free, online, solo and open to anyone.`, `What would you build if you had two weeks?\n\nFind out from 16 to 31 January. ${is} a community partner of New Year's Hack 2027 by ${by}.`],
+  (is, by) => [`No team? You don't need one.\n\nNew Year's Hack 2027 by ${by} is solo, so you can join on your own, from anywhere. It's free and runs online from 16 to 31 January 2027. ${is} a community partner.`, `No team? You don't need one.\n\nNew Year's Hack 2027 by ${by} is solo, free and online, 16 to 31 January. ${is} a community partner.`],
+  (is, by) => [`Which boring task would you never do by hand again?\n\nBuild something that does it for you. ${is} a community partner of New Year's Hack 2027 by ${by}, a free online solo hackathon from 16 to 31 January 2027.`, `Which boring task would you never do by hand again? Build something that does it.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free, online, 16 to 31 January.`],
+  (is, by) => [`Build something for one real person.\n\nYour parents' shop, a friend, a neighbour: pick one problem they have and solve it in two weeks. ${is} a community partner of New Year's Hack 2027 by ${by}. It's free and online, from 16 to 31 January 2027.`, `Pick one real person and solve one problem they have, in two weeks.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.`],
+  (is, by) => [`Something to start the year with.\n\n${is} a community partner of New Year's Hack 2027 by ${by}.\n\nWhen: 16 to 31 January 2027\nWhere: online\nWho: anyone, solo\nCost: free`, `${is} a community partner of New Year's Hack 2027 by ${by}.\n\nWhen: 16 to 31 January\nWhere: online\nWho: anyone, solo\nCost: free`],
+  (is, by) => [`Save the dates: 16 to 31 January 2027.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Two weeks, one project of your own, new or old. It's free and online, and registration is open.`, `Save the dates: 16 to 31 January.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Two weeks, one project, new or old. Free and online.`],
+  (is, by) => [`What does your AI app do when its main AI model goes down?\n\nKeeping it working is one of the two tracks of New Year's Hack 2027 by ${by}. ${is} a community partner. Join free and online, on your own, from 16 to 31 January 2027.`, `What does your AI app do when its main AI model goes down?\n\nThat's one of the two tracks of New Year's Hack 2027 by ${by}. ${is} a community partner. 16 to 31 January.`],
+  (is, by) => [`Can you break into your own app before somebody else does?\n\nFinding its security holes and fixing them is one of the two tracks of New Year's Hack 2027 by ${by}. ${is} a community partner. Join free and online, on your own, from 16 to 31 January 2027.`, `Can you break into your own app before somebody else does?\n\nThat's one of the two tracks of New Year's Hack 2027 by ${by}. ${is} a community partner. 16 to 31 January.`],
+  (is, by) => [`Students, remember that old college project?\n\nBring it back and finish it. ${is} a community partner of New Year's Hack 2027 by ${by}. It's free, online and solo, from 16 to 31 January 2027. Any college, any year.`, `Students, remember that old college project? Bring it back and finish it.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.`],
+  (is, by) => [`Make this the year you finish something.\n\nStart with two weeks in January. ${is} a community partner of New Year's Hack 2027 by ${by}, a free online hackathon for anyone who builds. Join on your own from 16 to 31 January.`, `Make this the year you finish something.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.`],
+  (is, by) => [`Registration is open, and it takes about two minutes.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Register now, then build on your own from 16 to 31 January 2027. It's free and online.`, `Registration is open, and it takes about two minutes.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.`],
+  (is, by) => [`₹40k+ worth of prizes, and the reveal is coming soon.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Build one project on your own, new or old, from 16 to 31 January 2027. It's free and online.`, `₹40k+ worth of prizes, and the reveal is coming soon.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.`],
+  (is, by) => [`Know someone with an unfinished project? Send them this.\n\nThey have from 16 to 31 January to finish it. ${is} a community partner of New Year's Hack 2027 by ${by}, free, online and open to anyone who wants to build on their own.`, `Know someone with an unfinished project? Send them this.\n\n${is} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.`],
+];
+export const KINDS = WORDS.length;
 
 export function caption(site: Site, kind: number, name: string, handle: string) {
-  const { by } = SITES[site], who = name.trim() ? `${name.trim()}${site === "instagram" && handle ? ` (@${handle})` : ""} is` : "We're", short = site === "x";
-  const text = [
-    [`${who} a community partner of New Year's Hack 2027 by ${by}.`, short ? "Two weeks to finish an old project or start a new one. Free and online, 16 to 31 January." : "Two weeks to finish an old project or start a new one. It's free, online and open to anyone.\n\nBuild on your own from 16 to 31 January 2027."],
-    [`Count us in! ${who} joining New Year's Hack 2027 by ${by} as a community partner.`, short ? "Build solo from 16 to 31 January. Free and online." : "From 16 to 31 January 2027, finish an old project or start a new one, on your own. It's a free online hackathon, and anyone can join."],
-    [`That project you never finished? Now is the time.`, short ? `${who} a community partner of New Year's Hack 2027 by ${by}. Free and online, 16 to 31 January.` : `${who} a community partner of New Year's Hack 2027, a free online hackathon by ${by}. You get two weeks, 16 to 31 January, and old projects are welcome.`],
-  ][kind % KINDS].join("\n\n");
-  // a link in an Instagram caption can't be tapped, so it gets the short address that people can type
-  return `${text}\n\n${site === "instagram" ? "Register at buildathon.studio1hq.com" : `Register: ${REGISTER_URL}`}${site === "instagram" || site === "linkedin" ? "\n\n#NewYearsHack #Studio1 #hackathon" : ""}`;
+  const { by, end, short, bold = "", hello = "" } = SITES[site], gram = site === "instagram" || site === "threads", is = name.trim() ? `${name.trim()}${gram && handle ? ` (@${handle})` : ""} is` : "We're";
+  return `${hello}${WORDS[kind % KINDS](is, by)[short ? 1 : 0].replace("New Year's Hack 2027", `${bold}$&${bold}`)}\n\n${end}`;
 }
-/** As X counts: every link is 23 long, and wide letters and emoji count twice. The limit is 280. */
-export const LIMIT = 280;
-export const count = (t: string) => [...t.replace(/https?:\/\/\S+/g, "x".repeat(23))].reduce((n, c) => { const k = c.codePointAt(0)!; return n + (k <= 4351 || (k >= 8192 && k <= 8205) || (k >= 8208 && k <= 8223) || (k >= 8242 && k <= 8247) ? 1 : 2); }, 0);
+/** How long a text is at that place. X counts every link as 23, and wide letters and emoji twice. */
+export const count = (site: Site, t: string) => site !== "x" ? [...t].length : [...t.replace(/https?:\/\/\S+/g, "x".repeat(23))].reduce((n, c) => { const k = c.codePointAt(0)!; return n + (k <= 4351 || (k >= 8192 && k <= 8205) || (k >= 8208 && k <= 8223) || (k >= 8242 && k <= 8247) ? 1 : 2); }, 0);
