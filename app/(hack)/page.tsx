@@ -116,7 +116,7 @@ const intro = (
 /** Who is behind it: a small label for each kind of support and a thin-lined card for every logo, which links to its company. */
 const TIERS = [
   { label: "in partnership with", of: [["Busbar", BUSBAR, "/newyearhack/partners/busbar-white", 86, 27], ["CybeDefend", CYBEDEFEND, "/newyearhack/partners/cybedefend", 117, 20]] },
-  { label: "supported by", of: [["Anchor Browser", ANCHOR, "/newyearhack/partners/anchor-white", 114, 20], ["Sandcovery", SANDCOVERY, "/newyearhack/partners/sandcovery", 988, 200]] },
+  { label: "supported by", of: [["Anchor Browser", ANCHOR, "/newyearhack/partners/anchor-white", 114, 20], ["Sandcovery", SANDCOVERY, "/newyearhack/partners/sandcovery-black", 988, 200]] },
   { label: "in kind", of: [["One Forms", "https://forms.studio1hq.com", "/hack2/one-forms-white", 346, 124]] },
 ] as const;
 const sponsors = (
