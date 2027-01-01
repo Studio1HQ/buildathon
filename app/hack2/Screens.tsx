@@ -47,11 +47,6 @@ export async function GET(req: Request) {
 -   where: { id },
 +   where: { id, userId: user.id },
   });
-
-  if (!order) {
-    return new Response("Not found", { status: 404 });
-  }
-
   return Response.json(order);
 }`.split("\n");
 const KINDS = /("[^"]*")|\b(import|from|export|async|function|const|await|if|return|new)\b|\b(GET|auth|findFirst|get|json)(?=\()|\b(Request|Response|URL)\b|\b(\d+)\b/g;
@@ -69,14 +64,14 @@ const ICONS = ["M9.5 3.5H5.5v12.5h9V8.5zM9.5 3.5v5h5M12 18.5H3V7", "M8.7 14a5.3 
 
 /** Break in: CybeDefend marks the line with the hole and says what is wrong, the line that closes it is typed, and its note says so. */
 export const Editor = () => (
-  <Scene light="break" says="A code editor with the file orders.ts. The line that lets anyone open any order is marked in red, the line that only finds your own orders in green. The note of CybeDefend on line 12 says: anyone can open any order. Fixed.">
+  <Scene light="break" says="A code editor with the file orders.ts. The line that lets anyone open any order is marked in red, the line that only finds your own orders in green. The note of CybeDefend on line 12 says: broken access control, anyone can open any order. Fixed.">
     <div className="h2-editor" aria-hidden>
       <header><i /><i /><i /><svg viewBox="0 0 48 16"><path d="M14 8H3M7 3.5 2.5 8 7 12.5M32 8h11M39 3.5 43.5 8 39 12.5" /></svg><span>Search</span></header>
       <nav>{ICONS.map((d) => <svg key={d} viewBox="0 0 20 20"><path d={d} /></svg>)}</nav>
       <p><b>TS</b>orders.ts<svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" /></svg></p>
       <ol>{FILE.map((line, i) => { const sign = /^[-+]/.exec(line)?.[0]; return <li key={i} data-sign={sign}><span>{sign === "-" ? <>{"    "}<u>{colours(line.slice(1).trim())}</u></> : colours(sign ? ` ${line.slice(1)}` : line)}</span></li>; })}</ol>
     </div>
-    <div className="h2-says" aria-hidden><header><i className="ny-logo ny-cybedefend" /><span>orders.ts:12</span></header><p>Anyone can open any order<b><span className="is-open">Open</span><span><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" /></svg>Fixed</span></b></p></div>
+    <div className="h2-says" aria-hidden><header><i className="ny-logo ny-cybedefend" /><span>orders.ts:12</span></header><p>Broken access control<b><span className="is-open">Open</span><span><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" /></svg>Fixed</span></b></p><small>Anyone can open any order</small></div>
   </Scene>
 );
 
