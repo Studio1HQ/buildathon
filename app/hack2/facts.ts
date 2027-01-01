@@ -3,10 +3,10 @@ import { BUSBAR, CYBEDEFEND, LUMA_URL, REGISTER_URL } from "./links";
 /** The words of New Year's Hack in one place. The main page shows them, and its facts for search engines (schema.org) and llms.txt are made of them, so the three never say different things.
  *  Only dates that are already public on Luma. Workshops and demo day wait until theirs are announced, and prizes until they are revealed: the repo is public. */
 export const TITLE = "New Year's Hack 2027: a free online hackathon by Studio1";
-export const ABOUT = "A free two-week online solo hackathon by Studio1, 16 to 31 January 2027. Open to anyone: finish an old project or start a new one, on your own.";
+export const ABOUT = "A free two-week online solo hackathon by Studio1, 16 to 31 January 2027. Open to all, students, professionals and builders: finish an old project or start a new one, on your own.";
 export const KEYWORDS = ["New Year's Hack", "New Year's Hack 2027", "Studio1", "online hackathon", "free hackathon", "hackathon January 2027", "hackathon India", "AI hackathon", "solo hackathon"];
 /** The day these words last changed, for search engines. */
-export const UPDATED = "2026-12-31";
+export const UPDATED = "2027-01-01";
 
 /** How to take part in short, for the questions, search engines and AI assistants. On the page these words are part of STEPS. */
 export const FIVE = [
@@ -68,6 +68,7 @@ export const ANSWERS: [question: string, answer: string][] = [
   ["Can I bring an old project?", "Yes. Tell us what existed before 16 January."],
   ["Can I enter with only Anchor Browser?", "No. Add it to a project that does Pull the plug or Break in."],
   ["What if CybeDefend finds nothing the first time?", "It counts. Show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed."],
+  ["Who gets free sandbox hours from Sandcovery?", "Up to 100 selected participants, 18 or older. We’ll ask what you’re building in a short form on Luma."],
   ["What if I don’t win?", "You still get $100 in Anchor Browser credits. Claim them when you register."],
 ];
 
@@ -80,9 +81,9 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** What people ask search engines and AI assistants about the hack. Every answer stands on the main page. */
 export const FAQ = ([
-  ["What is New Year's Hack 2027?", "New Year's Hack is a free, two-week solo hackathon by Studio1, open to anyone. You finish an old project or start a new one, on your own."],
+  ["What is New Year's Hack 2027?", "New Year's Hack is a free, two-week online solo hackathon by Studio1, open to all: students, professionals and builders. You finish an old project or start a new one, on your own."],
   ["When is New Year's Hack 2027?", "From 16 to 31 January 2027. Building starts on 16 January, and projects are due by 31 January, 11:59 PM IST."],
-  ["What does it cost, and who can join?", "It is free and open to anyone. It is a solo hackathon, so everyone joins on their own and there are no teams."],
+  ["What does it cost, and who can join?", "It is free, online and open to all: students, professionals and builders. It is a solo hackathon, so everyone joins on their own and there are no teams."],
   ["How do I register?", `Fill in the registration form (${REGISTER_URL}). It takes about two minutes. Luma (${LUMA_URL}) is for updates, so joining there is not enough on its own.`],
   ["How do I take part?", FIVE.map(([name, what], i) => `${i + 1}. ${name}: ${what}`).join(" ")],
   ["What can I build?", `Anything you like. ${THEMES} ${RESOLUTIONS.map(([name, , what]) => `${cap(name)}: ${what}`).join(" ")}`],

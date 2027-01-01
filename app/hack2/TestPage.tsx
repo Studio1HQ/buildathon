@@ -26,7 +26,7 @@ const Words = ({ id, title, of }: { id?: string; title: string; of: ReactNode[] 
 const Lists = ({ of }: { of: [icon: string, title: string, points: ReactNode[]][] }) => <ul className="h2-lists">{of.map(([icon, title, points]) => <li key={icon}><h3><img src={`/hack2/plastic/${icon}.svg`} width={56} height={56} alt="" />{title}</h3><Points of={points} /></li>)}</ul>;
 
 /** The page's facts for search engines and AI assistants: what it is about and where it stands on the site. */
-const facts = ({ slug, page, title, about }: Head) => ({
+export const facts = ({ slug, page, title, about }: Pick<Head, "slug" | "page" | "title" | "about">) => ({
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebPage", "@id": abs(`/${slug}`), url: abs(`/${slug}`), name: page, description: about, inLanguage: "en", isAccessibleForFree: true, dateModified: UPDATED, isPartOf: { "@id": abs("#website") }, publisher: { "@id": abs("#org") }, about: { "@type": "Event", "@id": abs("/#hack-event"), name: "New Year's Hack 2027", url: abs("/"), startDate: "2027-01-16T00:00:00+05:30", endDate: "2027-01-31T23:59:00+05:30", eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode", location: { "@type": "VirtualLocation", url: LUMA_URL } } },
