@@ -17,15 +17,24 @@ const SOCIAL: [name: string, href: string, icon: string][] = [
 const PARTS = ["sponsors", "overview", "tracks", "prizes", "schedule", "details"];
 const COLUMNS: [title: string, links: [name: string, href: string][]][] = [
   ["the hack", PARTS.map((id) => [id, `/#${id}`])],
-  ["take part", [["Register now", REGISTER_URL], ["Get your card", "/card"], ["Busbar track", "/pull-the-plug"], ["CybeDefend track", "/break-in"], ["Side quest", "/side-quest"], ["Updates on Luma", LUMA_URL], ["Discord community", DISCORD], ["Read AI tutorials and stories", NEWSLETTER], ["Brand kit", "/kit"]]],
+  ["take part", [["Register now", REGISTER_URL], ["Get your card", "/card"], ["Busbar track", "/pull-the-plug"], ["CybeDefend track", "/break-in"], ["Side quest", "/side-quest"], ["Updates on Luma", LUMA_URL], ["Discord community", DISCORD], ["Brand kit", "/kit"]]],
   ["archive", [["Buildathon 2026", "/buildathon-2026"]]], // past events, newest first; plain links, so each loads afresh with its own icon and styles
 ];
 
-/** The footer of every page of the hack: its name on the left, one list of links under each heading on the right, then Studio1 and its accounts. */
+/** The newsletter as one link, like Discord: Substack's sign, what you get, its name. */
+const News = () => (
+  <a className="h2-news" href={NEWSLETTER} target="_blank" rel="noopener noreferrer">
+    <i><svg viewBox="0 0 24 24" aria-hidden><path d="M22.54 8.24H1.46V5.41h21.08v2.83zM1.46 10.81V24L12 18.11 22.54 24V10.81H1.46zM22.54 0H1.46v2.84h21.08V0z" /></svg></i>
+    <span><b>Read AI tutorials and stories</b><small>Daily AI Insights, on Substack</small></span>
+    <svg viewBox="0 0 24 24" aria-hidden><path d="M7 17L17 7M8 7h9v9" /></svg>
+  </a>
+);
+
+/** The footer of every page of the hack: its name and the newsletter on the left, one list of links under each heading on the right, then Studio1 and its accounts. */
 export const Foot = () => (
   <footer className="h2-foot">
     <div>
-      <p><Link href="/">new year’s hack<Year /></Link></p>
+      <header><p><Link href="/">new year’s hack<Year /></Link></p><News /></header>
       {COLUMNS.map(([title, links]) => (
         <nav key={title} aria-label={title}><h2>{title}</h2><ul>{links.map(([name, href]) => (
           <li key={name}>{title === "archive" ? <a href={href}>{name}</a> : href[0] === "/" ? <Link href={href}>{name}</Link> : href === REGISTER_URL ? <Register className="" /> : <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>}</li>
