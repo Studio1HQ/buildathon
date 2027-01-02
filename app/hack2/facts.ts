@@ -1,4 +1,4 @@
-import { BUSBAR, CYBEDEFEND, LUMA_URL, REGISTER_URL } from "./links";
+import { BUSBAR, CYBEDEFEND, LUMA_URL, REGISTER_URL, SANDBOX_FORM } from "./links";
 
 /** The words of New Year's Hack in one place. The main page shows them, and its facts for search engines (schema.org) and llms.txt are made of them, so the three never say different things.
  *  Only dates that are already public on Luma. Workshops and demo day wait until theirs are announced, and prizes until they are revealed: the repo is public. */
@@ -6,7 +6,7 @@ export const TITLE = "New Year's Hack 2027: a free online hackathon by Studio1";
 export const ABOUT = "A free two-week online solo hackathon by Studio1, 16 to 31 January 2027. Open to all, students, professionals and builders: finish an old project or start a new one, on your own.";
 export const KEYWORDS = ["New Year's Hack", "New Year's Hack 2027", "Studio1", "online hackathon", "free hackathon", "hackathon January 2027", "hackathon India", "AI hackathon", "solo hackathon"];
 /** The day these words last changed, for search engines. */
-export const UPDATED = "2027-01-01";
+export const UPDATED = "2027-01-02";
 
 /** How to take part in short, for the questions, search engines and AI assistants. On the page these words are part of STEPS. */
 export const FIVE = [
@@ -35,7 +35,9 @@ export const BONUS = {
   name: "Let it browse", what: "Let your app use the web like a person does. Write a task in plain English, and Anchor Browser does it in a real browser in the cloud.",
   credits: "Claim your $100 in credits when you register.", prize: "There’s a special prize for the best use of Anchor Browser.",
 };
-export const SIDE_QUEST = "Check your repo early, so you’re set up when building starts. Run CybeDefend once on any repo you own, and send us the report by 20 January. You don’t have to fix anything, and it has its own swag.";
+export const SIDE_QUEST = "Check your repo early, so you’re set up when building starts. Run CybeDefend once on any repo you own, and send us the report with our form by 20 January. You don’t have to fix anything, and it has its own swag.";
+/** Sandcovery's offer, shown with the prizes. It has a form of its own. */
+export const SANDBOX = "Cloud sandboxes from Sandcovery for your project. We pick up to 100 participants, 18 or older.";
 /** Each step with its film (public/hack2/steps). */
 export const STEPS = [
   ["register", "signup", "Fill in the registration form. It takes about two minutes."],
@@ -68,7 +70,8 @@ export const ANSWERS: [question: string, answer: string][] = [
   ["Can I bring an old project?", "Yes. Tell us what existed before 16 January."],
   ["Can I enter with only Anchor Browser?", "No. Add it to a project that does Pull the plug or Break in."],
   ["What if CybeDefend finds nothing the first time?", "It counts. Show what you tried and what stopped you. The CybeDefend prize needs a real flaw, found and fixed."],
-  ["Who gets free sandbox hours from Sandcovery?", "Up to 100 selected participants, 18 or older. We’ll ask what you’re building in a short form on Luma."],
+  ["Who gets free sandbox hours from Sandcovery?", "Up to 100 selected participants, 18 or older. Apply with the Sandcovery form under the prizes."],
+  ["Where do I send my side quest report?", "On the side quest page. Save the report as a PDF, and send it with the form there by 20 January, 11:59 PM IST."],
   ["What if I don’t win?", "You still get $100 in Anchor Browser credits. Claim them when you register."],
 ];
 
@@ -94,5 +97,5 @@ export const FAQ = ([
   ["How are projects judged?", SCORES.join(" ")],
   ["How can I become a judge?", `${JUDGE.text} Apply with this form: https://forms.studio1hq.com/f/${JUDGE.form}`],
   ["What do I hand in?", `${HAND_IN.join("; ")}.`],
-  ["What can I win?", "There are prizes for the overall winner, the best use of Busbar, the best use of CybeDefend, the best use of Anchor Browser and the five best videos. They are to be revealed. The side quest has its own swag, and everyone gets $100 in Anchor Browser credits, claimed at registration."],
+  ["What can I win?", `There are prizes for the overall winner, the best use of Busbar, the best use of CybeDefend, the best use of Anchor Browser and the five best videos. They are to be revealed. The side quest has its own swag, and everyone gets $100 in Anchor Browser credits, claimed at registration. Up to 100 selected participants also get free sandbox hours from Sandcovery. Apply with this form: https://forms.studio1hq.com/f/${SANDBOX_FORM}`],
 ] as [question: string, answer: string][]).map(([q, a]) => ({ q, a: plain(a) }));

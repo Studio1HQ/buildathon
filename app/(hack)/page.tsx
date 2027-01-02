@@ -6,13 +6,13 @@ import { inter, mono } from "../newyearhack/fonts";
 import { Bar } from "../hack2/Bar";
 import { Cup } from "../hack2/Cup";
 import { End } from "../hack2/End";
-import { ABOUT, ANSWERS, BONUS, ENTER, EXTRAS, FAQ, HAND_IN, JUDGE, KEYWORDS, plain, RESOLUTIONS, RULES, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED, WHICH } from "../hack2/facts";
+import { ABOUT, ANSWERS, BONUS, ENTER, EXTRAS, FAQ, HAND_IN, JUDGE, KEYWORDS, plain, RESOLUTIONS, RULES, SANDBOX, SCORES, SIDE_QUEST, STEPS, TITLE, TRACKS, UPDATED, WHICH } from "../hack2/facts";
 import { Film } from "../hack2/Film";
 import { Foot } from "../hack2/Foot";
 import { Form } from "../hack2/Form";
 import { Blur, Slides } from "../hack2/Last";
 import { Ld } from "../hack2/Ld";
-import { ANCHOR, BUSBAR, CYBEDEFEND, LUMA_URL, REGISTER_URL, SANDCOVERY } from "../hack2/links";
+import { ANCHOR, BUSBAR, CYBEDEFEND, LUMA_URL, QUEST_FORM, REGISTER_URL, SANDBOX_FORM, SANDCOVERY } from "../hack2/links";
 import { Repo } from "../hack2/Repo";
 import { Register } from "../hack2/Register";
 import { Motion } from "../hack2/Motion";
@@ -76,6 +76,7 @@ const PRIZES = [
   { who: "best use of Anchor Browser", by: "Anchor", why: "For the project that uses the web best.", go: "See the bonus track", href: "#bonus-track" },
   { who: "five best videos", why: "One each, for videos on X or LinkedIn that show a project complete its track.", go: "See what you hand in", href: "#hand-in" },
   { who: "$100 in credits", by: "Anchor", gives: "For everyone", why: "You don’t have to win. Claim your Anchor Browser credits when you register.", go: "Visit Anchor Browser", href: ANCHOR },
+  { who: "free sandbox hours", by: "Sandcovery", gives: "For up to 100", why: SANDBOX, go: "Apply for sandbox hours", href: SANDCOVERY, form: SANDBOX_FORM },
 ];
 
 /** A silver object (scripts/hack2-cup.py) that takes whatever room its place has left. */
@@ -173,7 +174,7 @@ const tracks = (
   </Part>
 );
 
-/** The overall winner in one large panel with the trophy, the other four beside it: whose prize it is, what it is worth, then what it is for. Under them, from edge to edge, the side quest. */
+/** The overall winner in one large panel with the trophy, the others beside it: whose prize it is, what it is worth, then what it is for. Under them, from edge to edge, the side quest. */
 const prizes = (
   <Part id="prizes" title="win exciting prizes" lead="Prizes for the best projects, swag for the side quest, and $100 in Anchor Browser credits for everyone.">
     <ul className="h2-prizes">
@@ -183,14 +184,14 @@ const prizes = (
           {i === 0 && <img src="/hack2/silver/trophy.webp" alt="" width={1000} height={1000} loading="lazy" />}
           <h3>{z.who}</h3>
           <p>{z.why}</p>
-          {z.href[0] === "#" ? <a className="h2-link" href={z.href}>{z.go}</a> : z.href === REGISTER_URL ? <Register className="h2-link"><Arrow /></Register> : <Out className="h2-link" href={z.href}>{z.go}<Arrow /></Out>}
+          {z.form ? <Form id={z.form} name="Apply for free sandbox hours" className="h2-link">{z.go}<Arrow /></Form> : z.href[0] === "#" ? <a className="h2-link" href={z.href}>{z.go}</a> : z.href === REGISTER_URL ? <Register className="h2-link"><Arrow /></Register> : <Out className="h2-link" href={z.href}>{z.go}<Arrow /></Out>}
         </li>
       ))}
     </ul>
     <aside className="h2-band" id="side-quest">
       <Cup of="gift" />
       <div><Out href={CYBEDEFEND}><Logo of="CybeDefend" /></Out><h3>side quest</h3><p>{SIDE_QUEST}</p></div>
-      <footer><Link className="h2-join" href="/side-quest">See the side quest</Link><Repo /></footer>
+      <footer><Link className="h2-join" href="/side-quest">See the side quest</Link><Form id={QUEST_FORM} name="Send your side quest report" className="h2-pill is-pale">Send your report</Form><Repo /></footer>
     </aside>
   </Part>
 );

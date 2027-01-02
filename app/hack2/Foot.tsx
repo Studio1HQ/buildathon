@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DISCORD, LUMA_URL, REGISTER_URL } from "./links";
+import { DISCORD, LUMA_URL, NEWSLETTER, REGISTER_URL } from "./links";
 import { Register } from "./Register";
 import { Year } from "./Year";
 
@@ -17,7 +17,7 @@ const SOCIAL: [name: string, href: string, icon: string][] = [
 const PARTS = ["sponsors", "overview", "tracks", "prizes", "schedule", "details"];
 const COLUMNS: [title: string, links: [name: string, href: string][]][] = [
   ["the hack", PARTS.map((id) => [id, `/#${id}`])],
-  ["take part", [["Register now", REGISTER_URL], ["Get your card", "/card"], ["Busbar track", "/pull-the-plug"], ["CybeDefend track", "/break-in"], ["Updates on Luma", LUMA_URL], ["Discord community", DISCORD], ["Brand kit", "/kit"]]],
+  ["take part", [["Register now", REGISTER_URL], ["Get your card", "/card"], ["Busbar track", "/pull-the-plug"], ["CybeDefend track", "/break-in"], ["Side quest", "/side-quest"], ["Updates on Luma", LUMA_URL], ["Discord community", DISCORD], ["Read AI tutorials and stories", NEWSLETTER], ["Brand kit", "/kit"]]],
   ["archive", [["Buildathon 2026", "/buildathon-2026"]]], // past events, newest first; plain links, so each loads afresh with its own icon and styles
 ];
 

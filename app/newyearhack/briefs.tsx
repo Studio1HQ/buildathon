@@ -54,7 +54,7 @@ export const BREAK_IN: Brief = {
 };
 
 /** The side quest has a page of its own, because its rules are not the track's: the same tool on any repo, a report instead of a fix, and an earlier last day. */
-export const QUEST: Head & Pick<Brief, "how" | "command" | "start" | "pass"> & { know: ReactNode[] } = {
+export const QUEST: Head & Pick<Brief, "how" | "command" | "start" | "pass"> & { know: ReactNode[]; send: ReactNode } = {
   slug: "side-quest", title: "side quest", art: "gift", by: "CybeDefend", href: BREAK_IN.href,
   page: "Side quest: check your repo with CybeDefend | New Year's Hack 2027",
   about: "The optional side quest of New Year's Hack 2027: run CybeDefend on any repo you own and send the report by 20 January. Nothing to fix, and it has its own swag.",
@@ -71,8 +71,9 @@ export const QUEST: Head & Pick<Brief, "how" | "command" | "start" | "pass"> & {
   pass: [
     <><b>Install CybeDefend</b> with the command above.</>,
     <><b>Check your repo.</b> Open it in your coding agent and type <code>/cybedefend</code>. You get a report of what it found.</>,
-    <><b>Send us that first report by 20 January.</b> It goes through our form, and we’ll share the link.</>,
+    <><b>Send us that first report by 20 January.</b> It goes through <a href="#send-report">the form on this page.</a></>,
   ],
+  send: <>Open <code>.cybedefend/out/audit-report.html</code> in your browser, press Print and save it as a PDF of up to 4 MB. Then send it with our form <mark>by 20 January, 11:59 PM IST.</mark></>,
   know: [
     <><b>You don’t have to fix anything here.</b> Only the Break in track asks for fixes, in your hackathon project.</>,
     <><b>Don’t post the report in public.</b> It can list holes that are still open.</>,

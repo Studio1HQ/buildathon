@@ -9,10 +9,11 @@ import { Cup } from "./Cup";
 import { End } from "./End";
 import { UPDATED } from "./facts";
 import { Foot } from "./Foot";
+import { Form } from "./Form";
 import { guide } from "./guides";
 import { Blur } from "./Last";
 import { Ld } from "./Ld";
-import { LUMA_URL } from "./links";
+import { LUMA_URL, QUEST_FORM } from "./links";
 import { Repo } from "./Repo";
 import { Register } from "./Register";
 import { Motion } from "./Motion";
@@ -77,6 +78,9 @@ export const QuestPage = () => (
     <section className="h2-part">
       <header><h2><Blur>how to do it</Blur></h2><p>{QUEST.how}</p><div className="h2-take"><Command>{QUEST.command}</Command><Repo /></div></header>
       <Lists of={[["start", "what you need", QUEST.start], ["steps", "your three steps", QUEST.pass], ["hand", "good to know", QUEST.know]]} />
+    </section>
+    <section className="h2-part" id="send-report">
+      <header><h2><Blur>send your report</Blur></h2><p>{QUEST.send}</p><Form id={QUEST_FORM} name="Send your side quest report" early className="h2-pill">Send your report</Form><small>Use the email you registered with. You choose if CybeDefend may see the report.</small></header>
     </section>
   </Page>
 );

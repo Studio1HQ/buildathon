@@ -1,5 +1,5 @@
 import { ABOUT, BONUS, ENTER, EXTRAS, FAQ, FIVE, HAND_IN, plain, RESOLUTIONS, RULES, SIDE_QUEST, STEPS, THEMES, TRACKS, UPDATED, WHICH } from "../hack2/facts";
-import { LUMA_URL, REGISTER_URL } from "../hack2/links";
+import { LUMA_URL, NEWSLETTER, QUEST_FORM, REGISTER_URL, SANDBOX_FORM } from "../hack2/links";
 import { site } from "@/lib/content";
 import { abs } from "@/lib/seo";
 
@@ -27,6 +27,8 @@ This is the site of Studio1's hackathons, and New Year's Hack 2027 is the next o
 - Register: registration is live. Fill in the form, ${REGISTER_URL}
 - Updates: on Luma, ${LUMA_URL}. Joining there does not register you
 - In partnership with: Busbar and CybeDefend. Supported by: Anchor Browser and Sandcovery. In kind: One Forms
+- Newsletter, AI tutorials and stories: ${NEWSLETTER}
+- Free sandbox hours from Sandcovery for up to 100 selected participants: https://forms.studio1hq.com/f/${SANDBOX_FORM}
 - Brand kit for community partners (logos, posters and a message to copy): ${abs("/kit")}
 - Contact: ${site.contact}
 
@@ -50,7 +52,7 @@ ${TRACKS.map((t) => `- [${t.name}](${abs(t.brief)}), made with ${t.by}: ${t.what
 
 ## Side quest (optional)
 
-${SIDE_QUEST} More: ${abs("/side-quest")}
+${SIDE_QUEST} Send the report here: https://forms.studio1hq.com/f/${QUEST_FORM}. More: ${abs("/side-quest")}
 
 ## Bonus track (optional): ${BONUS.name}
 
